@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>Earlier four-cube formulas and their substitutions · Mandolin Maths Base</title>
+  <link rel="stylesheet" href="../assets/site.css">
+  <link rel="alternate" hreflang="zh-CN" href="../zh/four-cubes/comparisons.html">
+</head>
+<body>
+  <header class="site-header"><div class="shell">
+    <a class="wordmark" href="index.html">← Four-cube project</a>
+    <nav class="language" aria-label="Language"><a href="comparisons.html" lang="en" aria-current="page">English</a> <a href="../zh/four-cubes/comparisons.html" lang="zh-CN" hreflang="zh-CN">中文</a></nav>
+  </div></header>
+  <main class="shell">
+    <article class="reading">
+      <h1>Earlier four-cube formulas and their substitutions</h1>
+      <p class="intro">G is the eleven-parameter formula. C₀ fixes the three norm pairs at (1,0), sets t=0 and k=1, and leaves u, v and n free. The output subscripts refer to the formulas in the cited sources.</p>
+      <section id="euler">
+        <h2>Euler in Gar-El and Vaserstein</h2>
+        <p>The change of variables recovers the four Euler cubics s₁, s₂, s₃, s₄ before their common divisor is removed. Gar-El and Vaserstein describe that divisor in their Theorem 3.</p>
+        <p class="equation">C₀(x+y−z, x+y+z, 2x) = (s₁, s₂, s₄, s₃)</p>
+        <p><a href="https://personal.science.psu.edu/lxv1/preprints/Rachel11.pdf#page=1">Original source</a> · <a href="four-cubes-v1.0-en.pdf#page=7">Preprint proof</a></p>
+      </section>
+      <section id="choudhry">
+        <h2>Choudhry, equation (4)</h2>
+        <p>This substitution recovers the four numerators in equation (4) exactly. The common divisor used in Theorem 1 to obtain primitive solutions is a separate step.</p>
+        <p class="equation">G(1, 0, 0, −1, 1, 1, −1, −b−c, −a, c, 1) = C(a,b,c)</p>
+        <p><a href="https://projecteuclid.org/journals/rocky-mountain-journal-of-mathematics/volume-28/issue-4/On-Equal-Sums-of-Cubes/10.1216/rmjm/1181071714.pdf#page=2">Original source</a> · <a href="four-cubes-v1.0-en.pdf#page=8">Preprint proof</a></p>
+      </section>
+      <section id="elkies">
+        <h2>Elkies’s homogeneous cubics</h2>
+        <p>A reversible integer change of variables recovers all four entries of Elkies’s explicit parametrization, with the reordering shown below.</p>
+        <p class="equation">C₀(−s, t−r, −r) = (E₁, E₄, E₃, E₂)</p>
+        <p><a href="https://people.math.harvard.edu/~elkies/4cubes.html">Original source</a> · <a href="four-cubes-v1.0-en.pdf#page=7">Preprint proof</a></p>
+      </section>
+      <section id="zajta">
+        <h2>Zajta, equation (12)</h2>
+        <p>Equation (12) is another reversible integer change of variables on the same cubic family.</p>
+        <p class="equation">C₀(α, −β, −β−γ) = (J₁, J₄, J₂, J₃)</p>
+        <p><a href="https://doi.org/10.1016/0022-314X(75)90037-2">Original source</a> · <a href="four-cubes-v1.0-en.pdf#page=7">Preprint proof</a></p>
+      </section>
+      <section id="butcher-theorems">
+        <h2>Butcher, Theorems 2 and 3</h2>
+        <p>The first substitution gives the one-variable cubic family of Theorem 2. The second gives the one-variable quartic family of Theorem 3. The signs in the outputs put each identity in zero-sum form.</p>
+        <p class="equation">C₀(m+1, 1−m, 1) = (x, −v, y, −u)</p>
+        <p class="equation">G(−m, −m−1, 0, −1, 1, 1, −1, 2m−2, 1, 2m², 1) = (x, −w, z, y)</p>
+        <p><a href="https://mdpi-res.com/d_attachment/axioms/axioms-11-00184/article_deploy/axioms-11-00184.pdf#page=5">Original source</a> · <a href="four-cubes-v1.0-en.pdf#page=8">Preprint proof</a></p>
+      </section>
+      <section id="butcher-general">
+        <h2>Butcher, the four-variable family from equation (25)</h2>
+        <p>For the four quartics taken before common-divisor division and final halving, the eleven-parameter formula has a uniform proportional substitution and a proved obstruction to uniform exact polynomial substitution. The separate thirteen-parameter construction reproduces those four quartics exactly. Butcher’s published algorithm also uses normalization and a parity step.</p>
+        <p><a href="https://mdpi-res.com/d_attachment/axioms/axioms-11-00184/article_deploy/axioms-11-00184.pdf#page=4">Original source</a> · <a href="four-cubes-v1.0-en.pdf#page=8">Preprint proof</a> · <a href="ramanujan-butcher.html#three-families">Thirteen-parameter construction and proof</a></p>
+      </section>
+      <section id="hurlimann">
+        <h2>Hürlimann, equations (2.2) and (2.3)</h2>
+        <p>Use the Euler substitution at (x,y,z) = (a,b,−c), then swap outputs two and four. This produces equation (2.2); equation (2.3) takes the primitive normalization.</p>
+        <p class="equation">C₀(a+b+c, a+b−c, 2a) = (s₁, s₂, s₄, s₃)(a,b,−c)</p>
+        <p><a href="https://folia.unifr.ch/unifr/documents/306119">Original source</a> · <a href="four-cubes-v1.0-en.pdf#page=8">Preprint proof</a></p>
+      </section>
+      <section id="shabani-solt-janfada">
+        <h2>Shabani-Solt and Janfada, Proposition 7</h2>
+        <p>The following specialization gives the four polynomials of Proposition 7 with the signs and coordinate order for the zero-sum equation.</p>
+        <p class="equation">G(1, 0, 0, −1, 1, 1, −1, b−a−1, −2b, 1, d) = (w, z, −u, −v)</p>
+        <p><a href="https://www.jstage.jst.go.jp/article/kodaimath/41/1/41_160/_pdf/-char/en#page=3">Original source</a> · <a href="four-cubes-v1.0-en.pdf#page=8">Preprint proof</a></p>
+      </section>
+      <section id="wang">
+        <h2>Yuchao Wang, equations (2.1)–(2.2)</h2>
+        <p>Wang uses Euler’s parametrization for the Fermat cubic surface. The integer change of variables below reproduces the four cubics F₀, F₁, F₂, F₃ in his notation. This comparison is a supplementary calculation.</p>
+        <p class="equation">C₀(y₁+y₂+y₃, −y₁+y₂+y₃, 2y₃) = (F₀, F₃, F₁, F₂)</p>
+        <p><a href="https://arxiv.org/pdf/1408.0402#page=4">Original source (2.1)</a> · <a href="https://arxiv.org/pdf/1408.0402#page=5">Original source (2.2)</a></p>
+      </section>
+      <section id="basak">
+        <h2>Basak’s binary quadratic identities</h2>
+        <p>For any admissible family and integer values of x and y, the ordered quadruple (s(x,y), t(x,y), −s(y,x), −t(y,x)) can be fed into standard recovery. It returns inputs and an output order that reproduce that quadruple. This is a pointwise recovery statement. It leaves the question of one uniform exact substitution for a whole Basak family open here.</p>
+        <p><a href="https://www.mathjournals.org/jrms/2026-041-001/2026-041-001-003.html">Original source</a> · <a href="calculator.html">Open the calculator</a></p>
+      </section>
+      <section id="ramanujan-reznick">
+        <h2>Ramanujan’s identity in Reznick, equation (1.1)</h2>
+        <p>Every integer evaluation has an exact ordered preimage under the eleven-parameter construction. Section 9 proves that a uniform exact polynomial substitution into that formula is impossible. The separate twelve-parameter extension already contains the quadratic identity, and the thirteen-parameter extension preserves that slice.</p>
+        <p><a href="https://arxiv.org/pdf/2002.00888#page=1">Original source</a> · <a href="four-cubes-v1.0-en.pdf#page=8">Preprint proof</a> · <a href="ramanujan-butcher.html#uniform-substitution-obstructions">Obstruction in the full note</a> · <a href="ramanujan-butcher.html#twelve-parameter-slices">Exact slice of the twelve-parameter formula</a></p>
+      </section>
+    </article>
+  </main>
+  <footer class="site-footer"><div class="shell">Mandolin Maths Base</div></footer>
+</body>
+</html>

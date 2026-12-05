@@ -1,0 +1,447 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[left=25mm,right=25mm,top=22mm,bottom=22mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,booktabs,tabularx}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={四立方和为零的整系数参数式及其还原推导},pdfauthor={Wang Mite},pdfsubject={预印本 v1.0，2026 年 12 月 6 日},pdflang={zh-CN}}
+\ctexset{section={format=\large\bfseries,beforeskip=1.0ex plus .3ex,afterskip=.65ex}}
+\setlength{\parskip}{.35ex plus .1ex}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{4pt plus 1pt}
+\setlength{\belowdisplayshortskip}{4pt plus 1pt}
+\setlength{\emergencystretch}{1.5em}
+\allowdisplaybreaks[1]
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\E}{\mathcal E}
+\newcommand{\om}{\omega}
+\newcommand{\ob}{\bar\omega}
+\newcommand{\Nm}{\operatorname{N}}
+\newcommand{\ct}{\operatorname{cont}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\T}{\mathsf T}
+\newcommand{\R}{\mathsf R}
+\newcommand{\U}{\mathsf U}
+\newcommand{\Zvec}{\mathsf Z}
+\newcommand{\rot}{\operatorname{rot}}
+\pagestyle{plain}
+\begin{document}
+\begin{center}
+ {\LARGE\bfseries 四立方和为零的整系数参数式及其还原推导}\\[.8em]
+Wang Mite\\[.2em] 预印本 v1.0 $\cdot$ 2026 年 12 月 6 日
+\end{center}
+\begin{abstract}
+本文给出一套显式整系数多项式公式，使用十一个自由整数参数，一次给出四个坐标。第一坐标固定，末三坐标的三种循环次序共同覆盖四立方和为零的全部有序整数解。证明从任意目标解还原一个本原整数三元组，并将相应三次式的公因数分解为三个两两互素的二元二次范数，再逐因子吸收，使正向代入无需事后约分。给定任一有序解，可以反求一组参数和输出次序，逐坐标复现原解。若将输出次序固定后分别计数，三个多项式映射达到理论下界。由此肯定回答 Vaserstein 的有限整系数多项式覆盖问题。文中还给出经典公式的精确代入，并用拉马努金的二次族说明逐点覆盖与统一代入之间的差别。
+\end{abstract}
+
+\section{从任意整数解还原一个比值}
+写 $S=\{(x,y,z,w)\in\Z^4:x^3+y^3+z^3+w^3=0\}$。Choudhry 的定理~1
+\cite{choudhry} 和 Gar-El、Vaserstein 的定理~3 \cite{gar} 用整数多项式的值及随输入变化的公因数表示本原解。Butcher 的式（25）\cite{butcher} 也使用本原化步骤。Vaserstein 在例~11 \cite{vaserstein} 提出，能否用有限套整系数多项式覆盖这个方程的整数解。本文给出如下存在性结果。
+
+\textbf{定理.}
+取第~\ref{sec:formula} 节给出的单个多项式映射 $G=(G_1,G_2,G_3,G_4)$，
+其中 $G_i\in\Z[t_1,\ldots,t_{11}]$。记 $\rot(x,y,z,w)=(x,z,w,y)$，则
+\[
+ S=G(\Z^{11})\ \cup\ \rot G(\Z^{11})\ \cup\ \rot^2 G(\Z^{11}).
+\]
+符号、零坐标及任意整数倍均包含在此等式中。
+
+任取非零整数解，提出四坐标的正最大公因数 $M$，以下以 $(x,y,z,w)$ 表示所得本原解。立方模 $9$ 的余数为 $0,\pm1$，四项中 $+1$ 和 $-1$ 的数目相同。模 $3$ 的坐标多重集遂为 $\{0,0,1,-1\}$ 或 $\{1,1,-1,-1\}$。固定 $x$，其余三项中有与 $x$ 相加为零模 $3$ 的，也有相加非零的。沿这三项的循环取从前一类到后一类的一步，可设
+\begin{equation}
+ x+y\equiv0\pmod3,\qquad A=x+z\equiv B=-y-w\not\equiv0\pmod3 .
+ \label{eq:order}
+\end{equation}
+这里用到了 $x+y+z+w\equiv0\pmod3$。两种余数多重集都同时给出上述两类位置，包括 $x\equiv0$ 时的另一零项与两个单位。长度为三的循环中，从非空的一类走向非空的另一类恰有一次。故满足式~\eqref{eq:order} 的循环次序唯一；若选序用了 $\rot^j$，正向输出用 $\rot^{-j}$ 还原。
+
+取 $\om^2+\om+1=0$，$\ob=\om^2$，$\E=\Z[\om]$。对 $\xi=p+q\om$ 记
+$L(\xi)=p+q$，$\Nm(\xi)=\xi\bar\xi=p^2-pq+q^2$。因
+\[
+ p^3+q^3=L(p+q\om)\Nm(p+q\om),
+\]
+令 $\xi=x+y\om,\ \eta=-z-w\om$，便有 $L(\xi)\Nm(\xi)=L(\eta)\Nm(\eta)$。
+差 $\Delta=\xi-\eta=A-B\om\ne0$。通分给出
+\[
+ \frac{\xi}{\Delta}=\frac{p+q\om}{h_0},\qquad
+ h_0=A^2+AB+B^2,\quad p=(A+B)x-By,\quad q=Bx+Ay .
+\]
+取 $g=\gcd(h_0,p,q)$，令 $a=p/g,\ c=q/g,\ h=h_0/g,\ b=a-h$。由
+$\eta/\Delta=\xi/\Delta-1$，两项通分后具有相同的 $\om$ 系数 $c$，从而
+\begin{equation}
+ \xi=\rho(a+c\om),\qquad \eta=\rho(b+c\om),\qquad
+ \rho=\Delta/h,\quad h=a-b>0,\quad \gcd(a,b,c)=1 .
+ \label{eq:ratio}
+\end{equation}
+
+\clearpage
+\section{从立方等式得到三次式及其精确公因数}
+设 $P=a^2+ab+b^2$，$J=c(a+b-c)$，$Q=P-3J$。将式~\eqref{eq:ratio} 代回立方等式，消去非零的 $\Nm(\rho)$。要比较的两项之差可以直接分解为
+\[
+ (a+c\om)\Nm(a+c\om)-(b+c\om)\Nm(b+c\om)
+       = h K,\qquad K=(P-J)+J\om .
+\]
+于是 $L(\rho K)=0$。由于 $h>0$ 使 $P>0$，有 $K\ne0$。$L$ 在 $\Q(\om)$ 中的核为 $\Q(1-\om)$，故 $\rho$ 是 $(1-\om)\bar K=Q-\om P$ 的有理倍数。比较 $\rho=(A-B\om)/h$ 的 $\om$ 系数，倍数为 $B/(hP)$。还原出的三次式为
+\begin{equation}
+ F(a,b,c)=Q(a,c,-b,-c)+P(c,c-a,-c,b-c).
+ \label{eq:cubic}
+\end{equation}
+事实上 $F_1+\om F_2=(a+c\om)(Q-\om P)$，$F_3+\om F_4=-(b+c\om)(Q-\om P)$。因此，若 $D$ 为 $F$ 四坐标的正最大公因数，则
+\begin{equation}
+ B F=hP(x,y,z,w),\qquad F/D=\sgn(B)(x,y,z,w).
+ \label{eq:content}
+\end{equation}
+同一分解也证明 $\sum F_i^3=0$ 是多项式恒等式。任取 $(a,b,c)$ 并置 $\rho=(1-\om)\bar K$，就有 $L(\rho hK)=0$。
+
+为了把 $D$ 消入参数，先求出它的全部素因子及重数。由式~\eqref{eq:order} 写 $B=A+3j$，得 $h_0=3A^2+9Aj+9j^2$ 恰含一个因子 $3$，而 $p\equiv-A(x+y),\ q\equiv A(x+y)\pmod3$。所以 $3\nmid h$。设
+\begin{equation}
+ d_1=\gcd(c,P),\qquad d_2=\gcd(a+b-c,P),\qquad
+ d_3=\gcd(a-b,a^2-ac+c^2).
+ \label{eq:three}
+\end{equation}
+\textbf{公因数分解.} $D=d_1d_2d_3$，且这三个正整数两两互素。
+
+令 $g_0=\gcd(P,Q)$。利用 $F_1+F_3=hQ,\ F_2+F_4=-hP$ 得
+\[
+ D=g_0\gcd(h,F_1/g_0,F_2/g_0).
+\]
+若素数 $\ell\mid g_0,h$，则 $\ell\ne3$，且模 $\ell$ 有 $b=a$、$P=3a^2$、$Q=3(a-c)^2$，迫使 $\ell\mid a,b,c$，矛盾。故 $\gcd(g_0,h)=1$。又 $P\equiv h^2\not\equiv0\bmod3$，所以 $g_0=\gcd(P,c(a+b-c))$。若素数同时整除 $d_1,d_2$，则 $c=0,\ a+b=0,\ P=b^2=0$ 模该素数，与本原性矛盾。因而 $g_0=d_1d_2$。最后模 $h$ 置 $b=a$，得
+\[
+ (F_1,F_2)\equiv 3(a^2-ac+c^2)(a,c-a)\pmod h.
+\]
+由 $\gcd(h,a,c-a)=1$ 和 $3\nmid h$，上式给出 $\gcd(h,F_1,F_2)=d_3$。由于 $g_0$ 与 $h$ 互素，分解及两两互素性均得证。
+
+这一步解释了后面三组参数分别来自何处。模 $d_1$ 有 $c=0$，模 $d_2$ 有 $c=a+b$，模 $d_3$ 有 $b=a$。前两处 $a^2+ab+b^2=0$，第三处 $a^2-ac+c^2=0$，等号均指相应模数下的同余。
+
+\clearpage
+\section{把三个因子还原成自由整数}
+\textbf{范数引理.} 设 $d>0$，$d\mid m^2+mn+n^2$ 且 $\gcd(d,m,n)=1$。存在整数 $r,s$ 使
+\[
+ d=r^2+rs+s^2,\qquad (m,n)\equiv u(r,s)\pmod d
+\]
+对某个整数 $u$ 成立。若 $d>1$，还可保证 $\gcd(s,d)=1$。
+
+当 $d=1$，取 $(r,s)=(1,0)$。当 $d>1$，任一整除 $d,n$ 的素数也整除 $m$，故 $n$ 模 $d$ 可逆。令 $z\equiv mn^{-1}\bmod d$，则 $z^2+z+1\equiv0\bmod d$。映射 $\E\to\Z/d\Z,\ \om\mapsto z$ 是满射，其核是指数 $d$ 的理想。该理想为主理想，因为 $\E$ 具有范数欧几里得算法。具体地，把商在基 $1,\om$ 下的两个系数各取最近整数，误差的范数至多为 $3/4$。设核由 $r-s\om$ 生成，乘此元素在整数基下的行列式为 $\Nm(r-s\om)=r^2+rs+s^2$，故此数等于 $d$。又 $r\equiv zs\bmod d$。若素数同时整除 $s,d$，则也整除 $r$，整个理想将包含在该素数的倍数理想中，与核含有 $z-\om$ 矛盾。取 $u\equiv ns^{-1}\bmod d$ 即得所需同余。此论证适用于任意素数幂及其乘积。
+
+对 $d_1,d_2$ 用 $(m,n)=(a,b)$，对 $d_3$ 用 $(m,n)=(a,-c)$。式~\eqref{eq:three} 及 $\gcd(a,b,c)=1$ 保证引理的互素条件。所得三对 $(r_i,s_i)$ 确定三个方向
+\begin{equation}
+ \begin{gathered}
+ d_i=r_i^2+r_i s_i+s_i^2,\qquad
+ V_1=(r_1,s_1,0),\quad V_2=(r_2,s_2,r_2+s_2),\quad
+ V_3=(r_3,r_3,-s_3).
+ \end{gathered}
+ \label{eq:directions}
+\end{equation}
+于是 $\T=(a,b,c)$ 在模 $d_i$ 下分别属于 $V_i$ 张成的直线。令
+$E_1=d_2d_3,\ E_2=d_1d_3,\ E_3=d_1d_2$。因为 $\gcd(E_i,d_i)=1$，可对每个 $d_i>1$ 指定一个 $t$ 的剩余类，使 $tE_i V_i\equiv \T\bmod d_i$。中国剩余定理给出同时满足这三个条件的\textbf{同一个整数} $t$。其余两项含有因子 $d_i$，所以
+\begin{equation}
+ \T=D\Zvec+t(E_1V_1+E_2V_2+E_3V_3),\qquad \Zvec=(u,v,n)\in\Z^3.
+ \label{eq:translation}
+\end{equation}
+具体而言，右边去掉 $D\Zvec$ 后，差的每个坐标都可被三个两两互素的 $d_i$ 整除，故可被 $D$ 整除。
+
+至此十一参数均有了由来。三对 $(r_i,s_i)$ 表示三个范数，一个 $t$ 记录三个相容的模方向，三个整数 $(u,v,n)$ 记录余下的倍数，最后一个 $k$ 恢复原解的公因数和符号。还原时选取 $k=M\sgn(B)$。正向则把这十一个数全部放开，逐因子消去式~\eqref{eq:content} 中的 $D$。
+
+\clearpage
+\section{可直接代入的四条多项式}\label{sec:formula}
+输入十一整数
+\[
+ (u,v,n,\ r_1,s_1,\ r_2,s_2,\ r_3,s_3,\ t,k).
+\]
+本页独立给出正向公式。令 $\om^2=-1-\om$，$\ob=-1-\om$，
+$e_i=r_i-s_i\om$，$d_i=r_i^2+r_i s_i+s_i^2$，$\Zvec=(u,v,n)$。取
+\[
+\begin{array}{lll}
+ V_1=(r_1,s_1,0), & V_2=(r_2,s_2,r_2+s_2), & V_3=(r_3,r_3,-s_3),\\
+ P_1=(1,0,0), & P_2=(1,0,1), & P_3=(1,1,0).
+\end{array}
+\]
+下表每行定义一个线性形式 $\ell$。取表中的 $i,j,l,\tau$，令 $\beta=r_j-\bar\tau s_j$。用同一式子写出六个因子
+\begin{equation}
+ H_\nu=\bar e_i\beta\,\big[d_l\,\ell(\Zvec)+t\,\ell(V_l)\big]
+        +t d_l\,\big[\beta\,\ell(P_i)+\bar e_i\,\ell(P_j)\big].
+ \label{eq:lifts}
+\end{equation}
+\begin{center}
+\renewcommand{\arraystretch}{1.19}
+\begin{tabular}{ccccc@{\qquad}l}
+\toprule
+$\nu$ & $i$ & $j$ & $l$ & $\tau$ & $\ell(a,b,c)$ \\
+\midrule
+1 & 1 & 2 & 3 & $\om$ & $a-\om b$\\
+2 & 1 & 2 & 3 & $\ob$ & $a-\om b+(\om-1)c$\\
+3 & 1 & 3 & 2 & $\om$ & $a-\om b+(\om-\ob)c$\\
+4 & 1 & 3 & 2 & $\ob$ & $a-\om b+(\ob-1)c$\\
+5 & 2 & 3 & 1 & $\om$ & $b+\om c$\\
+6 & 2 & 3 & 1 & $\ob$ & $a+\ob c$\\
+\bottomrule
+\end{tabular}
+\end{center}
+置 $\lambda(p+q\om)=p-2q$。四个输出是
+\begin{equation}
+ \boxed{\begin{aligned}
+ x&= \phantom{-}k\,\lambda(\bar H_1 H_3 H_6),&
+ y&=-k\,\lambda(\bar H_2 H_4\bar H_6),\\
+ z&=-k\,\lambda(H_1\bar H_4\bar H_5),&
+ w&= \phantom{-}k\,\lambda(H_2\bar H_3 H_5).
+ \end{aligned}}
+ \label{eq:direct}
+\end{equation}
+这里的环记号只是整数对的加减乘。明确地，
+\[
+ \overline{p+q\om}=(p-q)-q\om,\quad
+ (p+q\om)(r+s\om)=(pr-qs)+(ps+qr-qs)\om .
+\]
+例如，第一行完全展开到范数因子后为
+\[
+ H_1=\bar e_1\bar e_2\big[d_3(u-\om v)+t(1-\om)r_3\big]
+        +t d_3(\bar e_1+\bar e_2).
+\]
+因此式~\eqref{eq:lifts} 每行都是显式多项式。十一个参数可独立取任意整数。只用原始变量、整数常数、加减乘与非负整数幂的四条表达式列于电子附录 \texttt{four\_cubes\_direct.py}。另两种有序输出取 $(x,z,w,y)$ 和 $(x,w,y,z)$。
+
+\clearpage
+\section{逐因子消去公因数并证明覆盖}
+式~\eqref{eq:translation} 右边定义向量多项式 $\R=D\Zvec+t\sum_{m=1}^{3}E_mV_m$。把方向 $V_i$ 的两个参数暂记作 $(r,s)$，则其范数沿 $r=\om s,\ob s$ 消失。对表中的 $i,j,\tau$，要求 $\ell$ 在 $V_i(\om,1)$ 和 $V_j(\tau,1)$ 上取零，解两个线性方程即得表中各行（相差非零常数）。例如首行的两个向量是 $(\om,1,0)$ 和 $(\om,1,\om+1)$，它们给出 $\ell=a-\om b$。由线性和 $P_m=V_m(1,0)$ 得
+\[
+ \ell(V_i)= e_i\ell(P_i),\qquad
+ \ell(V_j)=(r_j-\tau s_j)\ell(P_j).
+\]
+将 $\ell$ 作用于 $\R$ 并用 $d_i=e_i\bar e_i$，在 $\E$ 上的多项式环内可提出两个因子
+\begin{equation}
+ \ell(\R)=e_i(r_j-\tau s_j)H_\nu.
+ \label{eq:extraction}
+\end{equation}
+四个三因子乘积也可从原方程找到。在平面 $\sum_m X_m+(\om-1)X_j=0$ 上，$\om X_j$ 等于其余三坐标之和的相反数，且 $(\om X_j)^3=X_j^3$。由 $(p+q+r)^3-p^3-q^3-r^3=3(p+q)(q+r)(r+p)$，该平面与四立方曲面的交是三条直线。把 $\sum_m F_m+(\om-1)F_j$ 分解就得到下面三因子的具体组合。
+
+对任意六个元素 $h=(h_1,\ldots,h_6)$，记
+\[
+ T(h)=(\bar h_1h_3h_6,\ -\bar h_2h_4\bar h_6,\
+             -h_1\bar h_4\bar h_5,\ h_2\bar h_3h_5).
+\]
+对整数不定元 $a,b,c$ 取 $h_\nu=\ell_\nu(a,b,c)$，则
+\begin{equation}
+ \sum_{m=1}^4 F_m+(\om-1)F_j=(\om-1)\,T_j(h)\qquad(1\le j\le4).
+ \label{eq:planes}
+\end{equation}
+例如 $j=1$ 时右端为
+$(\om-1)(a-\ob b)\big(a-\om b+(\om-\ob)c\big)(a+\ob c)$。
+展开各行，用 $\om^2=-1-\om$ 及 $\sum F_m=-3(a-b)c(a+b-c)$，可逐项验证。
+几何上，两点连线和六个例外因子的构形也见光滑三次曲面的 Cox 环描述
+\cite[第 2 节]{cox}。这里需要的是式~\eqref{eq:extraction} 所给的整数因子的准确乘积。
+
+在 $T$ 的四个乘积中，式~\eqref{eq:extraction} 提出的因子均为
+$e_1\bar e_1e_2\bar e_2e_3\bar e_3=D$。例如第一项提出
+$(\bar e_1\bar e_2)(e_1 e_3)(e_2\bar e_3)$。又因 $(\om-1)(p+q\om)$ 的 $\om$ 系数为 $\lambda(p+q\om)$，在式~\eqref{eq:planes} 取 $\om$ 系数得到整系数多项式恒等式
+\begin{equation}
+ D\,G=k\,F(\R).
+ \label{eq:key}
+\end{equation}
+故 $D^3\sum G_i^3=k^3\sum F_i(\R)^3=0$。在整系数多项式环中 $D$ 是非零多项式，因而 $\sum G_i^3=0$ 恒成立，包括某个 $d_i$ 代入为零的情形。
+
+反过来，对任意非零目标进行前面三节的还原。此时 $D>0$、$\R=(a,b,c)$，且式~\eqref{eq:content} 的公因数恰等于 $D$。把 $k=M\sgn(B)$ 代入式~\eqref{eq:key}，并撤销最初的循环排列，即逐坐标得到原目标。推导中的非零性来自式~\eqref{eq:order}，同样适用于有零坐标或两两相消的非零解。全零目标取 $k=0$。由此定理得证。
+
+\clearpage
+\section{回代示例与坐标顺序}
+以 $(3,4,5,-6)$ 为例。由模 $3$ 的选序取 $(3,-6,4,5)$，得到
+\[
+ (A,B)=(7,1),\quad (h_0,p,q)=(57,30,-39),\quad
+ (a,b,c)=(10,-9,-13).
+\]
+式~\eqref{eq:three} 给出 $(d_1,d_2,d_3)=(13,7,19)$，从而 $D=1729$。这里未经约分的三次式恰好给出目标的 $1729$ 倍。取
+\[
+ (r_1,s_1)=(3,-4),\qquad(r_2,s_2)=(3,-2),\qquad(r_3,s_3)=(-3,-2).
+\]
+三个范数分别为 $13,7,19$。取 $t=4$ 后，式~\eqref{eq:translation} 给出 $(u,v,n)=(-2,3,-1)$。由此得到一组可直接代入的十一整数
+\[
+ \boxed{(-2,3,-1,\ 3,-4,\ 3,-2,\ -3,-2,\ 4,1).}
+\]
+式~\eqref{eq:direct} 输出 $(3,-6,4,5)$。末三坐标左移一次即得 $(3,4,5,-6)$。只把第十一个参数改为 $5$，同样的代入和轮换就给出 $(15,20,25,-30)$。
+
+\textbf{平凡族的逐项见证.}
+对任意 $p,q\in\Z$，有更短的恒等式
+\[
+ G(-2,-1,-1,\ p,-q,\ 1,0,\ 1,0,\ 1,1)=(p,-p,q,-q).
+\]
+事实上 $V_2+V_3=(2,1,1)$，故 $\R=V_1=(p,-q,0)$，
+$D=p^2-pq+q^2$，而 $F(p,-q,0)=D(p,-p,q,-q)$。
+在多项式环中消去 $D$，也就包含了 $p=q=0$。循环末三项可使任意与首项相消的项位于第二位；
+其余两项用带符号的 $q$ 表示。因此零项、重复项以及相消项在任意位置时均已覆盖。
+一般反求中 $A,B$ 都是模 3 单位，$h>0,P>0$；$c=0$、$a+b-c=0$ 或 $d_i=1$
+均不妨碍反求，模数为 1 的条件可以略去。正向的 $d_i=0$ 由多项式恒等式处理。
+
+\textbf{非平凡本原解的区分.}
+欧拉式 \cite[第 219 页]{gar} 四坐标普通和为 $24xyz$，因而在任意整数参数与排列下，
+不能直接产生普通和为 6 的 $(1,6,8,-9)$。该文参数 $(1,3,6)$ 产生这个目标的 72 倍。
+而 $G(0,4,-4,-3,-1,5,-3,-1,-5,15,-1)=(1,8,-9,6)$，用 $\rot^2$ 即得目标。
+
+\textbf{为什么需要轮换.}
+设 $(f_1,f_2,f_3,f_4)$ 是任一套整系数多项式，任取整数参数都得到四立方解。整数格 Zariski 稠密，故 $\sum f_i^3$ 是零多项式。模 $3$ 时 $(\sum f_i)^3=0$，于是 $\sum f_i=3m$，其中 $m$ 是整系数多项式。置 $s=f_1+f_2+f_3$，在整数多项式环中展开得到
+\[
+ (f_1+f_2)(f_2+f_3)(f_3+f_1)=3m(s^2-3ms+3m^2).
+\]
+模 $3$ 的多项式环是整环，因而左边有一个\emph{固定}因子恒为零，相应补对也恒为零模 $3$。上述例子及其两个循环排列中，与首坐标 $3$ 配对时必须选 $-6$，而 $-6$ 在三种不同的位置。一个固定输出次序的多项式映射至多取到其中一个目标。因此，即使增加自由参数，要覆盖全部有序解也至少需要三个这样的映射。$G$ 的三种循环输出次序达到这一下界。
+
+\clearpage
+\section{本原解的覆盖与文献中的猜测}
+设 $S_{\rm prim}=\{X\in S:\gcd(X)=1\}$。Gar-El 与 Vaserstein
+在第 221 页推论 4 后猜测，有限个整系数多项式族不能覆盖 $S_{\rm prim}$ \cite{gar}。
+原文谓语为 \emph{cannot be covered by a finite set of polynomial families with integral coefficients}。
+该句的主语指定本原解集，施事一侧指定整系数多项式族，同一句的开头讨论方程的多项式解。
+据此，覆盖要求每个本原有序四元组至少出现一次，允许同族兼给非本原解。
+Vaserstein 后来在第 985 页例 11 就全体解集 $S$ 询问同一覆盖问题，并将否定猜测归于前文
+\cite{vaserstein}。这两种存在性陈述等价：若有限个解族的像之并 $Y$ 满足
+$S_{\rm prim}\subseteq Y\subseteq S$，则给每族的四坐标同乘一个新整数参数，即覆盖 $S$；
+反向由 $S_{\rm prim}\subseteq S$ 立即得到。本文定理给出例 11 的肯定答案，
+并否定上述意义下第 221 页的猜测。该结论与经典欧拉式公因数的定理 3 和推论 4 相容。
+
+另一命题要求 $Y=S_{\rm prim}$，即每次代入都本原且每个本原解都出现。
+本文的三族不能充任这样的 $Y$。例如三对范数参数均取 $(1,0)$，$t=0,k=1$，
+令 $(u,v,n)=(2,0,0)$ 得 $(8,-8,0,0)$。例 11 的问题也未限制多项式的次数或参数个数。
+本文定理给出参数个数的上界十一，以及有序输出族数的下界三。
+
+\textbf{独立的有限核验.}
+以两对立方和相反枚举所有 $\max|X_i|\le160$ 的有序解。反求时另解
+$(2r+s)^2+3s^2=4d$ 并检验 $ms-nr\equiv0\bmod d$，代替范数欧几里得算法；
+按一个模数一步合并同余，再代入只含整数加减乘的公式。320\,065 个有序解全部逐项一致。
+192\,618 个本原解中，187\,338 个两两相消，5\,280 个其余；有零坐标的本原解有 12 个。
+按选序 $\rot^0,\rot^1,\rot^2$ 分别有 64\,206 个。本节统计用来检验实现，
+无高度限制的存在性由第 1 至 5 节证明。
+
+\section{以十一参数式比较其他参数公式}\label{sec:families}
+逐点给出整数原像与按旧参数写出统一的多项式代入，是两种不同的要求。
+以下先给对所有多项式解族适用的恒等式，再给无比例因子的精确代入。
+
+\textbf{任意族的统一比较式.}
+令 $X,Y,Z,W\in\Z[\boldsymbol{\theta}]$ 为非零四立方多项式解族。经固定排列可使
+$V=-Y-W$ 不恒为零，否则所有两两和都恒为零，四行便全为零。写
+\[
+ U=X+Z,\quad H=U^2+UV+V^2,\quad a=(U+V)X-VY,\quad b=a-H,\quad c=VX+UY .
+\]
+将第 1、2 节的比值计算在有理函数域中重作，保留原分母 $H$，得到
+\[
+ G(a,b,c,\ 1,0,\ 1,0,\ 1,0,\ 0,V)
+   = V F(a,b,c)=H(a^2+ab+b^2)(X,Y,Z,W).
+\]
+该域为实有序域，$V\ne0$ 给出 $H\ne0$，而 $a-b=H$ 又保证比例因子非零。
+两端都是整系数多项式，故恒等式也包括个别输入处 $V=0$ 的情形，此处比例因子可能为零。
+这就给出了任何非零整系数多项式族的某个共同多项式倍数的显式原像；
+有理函数公式先清分母后亦可比较比例。除公因数等依输入而定的操作仍应另行说明。
+
+\textbf{精确代入.}
+略记 $C_0(a,b,c)=G(a,b,c,1,0,1,0,1,0,0,1)=F(a,b,c)$。用下标表示原文坐标的次序。
+\begin{align*}
+ C_0(x+y-z,x+y+z,2x)&=(s_1,s_2,s_4,s_3) &&\text{欧拉式 \cite{gar}},\\
+ C_0(\alpha,-\beta,-\beta-\gamma)&=(J_1,J_4,J_2,J_3) &&\text{Zajta 式（12）\cite{zajta}},\\
+ C_0(-s,t-r,-r)&=(E_1,E_4,E_3,E_2) &&\text{Elkies 定理 \cite{elkies}}.
+\end{align*}
+三项换元的行列式绝对值依次为 $4,1,1$。后两者给出整个三次切片的等价整数坐标，
+第一项取该切片内指数为 4 的子格。Hürlimann 式（2.2）\cite{hurlimann}
+为 $(s_1,s_3,s_4,s_2)(a,b,-c)$，故亦从第一式精确得到；其式（2.3）再作本原化。
+
+记 Choudhry 式（4）\cite{choudhry} 右端的四个分子为 $C(a,b,c)$。有
+\[
+ G(1,0,0,-1,1,1,-1,-b-c,-a,c,1)=C(a,b,c).
+\]
+前两范数为 1，第三个为 $D=a^2+a(b+c)+(b+c)^2$，
+$\R=(D-c(b+c),-c(b+c),ac)$。将这三项代入式~\eqref{eq:cubic} 得
+$F(\R)=DC(a,b,c)$，再用式~\eqref{eq:key}。剩余三参数的换元在整数上可逆，
+所以这一切片原样给出全部四个分子。在该式用 $(2b,a-b,1)$ 代入并同乘 $d$，
+得到 Shabani-Solt 与 Janfada 命题 7 \cite{shabani} 的原式，具体为
+\[
+ G(1,0,0,-1,1,1,-1,b-a-1,-2b,1,d)=(w,z,-u,-v).
+\]
+
+Butcher \cite[定理 2、3]{butcher} 的一元三次及四次族分别为
+\begin{align*}
+ C_0(m+1,1-m,1)&=(x,-v,y,-u),\\
+ G(-m,-m-1,0,-1,1,1,-1,2m-2,1,2m^2,1)&=(x,-w,z,y).
+\end{align*}
+后一式中 $D=4m^2-6m+3$，
+$\R=(2m^2-3m,-2m^2+3m-3,-2m^2)$。代入 $F$ 即得目标四行的 $D$ 倍。
+本节的精确代入均在原参数的多项式环中成立。
+
+\section{统一精确代入的障碍}
+拉马努金的二次恒等式 \cite[式（1.1）]{reznick} 给出
+\begin{align*}
+ B_1&=3x^2+5xy-5y^2, & B_2&=4x^2-4xy+6y^2,\\
+ B_3&=5x^2-5xy-3y^2, & B_4&=-6x^2+4xy-4y^2 .
+\end{align*}
+\textbf{命题.} 即使给 $G$ 的十一个输入分别代入任意有理系数多项式，并允许有限个分支和坐标排列，也不能逐输入给出 $B$。
+
+先考虑单支，固定排列可吸收到 $B$ 的次序中。四行无公共非常数因子：
+$B_2+B_4=-2(x-y)(x+y)$，而 $B_2(x,x)=6x^2,\ B_2(x,-x)=14x^2$。故参数 $k$ 为非零常数。
+若某对范数参数恒为 $(0,0)$，则 $G=0$。为见此，把该对参数同时乘形式变量 $\epsilon$，
+则 $D$ 含 $\epsilon^2$ 而 $\R$ 含 $\epsilon$，由齐次三次式及式~\eqref{eq:key} 知 $G$ 含 $\epsilon$。
+
+用 $\nu$ 表示在原点的最低非零总次数，对向量取分量的最小值，约定 $\nu(0)=+\infty$。
+记 $m_i=\min(\nu(r_i),\nu(s_i))$，$s=\sum m_i$，$M=\max m_i$，$q=\nu(\R)$。
+范数在实数上正定，故 $\nu(D)=2s$。$F$ 无非零实公共零点：若 $a\ne b$，
+用 $F_2+F_4=-(a-b)P$；若 $a=b$，用 $F_1=3a(a^2-ac+c^2)$ 及 $F_2(0,0,c)=3c^3$。
+故把 $\R$ 的最低次齐次部分代入 $F$ 不会同时消失，$\nu(F(\R))=3q$。
+由式~\eqref{eq:translation} 各项的次数，有 $q\ge2s-M$，从而
+\[
+ 2=3q-2s\ \ge\ 4s-3M\ \ge\ s .
+\]
+$0\le s\le2$ 且 $3\mid(2+2s)$，故 $s=M=q=2$。只有一对参数从二次起始，
+$\R$ 的二次部分只能来自对应方向 $V_i$。它满足 $c=0$、$a+b-c=0$、$a=b$ 中的一条。
+因 $\sum F_i=-3(a-b)c(a+b-c)$，$\sum F_i(\R)$ 的六次项为零；
+另一方面 $D\sum B_i=6D(x^2-y^2)$ 恰从六次起始，与式~\eqref{eq:key} 矛盾。
+若有限多支逐点覆盖同一函数，每支任选一个非零坐标差，其乘积将在 $\Z^2$ 处处为零，
+与非零多项式不可能在整个整数格消失矛盾。这证明了命题。
+
+这也界定了第~\ref{sec:families} 节中“基准公式”的含义：对每个整数点有原像，对每个多项式解族有统一的比例代入；
+要求统一且逐坐标精确的多项式代入时，上述反例已经发生在整系数二次恒等式。
+
+\textbf{Butcher 的一般构造.}
+将该文式（25）在公因数约分前使用，并在末步取未折半的和差。令
+$U=a^2+3b^2,\ V=c^2+3d^2,\ s=3(bU-dV),\ t=aU-cV$，再令
+\[
+ A=as-3bt,\quad B=at+bs,\quad C=cs-3dt,\quad E=ct+ds .
+\]
+所得四次族 $H=(A+B,A-B,-C-E,-C+E)$ 符合第~\ref{sec:families} 节的比例代入。
+这个四变量族与该文的两个一元定理还有一项差别：它不能统一精确代入 $G$。
+为证此事，注意 $A=3(bc-ad)V,\ C=3(bc-ad)U$。若不可约多项式公除 $H$ 的各行，
+在复系数环上将 $A+B\sqrt{-3}$ 及 $C+E\sqrt{-3}$ 分解为两因子，
+得到它须整除 $s+t\sqrt{-3}$，同理须整除 $s-t\sqrt{-3}$。
+然而 $s,t$ 的线性组合给出常数倍的 $U(bc-ad),V(bc-ad)$，而 $U,V$ 互素，
+不可约式 $bc-ad$ 又不整除 $t$（取 $(a,b,c,d)=(1,0,0,0)$）。故 $k$ 必为常数。
+上证的估计变成 $4=3q-2s_0\ge4s_0-3M\ge s_0$，其中 $s_0=\sum m_i$，只容许 $s_0=1,4$。
+若为 4，则最低项只在一个方向，和必须为零，与 $\sum H_i=6(bc-ad)(V-U)$ 矛盾。
+若为 1，则 $q=2$，唯一一对范数参数从一次起始，平移参数的常数项必须为零。
+因而 $D$ 的二次部分只依赖这对参数的两个线性部分，而 $\R$ 的二次部分至多再用平移参数的线性部分。
+$D_{\rm low}H=kF(\R_{\rm low})$ 便使 $H$ 至多依赖三个线性形式，必沿某个非零常向量导数为零。
+可是 $H_1+H_2=6(bc-ad)V$ 两因子互素，这将迫使 $bc-ad$ 整除它自己的一次方向导数，
+从而 $v_b c+v_c b-v_a d-v_d a=0$ 恒成立，四个分量均为零。矛盾。
+
+\textbf{本原化与早期公式.}
+即使已精确得到四个原始多项式，用同一组旧变量逐点复现除公因数的输出仍是额外要求。
+例如欧拉式取 $(1,m,1)$，$m$ 为正的 4 的倍数。第一行和第三行之差为 16，
+各行均被 8 整除而第一行模 16 为 8。本原化后的第一行是 $(3m^3+16m+8)/8$。
+有限多套整系数代入若对每个这样的 $m$ 成功，某一行在无穷多个 $m$ 上就须等于这一多项式，
+与三次项系数 $3/8$ 矛盾。每个本原化所得的整数点仍适用本文的整数反求。
+
+Dickson \cite[第 553--556 页]{dickson} 转录的欧拉四参数式、Korneck 的两种符号公式，以及
+Holden \cite[第 191 页]{holden} 取 $p=3$ 的和差式，均可将印刷的四行作为
+第~\ref{sec:families} 节的 $(X,Y,Z,W)$ 代入统一恒等式。Korneck 的转录式满足
+$X+Y=12m^3tf$，Holden 的前两坐标和为 $6\alpha M_{\alpha\gamma}$。
+$(3,4,5,-6)$ 的任意两项和都不是 6 的倍数，所以这些原式即使允许重排也不能直接取到该点。
+这里对早期公式确立的是比例代入；逐点漏解这一事实本身不能判定旧公式能否精确代入 $G$。
+
+\paragraph{人工智能辅助说明.}
+在代数构造的探索、稿件整理和计算核验中使用了大语言模型。数学结论以正文推导为依据，有限计算检验另行列出。
+
+\begin{thebibliography}{99}
+\small
+\bibitem{choudhry} A. Choudhry. \emph{On Equal Sums of Cubes}. Rocky Mountain J. Math. 28 (1998), 1251--1257. \href{https://doi.org/10.1216/rmjm/1181071714}{doi:10.1216/rmjm/1181071714}.
+\bibitem{gar} R. Gar-El and L. Vaserstein. \emph{On the Diophantine Equation $a^3+b^3+c^3+d^3=0$}. J. Number Theory 94 (2002), 219--223. \href{https://doi.org/10.1006/jnth.2001.2737}{doi:10.1006/jnth.2001.2737}.
+\bibitem{vaserstein} L. Vaserstein. \emph{Polynomial parametrization for the solutions of Diophantine equations and arithmetic groups}. Ann. of Math. 171 (2010), 979--1009. \href{https://doi.org/10.4007/annals.2010.171.979}{doi:10.4007/annals.2010.171.979}.
+\bibitem{butcher} J. C. Butcher. \emph{A New Solution to a Cubic Diophantine Equation}. Axioms 11 (2022), 184. \href{https://doi.org/10.3390/axioms11050184}{doi:10.3390/axioms11050184}.
+\bibitem{cox} M. Donten-Bury, P. Görlach and M. Wrobel. \emph{Towards classifying toric degenerations of cubic surfaces}. Le Matematiche 75 (2020), 537--557. \href{https://doi.org/10.4418/2020.75.2.9}{doi:10.4418/2020.75.2.9}.
+\bibitem{zajta} A. J. Zajta. \emph{On the solution of the Diophantine equation $A^3+B^3+C^3+D^3=0$}. J. Number Theory 7 (1975), 357--360. \href{https://doi.org/10.1016/0022-314X(75)90037-2}{doi:10.1016/0022-314X(75)90037-2}.
+\bibitem{elkies} N. D. Elkies. \emph{Complete cubic parametrization of the Fermat cubic surface $w^3+x^3+y^3+z^3=0$}. \href{https://people.math.harvard.edu/~elkies/4cubes.html}{Harvard University，作者网页}.
+\bibitem{hurlimann} W. Hürlimann. \emph{Permutation invariant properties of primitive cubic quadruples}. Ramanujan J. 43 (2017), 649--662.
+\bibitem{shabani} H. Shabani-Solt and A. S. Janfada. \emph{A lower bound for the number of integral solutions of Mordell equation}. Kodai Math. J. 41 (2018), 160--166. \href{https://doi.org/10.2996/kmj/1521424830}{doi:10.2996/kmj/1521424830}.
+\bibitem{reznick} B. Reznick. \emph{Equal sums of two cubes of binary quadratic forms}. \href{https://arxiv.org/abs/2002.00888}{arXiv:2002.00888} (2020)，式（1.1）.
+\bibitem{dickson} L. E. Dickson. \emph{History of the Theory of Numbers}, vol. II, 1920, 553--556. \href{https://archive.org/download/historyoftheoryo02dickuoft/historyoftheoryo02dickuoft.pdf\#page=586}{原书影印}.
+\bibitem{holden} H. Holden. \emph{On the complete solution in integers, for certain values of $p$, of $a(a^2+pb^2)=c(c^2+pd^2)$}. Messenger of Mathematics, vol. 36 (1906--07), 189--192. \href{https://archive.org/download/messengerofmathe36cambuoft/messengerofmathe36cambuoft.pdf\#page=201}{第 191 页影印}.
+\end{thebibliography}
+\end{document}

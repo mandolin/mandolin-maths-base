@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <link rel="icon" href="data:,">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Four-cube calculator · Mandolin Maths Base</title>
+  <link rel="stylesheet" href="../assets/site.css">
+  <link rel="stylesheet" href="../assets/four-cubes-calculator.css">
+  <script defer src="../assets/four-cubes-math.js"></script>
+  <script defer src="../assets/four-cubes-range.js"></script>
+  <script defer src="../assets/four-cubes-expansion.js"></script>
+  <script defer src="../assets/four-cubes-calculator.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell">
+      <a class="wordmark" id="home" href="../index.html">Mandolin Maths Base</a>
+      <nav class="language" aria-label="Language" data-aria="language">
+        <a href="#en" lang="en" hreflang="en" aria-current="page">English</a>
+        <a href="#zh" lang="zh-CN" hreflang="zh-CN">中文</a>
+      </nav>
+    </div>
+  </header>
+  <main class="shell calculator">
+    <a class="back-link" id="project" href="index.html" data-copy="back">← Four-cube project</a>
+    <div class="calculator-heading">
+      <div>
+        <h1 data-copy="title">Four-cube calculator</h1>
+        <p class="intro" data-copy="intro">Generate an ordered solution from eleven integers, or recover parameters and an output order from an existing solution.</p>
+      </div>
+      <p class="equation" aria-label="The sum of four cubes equals zero" data-aria="equationLabel">x³ + y³ + z³ + w³ = 0</p>
+    </div>
+    <noscript><p>Enable JavaScript to use the calculator. 请启用 JavaScript 以使用计算器。</p></noscript>
+
+    <div class="calculator-panels">
+      <section class="calculator-panel" aria-labelledby="forward-heading">
+        <h2 id="forward-heading" data-copy="forward">Parameters to solution</h2>
+        <form id="forward" novalidate autocomplete="off">
+          <fieldset>
+            <legend data-copy="parameterLegend">Eleven integer parameters</legend>
+            <div class="parameter-fields">
+              <label><var>u</var><input name="u" data-symbol="u" value="1" spellcheck="false" required></label>
+              <label><var>v</var><input name="v" data-symbol="v" value="2" spellcheck="false" required></label>
+              <label><var>n</var><input name="n" data-symbol="n" value="3" spellcheck="false" required></label>
+              <label><var>r₁</var><input name="r1" data-symbol="r₁" value="1" spellcheck="false" required></label>
+              <label><var>s₁</var><input name="s1" data-symbol="s₁" value="0" spellcheck="false" required></label>
+              <label><var>r₂</var><input name="r2" data-symbol="r₂" value="1" spellcheck="false" required></label>
+              <label><var>s₂</var><input name="s2" data-symbol="s₂" value="0" spellcheck="false" required></label>
+              <label><var>r₃</var><input name="r3" data-symbol="r₃" value="1" spellcheck="false" required></label>
+              <label><var>s₃</var><input name="s3" data-symbol="s₃" value="0" spellcheck="false" required></label>
+              <label><var>t</var><input name="t" data-symbol="t" value="0" spellcheck="false" required></label>
+              <label><var>k</var><input name="k" data-symbol="k" value="1" spellcheck="false" required></label>
+            </div>
+          </fieldset>
+          <label class="order-field">
+            <span data-copy="order">Output order</span>
+            <select name="order">
+              <option value="0" data-copy="order0">Original order (G₁, G₂, G₃, G₄)</option>
+              <option value="1" data-copy="order1">Rotate once (G₁, G₃, G₄, G₂)</option>
+              <option value="2" data-copy="order2">Rotate twice (G₁, G₄, G₂, G₃)</option>
+            </select>
+          </label>
+          <div class="actions">
+            <button class="primary" data-copy="calculate">Calculate solution</button>
+            <button type="button" id="random" data-copy="random">Random integers (−5 to 5)</button>
+          </div>
+          <p class="error" id="forward-error" role="alert" hidden></p>
+        </form>
+        <div class="calculation-result" id="forward-result" tabindex="-1" aria-live="polite" hidden>
+          <h3 data-copy="solution">Ordered solution</h3>
+          <dl class="values" id="solution-values"></dl>
+          <p class="numeric-equation" id="cube-equation"></p>
+          <p class="expanded-equation" id="cube-expansion"></p>
+        </div>
+      </section>
+
+      <section class="calculator-panel" aria-labelledby="reverse-heading">
+        <h2 id="reverse-heading" data-copy="reverse">Solution to parameters</h2>
+        <form id="reverse" novalidate autocomplete="off">
+          <fieldset>
+            <legend data-copy="pointLegend">Four coordinates in order</legend>
+            <div class="coordinate-fields">
+              <label><var>x</var><input name="x" data-symbol="x" value="3" spellcheck="false" required></label>
+              <label><var>y</var><input name="y" data-symbol="y" value="4" spellcheck="false" required></label>
+              <label><var>z</var><input name="z" data-symbol="z" value="5" spellcheck="false" required></label>
+              <label><var>w</var><input name="w" data-symbol="w" value="-6" spellcheck="false" required></label>
+            </div>
+          </fieldset>
+          <div class="actions">
+            <button class="primary" data-copy="recover">Standard recovery</button>
+            <button type="button" id="random-recovery" data-copy="randomRecovery" aria-describedby="random-recovery-note">Randomize parameters</button>
+            <button type="button" id="use-solution" data-copy="useSolution" disabled>Use calculated solution</button>
+          </div>
+          <p class="field-note" id="random-recovery-note" data-copy="randomRecoveryNote">Random direction choices and translation shifts from −8 to 8.</p>
+          <p class="error" id="reverse-error" role="alert" hidden></p>
+        </form>
+        <form id="bounded-reverse" novalidate autocomplete="off">
+          <h3 data-copy="rangeHeading">Search by range</h3>
+          <label class="bound-field">
+            <span data-copy="bound">Maximum absolute value B</span>
+            <input name="bound" data-symbol="B" value="4" inputmode="numeric" aria-describedby="bound-note" required>
+          </label>
+          <p class="field-note" id="bound-note" data-copy="boundNote">All eleven inputs, including k, start with the inclusive bounds [−B, B].</p>
+          <details class="parameter-bounds">
+            <summary data-copy="customBounds">Set individual limits</summary>
+            <p class="field-note" data-copy="customNote">Blank endpoints use the shared limit. Equal endpoints fix a parameter.</p>
+            <table>
+              <thead><tr><th scope="col" data-copy="parameterName">Parameter</th><th scope="col" data-copy="min">Lower limit</th><th scope="col" data-copy="max">Upper limit</th></tr></thead>
+              <tbody id="individual-bounds"></tbody>
+            </table>
+          </details>
+          <div class="actions">
+            <button class="primary" data-copy="search">Search range</button>
+            <button type="button" id="stop-search" data-copy="stop" hidden>Stop search</button>
+          </div>
+          <p class="error" id="bounded-reverse-error" role="alert" hidden></p>
+          <p class="search-status" id="search-status" role="status" hidden></p>
+          <div class="actions" id="range-navigation" hidden>
+            <button type="button" id="next-recovery" data-copy="next">Show another result</button>
+            <span id="range-position"></span>
+          </div>
+        </form>
+        <div class="calculation-result" id="reverse-result" aria-live="polite" hidden>
+          <h3 data-copy="parameters">One set of recovered parameters</h3>
+          <dl class="values recovered-values" id="parameter-values"></dl>
+          <p class="rotation" id="recovered-order"></p>
+          <p class="rotation" id="recovered-size"></p>
+          <p class="verification" id="recovered-check"></p>
+          <p id="recovery-change" class="field-note" hidden></p>
+          <button type="button" id="use-parameters" data-copy="useParameters">Use in forward calculator</button>
+        </div>
+      </section>
+    </div>
+
+    <details class="formula-view" id="formula-view">
+      <summary data-copy="formulaView">View formula</summary>
+      <div class="formula-content">
+        <p class="formula-note" data-copy="formulaIntro">Both forms give the same four coordinates from the eleven inputs. The output selector keeps G₁ fixed and cycles G₂, G₃, G₄.</p>
+
+        <details class="formula-format">
+          <summary data-copy="formulaExpanded">Fully expanded form</summary>
+          <p class="formula-note">
+            <span data-copy="formulaExpandedNote">Only the eleven input symbols appear on the right. Open any coordinate to see its full expression, grouped by powers of t as in the Python source.</span>
+            <a href="supplement/four_cubes_direct.py" data-copy="formulaPython">Python source</a>
+          </p>
+          <div class="formula-coordinates">
+            <details class="formula-level" name="coordinate-formulas" data-coordinate="0">
+              <summary>G₁</summary>
+              <div class="formula-scroll formula-expansion" tabindex="0" data-aria="formulaExpanded" data-symbol="G₁" aria-label="G₁ Fully expanded form"></div>
+            </details>
+            <details class="formula-level" name="coordinate-formulas" data-coordinate="1">
+              <summary>G₂</summary>
+              <div class="formula-scroll formula-expansion" tabindex="0" data-aria="formulaExpanded" data-symbol="G₂" aria-label="G₂ Fully expanded form"></div>
+            </details>
+            <details class="formula-level" name="coordinate-formulas" data-coordinate="2">
+              <summary>G₃</summary>
+              <div class="formula-scroll formula-expansion" tabindex="0" data-aria="formulaExpanded" data-symbol="G₃" aria-label="G₃ Fully expanded form"></div>
+            </details>
+            <details class="formula-level" name="coordinate-formulas" data-coordinate="3">
+              <summary>G₄</summary>
+              <div class="formula-scroll formula-expansion" tabindex="0" data-aria="formulaExpanded" data-symbol="G₄" aria-label="G₄ Fully expanded form"></div>
+            </details>
+          </div>
+        </details>
+
+        <details class="formula-format" open>
+          <summary data-copy="formulaLayered">Step-by-step form</summary>
+          <p class="formula-note" data-copy="formulaLayeredNote">Start with the four outputs and expand each layer to see how its symbols are calculated.</p>
+          <div class="formula-output">
+            <math>
+              <msub><mi>G</mi><mi>i</mi></msub><mo>=</mo><mi>k</mi><mo>(</mo><msub><mi>A</mi><mi>i</mi></msub><mo>−</mo><mn>2</mn><msub><mi>B</mi><mi>i</mi></msub><mo>)</mo><mo>,</mo>
+            </math>
+            <math>
+              <msub><mi>P</mi><mi>i</mi></msub><mo>=</mo><msub><mi>A</mi><mi>i</mi></msub><mo>+</mo><msub><mi>B</mi><mi>i</mi></msub><mi>ω</mi><mo>,</mo>
+            </math>
+            <math>
+              <mi>i</mi><mo>=</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo>,</mo><mn>4</mn>
+            </math>
+          </div>
+
+          <details class="formula-level">
+            <summary data-copy="formulaProducts">Products P₁–P₄</summary>
+            <div class="formula-equations formula-products">
+              <math><msub><mi>P</mi><mn>1</mn></msub><mo>=</mo><mover accent="true"><msub><mi>H</mi><mn>1</mn></msub><mo>¯</mo></mover><msub><mi>H</mi><mn>3</mn></msub><msub><mi>H</mi><mn>6</mn></msub></math>
+              <math><msub><mi>P</mi><mn>2</mn></msub><mo>=</mo><mo>−</mo><mover accent="true"><msub><mi>H</mi><mn>2</mn></msub><mo>¯</mo></mover><msub><mi>H</mi><mn>4</mn></msub><mover accent="true"><msub><mi>H</mi><mn>6</mn></msub><mo>¯</mo></mover></math>
+              <math><msub><mi>P</mi><mn>3</mn></msub><mo>=</mo><mo>−</mo><msub><mi>H</mi><mn>1</mn></msub><mover accent="true"><msub><mi>H</mi><mn>4</mn></msub><mo>¯</mo></mover><mover accent="true"><msub><mi>H</mi><mn>5</mn></msub><mo>¯</mo></mover></math>
+              <math><msub><mi>P</mi><mn>4</mn></msub><mo>=</mo><msub><mi>H</mi><mn>2</mn></msub><mover accent="true"><msub><mi>H</mi><mn>3</mn></msub><mo>¯</mo></mover><msub><mi>H</mi><mn>5</mn></msub></math>
+            </div>
+          </details>
+
+          <details class="formula-level">
+            <summary data-copy="formulaFactors">Six factors H₁–H₆</summary>
+            <p class="formula-note" data-copy="formulaFactorsNote">Use the same rule for all six factors. Row m supplies the indices i, j, ℓ and the values τ and λ for Hₘ.</p>
+            <div class="formula-scroll formula-equations" tabindex="0" data-aria="formulaFactors" aria-label="Six factors H₁–H₆">
+              <div class="formula-sum">
+                <math>
+                  <msub><mi>H</mi><mi>m</mi></msub><mo>=</mo>
+                  <mi>L</mi><mi>R</mi><mo>[</mo><msub><mi>Q</mi><mi>ℓ</mi></msub><mo>(</mo><mi>λ</mi><mo>·</mo><mi>C</mi><mo>)</mo><mo>+</mo><mi>t</mi><mo>(</mo><mi>λ</mi><mo>·</mo><msub><mi>D</mi><mi>ℓ</mi></msub><mo>)</mo><mo>]</mo>
+                </math>
+                <math>
+                  <mo>+</mo><mi>t</mi><msub><mi>Q</mi><mi>ℓ</mi></msub><mo>[</mo><mi>R</mi><mo>(</mo><mi>λ</mi><mo>·</mo><msub><mi>V</mi><mi>i</mi></msub><mo>)</mo><mo>+</mo><mi>L</mi><mo>(</mo><mi>λ</mi><mo>·</mo><msub><mi>V</mi><mi>j</mi></msub><mo>)</mo><mo>]</mo>
+                </math>
+              </div>
+              <math>
+                <mi>L</mi><mo>=</mo><mover accent="true"><msub><mi>E</mi><mi>i</mi></msub><mo>¯</mo></mover><mo>,</mo><mspace width="1em"></mspace>
+                <mi>R</mi><mo>=</mo><msub><mi>r</mi><mi>j</mi></msub><mo>−</mo><mover accent="true"><mi>τ</mi><mo>¯</mo></mover><msub><mi>s</mi><mi>j</mi></msub>
+              </math>
+              <table class="formula-table">
+                <thead><tr><th scope="col"><var>m</var></th><th scope="col"><var>i</var></th><th scope="col"><var>j</var></th><th scope="col"><var>ℓ</var></th><th scope="col"><var>τ</var></th><th scope="col"><var>λ</var></th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">1</th><td>1</td><td>2</td><td>3</td><td><math><mi>ω</mi></math></td><td><math><mo>(</mo><mn>1</mn><mo>,</mo><mo>−</mo><mi>ω</mi><mo>,</mo><mn>0</mn><mo>)</mo></math></td></tr>
+                  <tr><th scope="row">2</th><td>1</td><td>2</td><td>3</td><td><math><mover accent="true"><mi>ω</mi><mo>¯</mo></mover></math></td><td><math><mo>(</mo><mn>1</mn><mo>,</mo><mo>−</mo><mi>ω</mi><mo>,</mo><mi>ω</mi><mo>−</mo><mn>1</mn><mo>)</mo></math></td></tr>
+                  <tr><th scope="row">3</th><td>1</td><td>3</td><td>2</td><td><math><mi>ω</mi></math></td><td><math><mo>(</mo><mn>1</mn><mo>,</mo><mo>−</mo><mi>ω</mi><mo>,</mo><mi>ω</mi><mo>−</mo><mover accent="true"><mi>ω</mi><mo>¯</mo></mover><mo>)</mo></math></td></tr>
+                  <tr><th scope="row">4</th><td>1</td><td>3</td><td>2</td><td><math><mover accent="true"><mi>ω</mi><mo>¯</mo></mover></math></td><td><math><mo>(</mo><mn>1</mn><mo>,</mo><mo>−</mo><mi>ω</mi><mo>,</mo><mover accent="true"><mi>ω</mi><mo>¯</mo></mover><mo>−</mo><mn>1</mn><mo>)</mo></math></td></tr>
+                  <tr><th scope="row">5</th><td>2</td><td>3</td><td>1</td><td><math><mi>ω</mi></math></td><td><math><mo>(</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mi>ω</mi><mo>)</mo></math></td></tr>
+                  <tr><th scope="row">6</th><td>2</td><td>3</td><td>1</td><td><math><mover accent="true"><mi>ω</mi><mo>¯</mo></mover></math></td><td><math><mo>(</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo>,</mo><mover accent="true"><mi>ω</mi><mo>¯</mo></mover><mo>)</mo></math></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+
+          <details class="formula-level">
+            <summary data-copy="formulaDefinitions">Definitions from the eleven inputs</summary>
+            <div class="formula-equations formula-inputs">
+              <math><mi>C</mi><mo>=</mo><mo>(</mo><mi>u</mi><mo>,</mo><mi>v</mi><mo>,</mo><mi>n</mi><mo>)</mo></math>
+              <math><msub><mi>D</mi><mn>1</mn></msub><mo>=</mo><mo>(</mo><msub><mi>r</mi><mn>1</mn></msub><mo>,</mo><msub><mi>s</mi><mn>1</mn></msub><mo>,</mo><mn>0</mn><mo>)</mo></math>
+              <math><msub><mi>D</mi><mn>2</mn></msub><mo>=</mo><mo>(</mo><msub><mi>r</mi><mn>2</mn></msub><mo>,</mo><msub><mi>s</mi><mn>2</mn></msub><mo>,</mo><msub><mi>r</mi><mn>2</mn></msub><mo>+</mo><msub><mi>s</mi><mn>2</mn></msub><mo>)</mo></math>
+              <math><msub><mi>D</mi><mn>3</mn></msub><mo>=</mo><mo>(</mo><msub><mi>r</mi><mn>3</mn></msub><mo>,</mo><msub><mi>r</mi><mn>3</mn></msub><mo>,</mo><mo>−</mo><msub><mi>s</mi><mn>3</mn></msub><mo>)</mo></math>
+              <math><msub><mi>V</mi><mn>1</mn></msub><mo>=</mo><mo>(</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>0</mn><mo>)</mo></math>
+              <math><msub><mi>V</mi><mn>2</mn></msub><mo>=</mo><mo>(</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>)</mo></math>
+              <math><msub><mi>V</mi><mn>3</mn></msub><mo>=</mo><mo>(</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo>)</mo></math>
+              <math><msub><mi>E</mi><mi>i</mi></msub><mo>=</mo><msub><mi>r</mi><mi>i</mi></msub><mo>−</mo><msub><mi>s</mi><mi>i</mi></msub><mi>ω</mi></math>
+              <math><msub><mi>Q</mi><mi>i</mi></msub><mo>=</mo><msubsup><mi>r</mi><mi>i</mi><mn>2</mn></msubsup><mo>+</mo><msub><mi>r</mi><mi>i</mi></msub><msub><mi>s</mi><mi>i</mi></msub><mo>+</mo><msubsup><mi>s</mi><mi>i</mi><mn>2</mn></msubsup></math>
+            </div>
+            <p class="formula-note" data-copy="formulaAlgebraNote">Multiply and collect terms using the rule for ω². A bar means replace ω with its conjugate. The dot denotes the usual dot product of three entries.</p>
+            <div class="formula-equations formula-products">
+              <math><msup><mi>ω</mi><mn>2</mn></msup><mo>=</mo><mo>−</mo><mn>1</mn><mo>−</mo><mi>ω</mi></math>
+              <math><mover accent="true"><mi>ω</mi><mo>¯</mo></mover><mo>=</mo><mo>−</mo><mn>1</mn><mo>−</mo><mi>ω</mi></math>
+            </div>
+          </details>
+        </details>
+      </div>
+    </details>
+  </main>
+  <footer class="site-footer"><div class="shell">Mandolin Maths Base</div></footer>
+</body>
+</html>

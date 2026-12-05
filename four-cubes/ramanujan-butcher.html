@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comparing four-cube formulas by Ramanujan, Butcher and the eleven-parameter construction</title>
+<style>
+:root{color-scheme:light;--ink:#202c32;--accent:#185e5a;--rule:#cfdbd5;--paper:#fffef9}*{box-sizing:border-box}
+body{margin:0;background:#f2f4ee;color:var(--ink);font:17px/1.85 "Microsoft YaHei UI","Microsoft YaHei",sans-serif}
+main{max-width:900px;margin:30px auto 70px;padding:clamp(20px,5vw,58px);background:var(--paper);border-top:5px solid var(--accent)}
+h1,h2,h3{font-family:"Noto Serif CJK SC","SimSun",serif;color:#1d3936;line-height:1.4;text-wrap:balance}
+h1{font-size:clamp(26px,4.5vw,42px);margin:0 0 14px}h2{margin:0 0 14px;font-size:26px}h3{font-size:19px;margin:22px 0 5px}
+p{margin:8px 0 13px}section{border-top:1px solid var(--rule);margin-top:28px;padding-top:25px}
+.formulas{border-left:3px solid var(--accent);padding:12px clamp(10px,2vw,24px);background:#edf3ed;color:#203e38;margin:14px 0}
+.math,.formulas{font-family:Cambria,"Times New Roman","Microsoft YaHei",serif;font-variant-numeric:lining-nums}
+.formulas div{margin:3px 0;line-height:1.7;font-size:clamp(17px,2.4vw,23px);overflow-wrap:anywhere}
+small,.source{font-size:14px;color:#50615c}a{color:var(--accent);text-underline-offset:.2em}
+.eq{font-size:1.14em}.case{padding:12px 17px;border:1px solid var(--rule);border-radius:3px}
+@media(max-width:600px){main{margin:0;padding:20px 14px 36px}body{font-size:16px}h2{font-size:23px}}
+@media print{body,main{background:white}main{margin:0;max-width:none;padding:0;border:0}.formulas,.case{break-inside:avoid}h2,h3{break-after:avoid}}
+</style>
+<style>
+.audit{width:100%;font-size:16px}.audit td{vertical-align:top;padding:9px}.audit td:first-child{width:34%}table{border-collapse:collapse;width:min(100%,32rem);margin:12px 0 20px}th,td{text-align:left;border-bottom:1px solid var(--rule);padding:3px 14px}th{background:#edf3ed}
+details{margin:9px 0}summary{cursor:pointer;color:var(--accent);font-weight:600}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f0f3ef;padding:12px;font:14px/1.55 Consolas,monospace}nav{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:15px}section,[id]{scroll-margin-top:1em}.table-wrap{overflow-x:auto}
+</style>
+</head>
+<body><main>
+<header>
+<nav aria-label="Project navigation"><a href="index.html">← Four-cube project</a><a href="comparisons.html">Earlier formulas and substitutions</a><a href="../zh/four-cubes/ramanujan-butcher.html" hreflang="zh-CN">Chinese edition</a></nav>
+<h1>Ramanujan, Butcher and the eleven-parameter four-cube formula</h1>
+<p class="eq math">A³ + B³ + C³ + D³ = 0</p>
+<p><strong>Both Ramanujan’s quadratics and Butcher’s unnormalized quartics miss the primitive solution (19, 24, −10, −27). The eleven-parameter formula gives it directly in the third coordinate order.</strong> The three formulas are set out coordinate by coordinate. The example also illustrates why obtaining every solution individually does not guarantee a uniform substitution that reproduces all four polynomials of an earlier family.</p>
+<nav aria-label="Contents"><a href="#ramanujan">Ramanujan’s quadratics</a><a href="#butcher">Butcher’s quartics</a><a href="#eleven">Eleven parameters and worked inputs</a><a href="#coverage">Coverage and substitution</a><a href="#inventory">Formula-by-formula comparison</a><a href="#reduction">From thirteen to eleven parameters</a><a href="#larger">Three values of the twelfth parameter</a><a href="#butcher-obstruction">A limitation of the twelve-parameter formula</a><a href="#three-families">Three substitutions into the thirteen-parameter formula</a><a href="#zero-norm-audit">Zero factors and two slices</a><a href="#full-euler">Euler’s full four-parameter formula</a><a href="#quadratic-counterexample">A counterexample for the thirteen-parameter formula</a><a href="#universal-question">Finite formulas and variable-length rules</a><a href="#pair-gcd-audit">The combination identity and gcd obstruction</a><a href="#gcd-multiplicities">Multiplicities and free scaling</a><a href="#paired-chain-witness">A counterexample at every depth of the earlier extension</a><a href="#explicit-saturated">The full gcd in the fifteen-parameter formula</a><a href="#primitive-obstruction">Primitive counterexamples with an overall scale</a></nav>
+</header>
+<section>
+<h2>Ramanujan’s two-parameter quadratic formula</h2>
+<p>Choose any integers <i>x</i> and <i>y</i> and substitute them into the four expressions.</p>
+<div class="formulas" id="ramanujan">
+<div>A = 3x² + 5xy − 5y²</div>
+<div>B = 4x² − 4xy + 6y²</div>
+<div>C = 5x² − 5xy − 3y²</div>
+<div>D = −6x² + 4xy − 4y²</div>
+</div>
+<p>The original identity places one cube on one side of the equation and three on the other. Bringing them all to one side changes the sign of the fourth term because (−u)³ = −u³. The input (1, 0) gives <strong>(3, 4, 5, −6)</strong>, which can be checked using 27 + 64 + 125 = 216. The input (2, 1) gives (17, 14, 7, −20).</p>
+<p class="source">The identity comes from a problem posed by Ramanujan in 1913. See <a href="https://arxiv.org/pdf/2002.00888#page=1">equation (1.1) on page 1 of Bruce Reznick’s paper</a>.</p>
+</section>
+<section>
+<h2>Four quartic polynomials from Butcher’s construction</h2>
+<p>Choose any integers <i>a, b, c, d</i>. Keep the numerators in Butcher’s equation (25) and take the full sums and differences to get the four expressions below. Each uses only the four free inputs.</p>
+<div class="formulas" id="butcher">
+<div>A = (a² + 3b²)² − (ac + 3bd − 3bc + 3ad)(c² + 3d²)</div>
+<div>B = (ac + 3bd + 3bc − 3ad)(c² + 3d²) − (a² + 3b²)²</div>
+<div>C = (c² + 3d²)² − (ac + 3bd + 3bc − 3ad)(a² + 3b²)</div>
+<div>D = (ac + 3bd − 3bc + 3ad)(a² + 3b²) − (c² + 3d²)²</div>
+</div>
+<p>For the input <strong>(1, 1, −2, −1)</strong>, the two sums of squares in the first expression are 4 and 7, and the middle bracket is −2. Thus A = 4² − (−2) × 7 = 30. The four expressions give <strong>(30, −72, 81, −57)</strong> in that order.</p>
+<p class="source">These four expressions show what the unnormalized polynomials output directly. The published construction also uses division and a parity case distinction. See <a href="https://mdpi-res.com/d_attachment/axioms/axioms-11-00184/article_deploy/axioms-11-00184.pdf">John C. Butcher (2022), Lemma 4, equations (22)–(25) and Section 4</a>.</p>
+<div id="butcher-theorems" class="case">
+<h3>The two one-variable families in Theorems 2 and 3</h3>
+<p>The eleven-parameter G gives the one-variable cubic family in Theorem 2 and the one-variable quartic family in Theorem 3 exactly. Set C₀(a,b,c)=G(a,b,c,1,0,1,0,1,0,0,1). Using the coordinate names of the original paper, the two substitutions are as follows.</p>
+<div class="formulas"><div>C₀(m+1,1−m,1) = (x,−v,y,−u),</div><div>G(−m,−m−1,0,−1,1,1,−1,2m−2,1,2m²,1) = (x,−w,z,y).</div></div>
+<p>The substitution identities are proved in <a href="four-cubes-v1.0-en.pdf#page=8">Section 8 of the preprint</a>. Exact reproduction of the four-variable quartics derived from equation (25) is proved in <a href="#three-families">the thirteen-parameter construction</a>.</p>
+</div>
+</section>
+<section>
+<h2>Why do both formulas miss the same solution?</h2>
+<p>Take <strong>X = (19, 24, −10, −27)</strong>. We have 19³ + 24³ = 6,859 + 13,824 = 20,683 and 10³ + 27³ = 1,000 + 19,683 = 20,683. The four integers have greatest common divisor 1, so this is a primitive solution.</p>
+<h3>Add Ramanujan’s four expressions</h3>
+<p>Take the ordinary sum of the four coordinates. The xy terms cancel, leaving A + B + C + D = 6(x² − y²). The target sums to 6 in every coordinate order. Even if a common sign change is allowed, we need |x² − y²| = 1.</p>
+<p>The only two integer squares that differ by 1 are 0 and 1. The gap from 1² to 2² is already 3, and the gaps increase from there. One input must therefore be 0 and the other ±1. Every resulting entry has absolute value at most 6, so the target entry of magnitude 27 is impossible.</p>
+<h3>Add the first two of Butcher’s four expressions</h3>
+<p>The two copies of (a² + 3b²)² cancel and leave A + B = 6(bc − ad)(c² + 3d²). Hence <strong>every output has a pair of entries whose sum is a multiple of 6</strong>. Permuting the entries preserves the existence of such a pair.</p>
+<p>The six pair sums of X are <strong>43, 9, −8, 14, −3, −37</strong>. None is a multiple of 6, and a common sign change preserves that fact. No integer input to the four quartics can produce X directly.</p>
+<p>These conclusions still hold if each formula gains an extra integer that scales all four entries. To produce the primitive solution X its absolute value must be 1.</p>
+</section>
+<section>
+<h2>Why does Butcher’s table contain this solution?</h2>
+<p>The third row in the left half of Butcher’s Table 1 records 19³ + 24³ = 27³ + 10³. The four inputs are precisely (1, 1, −2, −1). The three numerators in equation (25) are (−3, 33, 18), whose greatest common divisor is 3. The published algorithm divides all three by 3. Lemma 4 uses parity to determine whether the subsequent sums and differences are halved.</p>
+<div class="case">
+<p><strong>Same inputs with the numerators retained</strong> (30, −72, 81, −57)</p>
+<p><strong>After dividing out the common divisor 3 in equation (25)</strong> (10, −24, 27, −19)</p>
+</div>
+<p>The final sums and differences need no halving in this example. Negating all the entries in the second line and reordering them gives (19, 24, −10, −27). The four polynomials miss X under direct evaluation, while Butcher’s complete published algorithm obtains it. The paper presents the procedure with common-divisor division and parity handling as a general solution. <a href="https://mdpi-res.com/d_attachment/axioms/axioms-11-00184/article_deploy/axioms-11-00184.pdf">Butcher’s Table 1</a>.</p>
+</section>
+<section id="eleven">
+<h2>How does the eleven-parameter formula give the same ordered solution directly?</h2>
+<p>Call the basic eleven-parameter formula G and write its outputs as x, y, z, w. The inputs are independent arbitrary integers. To cover every <strong>ordered</strong> solution, use the three fixed coordinate orders below. All three use the same four polynomials, with only their positions changing.</p>
+<div class="formulas"><div>First order (x, y, z, w)</div><div>Second order (x, z, w, y)</div><div>Third order (x, w, y, z)</div></div>
+<h3>What goes in each of the eleven inputs?</h3>
+<p>The target is <strong>(19, 24, −10, −27)</strong>. Select the third coordinate order and enter the integers in the table.</p>
+<div class="table-wrap"><table id="parameters"><thead><tr><th>Parameter</th><th>Value</th></tr></thead><tbody>
+<tr><td>u，v，n</td><td>−5，−3，−1</td></tr>
+<tr><td>r₁，s₁</td><td>1，0</td></tr>
+<tr><td>r₂，s₂</td><td>2，1</td></tr>
+<tr><td>r₃，s₃</td><td>1，0</td></tr>
+<tr><td>t，k</td><td>2，−1</td></tr></tbody></table></div>
+<h3>How do the four expressions give those four integers?</h3>
+<p>To make the arithmetic easier to do by hand, first fill in all ten entries other than t. Keep the third coordinate order shown below and leave t symbolic. When t = 2, each expression gives one entry of the target.</p>
+<div class="formulas" id="worked">
+<div>x = 9261 − 12187t + 5351t² − 784t³ = 19</div>
+<div>w = 3430 − 4081t + 1607t² − 209t³ = 24</div>
+<div>y = −8232 + 10969t − 4871t² + 721t³ = −10</div>
+<div>z = −6517 + 8239t − 3473t² + 488t³ = −27</div></div>
+<p>For example, the first line gives 9261 − 24374 + 21404 − 6272 = 19. The four expressions use addition, subtraction and multiplication. The last parameter k = −1 is already included, so the outputs need no common-divisor division. In the first coordinate order, the same inputs give (19, −10, −27, 24).</p>
+<h3>The four full polynomials</h3>
+<p>Expand any row to see the complete expression. The text uses r1 for r₁ and s1 for s₁, with the same convention for other subscripts. The symbol * denotes multiplication, and **2 and **3 denote squares and cubes. Each expression uses only the eleven inputs above and integer constants. The collapsible blocks keep the worked example easy to compare.</p>
+<details class="poly"><summary>Full polynomial for x</summary>
+<pre data-form="x">x = k * (
+    (r1**2 + r1*s1 + s1**2)**2 * (r2**2 + r2*s2 + s2**2)**2 * (r3**2 + r3*s3 + s3**2)**2
+    * (3*n**2*u - 2*n*u**2 - 2*n*u*v + n*v**2 + u**3 + u**2*v + u*v**2)
+    + t * (
+        (r1**2 + r1*s1 + s1**2) * (r2**2 + r2*s2 + s2**2)**2 * (r3**2 + r3*s3 + s3**2)**2
+        * (
+            3*n**2*r1 - 4*n*r1*u - 2*n*r1*v - 2*n*s1*u + 2*n*s1*v + 3*r1*u**2 +
+            2*r1*u*v + r1*v**2 + s1*u**2 + 2*s1*u*v
+        )
+        + (r1**2 + r1*s1 + s1**2)**2 * (r2**2 + r2*s2 + s2**2) * (r3**2 + r3*s3 + s3**2)**2
+        * (
+            3*n**2*r2 + 2*n*r2*u - 2*n*r2*v + 4*n*s2*u + 2*n*s2*v + r2*u**2 +
+            2*r2*v**2 - s2*u**2 + s2*v**2
+        )
+        + (r1**2 + r1*s1 + s1**2)**2 * (r2**2 + r2*s2 + s2**2)**2 * (r3**2 + r3*s3 + s3**2)
+        * (
+            3*n**2*r3 - 6*n*r3*u - 6*n*s3*u + 4*r3*u**2 + 4*r3*u*v + r3*v**2 +
+            2*s3*u**2 + 2*s3*u*v - s3*v**2
+        )
+    )
+    + t**2 * (
+        (r2**2 + r2*s2 + s2**2)**2 * (r3**2 + r3*s3 + s3**2)**2
+        * (
+            -2*n*r1**2 - 2*n*r1*s1 + n*s1**2 + 3*r1**2*u + r1**2*v + 2*r1*s1*u +
+            2*r1*s1*v + s1**2*u
+        )
+        + (r1**2 + r1*s1 + s1**2) * (r2**2 + r2*s2 + s2**2) * (r3**2 + r3*s3 + s3**2)**2
+        * (
+            2*(n*r1*r2 + 2*n*r1*s2 - n*r2*s1 + n*s1*s2 + r1*r2*u - r1*s2*u +
+            2*r2*s1*v + s1*s2*v)
+        )
+        + (r1**2 + r1*s1 + s1**2) * (r2**2 + r2*s2 + s2**2)**2 * (r3**2 + r3*s3 + s3**2)
+        * (
+            2*(-3*n*r1*r3 - 3*n*r1*s3 + 4*r1*r3*u + 2*r1*r3*v + 2*r1*s3*u + r1*s3*v
+            + 2*r3*s1*u + r3*s1*v + s1*s3*u - s1*s3*v)
+        )
+        + (r1**2 + r1*s1 + s1**2)**2 * (r3**2 + r3*s3 + s3**2)**2
+        * (
+            4*n*r2**2 + 4*n*r2*s2 + n*s2**2 + 2*r2**2*u - r2**2*v + 2*r2*s2*u +
+            2*r2*s2*v + 2*s2**2*u + 2*s2**2*v
+        )
+        + (r1**2 + r1*s1 + s1**2)**2 * (r2**2 + r2*s2 + s2**2) * (r3**2 + r3*s3 + s3**2)
+        * (
+            2*(-3*n*r2*s3 + 3*n*r3*s2 + r2*r3*u + 2*r2*r3*v - r2*s3*u + r2*s3*v -
+            r3*s2*u + r3*s2*v - 2*s2*s3*u - s2*s3*v)
+        )
+        + (r1**2 + r1*s1 + s1**2)**2 * (r2**2 + r2*s2 + s2**2)**2
+        * (3*(-n*r3**2 - 2*n*r3*s3 + 2*r3**2*u + r3**2*v + 2*r3*s3*u + s3**2*u))
+    )
+    + t**3 * (
+        (r2**2 + r2*s2 + s2**2)**2 * (r3**2 + r3*s3 + s3**2)**2
+        * (r1)
+        + (r2**2 + r2*s2 + s2**2) * (r3**2 + r3*s3 + s3**2)**2
+        * (r1**2*r2 - r1**2*s2 + 2*r2*s1**2 + s1**2*s2)
+        + (r2**2 + r2*s2 + s2**2)**2 * (r3**2 + r3*s3 + s3**2)
+        * (4*r1**2*r3 + 2*r1**2*s3 + 4*r1*r3*s1 + 2*r1*s1*s3 + r3*s1**2 - s1**2*s3)
+        + (r1**2 + r1*s1 + s1**2) * (r3**2 + r3*s3 + s3**2)**2
+        * (
+            2*r1*r2**2 + 2*r1*r2*s2 + 2*r1*s2**2 - r2**2*s1 + 2*r2*s1*s2 +
+            2*s1*s2**2
+        )
+        + (r1**2 + r1*s1 + s1**2) * (r2**2 + r2*s2 + s2**2) * (r3**2 + r3*s3 + s3**2)
+        * (
+            2*(r1*r2*r3 - r1*r2*s3 - r1*r3*s2 - 2*r1*s2*s3 + 2*r2*r3*s1 + r2*s1*s3 +
+            r3*s1*s2 - s1*s2*s3)
+        )
+        + (r1**2 + r1*s1 + s1**2) * (r2**2 + r2*s2 + s2**2)**2
+        * (3*(2*r1*r3**2 + 2*r1*r3*s3 + r1*s3**2 + r3**2*s1))
+        + (r1**2 + r1*s1 + s1**2)**2 * (r3**2 + r3*s3 + s3**2)**2
+        * (2*r2 + s2)
+        + (r1**2 + r1*s1 + s1**2)**2 * (r3**2 + r3*s3 + s3**2)
+        * (r2**2*r3 - 4*r2**2*s3 + 4*r2*r3*s2 - 4*r2*s2*s3 + 4*r3*s2**2 - s2**2*s3)
+        + (r1**2 + r1*s1 + s1**2)**2 * (r2**2 + r2*s2 + s2**2)
+        * (3*(r2*r3**2 + r2*s3**2 - 2*r3*s2*s3))
+        + (r1**2 + r1*s1 + s1**2)**2 * (r2**2 + r2*s2 + s2**2)**2
+        * (3*r3)
+    )
+)</pre></details>
+<details class="poly"><summary>Full polynomial for y</summary>
+<pre data-form="y">y = k * (
+    -(r1**2 + r1*s1 + s1**2)**2 * (r2**2 + r2*s2 + s2**2)**2 * (r3**2 + r3*s3 + s3**2)**2
+    * (
+        -3*n**3 + 3*n**2*u + 3*n**2*v - 2*n*u**2 - 2*n*u*v - 2*n*v**2 + u**3 +
+        u**2*v + u*v**2
+    )
+    + t * (
+        -(r1**2 + r1*s1 + s1**2) * (r2**2 + r2*s2 + s2**2)**2 * (r3**2 + r3*s3 + s3**2)**2
+        * (
+            3*n**2*r1 + 3*n**2*s1 - 4*n*r1*u - 2*n*r1*v - 2*n*s1*u - 4*n*s1*v +
+            3*r1*u**2 + 2*r1*u*v + r1*v**2 + s1*u**2 + 2*s1*u*v
+        )
+        + (r1**2 + r1*s1 + s1**2)**2 * (r2**2 + r2*s2 + s2**2) * (r3**2 + r3*s3 + s3**2)**2
+        * (
+            6*n**2*r2 + 6*n**2*s2 - 2*n*r2*u - 4*n*r2*v - 4*n*s2*u - 2*n*s2*v -
+            r2*u**2 + r2*v**2 + s2*u**2 + 2*s2*v**2
+        )
+        - (r1**2 + r1*s1 + s1**2)**2 * (r2**2 + r2*s2 + s2**2)**2 * (r3**2 + r3*s3 + s3**2)
+        * (
+            6*n**2*r3 + 9*n**2*s3 - 6*n*r3*u - 6*n*r3*v - 6*n*s3*u - 6*n*s3*v +
+            4*r3*u**2 + 4*r3*u*v + r3*v**2 + 2*s3*u**2 + 2*s3*u*v + 2*s3*v**2
+        )
+    )
+    + t**2 * (
+        -(r2**2 + r2*s2 + s2**2)**2 * (r3**2 + r3*s3 + s3**2)**2
+        * (
+            -2*n*r1**2 - 2*n*r1*s1 - 2*n*s1**2 + 3*r1**2*u + r1**2*v + 2*r1*s1*u +
+            2*r1*s1*v + s1**2*u
+        )
+        - (r1**2 + r1*s1 + s1**2) * (r2**2 + r2*s2 + s2**2) * (r3**2 + r3*s3 + s3**2)**2
+        * (
+            2*(n*r1*r2 + 2*n*r1*s2 + 2*n*r2*s1 + n*s1*s2 + r1*r2*u - r1*s2*u -
+            r2*s1*v - 2*s1*s2*v)
+        )
+        - (r1**2 + r1*s1 + s1**2) * (r2**2 + r2*s2 + s2**2)**2 * (r3**2 + r3*s3 + s3**2)
+        * (
+            2*(-3*n*r1*r3 - 3*n*r1*s3 - 3*n*r3*s1 - 3*n*s1*s3 + 4*r1*r3*u +
+            2*r1*r3*v + 2*r1*s3*u + r1*s3*v + 2*r3*s1*u + r3*s1*v + s1*s3*u +
+            2*s1*s3*v)
+        )
+        - (r1**2 + r1*s1 + s1**2)**2 * (r3**2 + r3*s3 + s3**2)**2
+        * (
+            -5*n*r2**2 - 8*n*r2*s2 - 5*n*s2**2 + 2*r2**2*u + 2*r2**2*v + 2*r2*s2*u +
+            2*r2*s2*v + 2*s2**2*u - s2**2*v
+        )
+        - (r1**2 + r1*s1 + s1**2)**2 * (r2**2 + r2*s2 + s2**2) * (r3**2 + r3*s3 + s3**2)
+        * (
+            2*(3*n*r2*r3 + 6*n*r2*s3 + 3*n*r3*s2 + 6*n*s2*s3 + r2*r3*u - r2*r3*v -
+            r2*s3*u - 2*r2*s3*v - r3*s2*u - 2*r3*s2*v - 2*s2*s3*u - s2*s3*v)
+        )
+        - (r1**2 + r1*s1 + s1**2)**2 * (r2**2 + r2*s2 + s2**2)**2
+        * (
+            3*(-2*n*r3**2 - 4*n*r3*s3 - 3*n*s3**2 + 2*r3**2*u + r3**2*v + 2*r3*s3*u
+            + 2*r3*s3*v + s3**2*u + s3**2*v)
+        )
+    )
+    + t**3 * (
+        -(r2**2 + r2*s2 + s2**2)**2 * (r3**2 + r3*s3 + s3**2)**2
+        * (r1)
+        + (r2**2 + r2*s2 + s2**2) * (r3**2 + r3*s3 + s3**2)**2
+        * (-r1**2*r2 + r1**2*s2 + r2*s1**2 + 2*s1**2*s2)
+        - (r2**2 + r2*s2 + s2**2)**2 * (r3**2 + r3*s3 + s3**2)
+        * (
+            4*r1**2*r3 + 2*r1**2*s3 + 4*r1*r3*s1 + 2*r1*s1*s3 + r3*s1**2 +
+            2*s1**2*s3
+        )
+        - (r1**2 + r1*s1 + s1**2) * (r3**2 + r3*s3 + s3**2)**2
+        * (
+            2*r1*r2**2 + 2*r1*r2*s2 + 2*r1*s2**2 + 2*r2**2*s1 + 2*r2*s1*s2 -
+            s1*s2**2
+        )
+        - (r1**2 + r1*s1 + s1**2) * (r2**2 + r2*s2 + s2**2) * (r3**2 + r3*s3 + s3**2)
+        * (
+            2*(r1*r2*r3 - r1*r2*s3 - r1*r3*s2 - 2*r1*s2*s3 - r2*r3*s1 - 2*r2*s1*s3 -
+            2*r3*s1*s2 - s1*s2*s3)
+        )
+        - (r1**2 + r1*s1 + s1**2) * (r2**2 + r2*s2 + s2**2)**2
+        * (
+            3*(2*r1*r3**2 + 2*r1*r3*s3 + r1*s3**2 + r3**2*s1 + 2*r3*s1*s3 +
+            s1*s3**2)
+        )
+        + (r1**2 + r1*s1 + s1**2)**2 * (r3**2 + r3*s3 + s3**2)**2
+        * (r2 + 2*s2)
+        - (r1**2 + r1*s1 + s1**2)**2 * (r3**2 + r3*s3 + s3**2)
+        * (
+            4*r2**2*r3 + 5*r2**2*s3 + 4*r2*r3*s2 + 8*r2*s2*s3 + r3*s2**2 +
+            5*s2**2*s3
+        )
+        + (r1**2 + r1*s1 + s1**2)**2 * (r2**2 + r2*s2 + s2**2)
+        * (3*(2*r2*r3*s3 + 2*r2*s3**2 + r3**2*s2 + 2*r3*s2*s3 + 2*s2*s3**2))
+        - (r1**2 + r1*s1 + s1**2)**2 * (r2**2 + r2*s2 + s2**2)**2
+        * (3*(r3 + s3))
+    )
+)</pre></details>
+<details class="poly"><summary>Full polynomial for z</summary>
+<pre data-form="z">z = k * (
+    -(r1**2 + r1*s1 + s1**2)**2 * (r2**2 + r2*s2 + s2**2)**2 * (r3**2 + r3*s3 + s3**2)**2
+    * (3*n**2*v + n*u**2 - 2*n*u*v - 2*n*v**2 + u**2*v + u*v**2 + v**3)
+    + t * (
+        -(r1**2 + r1*s1 + s1**2) * (r2**2 + r2*s2 + s2**2)**2 * (r3**2 + r3*s3 + s3**2)**2
+        * (
+            3*n**2*s1 + 2*n*r1*u - 2*n*r1*v - 2*n*s1*u - 4*n*s1*v + 2*r1*u*v +
+            r1*v**2 + s1*u**2 + 2*s1*u*v + 3*s1*v**2
+        )
+        - (r1**2 + r1*s1 + s1**2)**2 * (r2**2 + r2*s2 + s2**2) * (r3**2 + r3*s3 + s3**2)**2
+        * (
+            3*n**2*s2 + 2*n*r2*u + 4*n*r2*v - 2*n*s2*u + 2*n*s2*v + r2*u**2 -
+            r2*v**2 + 2*s2*u**2 + s2*v**2
+        )
+        - (r1**2 + r1*s1 + s1**2)**2 * (r2**2 + r2*s2 + s2**2)**2 * (r3**2 + r3*s3 + s3**2)
+        * (
+            3*n**2*r3 - 6*n*r3*v - 6*n*s3*v + r3*u**2 + 4*r3*u*v + 4*r3*v**2 -
+            s3*u**2 + 2*s3*u*v + 2*s3*v**2
+        )
+    )
+    + t**2 * (
+        -(r2**2 + r2*s2 + s2**2)**2 * (r3**2 + r3*s3 + s3**2)**2
+        * (
+            n*r1**2 - 2*n*r1*s1 - 2*n*s1**2 + r1**2*v + 2*r1*s1*u + 2*r1*s1*v +
+            s1**2*u + 3*s1**2*v
+        )
+        - (r1**2 + r1*s1 + s1**2) * (r2**2 + r2*s2 + s2**2) * (r3**2 + r3*s3 + s3**2)**2
+        * (
+            2*(n*r1*r2 - n*r1*s2 + 2*n*r2*s1 + n*s1*s2 + r1*r2*u + 2*r1*s2*u -
+            r2*s1*v + s1*s2*v)
+        )
+        - (r1**2 + r1*s1 + s1**2) * (r2**2 + r2*s2 + s2**2)**2 * (r3**2 + r3*s3 + s3**2)
+        * (
+            2*(-3*n*r3*s1 - 3*n*s1*s3 + r1*r3*u + 2*r1*r3*v - r1*s3*u + r1*s3*v +
+            2*r3*s1*u + 4*r3*s1*v + s1*s3*u + 2*s1*s3*v)
+        )
+        - (r1**2 + r1*s1 + s1**2)**2 * (r3**2 + r3*s3 + s3**2)**2
+        * (
+            n*r2**2 + 4*n*r2*s2 + 4*n*s2**2 + 2*r2**2*u + 2*r2**2*v + 2*r2*s2*u +
+            2*r2*s2*v - s2**2*u + 2*s2**2*v
+        )
+        - (r1**2 + r1*s1 + s1**2)**2 * (r2**2 + r2*s2 + s2**2) * (r3**2 + r3*s3 + s3**2)
+        * (
+            2*(3*n*r2*r3 - 3*n*s2*s3 + r2*r3*u - r2*r3*v - r2*s3*u - 2*r2*s3*v +
+            2*r3*s2*u + r3*s2*v + s2*s3*u - s2*s3*v)
+        )
+        - (r1**2 + r1*s1 + s1**2)**2 * (r2**2 + r2*s2 + s2**2)**2
+        * (3*(-n*r3**2 - 2*n*r3*s3 + r3**2*u + 2*r3**2*v + 2*r3*s3*v + s3**2*v))
+    )
+    + t**3 * (
+        -(r2**2 + r2*s2 + s2**2)**2 * (r3**2 + r3*s3 + s3**2)**2
+        * (s1)
+        - (r2**2 + r2*s2 + s2**2) * (r3**2 + r3*s3 + s3**2)**2
+        * (r1**2*r2 + 2*r1**2*s2 - r2*s1**2 + s1**2*s2)
+        - (r2**2 + r2*s2 + s2**2)**2 * (r3**2 + r3*s3 + s3**2)
+        * (r1**2*r3 - r1**2*s3 + 4*r1*r3*s1 + 2*r1*s1*s3 + 4*r3*s1**2 + 2*s1**2*s3)
+        - (r1**2 + r1*s1 + s1**2) * (r3**2 + r3*s3 + s3**2)**2
+        * (
+            2*r1*r2**2 + 2*r1*r2*s2 - r1*s2**2 + 2*r2**2*s1 + 2*r2*s1*s2 +
+            2*s1*s2**2
+        )
+        - (r1**2 + r1*s1 + s1**2) * (r2**2 + r2*s2 + s2**2) * (r3**2 + r3*s3 + s3**2)
+        * (
+            2*(r1*r2*r3 - r1*r2*s3 + 2*r1*r3*s2 + r1*s2*s3 - r2*r3*s1 - 2*r2*s1*s3 +
+            r3*s1*s2 - s1*s2*s3)
+        )
+        - (r1**2 + r1*s1 + s1**2) * (r2**2 + r2*s2 + s2**2)**2
+        * (3*(r1*r3**2 + 2*r3**2*s1 + 2*r3*s1*s3 + s1*s3**2))
+        - (r1**2 + r1*s1 + s1**2)**2 * (r3**2 + r3*s3 + s3**2)**2
+        * (r2 + 2*s2)
+        - (r1**2 + r1*s1 + s1**2)**2 * (r3**2 + r3*s3 + s3**2)
+        * (4*r2**2*r3 - r2**2*s3 + 4*r2*r3*s2 - 4*r2*s2*s3 + r3*s2**2 - 4*s2**2*s3)
+        + (r1**2 + r1*s1 + s1**2)**2 * (r2**2 + r2*s2 + s2**2)
+        * (3*(2*r2*r3*s3 - r3**2*s2 - s2*s3**2))
+        - (r1**2 + r1*s1 + s1**2)**2 * (r2**2 + r2*s2 + s2**2)**2
+        * (3*r3)
+    )
+)</pre></details>
+<details class="poly"><summary>Full polynomial for w</summary>
+<pre data-form="w">w = k * (
+    (r1**2 + r1*s1 + s1**2)**2 * (r2**2 + r2*s2 + s2**2)**2 * (r3**2 + r3*s3 + s3**2)**2
+    * (
+        -3*n**3 + 3*n**2*u + 3*n**2*v - 2*n*u**2 - 2*n*u*v - 2*n*v**2 + u**2*v +
+        u*v**2 + v**3
+    )
+    + t * (
+        (r1**2 + r1*s1 + s1**2) * (r2**2 + r2*s2 + s2**2)**2 * (r3**2 + r3*s3 + s3**2)**2
+        * (
+            3*n**2*r1 + 3*n**2*s1 - 4*n*r1*u - 2*n*r1*v - 2*n*s1*u - 4*n*s1*v +
+            2*r1*u*v + r1*v**2 + s1*u**2 + 2*s1*u*v + 3*s1*v**2
+        )
+        - (r1**2 + r1*s1 + s1**2)**2 * (r2**2 + r2*s2 + s2**2) * (r3**2 + r3*s3 + s3**2)**2
+        * (
+            6*n**2*r2 + 6*n**2*s2 - 2*n*r2*u - 4*n*r2*v - 4*n*s2*u - 2*n*s2*v +
+            2*r2*u**2 + r2*v**2 + s2*u**2 - s2*v**2
+        )
+        + (r1**2 + r1*s1 + s1**2)**2 * (r2**2 + r2*s2 + s2**2)**2 * (r3**2 + r3*s3 + s3**2)
+        * (
+            6*n**2*r3 + 9*n**2*s3 - 6*n*r3*u - 6*n*r3*v - 6*n*s3*u - 6*n*s3*v +
+            r3*u**2 + 4*r3*u*v + 4*r3*v**2 + 2*s3*u**2 + 2*s3*u*v + 2*s3*v**2
+        )
+    )
+    + t**2 * (
+        (r2**2 + r2*s2 + s2**2)**2 * (r3**2 + r3*s3 + s3**2)**2
+        * (
+            -2*n*r1**2 - 2*n*r1*s1 - 2*n*s1**2 + r1**2*v + 2*r1*s1*u + 2*r1*s1*v +
+            s1**2*u + 3*s1**2*v
+        )
+        - (r1**2 + r1*s1 + s1**2) * (r2**2 + r2*s2 + s2**2) * (r3**2 + r3*s3 + s3**2)**2
+        * (
+            2*(-n*r1*r2 - 2*n*r1*s2 - 2*n*r2*s1 - n*s1*s2 + 2*r1*r2*u + r1*s2*u +
+            r2*s1*v - s1*s2*v)
+        )
+        + (r1**2 + r1*s1 + s1**2) * (r2**2 + r2*s2 + s2**2)**2 * (r3**2 + r3*s3 + s3**2)
+        * (
+            2*(-3*n*r1*r3 - 3*n*r1*s3 - 3*n*r3*s1 - 3*n*s1*s3 + r1*r3*u + 2*r1*r3*v
+            + 2*r1*s3*u + r1*s3*v + 2*r3*s1*u + 4*r3*s1*v + s1*s3*u + 2*s1*s3*v)
+        )
+        + (r1**2 + r1*s1 + s1**2)**2 * (r3**2 + r3*s3 + s3**2)**2
+        * (
+            -5*n*r2**2 - 8*n*r2*s2 - 5*n*s2**2 - r2**2*u + 2*r2**2*v + 2*r2*s2*u +
+            2*r2*s2*v + 2*s2**2*u + 2*s2**2*v
+        )
+        - (r1**2 + r1*s1 + s1**2)**2 * (r2**2 + r2*s2 + s2**2) * (r3**2 + r3*s3 + s3**2)
+        * (
+            2*(-3*n*r2*r3 - 6*n*r2*s3 - 3*n*r3*s2 - 6*n*s2*s3 + 2*r2*r3*u + r2*r3*v
+            + r2*s3*u + 2*r2*s3*v + r3*s2*u - r3*s2*v + 2*s2*s3*u + s2*s3*v)
+        )
+        + (r1**2 + r1*s1 + s1**2)**2 * (r2**2 + r2*s2 + s2**2)**2
+        * (
+            3*(-2*n*r3**2 - 4*n*r3*s3 - 3*n*s3**2 + r3**2*u + 2*r3**2*v + 2*r3*s3*u
+            + 2*r3*s3*v + s3**2*u + s3**2*v)
+        )
+    )
+    + t**3 * (
+        (r2**2 + r2*s2 + s2**2)**2 * (r3**2 + r3*s3 + s3**2)**2
+        * (s1)
+        - (r2**2 + r2*s2 + s2**2) * (r3**2 + r3*s3 + s3**2)**2
+        * (2*r1**2*r2 + r1**2*s2 + r2*s1**2 - s1**2*s2)
+        + (r2**2 + r2*s2 + s2**2)**2 * (r3**2 + r3*s3 + s3**2)
+        * (
+            r1**2*r3 + 2*r1**2*s3 + 4*r1*r3*s1 + 2*r1*s1*s3 + 4*r3*s1**2 +
+            2*s1**2*s3
+        )
+        + (r1**2 + r1*s1 + s1**2) * (r3**2 + r3*s3 + s3**2)**2
+        * (
+            -r1*r2**2 + 2*r1*r2*s2 + 2*r1*s2**2 + 2*r2**2*s1 + 2*r2*s1*s2 +
+            2*s1*s2**2
+        )
+        - (r1**2 + r1*s1 + s1**2) * (r2**2 + r2*s2 + s2**2) * (r3**2 + r3*s3 + s3**2)
+        * (
+            2*(2*r1*r2*r3 + r1*r2*s3 + r1*r3*s2 + 2*r1*s2*s3 + r2*r3*s1 + 2*r2*s1*s3
+            - r3*s1*s2 + s1*s2*s3)
+        )
+        + (r1**2 + r1*s1 + s1**2) * (r2**2 + r2*s2 + s2**2)**2
+        * (
+            3*(r1*r3**2 + 2*r1*r3*s3 + r1*s3**2 + 2*r3**2*s1 + 2*r3*s1*s3 +
+            s1*s3**2)
+        )
+        - (r1**2 + r1*s1 + s1**2)**2 * (r3**2 + r3*s3 + s3**2)**2
+        * (2*r2 + s2)
+        + (r1**2 + r1*s1 + s1**2)**2 * (r3**2 + r3*s3 + s3**2)
+        * (
+            r2**2*r3 + 5*r2**2*s3 + 4*r2*r3*s2 + 8*r2*s2*s3 + 4*r3*s2**2 +
+            5*s2**2*s3
+        )
+        - (r1**2 + r1*s1 + s1**2)**2 * (r2**2 + r2*s2 + s2**2)
+        * (3*(r2*r3**2 + 2*r2*r3*s3 + 2*r2*s3**2 + 2*r3*s2*s3 + 2*s2*s3**2))
+        + (r1**2 + r1*s1 + s1**2)**2 * (r2**2 + r2*s2 + s2**2)**2
+        * (3*(r3 + s3))
+    )
+)</pre></details>
+<p class="source">The four expressions were checked against the <a href="supplement/four_cubes_direct.py">direct evaluation program</a>. For a more compact factored form, the recovery of integer preimages and the proof of coverage in the three fixed coordinate orders, see <a href="four-cubes-v1.0-en.pdf#page=8">A Complete Integer Polynomial Parametrization of the Four-Cube Equation</a>.</p>
+</section>
+<section id="coverage">
+<h2>Why can every solution have a preimage while an entire family has no uniform substitution?</h2>
+<p><strong>For a given tuple of integers</strong>, we can search for eleven integers tailored to that tuple. <strong>For a given earlier formula</strong>, the requirement is stronger. Before assigning any values to the earlier parameters, we must give eleven integer-coefficient polynomials in them. The resulting four expressions must then reproduce the earlier formula coordinate by coordinate for every input. Fixing some inputs at integer constants is a special case.</p>
+<p>At (1, 0), Ramanujan’s formula gives (3, 4, 5, −6). The second coordinate order with <span class="math">(−2, 3, −1, 3, −4, 3, −2, −3, −2, 4, 1)</span> gives the same four entries. At (1, 1, −2, −1), Butcher’s quartics give (30, −72, 81, −57), which the second order also reproduces using <span class="math">(−4, −2, 1, 1, 0, −1, −2, 1, 0, 2, −3)</span>. The coverage theorem guarantees such a choice for every integer output of either family. The inputs can be chosen separately for each output.</p>
+<h3>A simple example using parity</h3>
+<p>Suppose we want f(a,b) = 2a + b² to produce an integer m. For even m take b = 0 and a = m/2. For odd m take b = 1 and a = (m−1)/2. This reaches every integer. Can we do it with a and b both given by integer-coefficient polynomials in m?</p>
+<p>If we could, the identity 2a(m) + b(m)² = m would hold. Expand the polynomials and reduce every coefficient modulo 2. The first term vanishes, and each mixed term in the square b(m)² occurs twice and also vanishes. Every remaining square has even degree. The right-hand side is the degree-one term m, a contradiction. This argument compares <strong>polynomial coefficients</strong>. Evaluating at the two residue classes modulo 2 cannot distinguish the two polynomials.</p>
+<h3 id="uniform-substitution-obstructions">Where does the obstruction arise for each four-cube family?</h3>
+<p><strong>Ramanujan’s quadratics.</strong> In the eleven-parameter formula, k multiplies every output. If the inputs were all replaced by integer-coefficient polynomials in x and y, then k(x,y) would divide each of Ramanujan’s four expressions. They have no common nonconstant factor, and their coefficients include both 3 and 4, so k is identically 1 or −1. The eleven-parameter formula has a further property. If 5 does not divide k, all four entries are divisible by 25 and at least one is indivisible by 125, then <strong>their sum is divisible by 125</strong>. Ramanujan’s input (5, 0) gives (75, 100, 125, −150), whose ordinary sum is 150. This violates the property. The individual point still has a preimage: multiply k by 25 in the preimage for (3, 4, 5, −6). The same point thus illustrates both coverage and the obstruction to a uniform substitution. <a href="comparisons.html#ramanujan-reznick">Ramanujan’s identity and Section 9 of the preprint</a>.</p>
+<p><strong>Butcher’s four-parameter quartics.</strong> For a homogeneous quartic family with no common nonconstant factor and with nonzero ordinary sum, the lowest-degree argument in the preprint gives a necessary condition. Uniform polynomial substitution into G would force the four outputs to depend on at most three linear combinations of the original variables. In a homogeneous quartic every monomial has total degree 4. Four variables entering only through three linear combinations would admit a nonzero constant direction along which all three combinations, and hence all four outputs, remain unchanged. Butcher’s quartics have no such direction, even for the sum of their first two entries, 6(bc−ad)(c²+3d²).</p>
+<details><summary>How the sum of Butcher’s first two entries uses all four variables</summary><p>A shift along (h₁,h₂,h₃,h₄) replaces (a,b,c,d) by (a+τh₁,b+τh₂,c+τh₃,d+τh₄). Set K = bc−ad and V = c²+3d². The two polynomials have no common nonconstant factor. If KV were invariant, the coefficient of τ would vanish, so K′V + KV′ = 0. Then K divides K′V and therefore K′. But K is quadratic and K′ = h₂c + h₃b − h₁d − h₄a is linear, forcing K′ to vanish identically. The coefficients of a, b, c and d then give h₁=h₂=h₃=h₄=0. <a href="four-cubes-v1.0-en.pdf#page=8">The three-linear-combination condition and the full proof for the quartics</a>.</p></details>
+<p><strong>Finitely many substitution tables cannot evade the obstruction.</strong> Treat each table together with a coordinate order as a branch. If every branch has a nonzero polynomial difference in at least one coordinate, choose one such difference from each branch. Their product is a nonzero polynomial. If some branch worked at every integer input, the product would vanish on the entire integer lattice, which is impossible. In one variable a nonzero polynomial has finitely many roots. In several variables, apply that fact one variable at a time. Ruling out a polynomial identity on each branch therefore rules out pointwise selection from finitely many branches.</p>
+</section>
+<section id="literature">
+<h2>Do the earlier formulas all require extra operations?</h2>
+<p><strong>A single solution can already be obtained directly.</strong> The quadratics of Ramanujan and the quartics of Butcher displayed here give genuine integer solutions at arbitrary integer inputs, as the two examples above show. Their limitation concerns coverage. It does not follow that adding one common-divisor division step turns any partial formula into a complete solution method.</p>
+<p><strong>Obtaining every specified integer solution depends on the operations allowed by each result.</strong> Corollary 2 and Theorem 3 of Gar-El and Vaserstein (2002) divide Euler’s four expressions by their greatest common divisor to obtain primitive solutions. Elkies’s cubics allow a common rational scale factor. Butcher’s 2022 algorithm includes common-divisor division and parity-dependent sums and differences. For the two unnormalized formulas proved above to miss X, taking their union still misses it. <a href="https://personal.science.psu.edu/lxv1/preprints/Rachel11.pdf">Gar-El and Vaserstein (2002)</a> · <a href="https://people.math.harvard.edu/~elkies/4cubes.html">Elkies’s theorem</a> · <a href="https://mdpi-res.com/d_attachment/axioms/axioms-11-00184/article_deploy/axioms-11-00184.pdf">Butcher’s equation (25) and Section 4</a>.</p>
+<p><strong>As of 5 December 2026, the public literature examined had yielded no earlier construction that covers all ordered integer solutions by direct substitution of free integers into one or finitely many integer-coefficient polynomial maps.</strong> Fixed coordinate rotations count as a finite collection, with no bound on the number of parameters or the degrees. Example 11 in Vaserstein’s 2010 paper records that the question was open at that time. The date locates that assessment. The search cannot settle the contents of sources it did not examine or by itself establish global priority. <a href="https://annals.math.princeton.edu/wp-content/uploads/annals-v171-n2-p07-p.pdf#page=9">Example 11 (2010)</a> · <a href="#inventory">Formulas examined below</a>.</p>
+</section>
+<section id="inventory">
+<h2>Can the earlier formulas examined here produce X directly if used together?</h2>
+<p><strong>Test conditions.</strong> Let X = (19, 24, −10, −27). The earlier inputs are integers. We compare all 24 coordinate permutations and allow a common sign change. Since X is primitive, an extra overall integer factor can only be ±1. A separately printed version with fixed coefficients is tested in its own form. If the source calls for dividing by an input-dependent gcd, choosing a rational scale or supplying an existing solution, that operation is identified explicitly. “Excluded” means that all integer inputs are ruled out.</p>
+<div class="table-wrap"><table class="audit"><thead><tr><th>Formula and version</th><th>Conclusion for X and its basis</th></tr></thead><tbody>
+<tr><td>Euler’s four cubics as printed by Gar-El and Vaserstein (2002) and Hürlimann’s equation (2.2)</td><td>Both are excluded. Euler’s ordinary sum is 24xyz. After the change of variables and reordering, Hürlimann’s four expressions have the same restriction. The ordinary sum of X is 6. <a href="https://personal.science.psu.edu/lxv1/preprints/Rachel11.pdf">Euler’s formula</a> · <a href="https://folia.unifr.ch/documents/306119/files/hue_pip.pdf#page=3">Hürlimann</a>.</td></tr>
+<tr><td>Zajta (1975), equation (12), and Elkies’s three-parameter cubics</td><td>Both are excluded. Each is related to the cubic F here by an invertible integer linear change of variables and a permutation. For each permutation of X, recovery gives a unique rational ratio for the three inputs. Choosing a primitive representative gives absolute scale factors 7, 21, 63, 92287, 276861 and 830583, each appearing four times. Other integer representatives multiply the output by an integer cube, so they cannot reduce the scale to 1. <a href="https://doi.org/10.1016/0022-314X(75)90037-2">Zajta</a> · <a href="https://people.math.harvard.edu/~elkies/4cubes.html">Elkies</a>.</td></tr>
+<tr><td>Euler’s four-parameter formula in Dickson, combining (5), (8) and (9), Holden’s integer sums and differences at p=3 on p. 191, and Korneck’s two signs</td><td>Each is excluded. The first two always have a pair of coordinates summing to a multiple of 6. Both signs of Korneck’s formula as recorded by Dickson give x+y=12m³tf. The six pair sums of X are 43, 9, −8, 14, −3, −37, none divisible by 6. <a href="https://archive.org/download/historyoftheoryo02dickuoft/historyoftheoryo02dickuoft.pdf#page=583">Dickson, pp. 553–556</a> · <a href="https://archive.org/details/messengerofmathe36cambuoft/page/n200/mode/2up">Holden</a>.</td></tr>
+<tr><td>The numerators of Choudhry (1998), equations (4), (12) and (14), and integer inputs to Shabani-Solt and Janfada (2018), Proposition 7</td><td>All are excluded. The sum of the first two expressions in (4) is 3ac³, forcing c=±1. Checking 24 permutations and two signs leaves possible values for b³ that are cubes only for b=±1, and then the first expression gives only 54 or 162. Equations (12) and (14) reduce to (4) by reordering or changing the sign of b. In the 2018 slice, one pair sum is a multiple of 6. <a href="https://projecteuclid.org/journals/rocky-mountain-journal-of-mathematics/volume-28/issue-4/On-Equal-Sums-of-Cubes/10.1216/rmjm/1181071714.pdf">Choudhry’s three theorems</a> · <a href="https://www.jstage.jst.go.jp/article/kodaimath/41/1/41_160/_pdf/-char/en#page=3">Proposition 7 (2018)</a>.</td></tr>
+<tr><td>Ramanujan’s quadratics and the additional equalities in Reznick’s equations (1.3) and (1.4)</td><td>All are excluded. The difference-of-squares argument above handles the original quadratics. For the additional representations, each of the two pairs of cubes fails against the third pair modulo 8. For the version of (1.4) with fixed denominator 21, multiply both sides by 21. The factor 21 is invertible modulo 8. <a href="https://arxiv.org/pdf/2002.00888#page=1">Reznick, pp. 1–2</a>.</td></tr>
+<tr><td>Narayanan’s formula (1.2) with integer λ, and the third representation added in Reznick’s (1.14)</td><td>Both are excluded. The signed sum in (1.2) is 3λ(λ−1)(λ+1)(x²−y²), always divisible by 18. For (1.14) all three pairings fail when the residues of λ, x and y modulo 8 are checked. This test uses the published coefficients. Ramanujan’s formula, which results from setting λ=2 and dividing its coefficients by the fixed constant 3, has been checked separately. <a href="https://arxiv.org/pdf/2002.00888#page=4">Reznick’s equations (1.2) and (1.14)</a>.</td></tr>
+<tr><td>Young–Martin (7.15), Young’s family (7.16) and Hirschhorn’s (7.18) and (7.19)</td><td>Each is excluded. Equation (7.15) fails modulo 4 and (7.18) modulo 8. The signed sum in both (7.16) and (7.19) is 12n(n²−1)xy, whereas the sum of X up to sign is ±6. <a href="https://arxiv.org/pdf/2002.00888#page=22">Reznick’s list on p. 22</a>.</td></tr>
+<tr><td>Sándor’s original formulas with integer seeds, in Reznick’s (7.17) and Cereceda’s (4)</td><td><strong>Even if any integer seed solution may be chosen, the original numerators miss X.</strong> The square-congruence argument below treats all seeds at once. <a href="https://arxiv.org/pdf/2002.00888#page=22">Equation (7.17)</a> · <a href="https://publikacio.uni-eszterhazy.hu/4766/1/AMI_52_from71to84.pdf#page=3">Cereceda’s equation (4)</a>.</td></tr>
+<tr><td>Cereceda’s separately printed quadratics (6), (9) and (13)</td><td>Each is excluded. We check the coefficients as published, including the versions of (6) and (9) with fixed factors cancelled during derivation. The respective moduli are 13, 3 and 13. Equations (19), (21), (23) and (24) in their original form, evaluated as integer power sums and then multiplied by an integer, also cannot directly yield primitive X. The quartics printed after (24) retain the fixed pair ratio 7 from (13). None of the three target pairings has ratio 7 or 1/7. <a href="https://publikacio.uni-eszterhazy.hu/4766/1/AMI_52_from71to84.pdf">Full paper</a>.</td></tr>
+<tr><td>Butcher (2022), the one-variable cubic of Theorem 2, the one-variable quartic of Theorem 3, and the four-variable formula from equation (25) before gcd division and final halving</td><td>All three are excluded. The cubic is a slice of F, the quartic has signed sum 12m⁴, and the four-variable formula has a pair sum divisible by 6. The entries in the corresponding row of Table 1 are obtained after common-divisor division. <a href="https://mdpi-res.com/d_attachment/axioms/axioms-11-00184/article_deploy/axioms-11-00184.pdf">Butcher’s equation (25), Theorems 2 and 3, and Table 1</a>.</td></tr>
+<tr><td>Dickson, pp. 555–556, Binet’s four-parameter formula, (11) and its α,β version, Hermite (12), Catalan’s one-variable formula, and Euler’s two-parameter formula recorded in P49 (2020)</td><td>All are excluded. Binet’s original four-parameter formula gives x+y=(σ′−σ)ρ′=±6(fg′−f′g)ρ′. Equation (11) has x+y=6b. The α,β version and Hermite’s (12) both fail modulo 12. Catalan’s C=3x(x³+1) is even and divisible by 3. The target would require |C|=24, impossible both for |x|≤1 and for |x|≥2. The P49 version has a pair sum 6b(a²+3b²). <a href="https://archive.org/download/historyoftheoryo02dickuoft/historyoftheoryo02dickuoft.pdf#page=585">Dickson, pp. 555–556</a> · <a href="https://res.mdpi.com/d_attachment/computation/computation-08-00062/article_deploy/computation-08-00062-v2.pdf#page=33">P49</a>.</td></tr>
+</tbody></table></div>
+<p>Dickson also records two transformations that start from a known solution. Richaud’s output satisfies B=D−1, so after moving terms across the equation one pair always sums to −1. For Réalis–Sondat on p. 556, the ordinary sum of the four outputs is the square of the ordinary sum of the seed. The first condition disagrees with the six pair sums of X. The second cannot give ±6. Both transformations are excluded.</p>
+<p><strong>The union of the rows above still misses X.</strong> Rational scaling, numbers in a table and unspecified transformations are separate from the listed polynomial formulas. Dickson’s p. 552 already credits Frénicle with the quadruple, and Butcher includes it in Table 1. Here we examine what the specified formulas output. <a href="https://archive.org/download/historyoftheoryo02dickuoft/historyoftheoryo02dickuoft.pdf#page=582">Dickson, p. 552</a>.</p>
+<details><summary>Why can the argument handle every integer seed in Sándor’s formula at once?</summary>
+<p>Use the notation of (7.17), with a seed satisfying w₁³+w₂³=w₃³+w₄³. Set U=w₁−w₃, V=w₄−w₂ and L=Ux²−Vy². Subtracting the outputs in pairs gives P=a−c=−VL and Q=b−d=UL. The seed identity modulo 3 gives U≡V. Thus L divides both P and Q, 3 divides (P+Q)/L, and <strong>Qx²+Py²=L²</strong>. In Cereceda’s notation take P=q₁+q₃, Q=q₂−q₄, U=a+c and V=d−b. Then P=UL and Q=−VL. Interchange the positions of x and y in the final test to get the same condition.</p>
+<p>The three pairings of X give (43,−37), (9,−3) and (14,−8), allowing exchange and a common sign change. For the first pair |L|=1. Modulo 37, ±6 times a square would have to equal 1, but neither 6 nor −6 is a square modulo 37. For the second pair |L| is 1 or 3. The first case fails modulo 3 and the second gives (P+Q)/L=±2. For the third pair the left-hand side is even when |L|=1. If |L|=2, dividing by 2 and reducing modulo 4 requires ±7 times a square to equal 2, again impossible. The proof imposes no size bound on the seed or the inputs. <a href="supplement/verify_specializations.py">Signed permutation and residue checks</a>.</p></details>
+<h3>What conclusions remain open?</h3>
+<ul><li><strong>All versions in Korneck’s 1873 original publication.</strong> We checked the two signs transcribed by Dickson and located the original bibliographic record. The digitized catalogue of school annual reports did not provide the required 1873 volume. We could not check page by page whether the author gave a separate version with a fixed factor removed or a different substitution. <a href="https://www.wbc.poznan.pl/dlibra/publication/792864">Annual report holdings and available years</a>.</li>
+<li><strong>Other formulas in the same works.</strong> For instance, Viète’s rational transformation as reported by Dickson and Grassmann’s method of choosing factors do not in themselves specify a freely evaluable integer polynomial family. Separately derived integer branches have yet to be checked individually. Reznick’s classification allows complex linear equivalence, and formulas with variable denominators and versions derived by other transformations likewise do not form a fixed list of free integer formulas. Their possible integer versions have yet to be assessed for X.</li>
+<li><strong>A universal claim about every formula in the literature.</strong> Example 11 in 2010 poses a question. The Halter-Koch–Lettl theorem has hypotheses, and the projective results by Grassi and Massarenti and other literature records cannot be counted as four concrete integer polynomials from their titles alone. Without four explicit polynomials to evaluate, there is no formula whose exclusion of X has been established by this test. <a href="#literature">Scope and distinctions in the preceding section</a>.</li></ul>
+</section>
+<section id="reduction">
+<h2>Rechecking the recovery from thirteen parameters to eleven</h2>
+<ol>
+<li>Remove the positive greatest common divisor from any nonzero integer solution. Cubes modulo 9 are 0, 1 or −1. Primitivity allows the last three entries to be cycled to an order in which x+y≡0 and x+z≢0 (mod 3). This also holds for cancelling pairs and nonzero solutions with a zero entry. The zero tuple comes from k=0.</li>
+<li>Set A=x+z and B=−y−w. The chosen order makes A and B congruent and nonzero modulo 3, so H=A²+AB+B²&gt;0. Remove the gcd from ((A+B)x−By, (A+B)x−By−H, Bx+Ay) to get a primitive triple (a,b,c) with 3∤(a−b). Evaluating the classical cubic F at this triple gives an integer multiple of the target.</li>
+<li>Write P=a²+ab+b². The positive gcd of the four entries of F is exactly D=d₁d₂d₃, where d₁=gcd(c,P), d₂=gcd(a+b−c,P) and d₃=gcd(a−b,a²−ac+c²). Primitivity and 3∤(a−b) make the three divisors pairwise coprime. The norm lemma supplies an integer pair (rᵢ,sᵢ) for each dᵢ such that dᵢ=rᵢ²+rᵢsᵢ+sᵢ² and the required direction can be recovered. For dᵢ=1 take (1,0). <a href="four-cubes-v1.0-en.pdf#page=8">Proof of the gcd factorization, prime-power conditions and direction lemma</a>.</li>
+<li>Let V₁=(r₁,s₁,0), V₂=(r₂,s₂,r₂+s₂) and V₃=(r₃,r₃,−s₃), and let Eᵢ be the product of the other two d’s. The earlier thirteen-parameter formula uses an integer triple Z, three norm pairs, three independent residues h₁,h₂,h₃ and an overall scale k, with R=DZ+ΣEᵢhᵢVᵢ. Its four polynomials G₁₃ satisfy DG₁₃=kF(R).</li>
+<li>For the pairwise coprime dᵢ found in this recovery, choose t≡hᵢ (mod dᵢ) using the Chinese remainder theorem. Set <strong>Z′=Z+Σ((hᵢ−t)/dᵢ)Vᵢ</strong>. Both formulas then give exactly the same R. This is the reduction 13→11: one t replaces the three h’s and all other inputs are retained. The divisibility conditions hold automatically in recovery. In forward evaluation D has already been cancelled in the polynomial ring, so the inputs can be any integers, including a norm pair with both entries zero. <a href="supplement/four_cubes.py">Forward and recovery program</a>.</li>
+</ol>
+<p><strong>Check this on X.</strong> The three norm pairs are (1,0), (2,1) and (1,0), so (d₁,d₂,d₃)=(1,7,1). The earlier thirteen-parameter inputs use Z=(−1,−1,−1), (h₁,h₂,h₃)=(0,2,0) and k=−1. Taking t=2 gives Z′=(−5,−3,−1). Both calculations yield R=(−3,−5,−1) and give X in the same fixed coordinate order. Both preimages and the four formulas in the earlier draft were cross-checked. An independent recovery program also processed all 29,713 ordered solutions with |coordinate|≤48, including 17,994 primitive solutions and the zero tuple. Recovery and forward substitution passed throughout that range. This finite check tests the implementation. The argument above proves coverage without a size bound. <a href="supplement/audit_ordered_preimages.py">Independent recovery check</a>.</p>
+<p>The reduction uses the Chinese remainder theorem separately at each given integer point. It supplies no single integer-coefficient polynomial t(h₁,h₂,h₃,…) valid for all three variable moduli. Arbitrary forward inputs to the thirteen-parameter formula can even give noncoprime moduli. For d₁=d₂=7, h₁=0 and h₂=1, the two congruences cannot have a common t. The eleven-parameter coverage theorem allows a different preimage for the same output.</p>
+<h3>Can restoring three independent residues reproduce Ramanujan’s quadratics exactly?</h3>
+<p><strong>The earlier thirteen-parameter formula still cannot do so.</strong> Call Ramanujan’s four expressions B(x,y). They have no common nonconstant polynomial factor. In any uniform substitution into G₁₃ the overall scale k would be constant. Evaluating at (1,0) forces k=±1. At (x,y)=(5,0), the target is 25(3,4,5,−6) and its ordinary sum is 150. The divisibility property below holds for all three independent hᵢ, so the obstruction is already present before reducing from thirteen parameters to eleven.</p>
+<details><summary>A proof modulo 5 for the earlier thirteen-parameter formula</summary>
+<p>Suppose 5∤k, all four entries are divisible by 25 and at least one is indivisible by 125. We prove that their sum is divisible by 125. A norm pair (rᵢ,sᵢ)=(0,0) gives the zero tuple. Indeed, multiplying that pair by the formal variable ε makes D divisible by ε² and R by ε. The homogeneous cubic identity makes the output divisible by ε. For the remaining case, let mᵢ be the common multiplicity of 5 in the i-th pair, s=Σmᵢ, M=max mᵢ, and q the common multiplicity in the three entries of R. The only zero of r²+rs+s² modulo 5 is (0,0), so D has multiplicity exactly 2s. The four entries of F also vanish simultaneously modulo 5 only at the zero triple, as checking the 5³ residues shows. Thus F(R) has common multiplicity exactly 3q.</p>
+<p>Each EᵢhᵢVᵢ in R contains at least 2s−mᵢ factors of 5, and DZ contains at least 2s. From DG₁₃=kF(R) we get 2=3q−2s≥4s−3M≥s, hence s=M=q=2. Exactly one mᵢ equals 2. Modulo 5 the vector R/25 therefore comes from just that direction. Its components (a,b,c) satisfy at least one of c=0, a+b−c=0 or a=b modulo 5. The identity ΣF=−3(a−b)c(a+b−c) gives 5⁷∣ΣF(R). Removing the factor 5⁴ in D gives 5³ dividing the ordinary sum, in contradiction with 150. The nonzero-product argument above reduces selection from finitely many polynomial substitutions to a single identity. A twelve-parameter version formed by merging some h’s is a slice of the thirteen-parameter formula and inherits the obstruction.</p></details>
+<details><summary>The same check for Butcher’s unnormalized quartics</summary><p>Apply the preprint’s lowest-nonzero-total-degree argument at the origin. Let mᵢ be the minimum of the orders of rᵢ and sᵢ, and let s, M and q be their sum, their maximum and the order of R. The four Butcher polynomials have no common nonconstant factor, so k is constant. The norm is positive definite and F has no common nonzero real zero. Hence 4=3q−2s≥4s−3M≥s, leaving s=4 or 1. If s=4, the lowest-degree part comes from just one direction. The leading term of ΣF then vanishes, contradicting the nonzero ordinary sum of the Butcher polynomials. If s=1, the sole pair starts in degree one and q=2, so the hᵢ multiplying that direction has zero constant term. The quadratic part of R depends only on the two linear parts of that pair and the linear part of this hᵢ. The other h’s can contribute only constants to the coefficients at that degree. This leaves at most three linear combinations, contradicting the absence of a nonzero invariant direction for Butcher’s quartic family. The argument applies to all three independent h’s in the earlier thirteen-parameter formula. <a href="four-cubes-v1.0-en.pdf#page=8">Quartic proof in the preprint</a>.</p></details>
+</section>
+<section id="larger">
+<h2>What more can a different twelve-parameter construction reproduce?</h2>
+<p>Here is a strict extension. The eleven-parameter formula must occur as a fixed slice of the new formula, and there must be at least one integer-coefficient polynomial family that the new formula reproduces by exact substitution and the old formula cannot reproduce by any integer polynomial substitution. Both cover the same <strong>set of integer points</strong>.</p>
+<h3>Add two integers to an arbitrary solution as a seed</h3>
+<p>Suppose P=(a,b,c,−d) satisfies a³+b³+c³=d³. Set U=a+c, V=d−b, e=d²−b² and f=a²−c². For free integers p and q, define the four entries of Φ(P;p,q) as follows.</p>
+<div class="formulas"><div>a p² + e pq − cUV q²</div><div>b p² + f pq + dUV q²</div><div>c p² − e pq − aUV q²</div><div>−d p² − f pq − bUV q²</div></div>
+<p>The four entries are integer-coefficient polynomials whose cubes sum to zero. Compare <a href="https://publikacio.uni-eszterhazy.hu/4766/1/AMI_52_from71to84.pdf#page=3">the Sándor–Cereceda formula (4)</a>. Use (p,Uq) for its two variables and negate the fourth entry. Every expression has the polynomial factor U. Cancelling that factor symbolically gives the four expressions printed above, which are then evaluated using addition, subtraction and multiplication. If U=0, then c=−a and d=b, and the four expressions give p²P directly, covering the degenerate case as well. In particular, <strong>Φ(P;1,0)=P</strong>.</p>
+<p>This gives a concrete check on the scope of the inventory above. Using the known solution X as the seed gives the following binary quadratic family.</p>
+<div class="formulas"><div>(19p²+153pq+270q²，24p²+261pq+729q²，</div><div>　−10p²−153pq−513q²，−27p²−261pq−648q²)。</div></div>
+<p>At (1,0) this gives X directly. At (0,1) it gives (270,729,−513,−648), so the output changes in proportion. If “earlier formulas” includes new integer-coefficient formulas obtained by symbolically cancelling factors in earlier methods, <strong>that enlarged class produces X directly</strong>. This example uses X as its seed. It neither establishes coverage by one fixed earlier formula nor identifies these four expressions as having been printed in Sándor’s original publication.</p>
+<h3 id="twelve-parameter-slices">Two exact slices of the new twelve-parameter formula</h3>
+<p>Let z=(z₁,…,z₁₁) denote the original eleven inputs and add <strong>one free integer L</strong>. We construct a single integer-coefficient polynomial formula M(z,L) with the following two identities.</p>
+<div class="formulas"><div>M(z,1) = G(z)，</div><div>πM(z,2) = B(z₁,z₂)。</div></div>
+<p>Here π exchanges the first and third coordinates, and B is Ramanujan’s four original expressions displayed at the start. For the second identity take z₁=x, z₂=y and set the other nine entries of z to zero if desired. Both variables range over all integers, with no extra multiples imposed and no common rescaling of the four outputs. The first identity preserves coverage in the three fixed coordinate orders, and preserves exact slices such as Euler’s and Zajta’s.</p>
+<details open><summary>How is the twelve-parameter polynomial formula defined?</summary>
+<p>Set θ(L)=(1,1−L,1, 1,0, 1,0, 1,0, 0,1) and let π exchange the first and third coordinates. Use the expressions below.</p>
+<div class="formulas"><div>z̃ = θ(L) + L⁴(2−L)(z−θ(1))，</div><div>(a,b,c,−d) = πG(z̃)，</div><div>p = 1+(L−1)(z₁−1)，　q=(L−1)z₂。</div></div>
+<p>To obtain the coefficients of the new outputs, take the exact quotients E, J and W in the <strong>ring of integer polynomials</strong> such that L²E=d²−b², L²J=a²−c² and L⁴W=(a+c)(d−b). These are predetermined polynomials, defined also at L=0. The proof follows below. Before the coordinate exchange π, the four entries of M are as follows.</p>
+<div class="formulas"><div>a p² + E pq − cW q²，</div><div>b p² + J pq + dW q²，</div><div>c p² − E pq − aW q²，</div><div>−d p² − J pq − bW q²。</div></div>
+<p>For L≠0 these four entries are Φ((a,b,c,−d);p,q/L²), so their cubes sum to zero. Since the entries themselves are integer-coefficient polynomials, the zero sum holds identically, including L=0. Forward evaluation uses addition, subtraction and multiplication. <a href="supplement/verify_specializations.py">Division-free implementation of ramanujan_master</a>.</p></details>
+<details><summary>Why are the coefficients divisible in advance, and what happens at L=0?</summary>
+<p>First replace z̃ by θ(L) and denote the corresponding entries by a₀,b₀,c₀,d₀. All three norms are 1 and t=0, so we need only evaluate πF(1,1−L,1). Set N=L²−3L+3. Direct evaluation gives a₀=(L−1)L²−N, b₀=L², c₀=L²+N and d₀=L²+LN. Hence a₀+c₀=L³ and d₀−b₀=LN, yielding the identities below.</p>
+<div class="formulas"><div>d₀²−b₀² = L²N(2L+N)，</div><div>a₀²−c₀² = L³(a₀−c₀)，</div><div>(a₀+c₀)(d₀−b₀) = L⁴N。</div></div>
+<p>Every entry of z̃−θ(L) has a factor L⁴, so evaluations of any integer-coefficient polynomial at the two inputs differ by a multiple of L⁴. This proves divisibility for the three coefficients. To evaluate, store each quantity as a pair (A,B) representing A+L⁴B. Multiplying two pairs gives (AC,AD+BC+L⁴BD). If e₁,j₁,w₁ are the second components of d²−b², a²−c² and (a+c)(d−b), then E=N(2L+N)+L²e₁, J=L(a₀−c₀)+L²j₁ and W=N+w₁. No numerical division is needed.</p></details>
+<h3>What do the inputs 0, 1 and 2 give?</h3>
+<p><strong>L=0.</strong> Write a+c=L³+L⁴u and d−b=LN+L⁴v with u,v integer-coefficient polynomials. Their product has coefficient N(0)=3 at L⁴ and all corrections are multiples of L⁵. So W(0)=3 for every choice of the other eleven inputs. Similarly E(0)=9 and J(0)=0. Now (a,b,c,−d)=(−3,0,3,0), p=2−z₁ and q=−z₂. Evaluate the four expressions and exchange the first and third entries to obtain the following.</p>
+<div class="formulas"><div>M(z,0)=(T,0,−T,0)，</div><div>T=3(2−z₁)²+9(2−z₁)z₂+9z₂²。</div></div>
+<p>For example, setting z₁=z₂=1 gives (21,0,−21,0) directly. There is no evaluation step that divides by zero.</p>
+<p><strong>L=1.</strong> Here z̃=z, p=1 and q=0. The four expressions give πG(z). Exchanging the coordinates back yields G(z) coordinate by coordinate.</p>
+<p><strong>L=2.</strong> Here z̃=θ(2) independently of z. As πG(θ(2))=(3,4,5,−6), we get E=(36−16)/4=5, J=(9−25)/4=−4 and W=(3+5)(6−4)/16=1, with p=z₁ and q=z₂. The four expressions above now give 3p²+5pq−5q², 4p²−4pq+6q², 5p²−5pq−3q² and −6p²+4pq−4q². These are four polynomial identities.</p>
+<p>To display Ramanujan’s four entries in their original order, set M′=πM. Then M′(z,2)=B(z₁,z₂) with no output exchange. For L=1 we have M′=πG and can cover all ordered solutions by the three fixed orders obtained from πρπ⁻¹, where ρ cycles the last three coordinates in the original formula. With the earlier coordinate convention, use M, which is exactly G at L=1.</p>
+<p>The eleven-parameter formula and the earlier thirteen-parameter formula with three independent residues cannot uniformly reproduce B. The twelve-parameter construction here does. The next section checks this same construction against Butcher’s four-variable quartics.</p>
+</section>
+<section id="butcher-obstruction">
+<h2>Why does the twelve-parameter formula fail to reproduce Butcher’s four quartics?</h2>
+<p>Call the four Butcher polynomials at the start H₁,H₂,H₃,H₄, in order. Can z₁,…,z₁₁,L be written as integer-coefficient polynomials in a,b,c,d so the outputs equal the respective entries of H for every input? The proof allows any fixed coordinate permutation.</p>
+<h3>Start with the sum of the first and third entries</h3>
+<p>The pq terms in the two entries cancel, leaving (a₀′+c₀′)(p²−Wq²). Here a₀′ and c₀′ are the first and third entries of the seed before deformation, to distinguish them from Butcher’s variables a and c. The preceding section gave L³∣(a₀′+c₀′). A successful substitution would make at least one of the six Hᵢ+Hⱼ divisible by L³. If L were identically zero, one pair sum would be identically zero, which holds for none of the six.</p>
+<p>All six pair sums are homogeneous quartics with no repeated nonconstant factor. In the order 12, 13, 14, 23, 24, 34, their coefficient gcds are 6, 1, 1, 1, 1, 6. The first and last pairs are 6KV and −6KU. Each other pair contains a⁴ with coefficient ±1. Thus L must be constant and |L|³ must divide 1 or 6, leaving only <strong>L=1 or L=−1</strong>.</p>
+<details><summary>A short table verifying that all six pair sums are square-free</summary>
+<p>Substitute (a,b,c,d)=(t,t+1,−2t−1,1−t) and reduce coefficients modulo 5. Each row lists the coefficients of 1,t,t²,t³,t⁴ in that order. The last column gives the monic gcd of the row’s polynomial and its derivative modulo 5.</p>
+<div class="table-wrap"><table><thead><tr><th>Coordinate pair</th><th>Five coefficients</th><th>Greatest common divisor</th></tr></thead><tbody>
+<tr><td>12</td><td>1，1，2，4，3</td><td>1</td></tr><tr><td>13</td><td>1，2，0，4，1</td><td>1</td></tr><tr><td>14</td><td>2，4，2，2，3</td><td>1</td></tr><tr><td>23</td><td>2，0，1，4，4</td><td>1</td></tr><tr><td>24</td><td>3，2，3，2，1</td><td>1</td></tr><tr><td>34</td><td>3，3，1，2，4</td><td>1</td></tr>
+</tbody></table></div>
+<p>Why does one line suffice? If an original quartic contained the square of a factor, Gauss’s lemma would let us take that rational factor to be a primitive integer polynomial. Upon restricting to the line and reducing modulo 5, the total degree can only decrease. All six restricted polynomials retain degree four, so every original factor retains its degree. The square would therefore leave a repeated factor dividing both the polynomial and its derivative, contrary to the last column.</p></details>
+<h3>What obstruction remains for each constant?</h3>
+<p><strong>L=1.</strong> This returns G exactly. The quartic argument above and in the preprint shows that a polynomial substitution into G would make H depend on at most three linear combinations. But H₁+H₂=6(bc−ad)(c²+3d²) has no nonzero invariant direction. The argument applies to every fixed permutation. <a href="four-cubes-v1.0-en.pdf#page=8">The preprint’s section on the obstruction to uniform exact substitution</a>.</p>
+<p><strong>L=−1.</strong> It suffices to ask whether the construction can return (0,0,0,0). The sum of the first and third entries has two factors. The first is the sum of the first and third entries of the seed. Here z̃=θ(−1)+3(z−θ(1)), so modulo 3 it agrees with the value at θ(−1). At θ(L) that seed sum is L³, giving residue −1 for L=−1. Thus the first factor is nonzero. The second is p²−Wq². Since p=3−2z₁ is odd and q=−2z₂ is even, this factor is also nonzero and odd. Their product cannot be zero. Yet Butcher’s input a=b=c=d=0 gives four zero entries in every order, which excludes L=−1.</p>
+<p>The conclusion also holds for finitely many substitutions with pointwise selection and reordering. For each substitution choose a coordinate where it differs from the target by a nonzero polynomial. The product of the chosen differences is nonzero. If some substitution worked at every integer input, the product would vanish on the entire integer lattice. Applying the finite-root property of a nonzero univariate polynomial one variable at a time gives a contradiction.</p>
+</section>
+<section id="three-families">
+<h2>One extra parameter also retains Butcher’s full quartic family</h2>
+<p>Call the new formula <strong>K(z,L,S)</strong>. The input z still has eleven entries, and L and S add one each. All thirteen entries can be any integers. The table shows how to recover the earlier polynomials coordinate by coordinate.</p>
+<div class="table-wrap"><table class="audit"><thead><tr><th>Inputs</th><th>Four outputs</th></tr></thead><tbody>
+<tr><td>S=0, any L</td><td>K(z,L,0)=M(z,L) retains the whole twelve-parameter formula. Setting L=1 gives G(z).</td></tr>
+<tr><td>L=2, any S</td><td>πK(z,2,S)=B(z₁,z₂), with just the first and third entries exchanged.</td></tr>
+<tr><td>L=1，S=1</td><td>K(z,1,1)=H(z₁,z₂,z₃,z₄). The other seven entries are free, and the outputs follow Butcher’s original order.</td></tr>
+</tbody></table></div>
+<h3>Why does one extra integer suffice?</h3>
+<p>Start with Butcher’s family. Write U=a²+3b², V=c²+3d², T=ac+3bd and k₀=bc−ad. Define a vector Y of three quadratic polynomials and a quadratic factor Δ as follows.</p>
+<div class="formulas"><div>Y=(U−T+k₀，T−V+k₀，2k₀)，</div><div>Δ=(a−c)²+3(b−d)²，　F(Y)=ΔH。</div></div>
+<p>Here F(i,j,k) is the original homogeneous cubic in the eleven-parameter construction. Put P=i²+ij+j² and Q=P−3k(i+j−k), so F=(iQ+kP, kQ+(k−i)P, −jQ−kP, −kQ+(j−k)P). Substituting Y verifies F(Y)=ΔH coordinate by coordinate. Both sides have degree at most six in each variable. The verification program compares coefficients and independently checks a full grid of seven values per variable. The factor Δ cancels algebraically in the next expansion.</p>
+<details open><summary>Combine two instances of the cubic in one formula</summary>
+<p>First define the intermediate four polynomials J(z,s). Let e=(0,0,0,1,0,1,0,1,0,0,1). Set the original eleven inputs to z′=(1−s)z+se and Butcher’s four inputs to (a,b,c,d)=(1−s)(1,0,0,0)+s(z₁,z₂,z₃,z₄). Use the latter four to evaluate Δ, Y and H above.</p>
+<p>For the original inputs z′=(u,v,n,r₁,s₁,r₂,s₂,r₃,s₃,t,k), set dᵢ=rᵢ²+rᵢsᵢ+sᵢ² and D=d₁d₂d₃. Put V₁=(r₁,s₁,0), V₂=(r₂,s₂,r₂+s₂) and V₃=(r₃,r₃,−s₃), and let R=D(u,v,n)+t(d₂d₃V₁+d₁d₃V₂+d₁d₂V₃). The original identity is DG(z′)=kF(R).</p>
+<p>Let C(X,Y) be the coefficient of h in F(X+hY). It uses only addition, subtraction and multiplication. By cubic homogeneity the coefficient of h² is C(Y,X). The four polynomials are as follows.</p>
+<div class="formulas"><div>J(z,s)=Δ²G(z′)+k[Δs C(R,Y)+Ds² C(Y,R)+D²s³H]。</div></div>
+<p>Multiply the four entries by DΔ and expand to obtain kF(ΔR+sDY). The cubes of the entries of F sum to zero. Also DΔ is a nonzero polynomial, since it equals 1 at s=0 and z=e. Cancelling (DΔ)³ in the polynomial ring proves that the cubes of J sum identically to zero. The displayed expression contains no division and remains valid when D or Δ is zero.</p>
+<p>At s=0, Butcher’s inputs are (1,0,0,0), Δ=1 and the last three terms contain s, so J(z,0)=G(z). At s=1, the old eleven inputs are e, so k=D=1, R=0 and G(e)=0. Both mixed terms vanish, leaving J(z,1)=H(z₁,z₂,z₃,z₄). This eliminates the common scale and retains all four independent variables.</p></details>
+<h3>How do we retain the verified Ramanujan slice?</h3>
+<p>Retain z̃, p and q from the preceding section. Replace the seed πG(z̃) by πJ(z̃,L⁴(2−L)S) and keep the remaining steps of the twelve-parameter formula. This defines K. Because J(z,0)=G(z), every entry in the difference between the new seed and πG(θ(L)) still contains L⁴. The divisibility arguments and the division-free evaluation still apply. In particular L=0 gives (T,0,−T,0) for every S.</p>
+<p>At L=1, p=1 and q=0, so K is directly J(z,S). At L=2, the second input to J is identically zero, giving the verified Ramanujan slice. At S=0, K=M for every L. Coverage of all ordered integer solutions by G with its three coordinate orders is therefore retained.</p>
+<p>For example, fix L=S=1 and let z=(1,1,−2,−1,0,0,0,0,0,0,0). The output is (30,−72,81,−57). With Butcher’s inputs (2,1,2,1), Δ=0 and the displayed formula still directly gives (0,0,0,0). Thirteen is the number of parameters used in this construction. Whether a different twelve-parameter formula can contain all three families, and whether one formula can contain all known families, remain separate questions.</p>
+<p class="source"><a href="supplement/butcher_master.py">Thirteen-parameter formula and independent verification code</a> · <a href="supplement/verify_specializations.py">Original twelve-parameter program</a> · <a href="https://mdpi-res.com/d_attachment/axioms/axioms-11-00184/article_deploy/axioms-11-00184.pdf">Butcher’s equations (22)–(25) and Lemma 4</a>.</p>
+</section>
+<section id="zero-norm-audit">
+<h2>Independent check of zero factors and two slices of the thirteen-parameter formula</h2>
+<p>The displayed entries of J use only addition, subtraction and multiplication. The identity DΔJ=kF(ΔR+sDY) proves the zero sum of cubes. When a factor vanishes, the explicit polynomials for J determine the output.</p>
+<div class="table-wrap"><table class="audit"><thead><tr><th>Condition</th><th>Output by direct substitution and its explanation</th></tr></thead><tbody>
+<tr><td>D=0</td><td>Some (rᵢ,sᵢ)=(0,0). Each term of R contains dᵢ or Vᵢ, so R=0. Also G=0, as shown below. All four entries of J then vanish.</td></tr>
+<tr><td>Δ=0</td><td>The sum of squares (a−c)²+3(b−d)² is zero, so a=c and b=d. Thus U=V=T and k₀=0, and both Y and H are zero. Substitution gives J=0.</td></tr>
+<tr><td>S=0, any L</td><td>The inner parameter is s=L⁴(2−L)S=0. The identity J(v,0)=G(v) holds for any polynomial substitution for the eleven entries of v, so the outer seed and all three exact quotient polynomials are identical. Thus K(z,L,0)=M(z,L), including at L=0.</td></tr>
+<tr><td>L=S=1</td><td>The outer variables are p=1 and q=0, and the inner variables are z̃=z and s=1. The old input is fixed at e, so D=k=1 and R=0. Only H remains in the direct formula. The last seven entries can be any integers without affecting any of the outputs, including when Δ=0.</td></tr>
+</tbody></table></div>
+<p>To see what G gives when a norm pair (rᵢ,sᵢ)=(0,0), first multiply both entries of that pair by a formal variable η. Then D acquires a factor η², R is divisible by η, and the homogeneous cubic F(R) is divisible by η³. From DG=kF(R), G is divisible by η. Derive this with the other inputs still independent, then set η=0. This also handles several zero norm pairs at once.</p>
+<p>If the outer L≠0 and the actual inner seed J=0, every entry of the deformation is zero. When L=0, the actual inner values are s=0 and D=Δ=1, giving (T,0,−T,0) directly as above. The verification program substitutes L=S=1 into K itself and leaves the eleven entries as independent symbols. It compares every coefficient against the four polynomials obtained from the three original numerators in Butcher’s equation (25). <a href="supplement/audit_thirteen.py">Independent verification program</a> · <a href="https://mdpi-res.com/d_attachment/axioms/axioms-11-00184/article_deploy/axioms-11-00184.pdf">Butcher’s equations (22)–(25) and Lemma 4</a>.</p>
+</section>
+<section id="full-euler">
+<h2>How do Euler’s four free integers enter the thirteen-parameter formula?</h2>
+<p>Use the version combining (5), (8) and (9) on pp. 553–554 of Dickson. Keep Euler’s four variables f,g,h,k free. Put U=f²+3g² and V=h²+3k². The source gives the expressions below in order.</p>
+<div class="formulas"><div>u=fU−hV，　t=3kV−3gU，</div><div>p=ft+3gu，　q=gt−fu，　s=ht+3ku，　r=kt−hu，</div><div>(A,B,C,−D)=(p+q，p−q，r−s，−r−s)。</div></div>
+<p>Take <strong>L=S=1 and (z₁,z₂,z₃,z₄)=(f,−g,h,−k)</strong>, with the last seven entries arbitrary. Butcher’s two cubic numerators become t and u as above. Its two intermediate pairs are then (p,−q) and (s,−r), so K gives (p−q,p+q,r−s,−r−s). A fixed exchange of the first two entries gives Euler’s original (A,B,C,−D). The two sign changes on the inputs are reversible, so the two four-variable quartic families are equivalent.</p>
+<p>For example, take Euler’s (f,g,h,k)=(1,−1,−2,1). This gives (p,q,s,r)=(−21,−51,−12,69) and the output (−72,30,81,−57) in Euler’s order. The thirteen-parameter slice gives (30,−72,81,−57). Exchanging the first two entries suffices, with no common divisor to remove. <a href="https://archive.org/download/historyoftheoryo02dickuoft/historyoftheoryo02dickuoft.pdf#page=583">Dickson, vol. II, pp. 553–554, especially (5), (8) and (9)</a>.</p>
+</section>
+<section id="quadratic-counterexample">
+<h2>Does covering every integer solution imply exact reproduction of every polynomial family?</h2>
+<p>The specific thirteen-parameter formula K has a concrete counterexample. For any integers x,y, define the four polynomials below.</p>
+<div class="formulas"><div>Q₁=x²+15xy−24y²，</div><div>Q₂=6x²−21xy+27y²，</div><div>Q₃=8x²−15xy−3y²，</div><div>Q₄=−9x²+21xy−18y²。</div></div>
+<p>Their cubes sum identically to zero by expansion. The family also arises from the quadratic deformation above, since Q(x,3y)=Φ((1,6,8,−9);x,y). At (1,0) and (2,1) the outputs are (1,6,8,−9) and (10,9,−1,−12), two nonproportional primitive solutions. Each point lies in the integer coverage of the thirteen-parameter construction. We now show that no single tuple of thirteen integer-coefficient polynomials in x,y can produce these four coordinates for all x,y.</p>
+<h3>First restrict the possible values of L</h3>
+<p>As in the twelve-parameter case, the first and third entries of K sum to a multiple of L³, because the new seed still differs from πG(θ(L)) by a multiple of L⁴. For the six pair sums of Q in order 12, 13, 14, 23, 24, 34, the coefficient gcds are <strong>1, 9, 2, 2, 3, 1</strong>. All six are nonzero quadratics. The cube of a nonconstant polynomial has degree at least three and cannot divide any of them. If L is constant, none of the six gcds is divisible by a positive cube greater than 1. If L=0, a pair sum would vanish identically, which is also excluded.</p>
+<p>Thus L=±1. At L=−1 the inner s=3S, so J(z̃,3S) still agrees with G(θ(−1)) modulo 3. Of the two factors in the first and third pair sum, one has residue −1 modulo 3 and the other is odd. All four entries of Q vanish at the origin, excluding L=−1. At L=1 we have K=J(z,S), so it remains to check J.</p>
+<h3>Why J fails as well: the lowest-degree terms</h3>
+<p>The argument works for any four homogeneous quadratics with no common nonconstant factor and nonzero ordinary sum. Here Q₁+Q₃=9(x²−3y²). The quadratic in parentheses is irreducible over the rationals and does not divide Q₁, which has an xy term. The four entries thus have no common nonconstant factor, and their ordinary sum is 6(x²−3y²). Both properties survive every coordinate permutation.</p>
+<details open><summary>Count all four quadratic factors</summary>
+<p>Make any integer-coefficient polynomial substitution into the thirteen inputs. At L=1 write D*=d₁d₂d₃Δ and R*=ΔR+SDY, and denote the original common scale k by κ. The identity D*J=κF(R*) still holds. Every entry of J, as of G, contains κ. If J gives Q, then κ must be a nonzero constant. If a norm or Δ vanishes identically, the zero-factor check above gives J identically zero. It remains to treat D* nonzero.</p>
+<p>For a nonzero polynomial, call the smallest total degree of its nonzero terms its order. For example, x²+y³ has order 2. The zero polynomial has order infinity, and a vector has the minimum order of its components. Denote by m₁,m₂,m₃ the orders of the three pairs (rᵢ,sᵢ), and by m₄ the order of (a−c,b−d). Let m be their sum and M their maximum. Every quadratic norm is positive definite, so its leading part cannot cancel. The order of D* is exactly 2m.</p>
+<p>The vector R* consists of D* times the center and four directional terms. Each directional term includes the product of the other three norms. The directions Vᵢ have order at least mᵢ, and Y has order at least m₄. To see the latter, set ξ=a−c, η=b−d and w=cη−dξ. Then Y=(aξ+3bη+w, cξ+3dη+w, 2w). Thus if R* has order n, then n≥2m−M.</p>
+<p>The only real vector at which all four cubic entries of F vanish is zero. The sum of its second and fourth entries is (j−i)(i²+ij+j²), so vanishing forces i=j. The first entry is then 3i(i²−ik+k²), forcing i=0, and the second is then 3k³, forcing k=0. Substituting the lowest homogeneous part of R* into F therefore preserves a degree-3n term in at least one entry. Comparing the orders on both sides of D*Q=κF(R*) yields the following inequality.</p>
+<div class="formulas"><div>2+2m=3n，　2=3n−2m≥4m−3M≥m。</div></div>
+<p>Since m≤2 and 3 divides 2+2m, we must have m=2 and n=2. The bound n≥2m−M then gives M=2. Exactly one of the four mᵢ equals 2 and the others are zero. The quadratic part of R* comes only from this single direction. The center and the other three direction terms start in degree at least four.</p>
+<p>Write the quadratic part of R* as (i,j,k). If the unique direction is V₁, V₂ or V₃, it satisfies k=0, i+j−k=0 or i=j, respectively. If the direction is Y, its first two entries agree to degree two because Y₁−Y₂=Δ starts in degree four. In each case the sum −3(i−j)k(i+j−k) of the four cubic entries is zero. Thus the degree-six part of the ordinary sum of κF(R*) vanishes. But D* starts in degree four, and multiplying by the nonzero quadratic ΣQ gives a nonzero degree-six part, a contradiction.</p></details>
+<p>Finitely many substitutions and permutations cannot jointly produce Q either. Choose a nonzero coordinate difference from each. If their product vanished on the entire integer lattice, it would contradict the nonvanishing property of a nonzero polynomial. The counterexample therefore also holds in this broader sense. <a href="supplement/audit_thirteen.py">Check all seven degree-six coefficients, the six coefficient gcds and the identities used in the proof</a>.</p>
+<h3>The strict one-way relations between the thirteen-, twelve- and eleven-parameter formulas</h3>
+<p>Here reproduction means integer polynomial substitution into all inputs, with finitely many fixed coordinate permutations allowed. Setting S=0 in K gives M, and setting L=1 in M gives G. In the other direction, if G reproduced M, then M at L=2 would give Ramanujan’s quadratics from G, contradicting its obstruction. If M reproduced K, setting L=S=1 in K would give Butcher’s quartics from M, which was also ruled out above. These strict relations concern the three specific constructions. The capabilities of a new formula cannot be inferred from its parameter count alone. The counterexample excludes universality for K. Whether another construction reproduces every integer-coefficient polynomial family remains a separate question.</p>
+</section>
+<section id="universal-question">
+<h2>Can every finite candidate be shown to have a counterexample?</h2>
+<p>Write B ≼ A when B can be obtained from A by integer polynomial substitution and a fixed permutation. Ruling out every finite-parameter candidate would require finding a B with B ≰ A for each A. Strictly extending A would also require one free integer polynomial formula C with A ≼ C and B ≼ C. The first statement alone leaves the second to be proved. Even with an infinite strictly increasing chain, a common upper bound outside the chain must still be ruled out.</p>
+<h3>A further strict extension of the thirteen-parameter formula</h3>
+<p>First consider a fact valid for any number of parameters. Suppose the cubes of integer-coefficient polynomials a,b,c,e sum identically to zero. Modulo 3 we have (a+b+c+e)³=0, so a+b+c+e is divisible by 3. Substitute e=−a−b−c+3t and reduce modulo 9 to get 3(a+b)(a+c)(b+c)≡0. The polynomial ring modulo 3 is an integral domain. At least one of the three pairings therefore has both pair sums divisible by 3 in <strong>every coefficient</strong>. One pairing works for the whole formula, independently of the input.</p>
+<p>This rules out a single universal formula <strong>when coordinate permutations are forbidden</strong>. The constant solutions (1,−1,0,0), (1,0,−1,0) and (1,0,0,−1) have no common pairing. The coordinate permutations allowed here can align them, so this general property alone does not settle the nonexistence question.</p>
+<p>Use the fixed order ρ(K₁,K₂,K₃,K₄)=(K₁,K₄,K₂,K₃) for K and write the result P=(a,b,c,−d). It takes the value (1,6,8,−9), whose only possible pairing modulo 3 is first with third and second with fourth. The whole family thus has integer polynomials U,V with a+c=3U and d−b=3V. Compute these quotients in advance by dividing the coefficients of the fixed formula by 3. Add two free integers x,y, set E=V(d+b), J=U(a−c) and W=UV, and define the four entries of Ψ(P;x,y) as follows.</p>
+<div class="formulas"><div>a x²+E xy−cW y²，　b x²+J xy+dW y²，</div><div>c x²−E xy−aW y²，　−d x²−J xy−bW y²。</div></div>
+<p>We have Ψ(P;x,3y)=Φ(P;x,y), with Φ the preceding quadratic deformation. Substitution y↦3y is injective on the ring of integer polynomials, so the cubes of the entries of Ψ sum identically to zero. Set C=ρ⁻¹Ψ(ρK;x,y). At (x,y)=(1,0) this reproduces all of K in its original order. At z=(−945,−586,819,3,1,−3,−2,6,−1,3547,−1), L=1 and S=0, we get ρK=(1,6,8,−9), so (U,V)=(3,1). The four entries are exactly Q from the preceding section without replacing y by 3y. Taking the output order ρC puts Q in its original order. This gives <strong>a fifteen-parameter formula strictly stronger than K</strong>. Fifteen is an upper bound for this construction.</p>
+<h3>Why does repeating the same operation fail to give an infinite chain of strict extensions?</h3>
+<p>Keep the same pairing and apply Ψ once more, with new inputs r,s. Put m=x²−UVy². The two new quotients are mU,mV. Expanding the four entries gives the identities below.</p>
+<div class="formulas"><div>Ψ(Ψ(P;x,y);r,s)=Ψ(P;X,Y)，</div><div>X=xr+UVmys，　Y=yr+xms。</div></div>
+<p>On the right-hand side, X,Y are already integer-coefficient polynomials in all the inputs. The effect of applying the same pairing twice is thus contained in a single step. Arbitrary r,s do not yield a further strict extension by this operation. A different operation could still extend the construction. <a href="supplement/verify_paired_extension.py">Coefficient checks for the fifteen-parameter slice and composition identity</a>.</p>
+<h3>How can a variable-length rule reproduce every formula?</h3>
+<p>In the polynomial ring ℤ[t₁,t₂,…], each polynomial has finitely many terms and uses finitely many variables. A variable-length program can instead take finitely many monomial tables, with no fixed bound on table length or the number of variables. Each table specifies the coefficients and the exponents of the variables and represents an integer-coefficient polynomial.</p>
+<p>For four cubes, a universal rule is possible if computing <strong>polynomial greatest common divisors</strong> during formula generation is allowed. Read four tables representing i,j,k,h. Evaluate the four entries of the cubic F(i,j,k) in ℤ[t₁,…,tₙ], and let g be their gcd, including the integer content, with a fixed sign. Return h·F(i,j,k)/g. If F is identically zero, return zero. Division is exact coordinate by coordinate at the symbolic stage, and the resulting integer polynomials can then be evaluated at any integer input. Computing a gcd after numerical substitution would be a different procedure.</p>
+<details><summary>Why does the variable-length rule reach every specified formula?</summary>
+<p>For a nonzero target B=(X,Y,Z,W), fix a permutation with V=−Y−W nonzero as a polynomial. Set U=X+Z, H=U²+UV+V², i=(U+V)X−VY, j=i−H and k=VX+UY. The cubic satisfies VF(i,j,k)=H(i²+ij+j²)B. Both scale factors are nonzero since V≠0, H≠0 and i−j=H. This makes F and B proportional over the rational function field. In the integer polynomial ring, removing the coordinate gcd from each tuple leaves two tuples that differ by a common sign. Indeed, write the proportion with coprime numerator and denominator. The denominator must divide every entry of the first primitive tuple, and the numerator every entry of the second. Both are therefore units ±1. Choose h to be the gcd of B with the appropriate sign, and undo the fixed permutation to reproduce B coordinate by coordinate. The zero family is obtained by h=0.</p></details>
+<p>This proves coverage for the variable-length rule in the programmatic sense. It allows computing a gcd after reading the complete coefficient tables. Whether finitely many free integers and four fixed polynomials can have the same capability remains open here. The related projective geometry also uses different definitions. Müller studies rational curves and rational parametrizations on three classes of cubic surfaces and states the completeness of the classification as a conjecture in the abstract. Elkies parametrizes the Fermat cubic surface up to a common rational scale. Neither result directly decides the present question of exact integer-coefficient substitution with coordinate permutations allowed. <a href="https://doi.org/10.1016/S0167-8396(02)00125-5">Müller (2002)</a> · <a href="https://people.math.harvard.edu/~elkies/4cubes.html">Elkies’s four-cube theorem</a>.</p>
+</section>
+<section id="pair-gcd-audit">
+<h2>Independent checks of the fifteen-parameter composition identity and the gcds of the three pairings</h2>
+<h3>Add and subtract the entries in pairs</h3>
+<p>In the chosen order the seed is (a,b,c,−d) with a+c=3U and d−b=3V. Write α=a−c and β=d+b. The two sums and two differences determine the four entries uniquely. We work in the integer polynomial ring. The matrix below records the joint change of the two differences.</p>
+<div class="formulas"><div>N = ((0,V),(U,0))，　N²=UV·I，　m=x²−UVy²。</div></div>
+<p>Add the first and third entries of the fifteen-parameter formula, and negate the sum of the second and fourth. The quotients U,V become mU,mV. Take differences for the same pairs to get the column vector (xI+yN)²(α,β) in place of (α,β). The matrix for the second step is therefore mN. The two matrices commute because both are polynomials in N. This gives the following identities.</p>
+<div class="formulas"><div>(rI+smN)(xI+yN)=XI+YN，</div><div>X=xr+UVmys，　Y=yr+xms，</div><div>X²−UVY²=m(r²−UVm²s²)。</div></div>
+<p>The first two lines show that the pair differences after two steps agree with those of one step at (X,Y). The third line shows the same for the pair sums. All four entries therefore agree. When m=0 the second step only multiplies the first output by r², with combined inputs (xr,yr). When UV=0 we still have N²=0 and the matrix identities hold. No step divides by m, U, V or any output. The reverse inclusion follows by setting (r,s)=(1,0) for the second step. Setting (x,y)=(1,0) for the first step recovers the thirteen-parameter formula.</p>
+<h3>The pairing gcd identity for any number of parameters</h3>
+<p>Let (a,b,c,d) be any integer-coefficient polynomial solution family, with the fourth sign already included. Write S=a+b+c+d and h=gcd(a,b,c,d), and assume S is not identically zero. For each of the three pairings take the gcd of its two ordinary sums, retaining integer factors as well.</p>
+<div class="formulas"><div>g₁=gcd(a+b,c+d)，　g₂=gcd(a+c,b+d)，　g₃=gcd(a+d,b+c)。</div><div><strong>g₁g₂g₃=±h²S。</strong></div></div>
+<p>Any permutation only rearranges the three g’s. When the four entries are coprime, their product equals the ordinary sum up to sign. If S is identically zero, substituting d=−a−b−c into the cubic equation gives (a+b)(a+c)(b+c)=0. One pair then cancels identically and the remaining pair also cancels. Treat this as a separate case.</p>
+<details open><summary>Proof by multiplicity of each irreducible factor, including the integer primes 2 and 3</summary>
+<p>First divide the four entries by h. Write p=a+b, q=a+c and r=a+d, and let E₂ be the sum of the six pairwise products of the four entries. Expanding the cubic identity gives pqr=S(a²+E₂−S²/3). The bracket is an integer polynomial, since S³=0 in the polynomial ring modulo 3 implies 3 divides every coefficient of S.</p>
+<p>We have g₁=gcd(S,p) and the corresponding identities for g₂ and g₃. Take an irreducible factor ℓ of S with multiplicity e. If ℓ divides just one of p,q,r, then S∣pqr makes its multiplicity in that factor at least e, so the three gcds contribute exactly e. If ℓ divides at least two, reorder b,c,d so that p≡q≡0. The four entries modulo ℓ are then (a,−a,−a,a), with a nonzero modulo ℓ since the primitive entries have no common factor. Thus a²+E₂−S²/3≡−a²≠0. The last term S²/3=S(S/3) vanishes modulo ℓ. Hence the total multiplicity of ℓ in pqr is exactly e, each individual multiplicity is at most e, and the gcds again contribute exactly e. The argument also allows ℓ to divide all three factors. No factor absent from S occurs. Restoring h adds a factor h to each gcd and one to the ordinary sum, yielding the displayed identity.</p></details>
+<p><strong>Can those gcds grow after substitution?</strong> If the entries of A and B=A(H) are primitive in their respective integer polynomial rings, and the ordinary sum of B is nonzero, then gᵢ(B)=±gᵢ(A)(H) for each pairing. The right side divides the left side. On multiplying the three divisibilities, both products are ±ΣB, so each quotient is a unit ±1. If A initially has a common factor, its substituted value can only be a unit when B is primitive, so the factor can be removed in advance. This gives a necessary condition for any finite candidate, with permutations still allowed.</p>
+<h3>Another quadratic family missed by the fifteen-parameter formula</h3>
+<p>Take (1,8,6,−9) as a seed and use the earlier Φ deformation without dividing coefficients to obtain the following family.</p>
+<div class="formulas"><div>B₁=x²+17xy−42y²，</div><div>B₂=8x²−35xy+63y²，</div><div>B₃=6x²−17xy−7y²，</div><div>B₄=−9x²+35xy−56y²。</div></div>
+<p>The cubes sum to zero coefficient by coefficient, and the ordinary sum is 6(x²−7y²). The four entries are coprime. Indeed, B₁+B₃=7(x²−7y²), whose irreducible quadratic factor does not divide B₁ because of its xy term. The leading coefficient of B₁ is 1. The six pair sums have coefficient gcds 3, 7, 2, 2, 1, 3. Hence only pairing 12 with 34 works modulo 3, and every coordinate order must match these two pairs.</p>
+<p>The last step of the fifteen-parameter formula must follow that pairing. Let its two new inputs become p,q under substitution. The pair quotients change from U₀,V₀ to mU₀,mV₀, with m=p²−U₀V₀q². The two target quotients are as follows.</p>
+<div class="formulas"><div>U=(B₁+B₂)/3=3x²−6xy+7y²，</div><div>V=−(B₃+B₄)/3=x²−6xy+21y²。</div></div>
+<p>These two forms are coprime in ℤ[x,y], so m=±1. Exchanging the sides of the pairing only changes (U,V) to (−V,−U), so U₀V₀=UV. Both forms have discriminant −48. They are irreducible over the rationals and nonproportional, so UV is not a square in the rational function field. For q≠0, UVq² has positive degree. To make p²−UVq² constant, the highest-degree terms must cancel. This would make homogeneous UV equal to the square of the ratio of two leading parts, a contradiction. Therefore q=0 and p=±1, so this step can only return the thirteen-parameter seed unchanged.</p>
+<p>It remains to check whether the thirteen-parameter formula gives B. All six pair sums are nonzero quadratics, and none of their coefficient gcds has a cube factor greater than 1. The earlier L³ divisibility argument gives L=±1. The value L=−1 cannot give B at the origin. At L=1 the formula returns to J, and the lowest-degree lemma already covers all primitive homogeneous quadratic families with nonzero ordinary sum. Thus J cannot give B either. The nonzero-product argument excludes finitely many substitutions and permutations. This gives <strong>an entire family that the fifteen-parameter formula misses</strong>. If another Φ step along B’s pairing is appended, fixing its new inputs at (1,0) retains the old formula, and fixing the old inputs to return the seed (1,8,6,−9) gives B, with fixed permutations before and after the step as needed. The strict extension is proved only at this step.</p>
+<h3>How complicated can the gcd of the cubic outputs be?</h3>
+<p>The gᵢ above are gcds of pair sums, while the generation rule divides by the gcd of the four cubic outputs. They must be tested separately. Use the family Q above with first entry x²+15xy−24y², which the thirteen-parameter formula misses and the fifteen-parameter formula contains. For each permutation of Q, obtain the three cubic inputs using the uniform recovery formula above. Remove their common factor first, then compute the gcd of the four cubic outputs. Work in ℚ[x,y] so nonzero constants are ignored. Across all 24 permutations, the only results are the two forms below, each appearing twelve times.</p>
+<div class="formulas"><div>(x²+3y²)(x²−3xy+3y²)，</div><div>(19x²−48xy+57y²)(31x²−105xy+93y²)。</div></div>
+<p>Set Qₙ(x,y)=Q(xⁿ,yⁿ) for n≥1. For every permutation, the primitive recovered triple consists of homogeneous forms of the same degree and has no common complex projective zero. A common projective zero of binary homogeneous rational forms would give them a common rational polynomial factor. The map [x:y]↦[xⁿ:yⁿ] still gives a projective point, so the substituted triple and the four target entries remain coprime. Both recovery and the cubic commute with substitution. Therefore the new cubic-output gcd is the corresponding quartic above evaluated at (xⁿ,yⁿ). <strong>Even the minimum degree over all 24 orders is exactly 4n.</strong> Yet all Qₙ come from the same two-parameter family Q.</p>
+<details><summary>The number of distinct irreducible factors can also grow arbitrarily large in every order</summary>
+<p>Choose N≥1. In ℚ[t] take the 2N distinct irreducibles Pⱼ=(t−j)²+3 for j=0,…,2N−1. Choose φ(t) by the Chinese remainder theorem so that φ≡t−j modulo the first N moduli, and φ≡(24+13(t−j))/19 modulo the remaining N. Each polynomial in the first group divides φ²+3. Each in the second group divides 19φ²−48φ+57 because (24+13√−3)/19 is a root of 19z²−48z+57. Write φ=f/k with f an integer polynomial and k a nonzero integer, and substitute (f(t),k) into Q. The point [f(t):k] is always defined, so substitution creates no common factor in the recovered triple or target entries over the rationals. Both possible cubic-output gcds have at least N distinct irreducible factors. This still uses the same finite family Q. Unbounded degree or number of distinct factors for the cubic-output gcd, even in every order, does not by itself show that every finite candidate misses a family.</p></details>
+<p>The product identity for pairing gcds and the substitution condition apply to any candidate. If a candidate lacks a final Ψ step like the fifteen-parameter formula, the conclusions m=±1 and q=0 do not apply to it. These conditions do not yet prove nonexistence of a formula with any finite number of free parameters. <a href="supplement/audit_pair_gcd.py">Independent matrix check, pairing gcds, the quadratic counterexample and coefficient certificates for the 24 recovery orders</a>.</p>
+</section>
+<section id="gcd-multiplicities">
+<h2>Rechecking the multiplicity of every irreducible factor</h2>
+<p>As before, let S=a+b+c+d, let h be the gcd of the four entries in the integer polynomial ring, and let g₁,g₂,g₃ be the gcds for the three pairings. First divide out h and suppose S is not identically zero. Here “primitive” means that the four polynomials have no common nonunit factor. Some integer inputs may still give nonprimitive numerical outputs.</p>
+<p>This time use a different product. Take an irreducible factor ℓ of S. At least one of the four primitive entries is not a multiple of ℓ. Temporarily call it d. Expanding (a+b+c)³ and using the four-cube identity gives the expression below.</p>
+<div class="formulas"><div>(a+b)(a+c)(b+c) = S(d²−Sd+S²/3)。</div></div>
+<p>All coefficients of S are divisible by 3 because S³=0 modulo 3 and that polynomial ring has no nonzero nilpotent elements. Therefore S²/3=S(S/3) is still divisible by S. The bracket is congruent to d² modulo ℓ and is nonzero there. If ℓ has multiplicity e in S, the sum of its multiplicities in the three factors on the left is <strong>exactly</strong> e. Each multiplicity is at most e, so replacing the factors by gcd(S,a+b), gcd(S,a+c) and gcd(S,b+c) preserves those multiplicities individually. These gcds are exactly the ones for the three original pairings. If ℓ does not divide S it occurs in none of them. This accounts for every factor.</p>
+<div class="table-wrap"><table class="audit"><thead><tr><th>Prime factor</th><th>Cases that are easy to miss and worked examples</th></tr></thead><tbody>
+<tr><td>2</td><td>The polynomial d only needs to be nonzero modulo 2 for d² to be nonzero. The argument works even when 2 divides every pairing gcd. For (−29,11,27,15), S=24 and the gcds are (6,2,2), with multiplicities 1+1+1=3.</td></tr>
+<tr><td>3</td><td>Even if 3 has multiplicity one in S, it still has multiplicity at least one in S²/3. For (−88,25,86,31), S=54 and the gcds are (9,2,3), with multiplicities 2+0+1=3.</td></tr>
+</tbody></table></div>
+<p>Restoring h multiplies each gcd and the ordinary sum by h, so g₁g₂g₃=±h²S. If S is identically zero, the entries cancel identically in two pairs. With gcd(0,0)=0 the product identity still has both sides zero, but S cannot be cancelled to deduce the substitution rule.</p>
+<h3>Exactly when substitution changes a gcd only by sign</h3>
+<p>Let B=A(H), with ΣB≠0. Write h<sub>A</sub>,h<sub>B</sub> for the overall gcds of the two families and let rᵢ=gᵢ(B)/gᵢ(A)(H) record the new factor for each pairing. These quotients are exact because the substituted source gcd still divides both target pair sums and cannot vanish identically here. Apply the product identity twice and cancel ΣB to obtain the following.</p>
+<div class="formulas"><div>r₁r₂r₃=±(h<sub>B</sub>/h<sub>A</sub>(H))²。</div></div>
+<p>If the four entries gain no overall common factor, the right-hand side is a unit, so each rᵢ is ±1. Primitivity of both source and target is sufficient. Conversely, a new nonunit overall factor forces at least one pairing to gain a factor. For example, the four entries of F(i,j,k) are coprime and each pairing gcd is a constant multiple of a homogeneous linear form. Multiplying all three inputs by t multiplies the four outputs by t³. Each substituted old gcd acquires just one factor t, while each new gcd acquires t³. All three rᵢ are t², with product t⁶.</p>
+<h3>A general necessary condition for producing a free scale</h3>
+<p>For any pairing, write u=(a+b)/g and v=−(c+d)/g, where g is its gcd. If S≠0, both quotients are nonzero and coprime. Factoring the four-cube identity gives u/v=(c²−cd+d²)/(a²−ab+b²). In fact one common choice of sign makes both u and v representable separately as P²−PQ+Q², with P,Q integer-coefficient polynomials.</p>
+<details><summary>Why do both reduced quotients still have norm form?</summary>
+<p>In the Eisenstein integer ring ℤ[ω], take ω²+ω+1=0. The product of P+ωQ with its conjugate is the displayed norm. The ring ℤ[ω] is Euclidean, and adjoining finitely many polynomial variables preserves unique factorization. The coprimality of u and v persists in the larger ring. If they had a common irreducible f, the product of f and its conjugate would be a nonunit of the original ring dividing both u² and v² there, a contradiction. Now u/v is a ratio of two norms. An irreducible associate to its own conjugate occurs in a norm with even multiplicity. Its multiplicities in u and v differ by an even number, and coprimality forces each to be even. A pair of nonassociate conjugate irreducibles occurs with equal multiplicities in a real polynomial. Take half the multiplicity in the first case and choose one factor from each conjugate pair in the second. This obtains norm representations for u and v up to real units ±1. The ratio of the two norms is positive at general real points, so the required signs agree.</p></details>
+<p>Take the quadratic family Q above, with first entry x²+15xy−24y², and add an independent t to form B=tQ(x,y). Its overall gcd is t, and t has multiplicity one in each pairing gcd. If A produces B under substitution, each rᵢ is also the gcd of u(H),v(H), up to a unit. The multiplicity of t in a nonzero norm P²−PQ+Q² is always even. After extracting the smallest common power of t from P and Q, the leading positive-definite quadratic does not vanish. Thus the multiplicity of t in each rᵢ is even. Since rᵢ divides gᵢ(B), it is at most 1, hence zero in every case. Substitution into the product identity gives <strong>h<sub>A</sub>(H)=±t</strong>. This applies to all three pairings and any coordinate permutation.</p>
+<p>The single family tQ thus rules out every candidate with primitive coordinate polynomials, regardless of its number of inputs. More generally, the overall gcd of a candidate must be able to take the value ±t along an integer polynomial path. At the integer point corresponding to t=0 on that path, some integer linear combination of its partial derivatives must equal ±1 by the chain rule. These conditions leave open the ability to generate all primitive families. For example, adding an independent scale k and directly writing kQ handles this particular counterexample.</p>
+<p>We can make the reduction precise. If a formula A produces every target, remove its fixed common factor in the coefficient ring and write A=hA₀. At a nonzero primitive target, the substituted h must be ±1. Hence A₀ produces every primitive target up to a common sign and coordinate permutation. Conversely, if there is a finite-parameter primitive A₀ with that ability, adjoining one independent variable k makes kA₀ produce all targets. Divide the target by its own overall gcd, represent the primitive family using A₀ and substitute the signed gcd into k. Use k=0 for the zero family. This equivalence also covers targets whose ordinary sum vanishes identically. To rule out candidates with an independent scale it therefore takes a counterexample whose four polynomials are themselves coprime.</p>
+</section>
+<section id="paired-chain-witness">
+<h2>A primitive counterexample for the earlier extensions in every pairing and at every depth</h2>
+<p>Require the four target polynomials to be coprime. Take the seed (−29,15,11,27). Its first and third entries sum to −18 and its second and fourth to 42. Removing the common factor 6 from the signed pair sums gives u=−3, v=−7 and uv=21. Inserting these into the four expressions of the earlier quadratic deformation gives the following family.</p>
+<div class="formulas"><div>B₁=−29x²+84xy−231y²，</div><div>B₂=15x²+120xy−567y²，</div><div>B₃=11x²−84xy+609y²，</div><div>B₄=27x²−120xy−315y²。</div></div>
+<p>The cubes of these four entries sum to zero. Their ordinary sum is 24F, with F=x²−21y². The entries are coprime. For example, B₁+B₃=−18F, and F is irreducible over the rationals and does not divide B₁. The integer coefficients of the four entries also have no common factor. The three pairing gcds are 2, 6F and 2, whose product is exactly 24F.</p>
+<p>The inputs (x,y)=(1,0) and (2,1) give (−29,15,11,27) and (−179,−267,485,−447), respectively. Both tuples are primitive and they are nonproportional. For any candidate producing B, the overall gcd must become ±1 under substitution, and the same substitution must send the three pairing gcds to ±2, ±6F and ±2, up to reordering. For the earlier extensions this condition leads to a contradiction.</p>
+<p>The proof about the free scale t only used that Q was primitive and had a nonzero ordinary sum, so it also applies with Q=B. Thus the same three-parameter family tB requires a candidate A=hA₀ to have a single substitution H(t,x,y) and a sign ε with h(H)=εt and A₀(H)=εB, up to permutation. Under H the three original pairing gcds must also become ±2t, ±6tF and ±2t. A primitive candidate fails the first requirement. The earlier extensions considered below cannot even give the slice t=1. Thus tB is a counterexample for both classes.</p>
+<p>This also gives an equivalent criterion for a specified A. First, A must reproduce the trivial family (u,−u,v,−v) exactly up to permutation. Second, for every primitive Q with nonzero ordinary sum, one substitution must send h to εt and A₀ to εQ as above. Necessity has been proved. Conversely, for a target with nonzero ordinary sum, remove its integer polynomial gcd k to get Q, then replace t by k in the second condition. When the ordinary sum is identically zero, the entries cancel in two pairs. Use the first condition directly, including for the zero tuple. The criterion handles the scale, leaving the task of finding the required substitution for every primitive Q.</p>
+<p><strong>Scope of the exclusion.</strong> Start at the thirteen-parameter K and apply any finite number of the earlier extension steps. The step Φ uses the raw pair sums. The step Ψ first divides by the fixed constant 3, which requires the coefficients of both sums in the chosen pairing to be divisible by 3. At every step we allow a coordinate permutation, additional variables and integer polynomial substitutions. This covers the earlier fifteen-parameter formula and the seventeen-parameter formula described above. The whole class fails to produce B.</p>
+<details open><summary>Why can the last step only return its seed for every pairing?</summary>
+<p>Take e=1 for Φ and e=3 for Ψ. Suppose a pairing works for the last step. Let U₀,V₀ be the seed’s pair sums divided by e, with a negative sign on the second. Use arbitrary integer polynomials p,q for the two new inputs. The corresponding target quotients must be U=mU₀ and V=mV₀, where m=p²−U₀V₀q². Exchanging the pairs changes (U,V) only to (−V,−U).</p>
+<p>If m is a nonzero constant, U₀V₀ is a homogeneous quartic and is not the square of a rational function. To check the three pairings, evaluate at (1,0). The products of the two oppositely signed target pair sums are 532, 756 and 52. None is a square, and dividing by (em)² does not change that. If a polynomial is a rational-function square, the reduced denominator of the square root must be constant. Thus if q is nonzero, the highest-degree parts cannot cancel to make p²−U₀V₀q² constant. Hence q=0 and the output is p² times the seed. Primitivity forces p=±1 and the seed is returned unchanged.</p>
+<p>If m is nonconstant, it must divide the gcd of the two corresponding target quotients. This leaves only pairing 13 with 24, and m must be a constant multiple of the irreducible F. Put n=6/e, which is 6 or 2. The target quotients are n(−3,−7)F. The seed quotients can only be h(−3,−7), with h a nonzero integer divisor of n. Exchanging sides gives (7,3) as the base pair, with the same product 21. The displayed equation follows.</p>
+<div class="formulas"><div>p²−21h²q²=(n/h)(x²−21y²)。</div></div>
+<p>Since 21 is not a rational square, the highest-degree terms cannot cancel. Thus p and q have degree at most one. Evaluating at the origin shows their constant terms are zero. Let T be the two-by-two matrix of their integer coefficients. Comparing determinants of the quadratic forms gives |det T|=n/h². The integer n is square-free, so h=±1. At (x,y)=(1,0), the left side is the difference of two squares modulo 4, while ±n on the right is congruent to 2. Squares modulo 4 are only 0 or 1, giving a contradiction. This excludes a nontrivial last step for all three pairings.</p>
+<p>Remove each terminal step that just returns its seed. It remains to check K. All six pair sums of B are nonzero quadratics, with coefficient gcds 2, 18, 2, 2, 42, 2. None has a cube factor greater than 1. The earlier L³ condition for K leaves L=±1. The first case L=−1 fails at the origin, and L=1 is ruled out by the lemma for coprime homogeneous quadratic families with nonzero sum. Pointwise selection from finitely many branches and permutations reduces to a single polynomial identity by the same product-of-differences argument.</p>
+<p>At every level we may also insert an arbitrary polynomial shared as a scale by all four entries. The last-step argument applies to −B as well: the three products, residues modulo 4, six coefficient gcds and behavior at the origin are unchanged. If the last step is scaling, the output B or −B is primitive, so the substituted scale must be ±1. Working backward therefore still requires ruling out only B and −B. Finitely many insertions of such a scale make no difference.</p></details>
+<h3>A different polynomial construction does produce the counterexample</h3>
+<p>For a fixed candidate A and pairing, compute the full g=gcd(a+c,d−b) in the coefficient ring in advance, and write U=(a+c)/g and V=(d−b)/g as polynomials. Then use the four expressions of Ψ with these U,V. They come from Φ(P;x,y/g) after symbolic cancellation. Substituting (x,gy) gives the original Φ, so the sum of cubes is identically zero. The quotient polynomials can be evaluated directly even at an input with g=0. Setting (x,y)=(1,0) retains A. For A=K, take the eleven inputs (3,1,2,1,0,1,0,1,0,0,−1), L=1 and S=0, and apply the order ρ to get the seed above. The entries at that point are primitive, so g is ±6 there. If it is −6, change the sign of y. For this fixed pairing of K, both sums are divisible by 3 coefficient by coefficient, so g/3 is an integer polynomial. Substituting (g/3)y for y in the new formula recovers the earlier fifteen-parameter formula coordinate by coordinate. The polynomial identity includes g=0. The new fifteen-parameter construction is strictly stronger than the earlier one at the same parameter count.</p>
+<p>A small example can be checked by hand without computing the gcd of a large formula. Take ρ(−F(i,j,k)) as the seed, with U=−(j²−jk+k²) and V=−(i²−ik+k²). The two signed pair sums of the seed are exactly 3kU and 3kV. In the resulting five-parameter formula, fixing (i,j,k)=(3,1,2) gives B coordinate by coordinate. This marks the scope of the counterexample: it rules out the two earlier extension steps at every depth. Candidates with arbitrary finite parameter counts and structures remain unclassified. <a href="supplement/audit_gcd_specialization.py">Independent program checking multiplicities, substitutions, the three pairings and the new counterexample</a>.</p>
+</section>
+<section id="explicit-saturated">
+<h2>What the fifteen-parameter formula actually cancels</h2>
+<p>In this section call the preceding quadratic counterexample B by the name Q, namely the family with first entry −29x²+84xy−231y². Fix ρK=(K₁,K₄,K₂,K₃)=(a,b,c,−d). We seek the gcd of a+c and d−b in the integer polynomial ring in thirteen independent variables, including any integer factors.</p>
+<h3>The signed formula for the gcd</h3>
+<p>The inputs are still the eleven entries of z together with L and S. Put λ=L⁴(2−L), s=λS, θ(L)=(1,1−L,1,1,0,1,0,1,0,0,1) and z′=θ(L)+λ(z−θ(1)). Denote (1−s)z′+s(0,0,0,1,0,1,0,1,0,0,1) in order by (u,v,n,r₁,s₁,r₂,s₂,r₃,s₃,t,κ). Also set (A,B,C,D)=(1−s+sz′₁,sz′₂,sz′₃,sz′₄), Δ=(A−C)²+3(B−D)², Y₃=2(BC−AD) and dᵢ=rᵢ²+rᵢsᵢ+sᵢ². Fix the sign of the gcd by the formula below.</p>
+<div class="formulas"><div><strong>G=3κ{Δ[d₂d₃n+t(d₃(r₂+s₂)−d₂s₃)]+s d₂d₃Y₃}。</strong></div></div>
+<p>Write the quotients U,V so that a+c=GU and d−b=GV. Negating G negates both quotients, changing only the xy terms of the four entries. With the displayed sign convention there is no sign choice left when recovering Q.</p>
+<details open><summary>Obtain two integer polynomial quotients from the cubic</summary>
+<p>Write N(z,k)=z²−zk+k² and let T=(I,J,K₀) be the cubic input triple. Expansion gives F₁+F₂=3K₀N(J,K₀) and −F₃−F₄=3K₀N(I,K₀). For the thirteen-parameter seed, put D₀=d₁d₂d₃, V₁=(r₁,s₁,0), V₂=(r₂,s₂,r₂+s₂) and V₃=(r₃,r₃,−s₃). The vector Y is Butcher’s triple. With Uₐ=A²+3B², U𝒸=C²+3D², Tₐ=AC+3BD and k=BC−AD, this is Y=(Uₐ−Tₐ+k,Tₐ−U𝒸+k,2k). We have the following expression.</p>
+<div class="formulas"><div>T=Δ[D₀(u,v,n)+t∑ᵢ(∏ⱼ≠ᵢdⱼ)Vᵢ]+sD₀Y。</div></div>
+<p>The seed entries equal κF(T)/(D₀Δ) for the derivation. The third component of T contains d₁. Cancelling it gives the bracket in G. Set P=d₂d₃Δ, M₁=N(I,K₀)/P and M₂=N(J,K₀)/P. Both divisions can be cancelled completely in advance. Specifically, write T=PZ₀+∑(P/eᵢ)Zᵢ with eᵢ=d₂,d₃,Δ, Z₀=d₁(u,v,n)+tV₁, and the three Zᵢ equal to d₁tV₂, d₁tV₃ and sd₁Y. For the selected two components write B(X,Y)=N(X+Y)−N(X)−N(Y). Expanding N(T)/P gives the formula below.</p>
+<div class="formulas"><div>P N(Z₀)+∑ᵢ(∏ⱼ≠ᵢeⱼ)[B(Z₀,Zᵢ)+N(Zᵢ)/eᵢ]+∑ᵢ&lt;ⱼ(∏ₖ≠ᵢ,ⱼeₖ)B(Zᵢ,Zⱼ)。</div></div>
+<p>In order, the three quotients inside the brackets are (d₁t)², (d₁t)², and either (sd₁)²Uₐ or (sd₁)²U𝒸. The last choice depends on whether the first or second component was selected, since N(Y₁,Y₃)=ΔUₐ and N(Y₂,Y₃)=ΔU𝒸. This permits direct coefficient evaluation when some dᵢ or Δ is zero.</p>
+<p>Let (a₀,b₀,c₀,d₀) be the combined seed with κ removed and the fourth sign included. Put Z=(b₀−a₀)M₂+(d₀−c₀)M₁, W=−(a₀+c₀)(b₀+d₀), p=1+(L−1)(z₁−1) and q=(L−1)z₂. Adding the corresponding entries from the final deformation of the thirteen-parameter construction gives the two quotients multiplying G.</p>
+<div class="formulas"><div>U=M₂p²+κ(Z/L²)pq+κ²(W/L⁴)M₁q²，</div><div>V=M₁p²+κ(Z/L²)pq+κ²(W/L⁴)M₂q²。</div></div>
+<p>The powers of L can also be cancelled beforehand. Write s and each change in z′ relative to θ(L) as L⁴ times a polynomial. Expanding products gives Z=L²(−L²+2L−3)+L⁴Z₁ and W=L⁴(L²−3L+3)+L⁴W₁. The terms without the correction polynomials come from F(1,1−L,1). Thus evaluate using −L²+2L−3+L²Z₁ and L²−3L+3+W₁. <a href="supplement/saturated_fifteen.py">Full evaluation program using addition, subtraction and multiplication</a>.</p></details>
+<details><summary>Why G is the full gcd: excluding the remaining common factors in two stages</summary>
+<p>First show M₁,M₂ are coprime over the rationals. Temporarily invert L, 2−L, s and 1−s. The affine change of variables can then be reversed, so (u,v,n,rᵢ,sᵢ,t,κ,s,L) can be taken as independent inputs. Treat M₁,M₂ as quadratics in t. A common factor depending on t would force their resultant in t to vanish identically. A resultant is a determinant of coefficients that tests for a common root. At s=0 with all three pairs (1,0) and center (3,1,2), the two expressions are 7t²+13t+7 and t²+3t+3, with resultant 52. The actual expressions are regular at s=0, so this specialization rules out an identically zero resultant.</p>
+<p>For an irreducible factor independent of t, consider the coefficient of t². Let V*=∑(∏ⱼ≠ᵢdⱼ)Vᵢ. Apart from d₁,d₂,d₃,Δ, such a factor must divide N(V*₁,V*₃), so it depends only on the six direction inputs. But at s=t=0, M₁=d₁²d₂d₃N(u,n), with u,n independent, leaving no other direction factors. Check the four exceptions separately. Modulo d₁, only d₂d₃V₁ survives in V*, and the square of its first component lacks d₁. For d₂ or d₃, use the terms mixing t and the center at s=0. Modulo dⱼ only the polarized term with Vⱼ remains, times a factor nonzero modulo dⱼ. Its two components are not both zero. The polarization matrix of N is invertible in characteristic zero, so some center coefficient is nonzero. In these coordinates Δ is irreducible. The inputs A,B,C,D are free and (A−C)²+3(B−D)² is irreducible over the rationals. For A=C=1, B=D=0, s=1/2 and d₁d₂d₃≠0, Y=0 and both pre-cancelled M’s equal d₂d₃(sd₁)²≠0. Thus Δ also cannot be a common factor.</p>
+<p>Now treat U,V as quadratics in κ. With p,q,L inverted, write ξ=κq/(L²p). The two polynomials become M₂+Zξ+WM₁ξ² and M₁+Zξ+WM₂ξ². Their difference is (M₂−M₁)(1−Wξ²). A common root would require Z²=W(M₁+M₂)². This is not an identity. At L=1, s=t=0, all three norm pairs (1,0) and center (3,1,2), we have (M₂,M₁,Z,W)=(3,7,−36,52), and the difference between the two sides is −3904. This check uses the transformed coefficients and does not require q to be nonzero at that point. Hence there is no common factor depending on κ. For factors independent of κ, the constant coefficients are p²M₂ and p²M₁, leaving only p to check. In the original coordinates p is irreducible and coprime to q. At L=2, z₁=0 we have p=0 and W/L⁴=1, so p cannot divide both leading coefficients.</p>
+<p>Finally reinstate the temporarily inverted factors. At L=0 and L=2, G=3. For (z₁,z₂)=(1,0), the quotients are (U,V)=(1,1) at L=0 and (3,1) at L=2. For s=0 take L=1, center (1,1,1), all three pairs (1,0) and t=0, giving U=V=1. For 1−s=0 take L=S=1 and (A,B,C,D)=(1,0,1,0). The pre-cancelled values are M₁=M₂=U=V=1. In the original coordinates all factors of s=λS have been checked, and 1−λS is primitive and linear in S. The values U=V=1 also rule out integer primes. Therefore gcd(U,V)=1 in the integer polynomial ring, and the displayed G is the full gcd up to sign.</p><p>For an independent finite-field check, fix L=−1, S=1 and take z=(1,2,3,1,−1,1,2,2,1,t,2t+3). In the univariate ring modulo 1009 the two pair sums recovered directly from the original thirteen-parameter formula each have degree 12. The Euclidean algorithm gives a monic gcd equal to the monic normalization of the explicit G on this line, of degree 2. Thirteen interpolation points suffice since the inner seed has degree at most four and the final step has degree at most three in the seed. This is an independent certificate for the slice. The general maximality proof is the preceding argument.</p></details>
+<h3>Three substitutions to check directly</h3>
+<div class="table-wrap"><table class="audit"><thead><tr><th>Check</th><th>Inputs and four outputs</th></tr></thead><tbody>
+<tr><td>G=0</td><td>L=1,S=0 and z=(1,2,0,1,0,1,0,1,0,0,1). In the order ρ the seed is (7,14,−7,−14) and (G,U,V)=(0,4,1). The new inputs x=y=1 give (63,126,−63,−126).</td></tr>
+<tr><td>Recover the earlier fifteen-parameter formula</td><td>Keep the original thirteen inputs and take (x,(G/3)y) for the two new inputs. The xy terms use (G/3)U=(a+c)/3 and (G/3)V=(d−b)/3, and the y² terms use the product of these identities. The x² terms retain the seed. These are integer polynomial identities and hold at G=0 as well.</td></tr>
+<tr><td>Recover Q</td><td>L=1,S=0 and z=(3,1,2,1,0,1,0,1,0,0,−1). In the order ρ the seed is (−29,15,11,27) and (G,U,V)=(−6,3,7). For inputs (x,−y), the coefficients of (x²,xy,y²) in the four entries are (−29,84,−231), (15,120,−567), (11,−84,609) and (27,−120,−315).</td></tr>
+</tbody></table></div>
+</section>
+<section id="primitive-obstruction">
+<h2>How to find a primitive counterexample for a given candidate with independent scaling</h2>
+<p>First consider the new fifteen-parameter formula itself. Take W=Φ((1,8,6,−9);x,y) above, with first entry x²+17xy−42y². Its four entries are coprime. Exactly one pairing has both sums divisible by 3 coefficient by coefficient: 12 with 34 in the original order of W. After division by 3 the two quotients are 3x²−6xy+7y² and x²−6xy+21y². They are coprime, so the original pairing gcd is precisely the constant 3. In any coordinate order, the last step of the new fifteen-parameter formula must use this pairing.</p>
+<p>If that step yields W or −W, both the substituted G and m=p²−U₀V₀q² divide both pair sums, as does their product. They must therefore be nonzero integer constants. The product U₀V₀ is the product of the two signed target pair sums divided by (Gm)², and is a homogeneous quartic. The product of the signed sums evaluates to 27 at (1,0), so U₀V₀ is not a square of a rational function. If q is nonzero, the highest-degree parts of p² and U₀V₀q² cannot cancel to leave a constant. Thus q=0 and primitivity forces p=±1, so the step can only return its seed. The six nonzero quadratic pair sums of W have coefficient gcds 3, 7, 2, 2, 1, 3. The L³ and lowest-degree arguments for K rule out both W and −W. An independent common scale at a primitive target can only be ±1. Hence W excludes the new fifteen-parameter formula with an independent scale in every coordinate order.</p>
+<h3>Checking the quadratic terms at zeros of a given candidate</h3>
+<p>Remove the overall gcd from the four candidate polynomials to get A₀. For a primitive target, the removed factor can become only a common sign under substitution. The following test applies to any A₀. Consider a single three-parameter target W(n,x,y)=Φ(F(n,0,1);x,y), with F the cubic. For n=2,5,8,… call the quadratic slices Wₙ. The four seed entries are given below.</p>
+<div class="formulas"><div>(n(n²−2n+3), −n³+2n²−3n+3, −n², −2n²+3n−3)。</div></div>
+<p>The first two entries sum to 3. For n≡2 (mod 3), the seed has residues (0,0,2,1), leaving only pairing 12 with 34 for divisibility by 3. Let U=W₁+W₂ and V=−W₃−W₄. Their x² coefficients are 3 and 3(n²−n+1), respectively, and both discriminants are −27n⁴(n−1)⁴. At y=1 the resultant in x is 81n¹⁰(n−1)⁴(n²−3n+3)(n⁴−3n³+6n²−6n+3). With m=n−1 the last factor is m⁴+m³+3m²+m+1. Every factor is positive for n≥2. Thus U/3,V/3 are coprime nonproportional positive-definite quadratics and gcd(U,V)=3. The coprime seed entries exclude an integer common factor, and the resultant excludes a factor depending on x,y, so each Wₙ is primitive. The full three-parameter formula is also primitive. The resultant in x is nonzero over ℚ(n), and the two leading coefficients do not vanish simultaneously. A common factor depending only on n must divide the sum 3 of the first two seed entries, and −n² rules out 3.</p>
+<p>The plane containing Wₙ is determined by (W₁+W₃)/(−W₂−W₄)=rₙ, with rₙ=(n²−3n+3)/n². These ratios increase strictly from 1/4 toward 1 and are all below 1. Permuting coordinates only rearranges the four coefficients of the plane or takes the reciprocal of the ratio. Each Wₙ traces a nondegenerate plane conic. If the projective image of the quadratics lay in a line, that line would be a rational line on the cubic surface. The seed has no two cancelling pairs.</p>
+<details open><summary>Why must all first-order terms of the candidate vanish at once?</summary>
+<p>Suppose A₀(H(x,y))=±Wₙ with the coordinates matched, and set e=H(0,0). Then A₀(e)=0. The pairing gcd substitution rule gives ±3 as the value of the designated pairing gcd g of A₀ under H. Divide the two signed pair sums of A₀ by g to get u,v. The preceding section shows that after a common sign choice they can each be written as N(P,R). At e both u,v vanish, so both components of each norm vanish there. With e as origin, their quadratic parts u₂,v₂, evaluated on the linear part of H, become the two normalized quadratics of Wₙ, up to sign. Thus each of u₂,v₂ is a positive-definite norm in two independent linear forms. They are irreducible over the reals and nonproportional.</p>
+<p>Write α,β for the two coordinate differences. The original cubic equation gives u(g²u²+3α²)=v(g²v²+3β²). Since the four coordinates vanish at e, the lowest possible degree is four, with equality u₂α₁²=v₂β₁², where α₁,β₁ are the linear parts of the two differences. The two irreducible quadratics are coprime, forcing both linear parts to be zero. The two sums also have zero linear part, so every first partial derivative of the four entries of A₀ vanishes at e. Let Cₑ be their homogeneous quadratic part there. The degree-six part of the four-cube identity shows that Cₑ is itself a solution family. Taking the quadratic part after substitution gives Wₙ=±Cₑ(DH(0,0)·(x,y)).</p></details>
+<details><summary>Why can one such zero provide at most one plane of a nondegenerate conic?</summary>
+<p>A rational line parametrization gives four binary linear forms. Group proportional forms. The cubes of up to four linear forms with distinct directions are linearly independent, as a Vandermonde determinant shows after choosing a direction at infinity. Cancellation must therefore occur within each group. A genuine line consists of two cancelling pairs. There are only three such rational lines on the four-cube surface. The surface contains no plane: a linear factor of the cubic would define a plane meeting the quadratic cofactor over the complex numbers, and all four partial derivatives would vanish at a point of intersection, contrary to smoothness. <a href="https://people.math.harvard.edu/~elkies/4cubes.html">Elkies’s three rational lines</a>.</p>
+<p>Suppose the homogeneous quadratic map Cₑ restricts to the stated nondegenerate conic on a projective line. Choose a rational point on that line whose image is outside the three rational lines. Add any input direction to span a projective plane. All but finitely many lines through the selected point still map to nondegenerate conics, because a three-by-three minor witnessing independence of the three coefficient vectors is nonzero on the original line. A plane containing one image conic cuts the cubic surface in the conic and a residual rational line. The fixed image point and that residual line determine the plane, so these images lie in at most three planes. The product of the three plane equations composed with Cₑ vanishes on infinitely many lines and hence on the whole input plane. At least one plane equation vanishes identically, and the original nondegenerate conic uniquely determines that plane. The added direction was arbitrary, so the whole image of Cₑ lies in the same plane.</p></details>
+<p><strong>How to construct a counterexample.</strong> For a given A₀, inspect integer points where all four entries and all first partial derivatives vanish and the designated pairing gcd is ±3. Take the quadratic parts of the four entries at each such point. If they yield only finitely many of the planes above, including permutations, choose the first n for which the plane of rₙ is absent. Then Wₙ is a primitive counterexample. More strongly, if one substitution gives all of W(n,x,y), then e(n)=H(n,0,0) must be a polynomial path in this zero set and must supply the plane for rₙ whenever n≡2. If the candidate has no such path, the three-parameter W itself is a counterexample. Pointwise selection among finitely many branches again requires an identity on one branch, by taking a product of nonzero coordinate differences if none is identical.</p>
+<p>Having finitely many free inputs alone does not force the number of planes to be finite. For example, W(n,x,y) itself produces all the indicated slices, and still does with an independent scale added. A theorem ruling out every finite candidate would also have to handle candidates whose quadratic parts along a polynomial path in their zero set already produce these planes. <a href="supplement/audit_saturated_fifteen.py">Independent coefficient checks, the resultant and substitution certificates</a>.</p>
+</section>
+</main></body></html>

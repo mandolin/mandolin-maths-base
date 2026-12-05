@@ -1,0 +1,777 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>四立方公式对照：拉马努金、布切尔与十一参数式</title>
+<style>
+:root{color-scheme:light;--ink:#202c32;--accent:#185e5a;--rule:#cfdbd5;--paper:#fffef9}*{box-sizing:border-box}
+body{margin:0;background:#f2f4ee;color:var(--ink);font:17px/1.85 "Microsoft YaHei UI","Microsoft YaHei",sans-serif}
+main{max-width:900px;margin:30px auto 70px;padding:clamp(20px,5vw,58px);background:var(--paper);border-top:5px solid var(--accent)}
+h1,h2,h3{font-family:"Noto Serif CJK SC","SimSun",serif;color:#1d3936;line-height:1.4;text-wrap:balance}
+h1{font-size:clamp(26px,4.5vw,42px);margin:0 0 14px}h2{margin:0 0 14px;font-size:26px}h3{font-size:19px;margin:22px 0 5px}
+p{margin:8px 0 13px}section{border-top:1px solid var(--rule);margin-top:28px;padding-top:25px}
+.formulas{border-left:3px solid var(--accent);padding:12px clamp(10px,2vw,24px);background:#edf3ed;color:#203e38;margin:14px 0}
+.math,.formulas{font-family:Cambria,"Times New Roman","Microsoft YaHei",serif;font-variant-numeric:lining-nums}
+.formulas div{margin:3px 0;line-height:1.7;font-size:clamp(17px,2.4vw,23px);overflow-wrap:anywhere}
+small,.source{font-size:14px;color:#50615c}a{color:var(--accent);text-underline-offset:.2em}
+.eq{font-size:1.14em}.case{padding:12px 17px;border:1px solid var(--rule);border-radius:3px}
+@media(max-width:600px){main{margin:0;padding:20px 14px 36px}body{font-size:16px}h2{font-size:23px}}
+@media print{body,main{background:white}main{margin:0;max-width:none;padding:0;border:0}.formulas,.case{break-inside:avoid}h2,h3{break-after:avoid}}
+</style>
+<style>
+.audit{width:100%;font-size:16px}.audit td{vertical-align:top;padding:9px}.audit td:first-child{width:34%}table{border-collapse:collapse;width:min(100%,32rem);margin:12px 0 20px}th,td{text-align:left;border-bottom:1px solid var(--rule);padding:3px 14px}th{background:#edf3ed}
+details{margin:9px 0}summary{cursor:pointer;color:var(--accent);font-weight:600}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f0f3ef;padding:12px;font:14px/1.55 Consolas,monospace}nav{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:15px}section,[id]{scroll-margin-top:1em}.table-wrap{overflow-x:auto}
+</style>
+</head>
+<body><main>
+<header>
+<nav aria-label="专题导航"><a href="index.html">← 四立方专题</a><a href="comparisons.html">已有公式与换元对照</a><a href="../../four-cubes/ramanujan-butcher.html" lang="en" hreflang="en">Full English text</a></nav>
+<h1>拉马努金、布切尔与十一参数四立方公式</h1>
+<p class="eq math">A³ + B³ + C³ + D³ = 0</p>
+<p><strong>同一个本原解 (19, 24, −10, −27)，拉马努金二次式和布切尔未约分四次式都会漏掉；十一参数式选用第三种坐标次序就能直接给出。</strong> 本页把三套公式逐项写出，也说明为什么逐个取得所有解，仍不足以把旧公式的四行统一变出来。</p>
+<nav aria-label="页内目录"><a href="#ramanujan">拉马努金二次式</a><a href="#butcher">布切尔四次式</a><a href="#eleven">十一参数与代入表</a><a href="#coverage">覆盖与换元</a><a href="#inventory">逐套判定表</a><a href="#reduction">十三减至十一</a><a href="#larger">十二参数式的三个取值</a><a href="#butcher-obstruction">十二参数式的限制</a><a href="#three-families">十三参数式的三套代入</a><a href="#zero-norm-audit">零因子和两个切片</a><a href="#full-euler">欧拉完整四参数式</a><a href="#quadratic-counterexample">十三参数式的反例</a><a href="#universal-question">有限基准与可变长规则</a><a href="#pair-gcd-audit">合并律与公因式障碍</a><a href="#gcd-multiplicities">重数与自由倍数</a><a href="#paired-chain-witness">任意层旧扩张的反例</a><a href="#explicit-saturated">十五参数式的完整公因式</a><a href="#primitive-obstruction">带整体倍数的本原反例</a></nav>
+</header>
+<section>
+<h2>拉马努金的二参数二次公式</h2>
+<p>任选整数 <i>x</i>、<i>y</i>，把它们代入四行。</p>
+<div class="formulas" id="ramanujan">
+<div>A = 3x² + 5xy − 5y²</div>
+<div>B = 4x² − 4xy + 6y²</div>
+<div>C = 5x² − 5xy − 3y²</div>
+<div>D = −6x² + 4xy − 4y²</div>
+</div>
+<p>原式把一个立方放在等号左边，三个立方放在右边。移到同一边后，第四行就带上了负号，因为 (−u)³ = −u³。输入 (1, 0) 得到 <strong>(3, 4, 5, −6)</strong>，可用 27 + 64 + 125 = 216 验算。换成 (2, 1) 得到 (17, 14, 7, −20)。</p>
+<p class="source">出处为拉马努金 1913 年的问题，见 <a href="https://arxiv.org/pdf/2002.00888#page=1">Bruce Reznick 文中第 1 页式（1.1）</a>。</p>
+</section>
+<section>
+<h2>从布切尔构造取出的四参数四次公式</h2>
+<p>任选整数 <i>a, b, c, d</i>。下面把布切尔式（25）保留分子，再取完整的和与差，整理成四行。右边只出现这四个自由参数，每一行都能直接代入。</p>
+<div class="formulas" id="butcher">
+<div>A = (a² + 3b²)² − (ac + 3bd − 3bc + 3ad)(c² + 3d²)</div>
+<div>B = (ac + 3bd + 3bc − 3ad)(c² + 3d²) − (a² + 3b²)²</div>
+<div>C = (c² + 3d²)² − (ac + 3bd + 3bc − 3ad)(a² + 3b²)</div>
+<div>D = (ac + 3bd − 3bc + 3ad)(a² + 3b²) − (c² + 3d²)²</div>
+</div>
+<p>例如输入 <strong>(1, 1, −2, −1)</strong>，第一行的两个平方和分别是 4 和 7，中间的括号是 −2，所以 A = 4² − (−2) × 7 = 30。四行依次给出 <strong>(30, −72, 81, −57)</strong>。</p>
+<p class="source">这里的四行是为比较“直接输出”而整理的版本。原文另含除法与奇偶分支，见 <a href="https://mdpi-res.com/d_attachment/axioms/axioms-11-00184/article_deploy/axioms-11-00184.pdf">John C. Butcher（2022），引理 4、式（22）至（25）及第 4 节</a>。</p>
+<div id="butcher-theorems" class="case">
+<h3>定理 2、3 的两个一元族</h3>
+<p>十一参数式 G 已能精确得到定理 2 的一元三次族和定理 3 的一元四次族。令 C₀(a,b,c)=G(a,b,c,1,0,1,0,1,0,0,1)，按原文的输出记号，两个换元依次为</p>
+<div class="formulas"><div>C₀(m+1,1−m,1) = (x,−v,y,−u),</div><div>G(−m,−m−1,0,−1,1,1,−1,2m−2,1,2m²,1) = (x,−w,z,y).</div></div>
+<p>代入的恒等式见 <a href="../../four-cubes/four-cubes-v1.0-zh.pdf#page=8">预印本第 8 节</a>。上方从式（25）整理出的四元族的精确还原见 <a href="#three-families">十三参数构造</a>。</p>
+</div>
+</section>
+<section>
+<h2>为什么两套公式都漏掉同一个解？</h2>
+<p>取 <strong>X = (19, 24, −10, −27)</strong>。先验算 19³ + 24³ = 6,859 + 13,824 = 20,683，而 10³ + 27³ = 1,000 + 19,683 = 20,683。这组数的最大公因数是 1，所以它是本原解。</p>
+<h3>把拉马努金的四行直接相加</h3>
+<p>这里算普通加法。四行的 xy 项恰好抵消，得到 A + B + C + D = 6(x² − y²)。目标四数相加等于 6，重排也仍是 6。即使允许整体变号，也必须有 |x² − y²| = 1。</p>
+<p>两个整数平方相差 1，只有 0 和 1 这一对，因为从 1² 到 2² 已经差 3，此后间距越来越大。因此一个参数为 0，另一个为 ±1。代回四行，每项的绝对值都至多为 6，无法出现目标里的 27。</p>
+<h3>把布切尔四行的头两行相加</h3>
+<p>两个 (a² + 3b²)² 恰好抵消，留下 A + B = 6(bc − ad)(c² + 3d²)。所以<strong>每个输出里，必有两个数相加是 6 的倍数</strong>。无论怎样重新排列，这两个数总在其中。</p>
+<p>目标 X 的六个两两和是 <strong>43、9、−8、14、−3、−37</strong>。没有一个是 6 的倍数，整体变号也一样。因此，四行四次式对任何整数输入都无法直接给出 X。</p>
+<p>即使各给两套公式再添一个整数作为公共倍数，上述结论仍成立。要得到本原解 X，这个倍数的绝对值只能为 1。</p>
+</section>
+<section>
+<h2>为什么布切尔的表里反而有这组解？</h2>
+<p>布切尔的表 1 左半表第三行恰好列出 19³ + 24³ = 27³ + 10³。使用的四个参数正是上面的 (1, 1, −2, −1)。按式（25），三个分子是 (−3, 33, 18)，最大公因数是 3。原文在这里把三项除以 3；引理 4 在取和差时另按奇偶决定是否除以 2。</p>
+<div class="case">
+<p><strong>同一组输入，保留分子</strong>　(30, −72, 81, −57)</p>
+<p><strong>按式（25）约去公因数 3 后</strong>　(10, −24, 27, −19)</p>
+</div>
+<p>本例的后续和差无需再除以 2。把第二行整体变号并重排，恰好就是 (19, 24, −10, −27)。所以这个例子同时说明两件事：四条多项式直接代入会漏解，布切尔发表的完整算法能得到这组解。论文把带约分与奇偶处理的方法表述为通解。<a href="https://mdpi-res.com/d_attachment/axioms/axioms-11-00184/article_deploy/axioms-11-00184.pdf">布切尔原文表 1</a>。</p>
+</section>
+<section id="eleven">
+<h2>十一参数公式怎样直接给出同一个有序解？</h2>
+<p>记十一参数基本式为 G，四个输出依次叫 x、y、z、w。参数可以独立取任意整数。要覆盖所有<strong>有序</strong>解，使用下面三套固定次序。三套用的是同样的四个多项式，只改变它们在纸上的排列。</p>
+<div class="formulas"><div>第一套　(x, y, z, w)</div><div>第二套　(x, z, w, y)</div><div>第三套　(x, w, y, z)</div></div>
+<h3>十一个参数各填多少？</h3>
+<p>目标是 <strong>(19, 24, −10, −27)</strong>。选第三套，按表填入整数。</p>
+<div class="table-wrap"><table id="parameters"><thead><tr><th>参数</th><th>取值</th></tr></thead><tbody>
+<tr><td>u，v，n</td><td>−5，−3，−1</td></tr>
+<tr><td>r₁，s₁</td><td>1，0</td></tr>
+<tr><td>r₂，s₂</td><td>2，1</td></tr>
+<tr><td>r₃，s₃</td><td>1，0</td></tr>
+<tr><td>t，k</td><td>2，−1</td></tr></tbody></table></div>
+<h3>四行怎样算出这四个数？</h3>
+<p>为了方便手算，先填入表里除 t 之外的十个数。下面沿用第三套的次序，只剩下 t 一栏空着。令 t = 2，每一行就直接给出目标的一项。</p>
+<div class="formulas" id="worked">
+<div>x = 9261 − 12187t + 5351t² − 784t³ = 19</div>
+<div>w = 3430 − 4081t + 1607t² − 209t³ = 24</div>
+<div>y = −8232 + 10969t − 4871t² + 721t³ = −10</div>
+<div>z = −6517 + 8239t − 3473t² + 488t³ = −27</div></div>
+<p>例如第一行是 9261 − 24374 + 21404 − 6272 = 19。四行用到的运算都是加、减、乘。末项参数 k = −1 已经包含在多项式里，四个结果无需再约分。如果照第一套的次序抄写，同样的参数给出 (19, −10, −27, 24)。</p>
+<h3>四条通用多项式全文</h3>
+<p>点开任一行可查看完整表达式。r1 表示 r₁，s1 表示 s₁，其他下标类同；星号 * 表示乘法，**2 和 **3 分别表示平方、立方。每条式子都只含开头的十一参数和整数常数。折叠起来是为了让上面那组数便于对照。</p>
+<details class="poly"><summary>x 的完整多项式</summary>
+<pre data-form="x">x = k * (
+    (r1**2 + r1*s1 + s1**2)**2 * (r2**2 + r2*s2 + s2**2)**2 * (r3**2 + r3*s3 + s3**2)**2
+    * (3*n**2*u - 2*n*u**2 - 2*n*u*v + n*v**2 + u**3 + u**2*v + u*v**2)
+    + t * (
+        (r1**2 + r1*s1 + s1**2) * (r2**2 + r2*s2 + s2**2)**2 * (r3**2 + r3*s3 + s3**2)**2
+        * (
+            3*n**2*r1 - 4*n*r1*u - 2*n*r1*v - 2*n*s1*u + 2*n*s1*v + 3*r1*u**2 +
+            2*r1*u*v + r1*v**2 + s1*u**2 + 2*s1*u*v
+        )
+        + (r1**2 + r1*s1 + s1**2)**2 * (r2**2 + r2*s2 + s2**2) * (r3**2 + r3*s3 + s3**2)**2
+        * (
+            3*n**2*r2 + 2*n*r2*u - 2*n*r2*v + 4*n*s2*u + 2*n*s2*v + r2*u**2 +
+            2*r2*v**2 - s2*u**2 + s2*v**2
+        )
+        + (r1**2 + r1*s1 + s1**2)**2 * (r2**2 + r2*s2 + s2**2)**2 * (r3**2 + r3*s3 + s3**2)
+        * (
+            3*n**2*r3 - 6*n*r3*u - 6*n*s3*u + 4*r3*u**2 + 4*r3*u*v + r3*v**2 +
+            2*s3*u**2 + 2*s3*u*v - s3*v**2
+        )
+    )
+    + t**2 * (
+        (r2**2 + r2*s2 + s2**2)**2 * (r3**2 + r3*s3 + s3**2)**2
+        * (
+            -2*n*r1**2 - 2*n*r1*s1 + n*s1**2 + 3*r1**2*u + r1**2*v + 2*r1*s1*u +
+            2*r1*s1*v + s1**2*u
+        )
+        + (r1**2 + r1*s1 + s1**2) * (r2**2 + r2*s2 + s2**2) * (r3**2 + r3*s3 + s3**2)**2
+        * (
+            2*(n*r1*r2 + 2*n*r1*s2 - n*r2*s1 + n*s1*s2 + r1*r2*u - r1*s2*u +
+            2*r2*s1*v + s1*s2*v)
+        )
+        + (r1**2 + r1*s1 + s1**2) * (r2**2 + r2*s2 + s2**2)**2 * (r3**2 + r3*s3 + s3**2)
+        * (
+            2*(-3*n*r1*r3 - 3*n*r1*s3 + 4*r1*r3*u + 2*r1*r3*v + 2*r1*s3*u + r1*s3*v
+            + 2*r3*s1*u + r3*s1*v + s1*s3*u - s1*s3*v)
+        )
+        + (r1**2 + r1*s1 + s1**2)**2 * (r3**2 + r3*s3 + s3**2)**2
+        * (
+            4*n*r2**2 + 4*n*r2*s2 + n*s2**2 + 2*r2**2*u - r2**2*v + 2*r2*s2*u +
+            2*r2*s2*v + 2*s2**2*u + 2*s2**2*v
+        )
+        + (r1**2 + r1*s1 + s1**2)**2 * (r2**2 + r2*s2 + s2**2) * (r3**2 + r3*s3 + s3**2)
+        * (
+            2*(-3*n*r2*s3 + 3*n*r3*s2 + r2*r3*u + 2*r2*r3*v - r2*s3*u + r2*s3*v -
+            r3*s2*u + r3*s2*v - 2*s2*s3*u - s2*s3*v)
+        )
+        + (r1**2 + r1*s1 + s1**2)**2 * (r2**2 + r2*s2 + s2**2)**2
+        * (3*(-n*r3**2 - 2*n*r3*s3 + 2*r3**2*u + r3**2*v + 2*r3*s3*u + s3**2*u))
+    )
+    + t**3 * (
+        (r2**2 + r2*s2 + s2**2)**2 * (r3**2 + r3*s3 + s3**2)**2
+        * (r1)
+        + (r2**2 + r2*s2 + s2**2) * (r3**2 + r3*s3 + s3**2)**2
+        * (r1**2*r2 - r1**2*s2 + 2*r2*s1**2 + s1**2*s2)
+        + (r2**2 + r2*s2 + s2**2)**2 * (r3**2 + r3*s3 + s3**2)
+        * (4*r1**2*r3 + 2*r1**2*s3 + 4*r1*r3*s1 + 2*r1*s1*s3 + r3*s1**2 - s1**2*s3)
+        + (r1**2 + r1*s1 + s1**2) * (r3**2 + r3*s3 + s3**2)**2
+        * (
+            2*r1*r2**2 + 2*r1*r2*s2 + 2*r1*s2**2 - r2**2*s1 + 2*r2*s1*s2 +
+            2*s1*s2**2
+        )
+        + (r1**2 + r1*s1 + s1**2) * (r2**2 + r2*s2 + s2**2) * (r3**2 + r3*s3 + s3**2)
+        * (
+            2*(r1*r2*r3 - r1*r2*s3 - r1*r3*s2 - 2*r1*s2*s3 + 2*r2*r3*s1 + r2*s1*s3 +
+            r3*s1*s2 - s1*s2*s3)
+        )
+        + (r1**2 + r1*s1 + s1**2) * (r2**2 + r2*s2 + s2**2)**2
+        * (3*(2*r1*r3**2 + 2*r1*r3*s3 + r1*s3**2 + r3**2*s1))
+        + (r1**2 + r1*s1 + s1**2)**2 * (r3**2 + r3*s3 + s3**2)**2
+        * (2*r2 + s2)
+        + (r1**2 + r1*s1 + s1**2)**2 * (r3**2 + r3*s3 + s3**2)
+        * (r2**2*r3 - 4*r2**2*s3 + 4*r2*r3*s2 - 4*r2*s2*s3 + 4*r3*s2**2 - s2**2*s3)
+        + (r1**2 + r1*s1 + s1**2)**2 * (r2**2 + r2*s2 + s2**2)
+        * (3*(r2*r3**2 + r2*s3**2 - 2*r3*s2*s3))
+        + (r1**2 + r1*s1 + s1**2)**2 * (r2**2 + r2*s2 + s2**2)**2
+        * (3*r3)
+    )
+)</pre></details>
+<details class="poly"><summary>y 的完整多项式</summary>
+<pre data-form="y">y = k * (
+    -(r1**2 + r1*s1 + s1**2)**2 * (r2**2 + r2*s2 + s2**2)**2 * (r3**2 + r3*s3 + s3**2)**2
+    * (
+        -3*n**3 + 3*n**2*u + 3*n**2*v - 2*n*u**2 - 2*n*u*v - 2*n*v**2 + u**3 +
+        u**2*v + u*v**2
+    )
+    + t * (
+        -(r1**2 + r1*s1 + s1**2) * (r2**2 + r2*s2 + s2**2)**2 * (r3**2 + r3*s3 + s3**2)**2
+        * (
+            3*n**2*r1 + 3*n**2*s1 - 4*n*r1*u - 2*n*r1*v - 2*n*s1*u - 4*n*s1*v +
+            3*r1*u**2 + 2*r1*u*v + r1*v**2 + s1*u**2 + 2*s1*u*v
+        )
+        + (r1**2 + r1*s1 + s1**2)**2 * (r2**2 + r2*s2 + s2**2) * (r3**2 + r3*s3 + s3**2)**2
+        * (
+            6*n**2*r2 + 6*n**2*s2 - 2*n*r2*u - 4*n*r2*v - 4*n*s2*u - 2*n*s2*v -
+            r2*u**2 + r2*v**2 + s2*u**2 + 2*s2*v**2
+        )
+        - (r1**2 + r1*s1 + s1**2)**2 * (r2**2 + r2*s2 + s2**2)**2 * (r3**2 + r3*s3 + s3**2)
+        * (
+            6*n**2*r3 + 9*n**2*s3 - 6*n*r3*u - 6*n*r3*v - 6*n*s3*u - 6*n*s3*v +
+            4*r3*u**2 + 4*r3*u*v + r3*v**2 + 2*s3*u**2 + 2*s3*u*v + 2*s3*v**2
+        )
+    )
+    + t**2 * (
+        -(r2**2 + r2*s2 + s2**2)**2 * (r3**2 + r3*s3 + s3**2)**2
+        * (
+            -2*n*r1**2 - 2*n*r1*s1 - 2*n*s1**2 + 3*r1**2*u + r1**2*v + 2*r1*s1*u +
+            2*r1*s1*v + s1**2*u
+        )
+        - (r1**2 + r1*s1 + s1**2) * (r2**2 + r2*s2 + s2**2) * (r3**2 + r3*s3 + s3**2)**2
+        * (
+            2*(n*r1*r2 + 2*n*r1*s2 + 2*n*r2*s1 + n*s1*s2 + r1*r2*u - r1*s2*u -
+            r2*s1*v - 2*s1*s2*v)
+        )
+        - (r1**2 + r1*s1 + s1**2) * (r2**2 + r2*s2 + s2**2)**2 * (r3**2 + r3*s3 + s3**2)
+        * (
+            2*(-3*n*r1*r3 - 3*n*r1*s3 - 3*n*r3*s1 - 3*n*s1*s3 + 4*r1*r3*u +
+            2*r1*r3*v + 2*r1*s3*u + r1*s3*v + 2*r3*s1*u + r3*s1*v + s1*s3*u +
+            2*s1*s3*v)
+        )
+        - (r1**2 + r1*s1 + s1**2)**2 * (r3**2 + r3*s3 + s3**2)**2
+        * (
+            -5*n*r2**2 - 8*n*r2*s2 - 5*n*s2**2 + 2*r2**2*u + 2*r2**2*v + 2*r2*s2*u +
+            2*r2*s2*v + 2*s2**2*u - s2**2*v
+        )
+        - (r1**2 + r1*s1 + s1**2)**2 * (r2**2 + r2*s2 + s2**2) * (r3**2 + r3*s3 + s3**2)
+        * (
+            2*(3*n*r2*r3 + 6*n*r2*s3 + 3*n*r3*s2 + 6*n*s2*s3 + r2*r3*u - r2*r3*v -
+            r2*s3*u - 2*r2*s3*v - r3*s2*u - 2*r3*s2*v - 2*s2*s3*u - s2*s3*v)
+        )
+        - (r1**2 + r1*s1 + s1**2)**2 * (r2**2 + r2*s2 + s2**2)**2
+        * (
+            3*(-2*n*r3**2 - 4*n*r3*s3 - 3*n*s3**2 + 2*r3**2*u + r3**2*v + 2*r3*s3*u
+            + 2*r3*s3*v + s3**2*u + s3**2*v)
+        )
+    )
+    + t**3 * (
+        -(r2**2 + r2*s2 + s2**2)**2 * (r3**2 + r3*s3 + s3**2)**2
+        * (r1)
+        + (r2**2 + r2*s2 + s2**2) * (r3**2 + r3*s3 + s3**2)**2
+        * (-r1**2*r2 + r1**2*s2 + r2*s1**2 + 2*s1**2*s2)
+        - (r2**2 + r2*s2 + s2**2)**2 * (r3**2 + r3*s3 + s3**2)
+        * (
+            4*r1**2*r3 + 2*r1**2*s3 + 4*r1*r3*s1 + 2*r1*s1*s3 + r3*s1**2 +
+            2*s1**2*s3
+        )
+        - (r1**2 + r1*s1 + s1**2) * (r3**2 + r3*s3 + s3**2)**2
+        * (
+            2*r1*r2**2 + 2*r1*r2*s2 + 2*r1*s2**2 + 2*r2**2*s1 + 2*r2*s1*s2 -
+            s1*s2**2
+        )
+        - (r1**2 + r1*s1 + s1**2) * (r2**2 + r2*s2 + s2**2) * (r3**2 + r3*s3 + s3**2)
+        * (
+            2*(r1*r2*r3 - r1*r2*s3 - r1*r3*s2 - 2*r1*s2*s3 - r2*r3*s1 - 2*r2*s1*s3 -
+            2*r3*s1*s2 - s1*s2*s3)
+        )
+        - (r1**2 + r1*s1 + s1**2) * (r2**2 + r2*s2 + s2**2)**2
+        * (
+            3*(2*r1*r3**2 + 2*r1*r3*s3 + r1*s3**2 + r3**2*s1 + 2*r3*s1*s3 +
+            s1*s3**2)
+        )
+        + (r1**2 + r1*s1 + s1**2)**2 * (r3**2 + r3*s3 + s3**2)**2
+        * (r2 + 2*s2)
+        - (r1**2 + r1*s1 + s1**2)**2 * (r3**2 + r3*s3 + s3**2)
+        * (
+            4*r2**2*r3 + 5*r2**2*s3 + 4*r2*r3*s2 + 8*r2*s2*s3 + r3*s2**2 +
+            5*s2**2*s3
+        )
+        + (r1**2 + r1*s1 + s1**2)**2 * (r2**2 + r2*s2 + s2**2)
+        * (3*(2*r2*r3*s3 + 2*r2*s3**2 + r3**2*s2 + 2*r3*s2*s3 + 2*s2*s3**2))
+        - (r1**2 + r1*s1 + s1**2)**2 * (r2**2 + r2*s2 + s2**2)**2
+        * (3*(r3 + s3))
+    )
+)</pre></details>
+<details class="poly"><summary>z 的完整多项式</summary>
+<pre data-form="z">z = k * (
+    -(r1**2 + r1*s1 + s1**2)**2 * (r2**2 + r2*s2 + s2**2)**2 * (r3**2 + r3*s3 + s3**2)**2
+    * (3*n**2*v + n*u**2 - 2*n*u*v - 2*n*v**2 + u**2*v + u*v**2 + v**3)
+    + t * (
+        -(r1**2 + r1*s1 + s1**2) * (r2**2 + r2*s2 + s2**2)**2 * (r3**2 + r3*s3 + s3**2)**2
+        * (
+            3*n**2*s1 + 2*n*r1*u - 2*n*r1*v - 2*n*s1*u - 4*n*s1*v + 2*r1*u*v +
+            r1*v**2 + s1*u**2 + 2*s1*u*v + 3*s1*v**2
+        )
+        - (r1**2 + r1*s1 + s1**2)**2 * (r2**2 + r2*s2 + s2**2) * (r3**2 + r3*s3 + s3**2)**2
+        * (
+            3*n**2*s2 + 2*n*r2*u + 4*n*r2*v - 2*n*s2*u + 2*n*s2*v + r2*u**2 -
+            r2*v**2 + 2*s2*u**2 + s2*v**2
+        )
+        - (r1**2 + r1*s1 + s1**2)**2 * (r2**2 + r2*s2 + s2**2)**2 * (r3**2 + r3*s3 + s3**2)
+        * (
+            3*n**2*r3 - 6*n*r3*v - 6*n*s3*v + r3*u**2 + 4*r3*u*v + 4*r3*v**2 -
+            s3*u**2 + 2*s3*u*v + 2*s3*v**2
+        )
+    )
+    + t**2 * (
+        -(r2**2 + r2*s2 + s2**2)**2 * (r3**2 + r3*s3 + s3**2)**2
+        * (
+            n*r1**2 - 2*n*r1*s1 - 2*n*s1**2 + r1**2*v + 2*r1*s1*u + 2*r1*s1*v +
+            s1**2*u + 3*s1**2*v
+        )
+        - (r1**2 + r1*s1 + s1**2) * (r2**2 + r2*s2 + s2**2) * (r3**2 + r3*s3 + s3**2)**2
+        * (
+            2*(n*r1*r2 - n*r1*s2 + 2*n*r2*s1 + n*s1*s2 + r1*r2*u + 2*r1*s2*u -
+            r2*s1*v + s1*s2*v)
+        )
+        - (r1**2 + r1*s1 + s1**2) * (r2**2 + r2*s2 + s2**2)**2 * (r3**2 + r3*s3 + s3**2)
+        * (
+            2*(-3*n*r3*s1 - 3*n*s1*s3 + r1*r3*u + 2*r1*r3*v - r1*s3*u + r1*s3*v +
+            2*r3*s1*u + 4*r3*s1*v + s1*s3*u + 2*s1*s3*v)
+        )
+        - (r1**2 + r1*s1 + s1**2)**2 * (r3**2 + r3*s3 + s3**2)**2
+        * (
+            n*r2**2 + 4*n*r2*s2 + 4*n*s2**2 + 2*r2**2*u + 2*r2**2*v + 2*r2*s2*u +
+            2*r2*s2*v - s2**2*u + 2*s2**2*v
+        )
+        - (r1**2 + r1*s1 + s1**2)**2 * (r2**2 + r2*s2 + s2**2) * (r3**2 + r3*s3 + s3**2)
+        * (
+            2*(3*n*r2*r3 - 3*n*s2*s3 + r2*r3*u - r2*r3*v - r2*s3*u - 2*r2*s3*v +
+            2*r3*s2*u + r3*s2*v + s2*s3*u - s2*s3*v)
+        )
+        - (r1**2 + r1*s1 + s1**2)**2 * (r2**2 + r2*s2 + s2**2)**2
+        * (3*(-n*r3**2 - 2*n*r3*s3 + r3**2*u + 2*r3**2*v + 2*r3*s3*v + s3**2*v))
+    )
+    + t**3 * (
+        -(r2**2 + r2*s2 + s2**2)**2 * (r3**2 + r3*s3 + s3**2)**2
+        * (s1)
+        - (r2**2 + r2*s2 + s2**2) * (r3**2 + r3*s3 + s3**2)**2
+        * (r1**2*r2 + 2*r1**2*s2 - r2*s1**2 + s1**2*s2)
+        - (r2**2 + r2*s2 + s2**2)**2 * (r3**2 + r3*s3 + s3**2)
+        * (r1**2*r3 - r1**2*s3 + 4*r1*r3*s1 + 2*r1*s1*s3 + 4*r3*s1**2 + 2*s1**2*s3)
+        - (r1**2 + r1*s1 + s1**2) * (r3**2 + r3*s3 + s3**2)**2
+        * (
+            2*r1*r2**2 + 2*r1*r2*s2 - r1*s2**2 + 2*r2**2*s1 + 2*r2*s1*s2 +
+            2*s1*s2**2
+        )
+        - (r1**2 + r1*s1 + s1**2) * (r2**2 + r2*s2 + s2**2) * (r3**2 + r3*s3 + s3**2)
+        * (
+            2*(r1*r2*r3 - r1*r2*s3 + 2*r1*r3*s2 + r1*s2*s3 - r2*r3*s1 - 2*r2*s1*s3 +
+            r3*s1*s2 - s1*s2*s3)
+        )
+        - (r1**2 + r1*s1 + s1**2) * (r2**2 + r2*s2 + s2**2)**2
+        * (3*(r1*r3**2 + 2*r3**2*s1 + 2*r3*s1*s3 + s1*s3**2))
+        - (r1**2 + r1*s1 + s1**2)**2 * (r3**2 + r3*s3 + s3**2)**2
+        * (r2 + 2*s2)
+        - (r1**2 + r1*s1 + s1**2)**2 * (r3**2 + r3*s3 + s3**2)
+        * (4*r2**2*r3 - r2**2*s3 + 4*r2*r3*s2 - 4*r2*s2*s3 + r3*s2**2 - 4*s2**2*s3)
+        + (r1**2 + r1*s1 + s1**2)**2 * (r2**2 + r2*s2 + s2**2)
+        * (3*(2*r2*r3*s3 - r3**2*s2 - s2*s3**2))
+        - (r1**2 + r1*s1 + s1**2)**2 * (r2**2 + r2*s2 + s2**2)**2
+        * (3*r3)
+    )
+)</pre></details>
+<details class="poly"><summary>w 的完整多项式</summary>
+<pre data-form="w">w = k * (
+    (r1**2 + r1*s1 + s1**2)**2 * (r2**2 + r2*s2 + s2**2)**2 * (r3**2 + r3*s3 + s3**2)**2
+    * (
+        -3*n**3 + 3*n**2*u + 3*n**2*v - 2*n*u**2 - 2*n*u*v - 2*n*v**2 + u**2*v +
+        u*v**2 + v**3
+    )
+    + t * (
+        (r1**2 + r1*s1 + s1**2) * (r2**2 + r2*s2 + s2**2)**2 * (r3**2 + r3*s3 + s3**2)**2
+        * (
+            3*n**2*r1 + 3*n**2*s1 - 4*n*r1*u - 2*n*r1*v - 2*n*s1*u - 4*n*s1*v +
+            2*r1*u*v + r1*v**2 + s1*u**2 + 2*s1*u*v + 3*s1*v**2
+        )
+        - (r1**2 + r1*s1 + s1**2)**2 * (r2**2 + r2*s2 + s2**2) * (r3**2 + r3*s3 + s3**2)**2
+        * (
+            6*n**2*r2 + 6*n**2*s2 - 2*n*r2*u - 4*n*r2*v - 4*n*s2*u - 2*n*s2*v +
+            2*r2*u**2 + r2*v**2 + s2*u**2 - s2*v**2
+        )
+        + (r1**2 + r1*s1 + s1**2)**2 * (r2**2 + r2*s2 + s2**2)**2 * (r3**2 + r3*s3 + s3**2)
+        * (
+            6*n**2*r3 + 9*n**2*s3 - 6*n*r3*u - 6*n*r3*v - 6*n*s3*u - 6*n*s3*v +
+            r3*u**2 + 4*r3*u*v + 4*r3*v**2 + 2*s3*u**2 + 2*s3*u*v + 2*s3*v**2
+        )
+    )
+    + t**2 * (
+        (r2**2 + r2*s2 + s2**2)**2 * (r3**2 + r3*s3 + s3**2)**2
+        * (
+            -2*n*r1**2 - 2*n*r1*s1 - 2*n*s1**2 + r1**2*v + 2*r1*s1*u + 2*r1*s1*v +
+            s1**2*u + 3*s1**2*v
+        )
+        - (r1**2 + r1*s1 + s1**2) * (r2**2 + r2*s2 + s2**2) * (r3**2 + r3*s3 + s3**2)**2
+        * (
+            2*(-n*r1*r2 - 2*n*r1*s2 - 2*n*r2*s1 - n*s1*s2 + 2*r1*r2*u + r1*s2*u +
+            r2*s1*v - s1*s2*v)
+        )
+        + (r1**2 + r1*s1 + s1**2) * (r2**2 + r2*s2 + s2**2)**2 * (r3**2 + r3*s3 + s3**2)
+        * (
+            2*(-3*n*r1*r3 - 3*n*r1*s3 - 3*n*r3*s1 - 3*n*s1*s3 + r1*r3*u + 2*r1*r3*v
+            + 2*r1*s3*u + r1*s3*v + 2*r3*s1*u + 4*r3*s1*v + s1*s3*u + 2*s1*s3*v)
+        )
+        + (r1**2 + r1*s1 + s1**2)**2 * (r3**2 + r3*s3 + s3**2)**2
+        * (
+            -5*n*r2**2 - 8*n*r2*s2 - 5*n*s2**2 - r2**2*u + 2*r2**2*v + 2*r2*s2*u +
+            2*r2*s2*v + 2*s2**2*u + 2*s2**2*v
+        )
+        - (r1**2 + r1*s1 + s1**2)**2 * (r2**2 + r2*s2 + s2**2) * (r3**2 + r3*s3 + s3**2)
+        * (
+            2*(-3*n*r2*r3 - 6*n*r2*s3 - 3*n*r3*s2 - 6*n*s2*s3 + 2*r2*r3*u + r2*r3*v
+            + r2*s3*u + 2*r2*s3*v + r3*s2*u - r3*s2*v + 2*s2*s3*u + s2*s3*v)
+        )
+        + (r1**2 + r1*s1 + s1**2)**2 * (r2**2 + r2*s2 + s2**2)**2
+        * (
+            3*(-2*n*r3**2 - 4*n*r3*s3 - 3*n*s3**2 + r3**2*u + 2*r3**2*v + 2*r3*s3*u
+            + 2*r3*s3*v + s3**2*u + s3**2*v)
+        )
+    )
+    + t**3 * (
+        (r2**2 + r2*s2 + s2**2)**2 * (r3**2 + r3*s3 + s3**2)**2
+        * (s1)
+        - (r2**2 + r2*s2 + s2**2) * (r3**2 + r3*s3 + s3**2)**2
+        * (2*r1**2*r2 + r1**2*s2 + r2*s1**2 - s1**2*s2)
+        + (r2**2 + r2*s2 + s2**2)**2 * (r3**2 + r3*s3 + s3**2)
+        * (
+            r1**2*r3 + 2*r1**2*s3 + 4*r1*r3*s1 + 2*r1*s1*s3 + 4*r3*s1**2 +
+            2*s1**2*s3
+        )
+        + (r1**2 + r1*s1 + s1**2) * (r3**2 + r3*s3 + s3**2)**2
+        * (
+            -r1*r2**2 + 2*r1*r2*s2 + 2*r1*s2**2 + 2*r2**2*s1 + 2*r2*s1*s2 +
+            2*s1*s2**2
+        )
+        - (r1**2 + r1*s1 + s1**2) * (r2**2 + r2*s2 + s2**2) * (r3**2 + r3*s3 + s3**2)
+        * (
+            2*(2*r1*r2*r3 + r1*r2*s3 + r1*r3*s2 + 2*r1*s2*s3 + r2*r3*s1 + 2*r2*s1*s3
+            - r3*s1*s2 + s1*s2*s3)
+        )
+        + (r1**2 + r1*s1 + s1**2) * (r2**2 + r2*s2 + s2**2)**2
+        * (
+            3*(r1*r3**2 + 2*r1*r3*s3 + r1*s3**2 + 2*r3**2*s1 + 2*r3*s1*s3 +
+            s1*s3**2)
+        )
+        - (r1**2 + r1*s1 + s1**2)**2 * (r3**2 + r3*s3 + s3**2)**2
+        * (2*r2 + s2)
+        + (r1**2 + r1*s1 + s1**2)**2 * (r3**2 + r3*s3 + s3**2)
+        * (
+            r2**2*r3 + 5*r2**2*s3 + 4*r2*r3*s2 + 8*r2*s2*s3 + 4*r3*s2**2 +
+            5*s2**2*s3
+        )
+        - (r1**2 + r1*s1 + s1**2)**2 * (r2**2 + r2*s2 + s2**2)
+        * (3*(r2*r3**2 + 2*r2*r3*s3 + 2*r2*s3**2 + 2*r3*s2*s3 + 2*s2*s3**2))
+        + (r1**2 + r1*s1 + s1**2)**2 * (r2**2 + r2*s2 + s2**2)**2
+        * (3*(r3 + s3))
+    )
+)</pre></details>
+<p class="source">四条式子与<a href="../../four-cubes/supplement/four_cubes_direct.py">直接代入程序</a>逐字核对；短些的因式写法、整数原像的构造及三个固定次序的覆盖证明见<a href="../../four-cubes/four-cubes-v1.0-zh.pdf#page=8">本项目研究稿《四立方和为零的整系数参数式及其还原推导》</a>。</p>
+</section>
+<section id="coverage">
+<h2>每组解都有参数，为什么整套公式仍可能变不出来？</h2>
+<p><strong>给定一组数</strong>时，可以专门为这组数寻找十一个整数。<strong>给定一套旧公式</strong>时，要求更高：在还不知道旧参数取多少之前，就要用它们写好十一个整系数多项式。此后任意输入都得逐项等于旧公式的输出。把某几个参数固定成整数，也是这个要求的一种特例。</p>
+<p>例如拉马努金取 (1, 0) 得 (3, 4, 5, −6)。我们的第二套取 <span class="math">(−2, 3, −1, 3, −4, 3, −2, −3, −2, 4, 1)</span>，也得到这四项。布切尔四次式取 (1, 1, −2, −1) 得 (30, −72, 81, −57)。我们的第二套取 <span class="math">(−4, −2, 1, 1, 0, −1, −2, 1, 0, 2, −3)</span>，同样逐项得到它。研究稿的覆盖定理对两族的每一个整数输出都保证有这样的参数；它允许每次按输出选择。</p>
+<h3>一个用奇偶性就能看懂的例子</h3>
+<p>想用 f(a,b) = 2a + b² 造出整数 m。若 m 是偶数，取 b = 0、a = m/2；若 m 是奇数，取 b = 1、a = (m−1)/2。每个整数都拿到了。现在加一个要求：只用 m 的整系数多项式来填 a 和 b。能写出这样的两条公式吗？</p>
+<p>假设能，就会有恒等式 2a(m) + b(m)² = m。把两边展开，去掉偶数系数，只记录每个系数的奇偶性。左边的 2a(m) 全部消失；b(m) 自乘时，两项相乘的交叉项都出现两遍，只剩每一项自己的平方，其次数都是偶数。右边却恰有一个一次项 m。这个矛盾排除了统一的整系数多项式换元。此处比较的是<strong>多项式的系数</strong>，单看输入在模 2 下的两个取值分辨不出它们。</p>
+<h3 id="uniform-substitution-obstructions">四立方这两族各自卡在哪里？</h3>
+<p><strong>拉马努金的二次式。</strong> 在十一参数式中，k 乘在每个输出前面。假如十一项都换成旧变量 x、y 的整系数多项式，k(x,y) 就得同时整除拉马努金的四行。它们没有共同的非常数因子，而且系数中同时有 3 和 4，所以 k 只能恒取 1 或 −1。另一个由十一参数式推出的整除性质是：当 5 不整除 k，四项均被 25 整除而至少一项不被 125 整除时，<strong>四项的和必被 125 整除</strong>。拉马努金取 (5, 0)，给出 (75, 100, 125, −150)，普通和为 150，违反了这个性质。但单独要这一组时，可以把得到 (3, 4, 5, −6) 的参数 k 从 1 改为 25，立刻就得到了它。这解释了为什么同一个点既在覆盖范围内，又能用来否定统一换元。<a href="comparisons.html#ramanujan-reznick">拉马努金恒等式与预印本第 9 节</a>。</p>
+<p><strong>布切尔的四参数四次式。</strong> 对四行没有共同非常数因子、四项之和不恒为零的齐次四次族，稿件中的最低次数计算给出一条限制：如果能由 G 统一多项式代入，那么四行至多依赖旧参数的三个线性组合。“齐次四次”指每个单项式的总次数都是 4。四个参数只通过三个线性组合起作用，就存在一个非零的固定方向，沿它同时改动四个参数，三个组合和四项输出都保持原值。布切尔这套四次式不具备这种性质，连前两项的和 6(bc−ad)(c²+3d²) 都没有这样的方向。</p>
+<details><summary>看布切尔前两项的和怎样用到全部四个参数</summary><p>沿固定方向 (h₁,h₂,h₃,h₄) 移动，表示把 (a,b,c,d) 换成 (a+τh₁,b+τh₂,c+τh₃,d+τh₄)。记 K = bc−ad，V = c²+3d²。这两个多项式没有公共非常数因子。若 KV 始终不变，其关于 τ 的一次项必须是零，即 K′V + KV′ = 0。于是 K 整除 K′V，因而整除 K′。但 K 是二次式，K′ = h₂c + h₃b − h₁d − h₄a 只有一次，只能恒为零。对照 a、b、c、d 四个系数，四个 h 全为零。<a href="../../four-cubes/four-cubes-v1.0-zh.pdf#page=8">三条线性组合的必要条件及四次族的完整证明</a>。</p></details>
+<p><strong>多备几张换元表也无济于事。</strong> 把每张表与每一种坐标排列配成一支。若每一支都至少有一行与目标不恒等，就在每支挑一个不恒为零的坐标差，再把它们乘起来。有限个非零多项式的乘积仍是非零多项式。假如每组整数输入总有一支完全正确，这个乘积却要在全部整数输入上为零，这是不可能的（一元时多项式只有有限个根，多元时依次固定其他变量即可）。所以一旦排除单支恒等，就同时排除了有限多支分开使用。</p>
+</section>
+<section id="literature">
+<h2>前人的公式是否都要额外处理？</h2>
+<p><strong>只问“给出一组解”，答案是否定的。</strong> 拉马努金的二次式和上面的布切尔四次式，随便填整数就给出真正的整数解。前文的两个代入例子可以直接验算。这类公式的局限是覆盖范围，不能据此断言加一个约分步骤就能把任意局部公式变成通解。</p>
+<p><strong>若问“给出每一个指定的整数解”，要看文献对通解规定了什么操作。</strong> Gar-el 与 Vaserstein 的 2002 年推论 2 和定理 3 用公共最大公因数把欧拉四式本原化；Elkies 的三次参数化允许公共有理比例；布切尔的 2022 年算法含公因数约分和按奇偶取和差。就本页逐项证明的两套原始多项式，把它们合在一个公式集里也漏掉 X。<a href="https://personal.science.psu.edu/lxv1/preprints/Rachel11.pdf">2002 年原文</a> · <a href="https://people.math.harvard.edu/~elkies/4cubes.html">Elkies 定理</a> · <a href="https://mdpi-res.com/d_attachment/axioms/axioms-11-00184/article_deploy/axioms-11-00184.pdf">布切尔式（25）与第 4 节</a>。</p>
+<p><strong>截至 2026 年 12 月 5 日，在已核对的公开文献中，尚未找到更早的构造，能用一套或有限多套整系数多项式，自由代入整数便直接覆盖所有有序整数解。</strong> 固定的坐标轮换也计作有限套，参数数目和次数不限。Vaserstein 在 2010 年的例 11 把这个问题列为当时未知。这个日期说明他当年的判断；本次检索的范围也不足以断定所有未核文献，更不能单凭检索确认全球首次。<a href="https://annals.math.princeton.edu/wp-content/uploads/annals-v171-n2-p07-p.pdf#page=9">2010 年例 11</a> · <a href="#inventory">下文列出的已核对公式</a>。</p>
+</section>
+<section id="inventory">
+<h2>把已查到的旧公式合在一起，能否直接得到 X？</h2>
+<p><strong>核对标准。</strong> X = (19, 24, −10, −27)。旧公式的参数取整数，最后比较全部 24 种坐标排列，并额外允许四项同时变号。X 本原，所以加一个整体整数倍也只能取 ±1。原文若给出带固定系数的另一套多项式，它按自己的四行单独受检。凡须根据输入求公因数再除、选择有理比例或任意指定一个已有解，均注明操作。表中“排除”指已证明对所有整数输入都取不到 X。</p>
+<div class="table-wrap"><table class="audit"><thead><tr><th>公式与版本</th><th>对 X 的结论与根据</th></tr></thead><tbody>
+<tr><td>Gar-el–Vaserstein（2002）所列欧拉四个三次式；Hürlimann 式（2.2）</td><td>均排除。欧拉四项和是 24xyz；Hürlimann 的四式经换元、换序有同样限制。目标普通和为 6。<a href="https://personal.science.psu.edu/lxv1/preprints/Rachel11.pdf">欧拉式</a> · <a href="https://folia.unifr.ch/documents/306119/files/hue_pip.pdf#page=3">Hürlimann</a>。</td></tr>
+<tr><td>Zajta（1975）式（12）；Elkies 的三参数三次式</td><td>均排除。它们与本文的三次式 F 各只差可逆整数线性换元和排列。对 X 的每个排列反求，三参数的有理比例唯一，取本原代表后输出的绝对倍数只有 7、21、63、92287、276861、830583，各出现四次。其余整数代表再乘整数的立方，无法缩成一倍。<a href="https://doi.org/10.1016/0022-314X(75)90037-2">Zajta</a> · <a href="https://people.math.harvard.edu/~elkies/4cubes.html">Elkies</a>。</td></tr>
+<tr><td>Dickson 转录的欧拉四参数式（5）、（8）、（9）联用；Holden 第 191 页在 p=3 的整系数和差；Korneck 的两个符号分支</td><td>逐套排除。前两种各有一对坐标和是 6 的倍数；Dickson 所录 Korneck 两种符号都有 x+y=12m³tf。X 的六个两两和 43、9、−8、14、−3、−37 均不被 6 整除。<a href="https://archive.org/download/historyoftheoryo02dickuoft/historyoftheoryo02dickuoft.pdf#page=583">Dickson，第 553–556 页</a> · <a href="https://archive.org/details/messengerofmathe36cambuoft/page/n200/mode/2up">Holden</a>。</td></tr>
+<tr><td>Choudhry（1998）式（4）、（12）、（14）的分子；Shabani-Solt–Janfada（2018）命题 7 的整数代入</td><td>均排除。式（4）的前两行之和为 3ac³，迫使 c=±1；检查 24 个排列和两个符号，剩下可能的 b³ 只有在 b=±1 时是立方，而第一行只给出 54 或 162。式（12）、（14）重排或替换 b 的符号即可归回式（4）。2018 年式是一对和被 6 整除的切片。<a href="https://projecteuclid.org/journals/rocky-mountain-journal-of-mathematics/volume-28/issue-4/On-Equal-Sums-of-Cubes/10.1216/rmjm/1181071714.pdf">Choudhry 三个定理</a> · <a href="https://www.jstage.jst.go.jp/article/kodaimath/41/1/41_160/_pdf/-char/en#page=3">2018 年命题 7</a>。</td></tr>
+<tr><td>拉马努金二次式；Reznick 式（1.3）、（1.4）列出的附加等式</td><td>均排除。原二次式见前文的平方差证明。对附加的两对立方表示，与第三对逐一比较，模 8 已无解。（1.4）带固定分母 21 的版本按等式两边同乘 21 检查，21 在模 8 下可逆。<a href="https://arxiv.org/pdf/2002.00888#page=1">Reznick，第 1–2 页</a>。</td></tr>
+<tr><td>Narayanan 的整数 λ 原式（1.2），连同 Reznick（1.14）增加的第三种表示</td><td>均排除。（1.2）带符号四项和为 3λ(λ−1)(λ+1)(x²−y²)，总被 18 整除。（1.14）的三种配对对 λ、x、y 的模 8 余数全部检查，也都失败。这里固定原文的系数写法；λ=2 再把系数除以常数 3 得到的拉马努金式已另外核过。<a href="https://arxiv.org/pdf/2002.00888#page=4">Reznick 式（1.2）、（1.14）</a>。</td></tr>
+<tr><td>Young–Martin 二次式（7.15）、Young 族（7.16）、Hirschhorn（7.18）、（7.19）</td><td>逐套排除。（7.15）模 4、（7.18）模 8 排除；（7.16）、（7.19）的带符号四项和都是 12n(n²−1)xy，X 的和为 ±6。<a href="https://arxiv.org/pdf/2002.00888#page=22">Reznick 第 22 页逐式转录</a>。</td></tr>
+<tr><td>Sándor 的整种子原式，按 Reznick（7.17）及 Cereceda（4）两种记号</td><td><strong>即使允许任挑一个整数种子解，原始分子仍排除 X。</strong> 下方给出同时处理所有种子的平方同余证明。<a href="https://arxiv.org/pdf/2002.00888#page=22">式（7.17）</a> · <a href="https://publikacio.uni-eszterhazy.hu/4766/1/AMI_52_from71to84.pdf#page=3">Cereceda 式（4）</a>。</td></tr>
+<tr><td>Cereceda 已单独印出的二次式（6）、（9）、（13）</td><td>逐套排除。按出版时已经写定的系数直接检查，包括（6）、（9）在推导时消掉的固定常数；三个式子的排除模数分别为 13、3、13。作为整数幂和代入并再乘整数的（19）、（21）、（23）、（24）原式也不能直接输出本原 X。（24）之后另印的四次式仍有（13）固定的配对比 7，目标的三种配对之比没有 7 或 1/7。<a href="https://publikacio.uni-eszterhazy.hu/4766/1/AMI_52_from71to84.pdf">论文全文</a>。</td></tr>
+<tr><td>Butcher（2022）定理 2 的一元三次式、定理 3 的一元四次式、式（25）未约去公因数且取未减半和差的四元式</td><td>三套逐一排除。一元三次式是 F 的切片；四次式带符号和为 12m⁴；四元式有一对和被 6 整除。原文表 1 的这组数使用了约分。<a href="https://mdpi-res.com/d_attachment/axioms/axioms-11-00184/article_deploy/axioms-11-00184.pdf">Butcher 式（25）、定理 2、3、表 1</a>。</td></tr>
+<tr><td>Dickson 第 555–556 页 Binet 四参数式、（11）及其 α,β 版本；Hermite（12）、Catalan 一元式；2020 年 P49 所录欧拉双参数式</td><td>均排除。Binet 四参数原式有 x+y=(σ′−σ)ρ′=±6(fg′−f′g)ρ′；（11）有 x+y=6b。同页另印的 α,β 版本及 Hermite（12）模 12 均排除；Catalan 的 C=3x(x³+1) 为偶数且被 3 整除，目标要求 |C|=24，而 |x|≤1 和 |x|≥2 都不可能。P49 的一对和为 6b(a²+3b²)。<a href="https://archive.org/download/historyoftheoryo02dickuoft/historyoftheoryo02dickuoft.pdf#page=585">Dickson，第 555–556 页</a> · <a href="https://res.mdpi.com/d_attachment/computation/computation-08-00062/article_deploy/computation-08-00062-v2.pdf#page=33">P49</a>。</td></tr>
+</tbody></table></div>
+<p>Dickson 同卷还列出两项依赖已有解的变换。Richaud 的输出有 B=D−1，符号移项后总有一对和为 −1；Réalis–Sondat 在第 556 页的四个输出相加恒等于种子普通和的平方。前者与 X 的六个两两和不符，后者不可能等于 ±6。两式也已排除。</p>
+<p><strong>上表各行取并集仍遗漏 X。</strong> 有理比例、表格中的数值、正文未给定的变换都不能悄悄算作上表的多项式。Dickson 第 552 页已经记载 Frénicle 给过这组数，布切尔表 1 也有；此处考察指定公式的像，与谁先知道这个数例是两回事。<a href="https://archive.org/download/historyoftheoryo02dickuoft/historyoftheoryo02dickuoft.pdf#page=582">Dickson，第 552 页</a>。</p>
+<details><summary>为什么 Sándor 原式的所有整数种子都能一起处理？</summary>
+<p>用式（7.17）的字母，种子满足 w₁³+w₂³=w₃³+w₄³。令 U=w₁−w₃，V=w₄−w₂，L=Ux²−Vy²。从四行相减得 P=a−c=−VL，Q=b−d=UL。种子方程模 3 给出 U≡V。因此 L 同时整除 P 和 Q，3 整除 (P+Q)/L，并有 <strong>Qx²+Py²=L²</strong>。对 Cereceda 的记号取 P=q₁+q₃，Q=q₂−q₄，U=a+c，V=d−b，可得 P=UL、Q=−VL；交换 x、y 在最后条件中的位置即得同一检验。</p>
+<p>X 的三种拆对给出 (43,−37)、(9,−3)、(14,−8)，容许互换及整体变号。第一组 |L|=1：模 37 要求 ±6 乘一个平方等于 1，但 6 与 −6 都不是模 37 的平方。第二组 |L|=1 或 3；取 1 时模 3 矛盾，取 3 时 (P+Q)/L=±2。第三组 |L|=1 时左边为偶数；取 2 时除以 2 再模 4，要求 ±7 乘一个平方等于 2，仍不可能。证明没有给种子或参数设大小上限。<a href="../../four-cubes/supplement/verify_specializations.py">全部有符号排列与余数检验</a>。</p></details>
+<h3>哪些结论还不能下？</h3>
+<ul><li><strong>Korneck 1873 年整篇原刊的所有版本。</strong> 已核到 Dickson 转录的两支和原刊的书目信息。所查学校年报数字目录未提供所需的 1873 年册；作者是否另给经过固定除因子或换元的独立版本，未逐页确认。<a href="https://www.wbc.poznan.pl/dlibra/publication/792864">年报馆藏及可用年份</a>。</li>
+<li><strong>同一著作中的其他公式。</strong> 例如 Dickson 转述的 Viète 有理变换及 Grassmann 的因子选取法，不能直接算作已给出的一套自由整数多项式；可能另外整理的整数分支尚未逐一判定。Reznick 允许复数线性等价的分类、带变量分母的式子以及由任意变换再整理出的整数版本，也不是一个已逐式限定的自由整数公式表。它们的所有可能整数版本对 X 的判定仍未建立。</li>
+<li><strong>对文献中全部公式的全称判断。</strong> 2010 年例 11 是问题；Halter-Koch–Lettl 的一般定理有适用前提，Grassi、Massarenti 的射影结果和其他查新条目不能据名称计作四条具体整数式。一个没有给出可代入四行的定理或文献条目，不能打成“已证明漏 X”。<a href="#literature">上文的文献范围与区别</a>。</li></ul>
+</section>
+<section id="reduction">
+<h2>复查还原过程：十三个参数怎样变成十一个？</h2>
+<ol>
+<li>从任意非零整数解提出正最大公因数。四个立方模 9 只能是 0、1、−1；本原性保证末三项可以循环到 x+y≡0、x+z≢0（模 3）的次序。这也适用于成对抵消的解和有零项的非零解。全零由 k=0 给出。</li>
+<li>置 A=x+z，B=−y−w。选序保证 A、B 模 3 相同且非零，故 H=A²+AB+B²&gt;0。由 ((A+B)x−By, (A+B)x−By−H, Bx+Ay) 提出公因数，得到本原三元组 (a,b,c)，其 a−b 不被 3 整除。把它代回经典三次式 F 得到目标的一个整数倍。</li>
+<li>写 P=a²+ab+b²。F 四项的正最大公因数精确等于 D=d₁d₂d₃，其中 d₁=gcd(c,P)，d₂=gcd(a+b−c,P)，d₃=gcd(a−b,a²−ac+c²)。本原性与 3∤(a−b) 保证三者两两互素。范数引理给每个 dᵢ 一对整数 (rᵢ,sᵢ)，使 dᵢ=rᵢ²+rᵢsᵢ+sᵢ² 且能还原所需方向；dᵢ=1 时取 (1,0)。<a href="../../four-cubes/four-cubes-v1.0-zh.pdf#page=8">公因数分解、素数幂与方向引理的证明</a>。</li>
+<li>令 V₁=(r₁,s₁,0)，V₂=(r₂,s₂,r₂+s₂)，V₃=(r₃,r₃,−s₃)，Eᵢ 为另外两个 d 的乘积。旧十三参数式用整数三元组 Z、三对范数参数、三个独立余数 h₁,h₂,h₃ 和整体倍数 k，写出 R=DZ+ΣEᵢhᵢVᵢ。它的四个多项式 G₁₃ 满足 DG₁₃=kF(R)。</li>
+<li>对本次反求的互素 dᵢ，用中国剩余定理取 t≡hᵢ（模 dᵢ）。令 <strong>Z′=Z+Σ((hᵢ−t)/dᵢ)Vᵢ</strong>，新旧两式给出完全相同的 R。这就是 13→11：三个 h 换成一个 t，其余参数个数不变。反求时的整除条件自动满足。正向式已把因子 D 在多项式中消掉，可任意代入整数，甚至可把一对范数参数都置零。<a href="../../four-cubes/supplement/four_cubes.py">正向及反求程序</a>。</li>
+</ol>
+<p><strong>拿 X 对账。</strong> 三对范数参数依次为 (1,0)、(2,1)、(1,0)，故 (d₁,d₂,d₃)=(1,7,1)。旧十三参数取 Z=(−1,−1,−1)，(h₁,h₂,h₃)=(0,2,0)，k=−1；合并时取 t=2，得到 Z′=(−5,−3,−1)。两边都算出 R=(−3,−5,−1)，并在同一固定次序给 X。这两组原像及旧稿四式已交叉核算。另用独立反求程序重跑 |坐标|≤48 的全部 29,713 个有序解，包含 17,994 个本原解及零解；整个范围的反求和回代均通过。有限检验检的是实现，任意大小的覆盖由上面的论证给出。<a href="../../four-cubes/supplement/audit_ordered_preimages.py">独立反求核验</a>。</p>
+<p>这里确实简化了参数，但中国剩余定理只对每个指定整数点给一个 t。它没有给一个对三组可变模数处处有效的整系数多项式 t(h₁,h₂,h₃,…)。正向任取的十三参数甚至可产生不互素的模数，例如 d₁=d₂=7、h₁=0、h₂=1 时，这两个余数本身不可能用同一个 t 满足。十一参数覆盖定理允许为同一个输出另找一组原像。</p>
+<h3>恢复三个独立余数，能否原样变出拉马努金二次式？</h3>
+<p><strong>旧十三参数式仍然做不到。</strong> 写 B(x,y) 为上文拉马努金四行。它们没有公共非常数多项式因子；若由 G₁₃ 统一代入，整体参数 k 必为常数，取 (1,0) 再知 k=±1。取 (x,y)=(5,0)，目标是 25(3,4,5,−6)，普通和为 150。下面的整除性质适用于任意三个独立的 hᵢ，所以障碍先于十三至十一的简化。</p>
+<details><summary>旧十三参数式的模 5 证明</summary>
+<p>设 5∤k。若四项都被 25 整除且至少一项不被 125 整除，证明它们的和必被 125 整除。一对 (rᵢ,sᵢ) 同时为零时整个输出为零，可先排除：将该对同时乘不定元 ε，则 D 含 ε²，R 含 ε，三次齐次恒等式使输出至少含 ε。下面记 mᵢ 为这对数中共同因子 5 的重数，s=Σmᵢ，M=max mᵢ，q 为 R 三项共同因子 5 的重数。二次式 r²+rs+s² 模 5 只有零点 (0,0)，所以 D 恰含 2s 个 5。三次式 F 的四行模 5 也只在三元组全零时同时为零（5³ 个余数即可验全），故 F(R) 恰含 3q 个公共因子 5。</p>
+<p>R 中每个 EᵢhᵢVᵢ 至少含 2s−mᵢ 个 5，DZ 至少含 2s 个。由 DG₁₃=kF(R) 推出 2=3q−2s≥4s−3M≥s，从而 s=M=q=2。此时只有一个 mᵢ=2；R/25 模 5 只能来自这一个方向。因此其三个分量 (a,b,c) 至少满足 c=0、a+b−c=0、a=b 中的一条模 5 同余。恒等式 ΣF=−3(a−b)c(a+b−c) 给出 5⁷ 整除 ΣF(R)。除去 D 中的 5⁴，便知 5³ 整除四项和，和 150 矛盾。有限套多项式代入任选一套的情形由前文的非零多项式乘积论证归为单支。合并部分 h 的十二参数版本也是十三参数式的切片，同受此限。</p></details>
+<details><summary>同样复核布切尔的未约分四次反例</summary><p>沿用研究稿在原点取“最低非零总次数”的证明。用 mᵢ 表示 rᵢ,sᵢ 的较小次数，s、M、q 仍分别取和、最大值及 R 的最低次数。四个布切尔多项式没有公共非常数因子，故 k 为常数。二次范数正定且 F 没有非零实公共零点，所以 4=3q−2s≥4s−3M≥s，只有 s=4 或 1。若 s=4，最低方向唯一，ΣF 的首项消失，与布切尔四行普通和不是零多项式矛盾。若 s=1，唯一那对参数从一次起始，q=2，故乘这条方向的 hᵢ 的常数项必须为零。R 的二次部分只依赖这一对参数的两个一次部分及该 hᵢ 的一次部分。其余 h 的常数项只改变系数，高次项不能进入这一步。于是仍至多依赖三个线性组合，与布切尔四次族没有非零不变方向矛盾。证明适用于旧十三参数式的三个独立 h。<a href="../../four-cubes/four-cubes-v1.0-zh.pdf#page=8">参照研究稿的四次证明</a>。</p></details>
+</section>
+<section id="larger">
+<h2>另一种十二参数构造已经能多变出什么？</h2>
+<p>下面给出一个严格的改进例子。“更强”在这里有两个要同时满足的条件：旧十一参数式能作为新式的一个固定切片；另外至少有一整族整系数多项式能由新式精准代入，但旧式在任何整系数多项式代入下都不能得到。两式作为<strong>整数点集</strong>仍覆盖同一个集合。</p>
+<h3>先给任意一个解配上两个新的整数</h3>
+<p>设 P=(a,b,c,−d) 已满足 a³+b³+c³=d³。令 U=a+c，V=d−b，e=d²−b²，f=a²−c²。对自由整数 p、q 定义 Φ(P;p,q) 的四项为</p>
+<div class="formulas"><div>a p² + e pq − cUV q²</div><div>b p² + f pq + dUV q²</div><div>c p² − e pq − aUV q²</div><div>−d p² − f pq − bUV q²</div></div>
+<p>四项是整系数多项式，立方和为零。可把它与 <a href="https://publikacio.uni-eszterhazy.hu/4766/1/AMI_52_from71to84.pdf#page=3">Sándor–Cereceda 式（4）</a> 核对：原式两变量取 (p,Uq)，再把第四项取负，四行作为多项式恰好都有因子 U。把这个符号因子预先消去就得到上面印出的四行；以后每次代入只有加减乘。若 U=0，则 c=−a、d=b，四行直接给出 p²P，退化情形同样成立。特别地，<strong>Φ(P;1,0)=P</strong>。</p>
+<p>这也给前表的范围一个具体参照。把已知的 X 当种子代入上面四行，得到下列新整理的二元二次族：</p>
+<div class="formulas"><div>(19p²+153pq+270q²，24p²+261pq+729q²，</div><div>　−10p²−153pq−513q²，−27p²−261pq−648q²)。</div></div>
+<p>它在 (1,0) 直接取得 X，在 (0,1) 得到 (270,729,−513,−648)，比例确实改变。如果把“前人的公式”扩大到“能从前人方法出发，先对符号式消因子，另外写出来的整系数公式”，<strong>扩大后的集合能直接取到 X</strong>。这个例子用 X 作种子，所以它不能证明一套固定旧公式覆盖全部整数解，也不应回填成 Sándor 原刊直接印过的四行。</p>
+<h3 id="twelve-parameter-slices">新十二参数式的两个精确切片</h3>
+<p>用 z=(z₁,…,z₁₁) 表示原十一栏参数，再添<strong>一个自由整数 L</strong>。下面构造同一套整系数多项式 M(z,L)，使它同时满足</p>
+<div class="formulas"><div>M(z,1) = G(z)，</div><div>πM(z,2) = B(z₁,z₂)。</div></div>
+<p>π 只交换第一、三行；B 就是本页开头拉马努金的四条原式。要用第二个等号，直接取 z₁=x、z₂=y，另外九个 z 可以全取 0。两个变量都在全体整数中自由变化，既没有倍数限制，四行也没有公共缩放。第一个等号说明原来三种固定次序的完全覆盖一并保留，欧拉、Zajta 等已有精确切片也一并保留。</p>
+<details open><summary>十二参数多项式如何定义？</summary>
+<p>记 θ(L)=(1,1−L,1, 1,0, 1,0, 1,0, 0,1)，令 π 交换第一、三坐标。取</p>
+<div class="formulas"><div>z̃ = θ(L) + L⁴(2−L)(z−θ(1))，</div><div>(a,b,c,−d) = πG(z̃)，</div><div>p = 1+(L−1)(z₁−1)，　q=(L−1)z₂。</div></div>
+<p>要找到新四行的系数，在<strong>整数多项式环</strong>里取三个整除后的多项式 E、J、W，使 L²E=d²−b²，L²J=a²−c²，L⁴W=(a+c)(d−b)。这些是事先确定的多项式，包括 L=0 在内都有定义。证明见下段。M 的四项按 π 换位之前是</p>
+<div class="formulas"><div>a p² + E pq − cW q²，</div><div>b p² + J pq + dW q²，</div><div>c p² − E pq − aW q²，</div><div>−d p² − J pq − bW q²。</div></div>
+<p>对 L≠0，这四行就是 Φ((a,b,c,−d);p,q/L²)，故立方和为零。由于四行本身全是整系数多项式，立方和恒等于零，L=0 也在其中。正向程序可直接用加减乘求值。<a href="../../four-cubes/supplement/verify_specializations.py">无除法的可运行实现 ramanujan_master</a>。</p></details>
+<details><summary>为什么系数能预先整除？L=0 时怎么算？</summary>
+<p>先把 z̃ 换回 θ(L)，记相应的 a,b,c,d 为 a₀,b₀,c₀,d₀。三个范数均为 1，t=0，所以只须算 πF(1,1−L,1)。写 N=L²−3L+3，直接得到 a₀=(L−1)L²−N、b₀=L²、c₀=L²+N、d₀=L²+LN。于是 a₀+c₀=L³、d₀−b₀=LN，</p>
+<div class="formulas"><div>d₀²−b₀² = L²N(2L+N)，</div><div>a₀²−c₀² = L³(a₀−c₀)，</div><div>(a₀+c₀)(d₀−b₀) = L⁴N。</div></div>
+<p>因为 z̃−θ(L) 的每一项都带 L⁴，任何整系数多项式在两组参数上的差也带 L⁴。于是三个系数的整除性成立。实际计算时把每个量记为一对 (A,B)，表示 A+L⁴B。例如两对相乘直接取 (AC,AD+BC+L⁴BD)。令 e₁、j₁、w₁ 为 d²−b²、a²−c²、(a+c)(d−b) 的第二分量，就能直接计算 E=N(2L+N)+L²e₁，J=L(a₀−c₀)+L²j₁，W=N+w₁。整个过程无须做数值除法。</p></details>
+<h3>代入 0、1 和 2，分别得到什么？</h3>
+<p><strong>L=0。</strong> 写 a+c=L³+L⁴u，d−b=LN+L⁴v，其中 u、v 都是整系数多项式。两式相乘后，L⁴ 的系数恰为 N(0)=3，余下的修正至少带 L⁵。所以 W(0)=3，与其余十一栏怎么填无关。同理 E(0)=9、J(0)=0。此时 (a,b,c,−d)=(−3,0,3,0)，p=2−z₁，q=−z₂。先算四行，再交换第一、三行，结果为</p>
+<div class="formulas"><div>M(z,0)=(T,0,−T,0)，</div><div>T=3(2−z₁)²+9(2−z₁)z₂+9z₂²。</div></div>
+<p>例如 z₁=z₂=1 时，四行直接给出 (21,0,−21,0)。这里没有一步需要填写 0 作除数。</p>
+<p><strong>L=1。</strong> 这时 z̃=z、p=1、q=0，四行给回 πG(z)，最后交换回原顺序，逐坐标就是 G(z)。</p>
+<p><strong>L=2。</strong> 这时 z̃=θ(2)，与 z 无关。πG(θ(2))=(3,4,5,−6)，所以 E=(36−16)/4=5，J=(9−25)/4=−4，W=(3+5)(6−4)/16=1；而 p=z₁、q=z₂。代入上面的四行，依次正好是 3p²+5pq−5q²、4p²−4pq+6q²、5p²−5pq−3q²、−6p²+4pq−4q²。这是四个多项式的恒等式。</p>
+<p>如果希望纸上从上到下直接是拉马努金的四行，可把主式排成 M′=πM。这样 M′(z,2)=B(z₁,z₂)，没有输出交换这一步。在 L=1，M′ 等于 πG，配上 πρπ⁻¹ 的三个固定次序就覆盖全部有序解（ρ 表示原来的末三坐标循环）。沿用旧稿次序时则用 M，其在 L=1 恰等于 G。</p>
+<p>原来的十一参数式和恢复三个独立余数的旧十三参数式都不能统一复现 B；这里构造的十二参数式可以。下面核对同一个十二参数式在布切尔四元四次族上的表现。</p>
+</section>
+<section id="butcher-obstruction">
+<h2>原十二参数式为什么不能原样给出布切尔四行？</h2>
+<p>把本页开头的四个布切尔多项式依次记为 H₁,H₂,H₃,H₄。问题是能否把 z₁,…,z₁₁,L 都写成 a,b,c,d 的整系数多项式，使四行对每个输入都等于 H 的对应行。以下证明允许事先任选一种坐标排列。</p>
+<h3>先看第一行与第三行的和</h3>
+<p>这两行中的 pq 项互相抵消，剩下 (a₀′+c₀′)(p²−Wq²)。这里用 a₀′、c₀′ 表示变形前种子的第一和第三项，以免与布切尔变量 a、c 混淆。上节已经算出 a₀′+c₀′ 能被 L³ 整除。因此若一个换元成功，六个 Hᵢ+Hⱼ 中至少有一个要被 L³ 整除。L 恒为零时，候选的一对和必须恒为零；六对均不满足。</p>
+<p>六个和都是齐次四次式，每个都没有重复的非常数因子。它们的整数系数分别以 6、1、1、1、1、6 为最大公因数，顺序是 12、13、14、23、24、34。首尾两对分别是 6KV 与 −6KU，其余四对含系数为 ±1 的 a⁴ 项。因此 L 只能是常数，且 |L|³ 必须整除 1 或 6，只剩 <strong>L=1 或 L=−1</strong>。</p>
+<details><summary>怎样用一张小表核对六对都没有重复因子？</summary>
+<p>把 (a,b,c,d) 换成 (t,t+1,−2t−1,1−t)，把每项系数除以 5 取余数。表中每行按 1,t,t²,t³,t⁴ 的顺序排列。最后一栏是该行多项式与其导数在模 5 下的首一最大公因式。</p>
+<div class="table-wrap"><table><thead><tr><th>坐标对</th><th>五个系数</th><th>最大公因式</th></tr></thead><tbody>
+<tr><td>12</td><td>1，1，2，4，3</td><td>1</td></tr><tr><td>13</td><td>1，2，0，4，1</td><td>1</td></tr><tr><td>14</td><td>2，4，2，2，3</td><td>1</td></tr><tr><td>23</td><td>2，0，1，4，4</td><td>1</td></tr><tr><td>24</td><td>3，2，3，2，1</td><td>1</td></tr><tr><td>34</td><td>3，3，1，2，4</td><td>1</td></tr>
+</tbody></table></div>
+<p>为什么一条直线就够作排除？假若原四次式有某个因子的平方，把有理因子按高斯引理写成整系数本原因子后，代入直线并模 5，总次数至多下降。表中六行全都保住了四次，所以原分解中每个因子都保住了自己的次数。那个平方仍会留下一个重复因子，它必同时整除多项式和导数，与末栏矛盾。</p></details>
+<h3>两个常数分别遇到什么障碍？</h3>
+<p><strong>L=1。</strong> 精确回到 G。上文与研究稿的四次族证明说明，若 G 能经多项式代入得到 H，则 H 至多依赖三个线性组合；而 H₁+H₂=6(bc−ad)(c²+3d²) 已经没有任何非零的不变方向。该证明对每一种固定排列都成立。<a href="../../four-cubes/four-cubes-v1.0-zh.pdf#page=8">研究稿“统一精确代入的障碍”</a>。</p>
+<p><strong>L=−1。</strong> 只要看能不能给出 (0,0,0,0)。第一、三行的和有两个因子。第一个是种子的第一、三行之和。此时 z̃=θ(−1)+3(z−θ(1))，所以模 3 与 θ(−1) 给出的值相同。上节算出种子在 θ(L) 处这两行之和是 L³；取 L=−1 就余 −1。故第一个因子不是零。第二个因子是 p²−Wq²。这时 p=3−2z₁ 为奇数，q=−2z₂ 为偶数，所以第二个因子也是非零奇数。两个非零整数相乘，第一、三行之和必非零。可是布切尔取 a=b=c=d=0 就给出四个零，任意换序仍是四个零。这排除了 L=−1。</p>
+<p>即使允许有限多套多项式换元、逐点选择并换序，这个结论仍成立。若每一套都至少有一行与目标相差一个非零多项式，把各套选出的差相乘便得到非零多项式。若整数输入处处有一套成功，乘积将在整个整数格上为零；对各个变量逐一使用“一元非零多项式只有有限个根”便得到矛盾。</p>
+</section>
+<section id="three-families">
+<h2>只加一个参数，把布切尔四次式也完整保留</h2>
+<p>新式记为 <strong>K(z,L,S)</strong>。z 仍有十一栏，L、S 各占一栏。十三栏可以自由填整数。下表列出能逐行还原旧公式的取法。</p>
+<div class="table-wrap"><table class="audit"><thead><tr><th>怎样填</th><th>得到的四行</th></tr></thead><tbody>
+<tr><td>S=0，L 任意</td><td>K(z,L,0)=M(z,L)，整套十二参数式保留；其中 L=1 得 G(z)。</td></tr>
+<tr><td>L=2，S 任意</td><td>πK(z,2,S)=B(z₁,z₂)，只交换第一、三行。</td></tr>
+<tr><td>L=1，S=1</td><td>K(z,1,1)=H(z₁,z₂,z₃,z₄)，其余七栏随意，四行按布切尔原次序输出。</td></tr>
+</tbody></table></div>
+<h3>为什么一个额外整数就够用？</h3>
+<p>先看布切尔这边。写 U=a²+3b²、V=c²+3d²、T=ac+3bd、k₀=bc−ad。取三个二次式组成的向量 Y，以及一个二次因子 Δ：</p>
+<div class="formulas"><div>Y=(U−T+k₀，T−V+k₀，2k₀)，</div><div>Δ=(a−c)²+3(b−d)²，　F(Y)=ΔH。</div></div>
+<p>这里 F(i,j,k) 是十一参数式中原有的三次核心。写 P=i²+ij+j²，Q=P−3k(i+j−k)，则 F=(iQ+kP，kQ+(k−i)P，−jQ−kP，−kQ+(j−k)P)。把 Y 代入就可逐项核对 F(Y)=ΔH。两边对每个变量的次数都不超过六；验证程序既逐系数比较，又用每个变量取七个值的完整网格独立核对。这条恒等式中的 Δ 会在下一步的多项式展开中消去。</p>
+<details open><summary>把两个三次核心合在同一条公式里</summary>
+<p>先定义中间的四行 J(z,s)。令 e=(0,0,0,1,0,1,0,1,0,0,1)，旧十一栏取 z′=(1−s)z+se；布切尔四栏取 (a,b,c,d)=(1−s)(1,0,0,0)+s(z₁,z₂,z₃,z₄)。用这四栏计算上面的 Δ、Y、H。</p>
+<p>对旧十一栏 z′=(u,v,n,r₁,s₁,r₂,s₂,r₃,s₃,t,k)，令 dᵢ=rᵢ²+rᵢsᵢ+sᵢ²，D=d₁d₂d₃。设 V₁=(r₁,s₁,0)，V₂=(r₂,s₂,r₂+s₂)，V₃=(r₃,r₃,−s₃)，并令 R=D(u,v,n)+t(d₂d₃V₁+d₁d₃V₂+d₁d₂V₃)。十一参数原恒等式是 DG(z′)=kF(R)。</p>
+<p>令 C(X,Y) 表示 F(X+hY) 展开后的 h 的一次项系数。它只用加减乘，由三次齐次性，h² 的系数正是 C(Y,X)。实际使用的四行是</p>
+<div class="formulas"><div>J(z,s)=Δ²G(z′)+k[Δs C(R,Y)+Ds² C(Y,R)+D²s³H]。</div></div>
+<p>把这四行乘以 DΔ，展开便是 kF(ΔR+sDY)。由于 F 的四个坐标恒有立方和零，而 DΔ 是非零多项式（s=0、z=e 时它取 1），在多项式环中消去 (DΔ)³ 即得 J 的立方和恒为零。框内的式子没有除号，给 D 或 Δ 代入零时照常有效。</p>
+<p>现在取 s=0，布切尔四栏是 (1,0,0,0)，Δ=1，后三项都带 s，所以 J(z,0)=G(z)。再取 s=1，旧十一栏等于 e，故 k=D=1、R=0、G(e)=0；两个混合项也为零，恰剩 J(z,1)=H(z₁,z₂,z₃,z₄)。这一步消去了共同倍数，并保住了四个独立变量。</p></details>
+<h3>怎样把已核对的拉马努金切片也装回去？</h3>
+<p>沿用上节的 z̃、p、q，用种子 πJ(z̃,L⁴(2−L)S) 替换 πG(z̃)，其余各行照十二参数式定义。这就是 K。由于 J(z,0)=G(z)，新种子与 πG(θ(L)) 的差仍逐行带 L⁴；上节的整除和无除法求值原样成立。特别地 L=0 仍给 (T,0,−T,0)，对每个 S 都成立。</p>
+<p>在 L=1，变形取 p=1、q=0，K 直接等于 J(z,S)。在 L=2，种子的第二个输入恒为零，于是得到已核过的拉马努金切片。设 S=0 则对所有 L 都有 K=M。原先用 G 加三种坐标次序覆盖所有有序整数解的结论因此保留。</p>
+<p>例如固定 L=S=1，令 z=(1,1,−2,−1,0,0,0,0,0,0,0)，直接得到 (30,−72,81,−57)。若布切尔四栏改成 (2,1,2,1)，此时 Δ=0，框内公式同样直接给出 (0,0,0,0)。十三是这一构造所用的参数数目。别的十二参数式能否同时容纳这三族，及哪一套能容纳所有已知公式，仍是两个独立的问题。</p>
+<p class="source"><a href="../../four-cubes/supplement/butcher_master.py">十三参数公式及独立核验程序</a> · <a href="../../four-cubes/supplement/verify_specializations.py">原十二参数程序</a> · <a href="https://mdpi-res.com/d_attachment/axioms/axioms-11-00184/article_deploy/axioms-11-00184.pdf">布切尔原文的式（22）至（25）与引理 4</a>。</p>
+</section>
+<section id="zero-norm-audit">
+<h2>独立复核十三参数式的零因子与两个切片</h2>
+<p>上述 J 的四行中只出现加、减、乘。恒等式 DΔJ=kF(ΔR+sDY) 用来证明立方和为零。要知道某个因子为零时具体给出什么，应回到 J 自身的四行。</p>
+<div class="table-wrap"><table class="audit"><thead><tr><th>条件</th><th>直接代入的结果及理由</th></tr></thead><tbody>
+<tr><td>D=0</td><td>有一对 (rᵢ,sᵢ)=(0,0)。构成 R 的每一项都含 dᵢ 或向量 Vᵢ，故 R=0。此时 G 也为零，理由见下。J 的四项随之全为零。</td></tr>
+<tr><td>Δ=0</td><td>平方和 (a−c)²+3(b−d)² 为零，故 a=c、b=d。于是 U=V=T、k₀=0，Y 与 H 均为零。代回得 J=0。</td></tr>
+<tr><td>S=0，L 任取</td><td>内层参数 s=L⁴(2−L)S=0。恒等式 J(v,0)=G(v) 对十一栏 v 的任意多项式代入都成立，故外层的种子和三个整除后的系数完全相同，K(z,L,0)=M(z,L)。这包括 L=0。</td></tr>
+<tr><td>L=S=1</td><td>外层 p=1、q=0，内层 z̃=z、s=1。旧栏固定为 e，D=k=1、R=0，直接式只剩 H。后七栏取任意整数都不影响这四行，Δ=0 也包含在内。</td></tr>
+</tbody></table></div>
+<p>验证 G 在某对 (rᵢ,sᵢ)=(0,0) 时的值，可以先把那对变量同乘一个形式变量 η。D 多了因子 η²，R 至少带 η，故齐次三次式 F(R) 至少带 η³。由 DG=kF(R) 可知 G 至少带 η。在其余参数仍是独立符号时先得出这个整除关系，再代入 η=0，就同时涵盖多对范数为零的情形。</p>
+<p>若外层 L≠0 且实际内层种子 J=0，变形公式的各项也全为零。L=0 时实际内层 s=0、D=Δ=1，直接得到前文的 (T,0,−T,0)。复核程序将 K 本身代入 L=S=1，保留十一栏为独立符号，再与布切尔式（25）的三个原始分子所给的四行逐系数比较。<a href="../../four-cubes/supplement/audit_thirteen.py">独立复核程序</a> · <a href="https://mdpi-res.com/d_attachment/axioms/axioms-11-00184/article_deploy/axioms-11-00184.pdf">布切尔式（22）至（25）及引理 4</a>。</p>
+</section>
+<section id="full-euler">
+<h2>欧拉的四个自由整数怎样填进十三栏？</h2>
+<p>这里采用 Dickson 第 553–554 页连用（5）、（8）、（9）的版本。保持欧拉的四个变量 f,g,h,k 自由。写 U=f²+3g²、V=h²+3k²，原文依次给出</p>
+<div class="formulas"><div>u=fU−hV，　t=3kV−3gU，</div><div>p=ft+3gu，　q=gt−fu，　s=ht+3ku，　r=kt−hu，</div><div>(A,B,C,−D)=(p+q，p−q，r−s，−r−s)。</div></div>
+<p>取 <strong>L=S=1，(z₁,z₂,z₃,z₄)=(f,−g,h,−k)</strong>，后七栏任取。布切尔的两个三次分子分别成为上行的 t 和 u。它的两对中间量于是成为 (p,−q) 与 (s,−r)，故 K 依次输出 (p−q,p+q,r−s,−r−s)。只要固定交换第一、二行，便得到欧拉原来的 (A,B,C,−D)。两次输入变号可以原样变回，因此两个四元四次族互相等价。</p>
+<p>例如欧拉取 (f,g,h,k)=(1,−1,−2,1)，则 (p,q,s,r)=(−21,−51,−12,69)。欧拉顺序的四项是 (−72,30,81,−57)。十三参数式在该切片给 (30,−72,81,−57)。前两行一换即合，没有公因数需要约去。<a href="https://archive.org/download/historyoftheoryo02dickuoft/historyoftheoryo02dickuoft.pdf#page=583">Dickson，卷二，第 553–554 页，特别是（5）、（8）、（9）</a>。</p>
+</section>
+<section id="quadratic-counterexample">
+<h2>能覆盖每个整数解，还能原样变出每一种公式吗？</h2>
+<p>对这里的十三参数式 K，可以给出一个具体的反例。任选整数 x,y，令</p>
+<div class="formulas"><div>Q₁=x²+15xy−24y²，</div><div>Q₂=6x²−21xy+27y²，</div><div>Q₃=8x²−15xy−3y²，</div><div>Q₄=−9x²+21xy−18y²。</div></div>
+<p>四行立方和展开恒为零。它还可以从本页已有的二次变形查出来源：Q(x,3y)=Φ((1,6,8,−9);x,y)。在 (1,0) 和 (2,1)，这套式子分别给出 (1,6,8,−9) 和 (10,9,−1,−12)，是两组比例不同的本原解。每一点都在十三参数式的整数覆盖范围内。下面证明找不到把十三个输入统一写成 x,y 的整系数多项式、使四行对所有 x,y 都相等的办法。</p>
+<h3>先把自由的 L 限制到一个值</h3>
+<p>与十二参数情形一样，K 的第一、三行之和含有因子 L³，因为新种子与 πG(θ(L)) 的差仍带 L⁴。对 Q 的六个两项和，按 12、13、14、23、24、34 排列，系数的最大公因数依次是 <strong>1，9，2，2，3，1</strong>。六式都是非零二次式。非常数多项式的立方至少三次，不能整除其中任何一个。若 L 是常数，六个数中又没有一个能被大于 1 的正立方整除。L=0 使一对和恒为零，也已排除。</p>
+<p>只剩 L=±1。在 L=−1，内层 s=3S，所以 J(z̃,3S) 模 3 仍等于 G(θ(−1))。第一、三行之和的两个因子，一个模 3 余 −1，一个是奇数。原点处 Q 的四项全为零，从而排除了 L=−1。在 L=1，K=J(z,S)，剩下要检查的就是 J。</p>
+<h3>为什么 J 也做不到？看最低次数</h3>
+<p>下证对任何四个齐次二次式都适用，只要求它们没有共同的非常数因子，且四项普通和不恒为零。这里 Q₁+Q₃=9(x²−3y²)，括号内的二次式在有理数上不可约，又不整除带有 xy 项的 Q₁。故 Q 的四行没有共同的非常数因子。其普通和是 6(x²−3y²)。这两个条件经任何坐标排列都成立。</p>
+<details open><summary>把四个二次因子都计算在内</summary>
+<p>把十三栏作任意整系数多项式代入，在 L=1 写 D*=d₁d₂d₃Δ，R*=ΔR+SDY，用 κ 表示旧栏的整体倍数 k。仍有 D*J=κF(R*)，而 J 的四行本身都有因子 κ（G 的四行也都有）。若得到 Q，κ 只能是非零常数。若任何范数或 Δ 恒为零，上面的零因子复核已经给出 J 恒为零，所以只需处理 D* 非零的情形。</p>
+<p>对一个非零多项式，称所有非零项中最小的总次数为它的“最低次数”。例如 x²+y³ 的最低次数是 2。零多项式的最低次数约定为无穷大。对向量取各分量最低次数的最小值。记 m₁,m₂,m₃ 为三对 (rᵢ,sᵢ) 的最低次数，m₄ 为 (a−c,b−d) 的最低次数，m 为四者之和，M 为四者最大值。每个二次范数都是正定的，最低部分不能相消，所以 D* 的最低次数恰好为 2m。</p>
+<p>R* 由 D* 乘中心向量和四个方向项组成。每个方向项都含另外三个范数的乘积。前三个方向 Vᵢ 至少从 mᵢ 次起；第四个方向 Y 至少从 m₄ 次起。最后这点可以直接看出：设 ξ=a−c、η=b−d、w=cη−dξ，则 Y=(aξ+3bη+w，cξ+3dη+w，2w)。所以若 R* 的最低次数是 n，就有 n≥2m−M。</p>
+<p>三次核心 F 在实数上只有零向量能让四行同时为零。具体地，第二、四行之和等于 (j−i)(i²+ij+j²)。若四行全为零，必有 i=j；此时第一行是 3i(i²−ik+k²)，只可能 i=0，随后第二行 3k³ 又迫使 k=0。因此把 R* 的最低齐次部分代入 F，至少有一行保住最低的 3n 次。比较 D*Q=κF(R*) 两边最低次数便得</p>
+<div class="formulas"><div>2+2m=3n，　2=3n−2m≥4m−3M≥m。</div></div>
+<p>由 m≤2 且 3 整除 2+2m，只能 m=2、n=2；再用 n≥2m−M 得 M=2。因此四个 mᵢ 中恰有一个等于 2，其余都是零。R* 的二次项只能来自这唯一的方向，中心项和其余三个方向至少四次。</p>
+<p>记 R* 的二次部分为 (i,j,k)。若唯一方向是 V₁、V₂、V₃，则它依次满足 k=0、i+j−k=0、i=j。若方向是 Y，由 Y₁−Y₂=Δ 从四次起，仍有 i=j。四种情形下，三次核心四行之和 −3(i−j)k(i+j−k) 都为零。所以 κF(R*) 中四行普通和的六次部分必消失。但 D* 的最低次数是 4，乘上非零二次式 ΣQ，必有非零六次部分。矛盾。</p></details>
+<p>若允许有限套不同的换元和排列，也无法共同实现 Q。对每套挑一个与目标不等的坐标差；这些非零多项式的乘积若在整个整数格都为零，就与非零多项式的基本性质矛盾。于是反例在这种放宽下仍成立。<a href="../../four-cubes/supplement/audit_thirteen.py">核对反例全部七个六次系数、六对系数公因数与证明用恒等式</a>。</p>
+<h3>十三、十二、十一之间的单向关系</h3>
+<p>这里“变出”指给全部输入作整系数多项式换元，允许有限个固定坐标排列。K 取 S=0 得 M；M 取 L=1 得 G。反过来，若 G 能变出 M，再取 M 的 L=2 就能变出拉马努金，和 G 的二次障碍矛盾。若 M 能变出 K，再取 K 的 L=S=1 就能变出布切尔四次族，和上文对 M 的排除矛盾。严格单向关系针对文中的三套具体公式。任何新写的公式是否有相同能力，不能只看参数个数。这里的反例排除了 K 的普适性；其他构造能否对所有整系数多项式解族普适，仍需单独研究。</p>
+</section>
+<section id="universal-question">
+<h2>能不能证明每一个有限基准都有反例？</h2>
+<p>把“从 A 变出 B”记作 B ≼ A，意思是 B 的四行能由 A 作整系数多项式换元后逐项得到，允许固定排列。要排除所有有限参数基准，需要对每一个 A 找到 B，使 B ≰ A。若还要求从 A 一直严格升级，则须再找到同一套自由整数多项式 C，同时有 A ≼ C 和 B ≼ C。只有第一句话时，第二句还需证明。即使已经写出一条无限严格上升链，也还须排除链外存在一个共同上界。</p>
+<h3>十三参数式可以再严格升级一次</h3>
+<p>先看适用于任意参数个数的性质。给定四个整系数多项式 a,b,c,e，立方和恒为零。模 3 有 (a+b+c+e)³=0，所以 a+b+c+e 是 3 的倍数。把 e=−a−b−c+3t 代回，模 9 得 3(a+b)(a+c)(b+c)≡0。模 3 多项式环中非零多项式的乘积仍非零，因此三种配对中至少有一种，使两对之和的<strong>每个系数</strong>都被 3 整除。一种配对贯穿整套公式，不能随输入改变。</p>
+<p>这已经排除了<strong>完全不允许换序</strong>时的一套万能公式。例如三个常值解 (1,−1,0,0)、(1,0,−1,0)、(1,0,0,−1) 没有共同的配对。我们允许坐标换序，三者可以对齐，因此这条一般性质本身不足以证明所问的不存在定理。</p>
+<p>在十三参数式 K 上采用固定次序 ρ(K₁,K₂,K₃,K₄)=(K₁,K₄,K₂,K₃)，记结果为 P=(a,b,c,−d)。它有一个值 (1,6,8,−9)，该点模 3 只有第一、三和第二、四的配对可行。因此整套式子都有整系数多项式 U,V 满足 a+c=3U、d−b=3V。这两个商是对固定公式的系数预先除以常数 3 得到的。再添两个自由整数 x,y，写 E=V(d+b)、J=U(a−c)、W=UV，并定义 Ψ(P;x,y) 的四行为</p>
+<div class="formulas"><div>a x²+E xy−cW y²，　b x²+J xy+dW y²，</div><div>c x²−E xy−aW y²，　−d x²−J xy−bW y²。</div></div>
+<p>有 Ψ(P;x,3y)=Φ(P;x,y)，其中 Φ 是前文的二次变形。把 y 替换成 3y 在整系数多项式环中是单射，因此 Ψ 的立方和恒等于零。令 C=ρ⁻¹Ψ(ρK;x,y)。取 (x,y)=(1,0) 就原序保留整个 K。在旧栏 z=(−945,−586,819,3,1,−3,−2,6,−1,3547,−1)、L=1、S=0 时，ρK=(1,6,8,−9)，所以 (U,V)=(3,1)。四行恰为上节的 Q，无须把 y 换成 3y。输出采用 ρC 即是 Q 的原序。这样得到<strong>严格强于 K 的十五参数式</strong>；十五是本次构造的上界。</p>
+<h3>为什么反复照做不能证明无限严格升级？</h3>
+<p>固定刚才的配对，在 Ψ 的输出上再用 Ψ，另外添入 r,s。令 m=x²−UVy²。新配对的两个商是 mU、mV。展开四行得到</p>
+<div class="formulas"><div>Ψ(Ψ(P;x,y);r,s)=Ψ(P;X,Y)，</div><div>X=xr+UVmys，　Y=yr+xms。</div></div>
+<p>右边的 X,Y 已经是全部输入的整系数多项式。这说明同一配对连续做两次，第二次的效果已经包含在第一次里。新参数 r,s 即使任意变化，也没有产生下一次严格升级。该结论并未排除另换一种操作还能继续扩张。<a href="../../four-cubes/supplement/verify_paired_extension.py">逐系数核对十五参数切片与合成恒等式</a>。</p>
+<h3>输入长度可变时，怎样确实生成所有公式？</h3>
+<p>在通常的多项式环 ℤ[t₁,t₂,…] 中，每个多项式只含有限项，实际也只用有限个变量。程序的可变参数有另一种精确定义：每次输入有限张单项式表，表长和变量个数都不设上界。每张表列出系数和各变量指数，代表一个整系数多项式。</p>
+<p>对四立方，允许在产生公式时计算<strong>多项式最大公因式</strong>，就有一条无需预存目标公式的通用规则。输入四张表所代表的 i,j,k,h。取已有三次核心 F(i,j,k) 的四行，令 g 为四行在 ℤ[t₁,…,tₙ] 中的最大公因式（包括整数因子，符号固定），输出 h·F(i,j,k)/g。F 全为零时约定输出零。除法在符号阶段逐行整除，所得四个整系数多项式随后可直接填整数。若在填数之后再约分，就已经换了运算。</p>
+<details><summary>为什么这条可变长规则确实能取到任意指定的公式？</summary>
+<p>给定非零目标 B=(X,Y,Z,W)，先固定一个排列使 V=−Y−W 不恒为零，再令 U=X+Z、H=U²+UV+V²、i=(U+V)X−VY、j=i−H、k=VX+UY。三次核心满足 VF(i,j,k)=H(i²+ij+j²)B。两个比例因子都非零，因为 V≠0，H≠0 且 i−j=H。这说明 F 与 B 在有理函数域中成比例。在整数多项式环中，各自除去四行的最大公因式后，它们只能相差一个公共符号。理由是把比例写成互素分子和分母，分母必须整除第一组的每一行，分子必须整除第二组的每一行；两者都是单位 ±1。最后选择 h 为 B 的公因式并取所需符号，再还原固定次序，便逐行得到原 B。全零族取 h=0 即可。</p></details>
+<p>程序意义的可变长构造因而有覆盖定理。这一证明允许在读取整张系数表后计算公因式；它没有证明有限个自由整数加固定四条多项式一定做不到同一件事。相关的射影几何文献也需按定义比对。Müller 研究了三类三次曲面的有理曲线和有理参数化，摘要中关于分类完备性的说法标为猜想；Elkies 给出费马三次曲面上允许公共有理比例的参数化。它们都没有直接判定这里允许换序、要求整系数逐行精确换元的命题。<a href="https://doi.org/10.1016/S0167-8396(02)00125-5">Müller（2002）</a> · <a href="https://people.math.harvard.edu/~elkies/4cubes.html">Elkies 的四立方定理</a>。</p>
+</section>
+<section id="pair-gcd-audit">
+<h2>独立复核十五参数合并律，再查三种配对的公因式</h2>
+<h3>把四行分别相加、相减</h3>
+<p>在已选好的次序中，种子为 (a,b,c,−d)，有 a+c=3U、d−b=3V。记 α=a−c、β=d+b。知道两对和、两对差，就唯一知道四行。以下在整数多项式中计算，所用的矩阵只记录这两个差怎样一起变化。</p>
+<div class="formulas"><div>N = ((0,V),(U,0))，　N²=UV·I，　m=x²−UVy²。</div></div>
+<p>把十五参数式的第一、三行相加，第二、四行相加并变号，两个商 U,V 分别变成 mU,mV。把同样两对作差，(α,β) 的列向量变成 (xI+yN)²(α,β)。第二轮使用的矩阵于是为 mN。由于两个矩阵都是 N 的多项式，乘法可以交换，故</p>
+<div class="formulas"><div>(rI+smN)(xI+yN)=XI+YN，</div><div>X=xr+UVmys，　Y=yr+xms，</div><div>X²−UVY²=m(r²−UVm²s²)。</div></div>
+<p>前两行证明两轮后的两对差与取 (X,Y) 做一轮相同；第三行证明两对和也相同。故四行逐项相等。若 m=0，第二轮只把第一轮输出乘 r²，合成参数是 (xr,yr)。若 UV=0，仍有 N²=0，矩阵乘法照常成立。全程没有除以 m、U、V 或某一项输出。反向包含由第二轮固定 (r,s)=(1,0) 得到。保留十三参数式则只须第一轮固定 (x,y)=(1,0)。</p>
+<h3>对任意参数个数成立的配对公因式恒等式</h3>
+<p>设 (a,b,c,d) 是任意整系数多项式解族，这里的第四行已经包含它的符号。写 S=a+b+c+d、h=gcd(a,b,c,d)，并假设 S 不是零多项式。分别取三种配对的两个普通和的最大公因式，整数因子也保留：</p>
+<div class="formulas"><div>g₁=gcd(a+b,c+d)，　g₂=gcd(a+c,b+d)，　g₃=gcd(a+d,b+c)。</div><div><strong>g₁g₂g₃=±h²S。</strong></div></div>
+<p>任意换序只会重排三个 g。若四行没有共同因子，乘积就是普通和，至多相差一个符号。若 S 恒为零，将 d=−a−b−c 代回立方和得 (a+b)(a+c)(b+c)=0，故有一对恒相消，剩余一对也恒相消，另作这一种处理即可。</p>
+<details open><summary>按任一不可约因子的重数证明，包括整数素数 2 和 3</summary>
+<p>先将四行除去 h。写 p=a+b、q=a+c、r=a+d，记 E₂ 为四行之中六种两项乘积的和。直接展开立方和，得到 pqr=S(a²+E₂−S²/3)。括号是整系数多项式，因为在模 3 多项式环里 S³=0，所以 3 整除 S 的所有系数。</p>
+<p>注意 g₁=gcd(S,p)，另两个同理。任取 S 的不可约因子 ℓ，设 ℓ 在 S 中的重数为 e。若 ℓ 只整除 p,q,r 中一个，因 S 整除 pqr，那一个的重数至少是 e，三个 gcd 恰好贡献 e。若 ℓ 至少整除其中两个，重新排列 b,c,d 后可设 p≡q≡0。模 ℓ 的四行成了 (a,−a,−a,a)，其中 a 不为零，否则 ℓ 会公除本原四行。这时 a²+E₂−S²/3≡−a²≠0，最后一项 S²/3=S(S/3) 在模 ℓ 下为零。因此 ℓ 在 pqr 中的总重数恰等于 e，各个重数都至多 e，三个 gcd 仍恰好贡献 e。这个论证也容许三个因子都被 ℓ 整除。不是 S 因子的 ℓ 不出现。恢复 h 时，每个 gcd 多一个 h，普通和也多一个 h，得到框内的恒等式。</p></details>
+<p><strong>换元后这些 gcd 能否无端变大？</strong> 若 A 和 B=A(H) 的四行在各自的整数多项式环中都本原，且 B 的普通和非零，那么每一对都有 gᵢ(B)=±gᵢ(A)(H)。因为右式一定整除左式，而三个整除关系相乘时，两端都是 ±ΣB，因而每个商都是单位 ±1。若起初 A 有公因子，能生成本原 B 时，该公因子代入后只能取单位，可先提出。这给出了对任意有限候选公式都能使用、同时容许坐标换序的必要条件。</p>
+<h3>十五参数式漏掉的另一个二次族</h3>
+<p>另取 (1,8,6,−9) 为种子，采用前文未作系数约除的变形 Φ，得到</p>
+<div class="formulas"><div>B₁=x²+17xy−42y²，</div><div>B₂=8x²−35xy+63y²，</div><div>B₃=6x²−17xy−7y²，</div><div>B₄=−9x²+35xy−56y²。</div></div>
+<p>立方和逐系数为零，普通和是 6(x²−7y²)。这四行互素，因为 B₁+B₃=7(x²−7y²)，其中的不可约二次式不整除有 xy 项的 B₁，而 B₁ 的首项系数为 1。六个两项和的整数系数最大公因数依次为 3、7、2、2、1、3。因此模 3 的配对只能是 12 与 34，换任意次序也必须对应这两对。</p>
+<p>十五参数式的最后一轮必沿这一配对。设它的两个新输入经换元成为 p,q，两个配对商从 U₀,V₀ 变成 mU₀,mV₀，其中 m=p²−U₀V₀q²。然而目标的两个商是</p>
+<div class="formulas"><div>U=(B₁+B₂)/3=3x²−6xy+7y²，</div><div>V=−(B₃+B₄)/3=x²−6xy+21y²。</div></div>
+<p>这两式在 ℤ[x,y] 中互素，所以 m=±1。交换配对的两边只会把 (U,V) 换成 (−V,−U)，故总有 U₀V₀=UV。两式判别式都是 −48，在有理数上不可约，又不成比例，所以 UV 在有理函数域中不是平方。若 q≠0，UVq² 有正次数；p²−UVq² 要等于常数，最高次部分必须抵消。这会迫使齐次式 UV 等于两个最高次部分之比的平方，矛盾。于是 q=0，p=±1，这一轮只能原样返回十三参数种子。</p>
+<p>剩下要核查十三参数式能否给 B。六个两项和都是非零二次式，其系数公因数都没有大于 1 的立方因子。由前节 L³ 整除其中一对之和的证明，L 只能取 ±1；L=−1 给不出 B 的原点。L=1 回到 J，前文的最低次数引理已覆盖所有四行互素、普通和非零的齐次二次族，故 J 也不能给 B。有限多套换元和排列用前文的非零多项式乘积论证同样排除。这就得到了<strong>十五参数式的整族反例</strong>。若另沿 B 所用的那一对给十五参数式加一轮 Φ，固定新输入为 (1,0) 保留旧式，固定旧栏使种子为 (1,8,6,−9) 则得到 B（事先固定排列并在最后换回即可）。这次严格升级只证明到这一步。</p>
+<h3>三次核心的最大公因式可以有多复杂？</h3>
+<p>上面的 gᵢ 是坐标配对的 gcd，生成程序实际约去的是三次核心四行的 gcd。这两种量需要分别检验。用十三参数式所漏、十五参数式所含的上一族 Q（首行为 x²+15xy−24y²）做检验。对 Q 的每一种排列，用前文统一反求式取得三个输入，先除去这三个输入的公共因子，再求 F 四行的 gcd。以下只看多项式因子，在 ℚ[x,y] 中忽略非零常数。二十四个次序逐一计算，只得到下面两种结果，各出现十二次：</p>
+<div class="formulas"><div>(x²+3y²)(x²−3xy+3y²)，</div><div>(19x²−48xy+57y²)(31x²−105xy+93y²)。</div></div>
+<p>令 Qₙ(x,y)=Q(xⁿ,yⁿ)，n≥1。每个次序下，本原反求三元组是同次齐次式且没有共同的复射影零点。理由是二元齐次式若有公共射影零点，其系数在有理数上时，也会有公共有理多项式因子。映射 [x:y]→[xⁿ:yⁿ] 仍给一个射影点，所以换元后的三元组依然互素，目标四行也依然互素。反求式及三次核心均与代入相容，故新的核心 gcd 就是上面相应的四次式取 (xⁿ,yⁿ)。<strong>即使在全部 24 个次序中选最小，其次数也恰为 4n。</strong> 而所有 Qₙ 都来自同一套已经写出的两参数 Q。</p>
+<details><summary>甚至不同不可约因子的个数也能同时任意多</summary>
+<p>任选 N≥1。在 ℚ[t] 中取 2N 个互不相同的不可约式 Pⱼ=(t−j)²+3（j=0,…,2N−1）。用中国剩余定理选 φ(t)，使前 N 个模数上 φ≡t−j，后 N 个模数上 φ≡(24+13(t−j))/19。前组各自整除 φ²+3；后组各自整除 19φ²−48φ+57，因为 (24+13√−3)/19 是 19z²−48z+57 的根。写 φ=f/k，其中 f 为整系数多项式、k 为非零整数，给原族 Q 代入 (f(t),k)。像点 [f(t):k] 始终有定义，故反求三元组和目标四行在有理系数环中均不会因代入额外产生共同因子。两种核心 gcd 各含至少 N 个不同不可约因子。这仍只用同一有限族 Q。因此，核心 gcd 的次数或不同因子的个数越来越大，即使对每一种换序都成立，也不能单独证明任意有限基准都会漏解。</p></details>
+<p>现在能对任意候选使用的是配对 gcd 的乘积与换元条件。一个候选若不像十五参数式那样带有最后一轮 Ψ，就不能把 m=±1 以及 q=0 的结论套到它身上。对所有有限自由参数公式的不存在命题仍未从这些条件推出。<a href="../../four-cubes/supplement/audit_pair_gcd.py">独立矩阵复核、配对 gcd、二次反例及 24 种反求次序的系数证书</a>。</p>
+</section>
+<section id="gcd-multiplicities">
+<h2>重新核对每个素因子的重数</h2>
+<p>仍记 S=a+b+c+d，h 为四行在整系数多项式环中的 gcd，g₁,g₂,g₃ 是三种配对的 gcd。先除去 h，并设 S 不是零多项式。“本原”在这里指四个多项式没有共同的非单位因子，容许某些整数输入给出非本原的数值。</p>
+<p>这次换一个乘积作证。任取整除 S 的不可约因子 ℓ。四行本原，至少有一行不是 ℓ 的倍数，将这一行临时叫作 d。直接展开 (a+b+c)³，使用四立方恒等式，可得</p>
+<div class="formulas"><div>(a+b)(a+c)(b+c) = S(d²−Sd+S²/3)。</div></div>
+<p>S 的系数都被 3 整除，因为模 3 有 S³=0，而模 3 的多项式环没有非零的幂零元。故 S²/3=S(S/3) 仍被 S 整除。括号模 ℓ 正好等于 d²，并且不为零。若 ℓ 在 S 中有 e 重，左边三个因子的重数之和就<strong>恰好</strong>为 e。其中每个重数都至多为 e，故用 gcd(S,a+b)、gcd(S,a+c)、gcd(S,b+c) 替换三个因子时，保留这三个重数原值。这三个 gcd 就是原来的三种配对。ℓ 不整除 S 时三者都不带 ℓ，因而全部因子均已计算。</p>
+<div class="table-wrap"><table class="audit"><thead><tr><th>素因子</th><th>容易漏掉的情形与实际例子</th></tr></thead><tbody>
+<tr><td>2</td><td>d 模 2 只须是非零多项式，d² 仍非零。即使三种配对都被 2 整除也成立。例如 (−29,11,27,15) 的 S=24，三个 gcd 为 (6,2,2)，重数 1+1+1=3。</td></tr>
+<tr><td>3</td><td>即使 3 在 S 中只有一重，S²/3 仍至少有一重。例 (−88,25,86,31) 的 S=54，三个 gcd 为 (9,2,3)，重数 2+0+1=3。</td></tr>
+</tbody></table></div>
+<p>恢复 h 后，每个 gcd 和普通和各获得一个 h，因此 g₁g₂g₃=±h²S。若 S 恒为零，必有两对恒相消，取 gcd(0,0)=0 时乘积等式两边也都为零，但不能用它消去 S 推出换元结论。</p>
+<h3>换元后相差一个符号的确切条件</h3>
+<p>设 B=A(H)，ΣB≠0。写 h<sub>A</sub>,h<sub>B</sub> 为两族的整体 gcd，并把每一对换元后新增的因子记作 rᵢ=gᵢ(B)/gᵢ(A)(H)。这些商都能整除得到，因为源的公因式代入后仍公除目标的两项，且此时不会恒为零。两次使用乘积式并消去 ΣB，得到</p>
+<div class="formulas"><div>r₁r₂r₃=±(h<sub>B</sub>/h<sub>A</sub>(H))²。</div></div>
+<p>若四行整体没有新增公因子，右侧是单位，于是三个 rᵢ 分别只能是 ±1。源和目标都本原是充分条件。反之，只要整体新增非单位，至少有一对会多出因子。例如三次核心 F(i,j,k) 的四行互素，三个配对 gcd 各是一次齐次式的常数倍。把三个输入都乘 t，F 的四行同乘 t³，每个旧 gcd 代入只多一个 t，而新的 gcd 各多 t³。因此三个 rᵢ 都是 t²，乘积恰为 t⁶。</p>
+<h3>新的普遍条件：自由倍数由谁提供？</h3>
+<p>给出任意配对，写 u=(a+b)/g、v=−(c+d)/g，g 为这对的 gcd。若 S≠0，两个商都非零且互素。由立方和分解有 u/v=(c²−cd+d²)/(a²−ab+b²)。这实际上说明可以给 u,v 同时选一个符号，使两者各自写成 P²−PQ+Q² 的形式，P、Q 也是整系数多项式。</p>
+<details><summary>为什么约分后的两个商各自仍是这种范数？</summary>
+<p>在艾森斯坦整数环 ℤ[ω] 中取 ω²+ω+1=0。(P+ωQ) 与其共轭的乘积就是上述范数。ℤ[ω] 是欧几里得环，添入有限个多项式变量后仍有唯一因子分解。u 与 v 在扩环后仍互素：若有共同不可约因子 f，则 f 与其共轭的乘积是原环的非单位，且在原环同时整除 u² 和 v²，矛盾。现在 u/v 是两个范数的比。对与自身共轭相伴的不可约因子，范数中重数为偶数，故 u、v 中的重数之差为偶数；互素性迫使各自重数均为偶数。对两种互不相伴的共轭因子，实多项式中的重数相等。前一种取一半，后一种每对选一边，就分别得到 u、v 的范数表示，至多相差实单位 ±1。由于这两个范数之比在一般实点为正，两处所需符号相同。</p></details>
+<p>取本页二次族 Q，其首行为 x²+15xy−24y²。添一个自由变量 t，考察 B=tQ(x,y)。四行的整体 gcd 是 t，每个配对 gcd 中 t 都恰有一重。假如 A 经换元得到 B，rᵢ 也是 u(H)、v(H) 的 gcd（相伴意义下）。非零范数 P²−PQ+Q² 中 t 的重数总是偶数：取出 P,Q 中共同的最低次 t 幂后，正定二次式的首项不消失。因此每个 rᵢ 中 t 的重数都是偶数，又因 rᵢ 整除 gᵢ(B)，该重数至多为 1，只能全为 0。代回刚才的乘积式，便得 <strong>h<sub>A</sub>(H)=±t</strong>。这对三种配对同时成立，换序也成立。</p>
+<p>于是同一套 tQ 就能排除所有四行本原的候选，参数多少都一样。更一般地，候选的整体 gcd 至少得能沿一条整数多项式路径取到 ±t。特别地，在这条路径 t=0 的整数点，其偏导数的某个整数线性组合须为 ±1（链式法则）。即使满足这些必要条件，能否生成所有本原族仍待判定。例如设一个独立整体倍数 k，直接写 kQ，就能越过这个特定反例。</p>
+<p>还可以把一般问题精确缩小。若某套 A 能变出全部目标，就在系数环中提取其固定公因式，写 A=hA₀。遇到任一非零本原目标，换元后的 h 必为 ±1，因此 A₀ 至少能变出每一本原目标，容许公共符号和坐标排列。反过来，如果有这样一套有限参数的本原 A₀，另添一个独立变量 k，单套 kA₀ 就能变出全部目标：将目标逐行除去自己的整体 gcd 后用 A₀ 表示，再用含符号的整体 gcd 代入 k。零族取 k=0。这个等价关系也适用于普通和恒零的目标。这就解释了为什么要找一个四行本身互素的反例，才能把带独立倍数的候选一并排除。</p>
+</section>
+<section id="paired-chain-witness">
+<h2>一个本原反例同时排除所有旧配对次序和层数</h2>
+<p>现在要求目标四行自身互素。取种子 (−29,15,11,27)，第一、三项之和为 −18，第二、四项之和为 42。把这两项配对商中的共同因子 6 提出，得到 u=−3、v=−7、uv=21。将它们放进前文的二次变形四行，得到</p>
+<div class="formulas"><div>B₁=−29x²+84xy−231y²，</div><div>B₂=15x²+120xy−567y²，</div><div>B₃=11x²−84xy+609y²，</div><div>B₄=27x²−120xy−315y²。</div></div>
+<p>这四行的立方和为零，普通和为 24F，F=x²−21y²。四行互素；例如 B₁+B₃=−18F，F 在有理数上不可约且不整除 B₁，四行的全部整数系数也没有公因子。三种配对 gcd 依次是 2、6F、2，它们的乘积正好是 24F。</p>
+<p>取 (x,y)=(1,0) 与 (2,1)，直接给出 (−29,15,11,27) 与 (−179,−267,485,−447)。这两组整数各自本原，比例不同。对任何想生成这套 B 的基准，其整体公因式在换元后须成为 ±1，而同一换元须使三种配对 gcd 同时成为 ±2、±6F、±2，容许重排。以下对旧扩张能把这一限制进一步推到矛盾。</p>
+<p>上一节有关自由倍数 t 的证明，只用了 Q 本原且普通和非零，故这里也可取 Q=B。这样同一套三参数族 tB 对任意候选 A=hA₀ 都提出同时成立的要求：须有一个换元 H(t,x,y) 和一个符号 ε，使 h(H)=εt 而 A₀(H)=εB（容许排列）。同理三个原配对 gcd 在 H 下须取到 ±2t、±6tF、±2t。四行本原的候选无法满足第一项；下面排除的旧扩张则连 t=1 的切片都给不出。因此 tB 是这两类候选共同的反例。</p>
+<p>对一套指定的 A，这还给出等价判据。第一，A 须能原样生成平凡族 (u,−u,v,−v)，容许换序。第二，对每一本原且普通和非零的 Q，都要有上段那样的同一换元，让 h 取到 εt、A₀ 取到 εQ。必要性已证。反过来，给定任一普通和非零的目标，先提出其整系数多项式公因式 k 得到 Q，把第二条中的 t 换成 k 即得目标。普通和恒零时，两对必恒相消，由第一条直接代入即可，包括零族。这个判据把倍数问题处理完了，难点集中到对所有本原 Q 同时具备所需的换元能力。</p>
+<p><strong>排除的范围。</strong> 从十三参数 K 出发，作任意有限次旧扩张：Φ 使用未约除的两项配对和，Ψ 先除固定常数 3（要求所选两项和的系数都能整除）。每一层都可任选坐标排列、另加变量、作整系数多项式换元。这个范围包括十五参数式和上一节所述的十七参数式。以下证明这整条路线都不能生成 B。</p>
+<details open><summary>为什么沿任一配对做最后一步，都只能原样返回种子？</summary>
+<p>令 e 为 1 或 3，分别对应 Φ、Ψ。若某一配对能作最后一步，令种子的两个配对和除以 e 后为 U₀,V₀，第二个和带负号。取任意两个整系数多项式 p,q 作新输入，目标相应两商 U,V 必为 mU₀,mV₀，m=p²−U₀V₀q²。交换两对只把 (U,V) 变为 (−V,−U)。</p>
+<p>若 m 是非零常数，则 U₀V₀ 是齐次四次式，且不是有理函数的平方。核对三种配对只需代入 (1,0)：目标两项和取相反号后相乘，所得依次为 532、756、52，全不是平方；除去 (em)² 不改变这点。多项式若为有理函数平方，约去分子分母的 gcd 后分母必为常数。故 q 若不恒为零，最高次部分无法使 p²−U₀V₀q² 等于常数。于是 q=0，输出为 p² 倍种子；目标四行本原迫使 p=±1。这一步原样返回种子。</p>
+<p>若 m 不是常数，它必须整除目标相应两商的 gcd。因此只剩 13 与 24 的配对，且 m 是不可约式 F 的常数倍。令 n=6/e（取 6 或 2），两商是 n(−3,−7)F。种子的两商随之只能为 h(−3,−7)，h 是整除 n 的非零整数（换边时基对为 (7,3)，乘积同为 21）。于是必有</p>
+<div class="formulas"><div>p²−21h²q²=(n/h)(x²−21y²)。</div></div>
+<p>21 不是有理数平方，最高次项不能抵消，因此 p,q 至多一次；在原点代入可知常数项均为零。令 T 为这两条线性式的二阶整数系数矩阵。比较二次式两边的行列式，得 |det T|=n/h²。n 为无平方因子的整数，故 h=±1。再取 (x,y)=(1,0)，左边模 4 是两个平方之差，右边 ±n 却余 2。平方模 4 只有 0、1，矛盾。至此三种配对均排除非平凡的最后一步。</p>
+<p>不断去掉原样返回种子的末步，最后只需检查 K。B 的六种两项和均为非零二次式，系数公因数依次是 2、18、2、2、42、2，均无大于 1 的立方因子。由前文 K 的 L³ 条件只剩 L=±1。L=−1 给不出原点，L=1 又由四行互素且普通和非零的二次族引理排除。若允许有限多套分支和排列逐点选用，仍用前文的坐标差乘积归为一套多项式恒等式。</p>
+<p>还可以在任意层另加一个四行共用的任意多项式倍数。上述末步论证对 −B 也成立：三个乘积、模 4 的余数与六个系数公因数都一样，原点也一样。若最后一步恰是乘共同倍数，由于 B 和 −B 的四行各自互素，倍数代入后只能为 ±1。于是从最后一层往回查，仍然只须排除 B 与 −B 两个目标；任意有限次插入这种倍数也无效。</p></details>
+<h3>换一种纯多项式构造，反例就能出现</h3>
+<p>对固定候选 A 和选定配对，预先在系数环中求出整个 g=gcd(a+c,d−b)，把 U=(a+c)/g、V=(d−b)/g 写成多项式。随后用前文 Ψ 的四行，填入这两个 U,V。这是 Φ(P;x,y/g) 预先在系数环中消因子后的四个整系数多项式。代入 (x,gy) 即得原 Φ，因而立方和恒零。实际输入处 g=0 也可直接使用整除后的四行。(x,y)=(1,0) 原样保留 A。当 A 是 K，取原十一栏 (3,1,2,1,0,1,0,1,0,0,−1)，L=1,S=0，并按前文的 ρ 排列，就得到上述整数种子。该点四行互素，故 g 在该点必取 ±6；若取 −6，给 y 换号即可。这一固定配对在 K 上的两个和均逐系数被 3 整除，所以 g/3 也是整系数多项式。在新式里用 (g/3)y 代入 y，恰好逐项恢复旧十五参数式；这在多项式环里成立，g=0 时也成立。因此新的十五参数式严格强于旧十五参数式，参数个数相同。</p>
+<p>也可手算一个小例子，完全避开对大式子求 gcd。用本页的三次核心，种子取 ρ(−F(i,j,k))，两商直接写成 U=−(j²−jk+k²)、V=−(i²−ik+k²)。种子的两项配对和（第二个取负）恰为 3kU、3kV。用这两个商写成的五参数式，固定 (i,j,k)=(3,1,2) 就逐项得到 B。这个例子标明了反例的边界：已排除任意层的两种旧扩张，尚未排除任意有限参数、任意结构的基准。<a href="../../four-cubes/supplement/audit_gcd_specialization.py">独立核验重数、换元、三种配对及新反例的程序</a>。</p>
+</section>
+<section id="explicit-saturated">
+<h2>十五参数式实际约去了什么</h2>
+<p>本节把上节的二次反例 B 记为 Q，即首行为 −29x²+84xy−231y² 的那套式子。固定 ρK=(K₁,K₄,K₂,K₃)=(a,b,c,−d)。所求是 a+c 与 d−b 在十三个独立变量的整系数多项式环中的 gcd，须把整数因子也包括在内。</p>
+<h3>公因式的有符号公式</h3>
+<p>输入仍为 z 的十一栏及 L、S。令 λ=L⁴(2−L)，s=λS，θ(L)=(1,1−L,1,1,0,1,0,1,0,0,1)，z′=θ(L)+λ(z−θ(1))。把 (1−s)z′+s(0,0,0,1,0,1,0,1,0,0,1) 依次记作 (u,v,n,r₁,s₁,r₂,s₂,r₃,s₃,t,κ)。另取 (A,B,C,D)=(1−s+sz′₁,sz′₂,sz′₃,sz′₄)，Δ=(A−C)²+3(B−D)²，Y₃=2(BC−AD)，dᵢ=rᵢ²+rᵢsᵢ+sᵢ²。以下固定 gcd 的符号为</p>
+<div class="formulas"><div><strong>G=3κ{Δ[d₂d₃n+t(d₃(r₂+s₂)−d₂s₃)]+s d₂d₃Y₃}。</strong></div></div>
+<p>两个商写作 U,V，使 a+c=GU、d−b=GV。取 G 的相反数会同时翻转这两个商，四行中只有 xy 项换号。上式确定符号后，恢复 Q 就没有符号上的任意选择。</p>
+<details open><summary>从三次核心得到两个整系数商</summary>
+<p>记 N(z,k)=z²−zk+k²，核心三元组为 T=(I,J,K₀)。直接展开三次核心可得 F₁+F₂=3K₀N(J,K₀)，−F₃−F₄=3K₀N(I,K₀)。在十三参数种子的记号中，记 D₀=d₁d₂d₃，V₁=(r₁,s₁,0)，V₂=(r₂,s₂,r₂+s₂)，V₃=(r₃,r₃,−s₃)，Y 是布切尔三元组。写 Uₐ=A²+3B²，U𝒸=C²+3D²，Tₐ=AC+3BD，k=BC−AD，则 Y=(Uₐ−Tₐ+k,Tₐ−U𝒸+k,2k)。有</p>
+<div class="formulas"><div>T=Δ[D₀(u,v,n)+t∑ᵢ(∏ⱼ≠ᵢdⱼ)Vᵢ]+sD₀Y。</div></div>
+<p>种子四行等于 κF(T)/(D₀Δ)，这个表达只用来推导。T 的第三分量含 d₁，消去后就是 G 的大括号。设 P=d₂d₃Δ，M₁=N(I,K₀)/P，M₂=N(J,K₀)/P。这两次除法都可以事先完全消去。具体把 T 写成 PZ₀+∑(P/eᵢ)Zᵢ，其中 eᵢ=d₂,d₃,Δ，Z₀=d₁(u,v,n)+tV₁，三个 Zᵢ 是 d₁tV₂、d₁tV₃、sd₁Y。对每一种选取的两分量，记 B(X,Y)=N(X+Y)−N(X)−N(Y)。展开 N(T)/P 得到</p>
+<div class="formulas"><div>P N(Z₀)+∑ᵢ(∏ⱼ≠ᵢeⱼ)[B(Z₀,Zᵢ)+N(Zᵢ)/eᵢ]+∑ᵢ&lt;ⱼ(∏ₖ≠ᵢ,ⱼeₖ)B(Zᵢ,Zⱼ)。</div></div>
+<p>方括号内三个商依次写成 (d₁t)²、(d₁t)²、(sd₁)²Uₐ 或 (sd₁)²U𝒸。最后一项根据选第一或第二分量决定，因为 N(Y₁,Y₃)=ΔUₐ、N(Y₂,Y₃)=ΔU𝒸。这样 dᵢ、Δ 为零时也可逐项计算。</p>
+<p>设 (a₀,b₀,c₀,d₀) 是剥去 κ 的连接种子，第四行已带符号。令 Z=(b₀−a₀)M₂+(d₀−c₀)M₁，W=−(a₀+c₀)(b₀+d₀)，p=1+(L−1)(z₁−1)，q=(L−1)z₂。按十三参数式的最后一次变形直接相加，得到 G 所乘的两个商</p>
+<div class="formulas"><div>U=M₂p²+κ(Z/L²)pq+κ²(W/L⁴)M₁q²，</div><div>V=M₁p²+κ(Z/L²)pq+κ²(W/L⁴)M₂q²。</div></div>
+<p>这里 L 的幂也能提前消去。将 s 和每个 z′ 相对 θ(L) 的变化都记作 L⁴ 乘一个多项式，按乘法展开，即有 Z=L²(−L²+2L−3)+L⁴Z₁、W=L⁴(L²−3L+3)+L⁴W₁。常数部分来自 F(1,1−L,1)。故实际计算填入 −L²+2L−3+L²Z₁ 与 L²−3L+3+W₁ 即可。<a href="../../four-cubes/supplement/saturated_fifteen.py">完整的加减乘求值程序</a>。</p></details>
+<details><summary>为什么 G 已取到最大？分两层排除剩余公共因子</summary>
+<p>先证 M₁,M₂ 在有理系数环中互素。暂时容许除以 L、2−L、s、1−s；此时可以反解上述仿射换元，所以 (u,v,n,rᵢ,sᵢ,t,κ,s,L) 可作为独立变量。将 M₁,M₂ 看作关于 t 的二次式。若有依赖 t 的公因子，二者关于 t 的结式必恒为零（结式是检测两式是否有公共根的系数行列式）。在 s=0，三对均取 (1,0)，中心取 (3,1,2)，这两式成为 7t²+13t+7、t²+3t+3，结式为 52。实际表达在 s=0 正则，故这个值足以排除恒零。</p>
+<p>对不依赖 t 的不可约因子，看 t² 系数。令 V*=∑(∏ⱼ≠ᵢdⱼ)Vᵢ。除 d₁,d₂,d₃,Δ 外，这种因子必须整除 N(V*₁,V*₃)，因而只依赖六个方向参数。但在 s=t=0，M₁=d₁²d₂d₃N(u,n)，中心 u,n 独立，这里没有其余方向因子。四个例外分别检查。模 d₁，V* 只剩 d₂d₃V₁，其第一分量的平方没有 d₁。对 d₂ 或 d₃，在 s=0 的展开中查看 t 与中心变量的交叉项：模 dⱼ 后只剩与 Vⱼ 的极化项，乘一个模 dⱼ 非零的因子。Vⱼ 的两分量并非同时为零，N 的极化矩阵在特征零可逆，所以存在非零中心系数。Δ 在上述坐标中是不可约式：A,B,C,D 可自由取值，而 (A−C)²+3(B−D)² 在有理系数环不可约。在 A=C=1、B=D=0、s=1/2、d₁d₂d₃≠0 的点，Y=0，提前消因子后的两个 M 都等于 d₂d₃(sd₁)²≠0。故 Δ 也不能留下。</p>
+<p>再把 U,V 看作 κ 的二次式。除去非零的 p,q,L 后，变量可写成 ξ=κq/(L²p)，两个多项式为 M₂+Zξ+WM₁ξ² 与 M₁+Zξ+WM₂ξ²。二者之差是 (M₂−M₁)(1−Wξ²)。若有共同根，须有 Z²=W(M₁+M₂)²。该关系并非恒等式：在 L=1、s=t=0、三对均为 (1,0)、中心为 (3,1,2) 时，(M₂,M₁,Z,W)=(3,7,−36,52)，两边之差是 −3904。这个检查使用变换后的系数，不要求在该单点上 q 非零。因此不存在依赖 κ 的公因子。对不依赖 κ 的因子，常数项是 p²M₂ 与 p²M₁，只剩 p 要查。p 在原坐标中是不可约式，与 q 互素；在 L=2、z₁=0 时 p=0 而 W/L⁴=1，故 p 也不整除两个最高项。</p>
+<p>最后补回暂时允许求逆的因子。L=0、L=2 时 G=3；均取 (z₁,z₂)=(1,0)，在 L=0 时 (U,V)=(1,1)，在 L=2 时 (U,V)=(3,1)。s=0 时可取 L=1、中心 (1,1,1)、三对 (1,0)、t=0，仍有 U=V=1。1−s=0 时取 L=S=1、(A,B,C,D)=(1,0,1,0)，提前计算的 M₁=M₂=U=V=1。原坐标中 s=λS 的因子已逐一补齐，1−λS 对 S 是本原一次式。整数素因子也由 U=V=1 的取值全部排除。故在整系数环中 gcd(U,V)=1，上列 G 便是完整公因式，至多差符号。</p><p>另作一次独立的有限域检查。固定 L=−1,S=1，取 z=(1,2,3,1,−1,1,2,2,1,t,2t+3)。在模 1009 的一元多项式环中，直接从十三参数原式恢复两个配对和，各有 12 次；欧几里得算法得到的首一 gcd 恰为显式 G 在这条线上的首一化，次数为 2。这里 13 个插值点已经足够，因为内层种子至多四次、末步在种子中至多三次。这个独立检查只作切片证书，最大性的一般证明见上段。</p></details>
+<h3>三个可直接核对的代入</h3>
+<div class="table-wrap"><table class="audit"><thead><tr><th>检验</th><th>输入与四行结果</th></tr></thead><tbody>
+<tr><td>G=0</td><td>L=1,S=0，z=(1,2,0,1,0,1,0,1,0,0,1)。在 ρ 次序中种子为 (7,14,−7,−14)，(G,U,V)=(0,4,1)。新输入 x=y=1 后得到 (63,126,−63,−126)。</td></tr>
+<tr><td>恢复旧十五参数式</td><td>固定原十三栏，新输入取 (x,(G/3)y)。四行的 xy 项用到 (G/3)U=(a+c)/3、(G/3)V=(d−b)/3；y² 项用到两式之积。x² 项保留种子。这些是整系数恒等式，在 G=0 处同样成立。</td></tr>
+<tr><td>恢复 Q</td><td>L=1,S=0，z=(3,1,2,1,0,1,0,1,0,0,−1)。在 ρ 次序中种子为 (−29,15,11,27)，(G,U,V)=(−6,3,7)。输入 (x,−y) 后，四行 (x²,xy,y²) 系数依次为 (−29,84,−231)、(15,120,−567)、(11,−84,609)、(27,−120,−315)。</td></tr>
+</tbody></table></div>
+</section>
+<section id="primitive-obstruction">
+<h2>允许独立倍数后，怎样为给定的基准找本原反例</h2>
+<p>先给新十五参数式本身一个反例。取上文首行为 x²+17xy−42y² 的 W=Φ((1,8,6,−9);x,y)。它四行互素。有且只有一个配对的两项和都逐系数被 3 整除；按 W 的原序为 12 与 34。除以 3 后两商是 3x²−6xy+7y² 和 x²−6xy+21y²，它们互素，故原配对 gcd 恰为常数 3。任意轮换都得沿这个配对检查新十五参数式的末步。</p>
+<p>若这一步能给出 W 或 −W，代入后的 G 和 m=p²−U₀V₀q² 都要整除两个配对和，且其乘积也同时整除两者。因此两者都是非零整数常数。U₀V₀ 是目标两个带符号的配对和之积除以 (Gm)²，是齐次四次式。在 (1,0) 处该乘积为 27，故它不是有理函数的平方。若 q 非零，比较次数最高的项，p² 与 U₀V₀q² 无法抵消为常数。因此 q=0，目标本原迫使 p=±1，整步只能返回种子。W 的六个两项和的系数公因数为 3、7、2、2、1、3，且均为非零二次式；前文十三参数 K 的 L³ 与最低次数论证已同时排除 W 和 −W。独立整体倍数在本原目标上只能取 ±1。故这个 W 排除了加独立倍数的新十五参数式，在全部坐标排列下成立。</p>
+<h3>对任意给定的基准，可检查它在零点的二次项</h3>
+<p>把候选的四行提去整体 gcd，得到 A₀。本原目标经换元获得时，提去的整体因子只能取公共符号。下面的证据可以用于任意 A₀。考虑同一套三参数目标 W(n,x,y)=Φ(F(n,0,1);x,y)，其中 F 是三次核心。对 n=2,5,8,…，记其二次切片为 Wₙ。种子四行是</p>
+<div class="formulas"><div>(n(n²−2n+3), −n³+2n²−3n+3, −n², −2n²+3n−3)。</div></div>
+<p>前两行的和是 3。n≡2 (mod 3) 时种子四行模 3 为 (0,0,2,1)，因此可被 3 整除的配对只能是 12 与 34。令 U=W₁+W₂，V=−W₃−W₄。它们的 x² 系数分别为 3 与 3(n²−n+1)，两个判别式都是 −27n⁴(n−1)⁴。在 y=1 处关于 x 的结式为 81n¹⁰(n−1)⁴(n²−3n+3)(n⁴−3n³+6n²−6n+3)，置 m=n−1，其中最后一项等于 m⁴+m³+3m²+m+1。对 n≥2 各因子均为正。故 U/3、V/3 是互素且不成比例的正定二次式，gcd(U,V)=3。种子四行互素，排除整数公因子；结式又排除依赖 x,y 的公因子，所以每个 Wₙ 本原。整套三参数式也是本原：关于 x 的结式在 ℚ(n) 中非零，两个首项系数不同时消失；任何只依赖 n 的四行公因式必须整除种子前两行之和 3，而 −n² 排除了 3。</p>
+<p>Wₙ 所在平面由 (W₁+W₃)/(−W₂−W₄)=rₙ 决定，其中 rₙ=(n²−3n+3)/n²。这些比值从 1/4 向 1 严格增加，并且都小于 1；换序只重排平面的四个系数或将比值取倒数。每个 Wₙ 描出的曲线是非退化平面二次曲线：由二次式获得的射影像若落在直线上，该直线必为四立方曲面上的有理直线，而种子没有两对相消。</p>
+<details open><summary>为什么候选的所有一阶项必须同时为零？</summary>
+<p>若 A₀(H(x,y))=±Wₙ，经匹配坐标，令 e=H(0,0)。则 A₀(e)=0。三种配对 gcd 的换元定理表明，A₀ 的指定配对 gcd g 在 H 下是常数 ±3。取 A₀ 两个带符号配对和除以 g 后为 u,v；上节已证它们可同时选符号写成 N(P,R)。在 e，u=v=0，故各自的两个范数分量都为零。以 e 为原点，它们的二次部分 u₂,v₂ 经 H 的线性部分代入，就成为 Wₙ 的两个归一化二次式（容许符号）。因此 u₂,v₂ 各是两个独立线性式的正定范数，实系数域上不可约，且互不成比例。</p>
+<p>写 α、β 为两组坐标的差。原立方方程给出 u(g²u²+3α²)=v(g²v²+3β²)。因为 e 处四行都为零，取最低可能的四次部分，得到 u₂α₁²=v₂β₁²，其中 α₁、β₁ 是两个差的一次部分。两个不可约二次式互素，迫使这两个一次部分都为零。两对和的一次部分也都为零，故 A₀ 四行的全部一阶偏导数在 e 同时为零。令 Cₑ 为这四行在 e 的齐次二次部分。将四立方和取六次项可知 Cₑ 本身就是一套解族；并且由换元的二次项得到 Wₙ=±Cₑ(DH(0,0)·(x,y))。</p></details>
+<details><summary>一个这样的零点，为什么至多提供一个非退化二次曲线平面？</summary>
+<p>有理直线参数化给四个二元一次式。将成比例的项分组，至多四个不同方向的一次式的立方线性无关（选一个无穷远方向后就是范德蒙德行列式）。因此每组内必须抵消，真正的直线只能由两对相反数构成。四立方曲面只有三条这样的有理直线。它也不含整个平面：若三次式有线性因子，该平面在复数域会与其二次余因子相交，交点上四个偏导都为零，与曲面光滑矛盾。<a href="https://people.math.harvard.edu/~elkies/4cubes.html">Elkies 给出的三条有理直线</a>。</p>
+<p>设齐次二次映射 Cₑ 限制到一条射影直线时给出所述非退化二次曲线。在这条线上取一个有理点，使其像避开上述三条直线。任意另加一个输入方向张成射影平面。通过所取点的直线中，除有限个外，其像仍是非退化二次曲线，因为保证三个系数向量独立的某个三阶子式在原线上非零。每条像曲线所在的平面与曲面相交后，除去二次曲线还剩一条有理直线。通过固定像点并包含这条剩余直线的平面唯一，故所有这些像至多落入三个平面。三个平面方程代入 Cₑ 后的乘积在无穷多条直线上恒零，因而在整个输入平面恒零。至少一个平面方程恒零，且原先那条非退化二次曲线唯一确定该平面。新增的方向任意，因此整个 Cₑ 的像都在同一个平面中。</p></details>
+<p><strong>怎样构造反例。</strong> 对给定的 A₀，查看四行和全部一阶偏导同时为零、且指定配对 gcd 取 ±3 的整数点。在每个点取四行的二次部分。若它们能提供的上述平面（连同排列）只有有限多个，便取第一个 rₙ 不在其中的 n，Wₙ 就是所需的本原反例。更强地，若整套 W(n,x,y) 都能由同一换元产生，则 e(n)=H(n,0,0) 必须是这个零点集合内的一条多项式路径；它在每个 n≡2 时须提供 rₙ 的平面。若候选缺少这样的路径，三参数 W 本身就是反例。有限分支逐点选取仍蕴含一支恒等，可对每支选一个非零坐标差再取乘积证明。</p>
+<p>有限个自由变量本身并不保证平面数有限。例如 W(n,x,y) 自己就能产生上述全部切片，添独立倍数后仍然可以。要得到每个有限候选都失败的定理，还需要处理其二次部分沿零点路径已能产生这些平面的情形。<a href="../../four-cubes/supplement/audit_saturated_fifteen.py">独立系数核验、结式和代入证书</a>。</p>
+</section>
+</main></body></html>
