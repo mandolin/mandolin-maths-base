@@ -1,0 +1,467 @@
+% !TeX program = xelatex
+\documentclass[a4paper,11pt]{article}
+\usepackage[left=25mm,right=25mm,top=22mm,bottom=22mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,booktabs,tabularx}
+\usepackage[unicode,hidelinks]{hyperref}
+\urldef\calculatorformulaurl\url{https://mandolin.github.io/mandolin-maths-base/four-cubes/calculator.html#formula-view}
+\hypersetup{pdftitle={A Complete Integer Polynomial Parametrization of the Four-Cube Equation},pdfauthor={Wang Mite},pdfsubject={Preprint v1.2, 7 December 2026},pdflang={en}}
+\usepackage[T1]{fontenc}
+\setlength{\parskip}{.35ex plus .1ex}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{4pt plus 1pt}
+\setlength{\belowdisplayshortskip}{4pt plus 1pt}
+\setlength{\emergencystretch}{1.5em}
+\allowdisplaybreaks[1]
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\E}{\mathcal E}
+\newcommand{\om}{\omega}
+\newcommand{\ob}{\bar\omega}
+\newcommand{\Nm}{\operatorname{N}}
+\newcommand{\ct}{\operatorname{cont}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\T}{\mathsf T}
+\newcommand{\R}{\mathsf R}
+\newcommand{\U}{\mathsf U}
+\newcommand{\Zvec}{\mathsf Z}
+\newcommand{\rot}{\operatorname{rot}}
+\pagestyle{plain}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries A Complete Integer Polynomial Parametrization of the Four-Cube Equation}\\[.8em]
+Wang Mite\\[.2em] Preprint v1.2 $\cdot$ 7 December 2026
+\end{center}
+\begin{abstract}
+We give a single explicit polynomial parametrization with integer coefficients and eleven unrestricted integer parameters. It returns four coordinates at once. Keeping the first coordinate fixed and using the three cyclic orders of the last three coordinates gives every ordered integer solution of the four-cube equation. Evaluation requires neither divisibility tests nor division by a common factor. Given any ordered solution, the proof recovers a parameter tuple and an output order that reproduce it coordinate by coordinate. If each output order is fixed in advance, at least three polynomial maps are necessary for complete coverage. This gives an affirmative answer to Example 11 in Vaserstein (2010).
+\end{abstract}
+
+\section{Main theorem and explicit formula}
+Let $S=\{(x,y,z,w)\in\Z^4:x^3+y^3+z^3+w^3=0\}$. Theorem~1 of Choudhry
+\cite{choudhry} and Theorem~3 of Gar-El and Vaserstein \cite{gar} express primitive solutions using the values of integer polynomials and an input-dependent common factor. Butcher's equation (25) \cite{butcher} also includes a primitive normalization. In Example~11 \cite{vaserstein}, Vaserstein asks whether finitely many integer-coefficient polynomial maps can cover the integer solutions of this equation. We prove the following.
+
+\textbf{Theorem.}
+Let $G=(G_1,G_2,G_3,G_4)$ be the single polynomial map defined below in \eqref{eq:direct},
+where each $G_i\in\Z[t_1,\ldots,t_{11}]$. Set $\rot(x,y,z,w)=(x,z,w,y)$. Then
+\[
+ S=G(\Z^{11})\ \cup\ \rot G(\Z^{11})\ \cup\ \rot^2 G(\Z^{11}).
+\]
+The equality includes arbitrary signs, zero coordinates, and all integer multiples.
+
+\textbf{The expanded expressions for the four coordinate polynomials in the eleven original parameters are lengthy and can be inspected in the online calculator.}\footnote{Open \emph{View formula}, select \emph{Fully expanded form}, and choose the coordinate to inspect.\newline\calculatorformulaurl.}
+
+\subsection{The eleven-parameter formula}\label{sec:formula}
+The eleven integer inputs are
+\[
+ (u,v,n,\ r_1,s_1,\ r_2,s_2,\ r_3,s_3,\ t,k).
+\]
+Let $\lambda(p+q\om)=p-2q$. The four outputs of $G$ are
+\begin{equation}
+ \boxed{\begin{aligned}
+ x&= \phantom{-}k\,\lambda(\bar H_1 H_3 H_6),&
+ y&=-k\,\lambda(\bar H_2 H_4\bar H_6),\\
+ z&=-k\,\lambda(H_1\bar H_4\bar H_5),&
+ w&= \phantom{-}k\,\lambda(H_2\bar H_3 H_5).
+ \end{aligned}}
+ \label{eq:direct}
+\end{equation}
+
+Work in $\E=\Z[\om]$, where $\om^2=-1-\om$ and $\ob=-1-\om$. Let
+$e_i=r_i-s_i\om$, $d_i=r_i^2+r_is_i+s_i^2$, and $\Zvec=(u,v,n)$. Set
+\[
+\begin{array}{lll}
+ V_1=(r_1,s_1,0), & V_2=(r_2,s_2,r_2+s_2), & V_3=(r_3,r_3,-s_3),\\
+ P_1=(1,0,0), & P_2=(1,0,1), & P_3=(1,1,0).
+\end{array}
+\]
+To compute the six factors $H_1,\ldots,H_6$, use the linear form $\ell$ in each row of the table. Given the row's $i,j,l,\tau$, set $\beta=r_j-\bar\tau s_j$. The same expression defines all six factors
+\begin{equation}
+ H_\nu=\bar e_i\beta\,\big[d_l\,\ell(\Zvec)+t\,\ell(V_l)\big]
+        +t d_l\,\big[\beta\,\ell(P_i)+\bar e_i\,\ell(P_j)\big].
+ \label{eq:lifts}
+\end{equation}
+\begin{center}
+\renewcommand{\arraystretch}{1.19}
+\begin{tabular}{ccccc@{\qquad}l}
+\toprule
+$\nu$ & $i$ & $j$ & $l$ & $\tau$ & $\ell(a,b,c)$ \\
+\midrule
+1 & 1 & 2 & 3 & $\om$ & $a-\om b$\\
+2 & 1 & 2 & 3 & $\ob$ & $a-\om b+(\om-1)c$\\
+3 & 1 & 3 & 2 & $\om$ & $a-\om b+(\om-\ob)c$\\
+4 & 1 & 3 & 2 & $\ob$ & $a-\om b+(\ob-1)c$\\
+5 & 2 & 3 & 1 & $\om$ & $b+\om c$\\
+6 & 2 & 3 & 1 & $\ob$ & $a+\ob c$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The ring notation encodes addition, subtraction, and multiplication of integer pairs. Explicitly,
+\[
+ \overline{p+q\om}=(p-q)-q\om,\quad
+ (p+q\om)(r+s\om)=(pr-qs)+(ps+qr-qs)\om .
+\]
+For example, expanding the first row in terms of the norm factors gives
+\[
+ H_1=\bar e_1\bar e_2\big[d_3(u-\om v)+t(1-\om)r_3\big]
+        +t d_3(\bar e_1+\bar e_2).
+\]
+Thus every row of \eqref{eq:lifts} is an explicit polynomial. The eleven parameters can be chosen independently from $\Z$. The four expanded expressions using only the original variables, integer constants, addition, subtraction, multiplication, and nonnegative powers are in the electronic supplement \texttt{four\_cubes\_direct.py}. The other two output orders are $(x,z,w,y)$ and $(x,w,y,z)$.
+
+\subsection{A direct check with eleven integer inputs}\label{sec:forward-example}
+Take the inputs in the order above,
+\[
+ (u,v,n,\ r_1,s_1,\ r_2,s_2,\ r_3,s_3,\ t,k)
+   =(-2,3,-1,\ 3,-4,\ 3,-2,\ -3,-2,\ 4,1).
+\]
+The norms are $(d_1,d_2,d_3)=(13,7,19)$. Substitution into \eqref{eq:lifts} gives
+\[
+ \begin{array}{lll}
+ H_1=-\om, & H_2=1-2\om, & H_3=1+\om,\\
+ H_4=2\om, & H_5=1+\om, & H_6=-1+\om.
+ \end{array}
+\]
+For instance, $\bar H_1 H_3 H_6=-1-2\om$, so the first coordinate is
+$\lambda(-1-2\om)=3$. The four signed products in \eqref{eq:direct}, before
+applying $\lambda$, are
+$(-1-2\om,-10-2\om,-2\om,1-2\om)$. Hence $G$ gives $(3,-6,4,5)$ in its original
+order. Applying $\rot$ gives $(3,4,5,-6)$, with
+\[
+ 3^3+4^3+5^3+(-6)^3=27+64+125-216=0.
+\]
+
+\section{Recovering a ratio from an integer solution}\label{sec:ratio}
+Given a nonzero integer solution, take out the positive greatest common divisor $M$ of its four coordinates and call the resulting primitive solution $(x,y,z,w)$. Cubes are $0$ or $\pm1$ modulo $9$. Of the four cube residues, as many are $+1$ as are $-1$. The multiset of coordinate residues modulo $3$ is therefore $\{0,0,1,-1\}$ or $\{1,1,-1,-1\}$. Fix $x$. Some remaining coordinates add to $0$ with $x$ modulo $3$, and some do not. In the cycle of the last three coordinates, take a step from the first class to the second. We can thus assume
+\begin{equation}
+ x+y\equiv0\pmod3,\qquad A=x+z\equiv B=-y-w\not\equiv0\pmod3 .
+ \label{eq:order}
+\end{equation}
+We used $x+y+z+w\equiv0\pmod3$. Both residue multisets give both classes, including when $x\equiv0$, in which case the other zero lies in the first class and the two units in the second. In a cycle of length three, there is exactly one step from the first nonempty class to the second. The cyclic order satisfying \eqref{eq:order} is therefore unique. If we used $\rot^j$ to select it, we apply $\rot^{-j}$ to recover the original order.
+
+For $\xi=p+q\om$ write
+$L(\xi)=p+q$ and $\Nm(\xi)=\xi\bar\xi=p^2-pq+q^2$. Since
+\[
+ p^3+q^3=L(p+q\om)\Nm(p+q\om),
+\]
+set $\xi=x+y\om$, $\eta=-z-w\om$. We have $L(\xi)\Nm(\xi)=L(\eta)\Nm(\eta)$.
+The difference $\Delta=\xi-\eta=A-B\om$ is nonzero. Rationalizing the denominator gives
+\[
+ \frac{\xi}{\Delta}=\frac{p+q\om}{h_0},\qquad
+ h_0=A^2+AB+B^2,\quad p=(A+B)x-By,\quad q=Bx+Ay .
+\]
+Set $g=\gcd(h_0,p,q)$ and let $a=p/g$, $c=q/g$, $h=h_0/g$, and $b=a-h$. Since
+$\eta/\Delta=\xi/\Delta-1$, the two rationalized expressions share the same coefficient $c$ of $\om$ in their numerators. Thus
+\begin{equation}
+ \xi=\rho(a+c\om),\qquad \eta=\rho(b+c\om),\qquad
+ \rho=\Delta/h,\quad h=a-b>0,\quad \gcd(a,b,c)=1 .
+ \label{eq:ratio}
+\end{equation}
+
+\section{The cubic and its exact common factor}\label{sec:common-factor}
+Set $P=a^2+ab+b^2$, $J=c(a+b-c)$, and $Q=P-3J$. Substitute \eqref{eq:ratio} into the cube identity and cancel the nonzero factor $\Nm(\rho)$. The relevant difference factors as
+\[
+ (a+c\om)\Nm(a+c\om)-(b+c\om)\Nm(b+c\om)
+       = h K,\qquad K=(P-J)+J\om .
+\]
+Hence $L(\rho K)=0$. As $h>0$ implies $P>0$, we have $K\ne0$. The kernel of $L$ in $\Q(\om)$ is $\Q(1-\om)$, so $\rho$ is a rational multiple of $(1-\om)\bar K=Q-\om P$. Comparing the coefficient of $\om$ in $\rho=(A-B\om)/h$ gives the factor $B/(hP)$. The resulting cubic is
+\begin{equation}
+ F(a,b,c)=Q(a,c,-b,-c)+P(c,c-a,-c,b-c).
+ \label{eq:cubic}
+\end{equation}
+Indeed $F_1+\om F_2=(a+c\om)(Q-\om P)$ and $F_3+\om F_4=-(b+c\om)(Q-\om P)$. Thus, if $D$ is the positive greatest common divisor of the four coordinates of $F$, then
+\begin{equation}
+ B F=hP(x,y,z,w),\qquad F/D=\sgn(B)(x,y,z,w).
+ \label{eq:content}
+\end{equation}
+The same factorization proves the polynomial identity $\sum F_i^3=0$. For arbitrary $(a,b,c)$, set $\rho=(1-\om)\bar K$ to get $L(\rho hK)=0$.
+
+To absorb $D$ into the parameters, we first determine its prime factors with multiplicity. By \eqref{eq:order}, write $B=A+3j$. Then $h_0=3A^2+9Aj+9j^2$ contains exactly one factor of $3$, while $p\equiv-A(x+y)$ and $q\equiv A(x+y)\pmod3$. Hence $3\nmid h$. Set
+\begin{equation}
+ d_1=\gcd(c,P),\qquad d_2=\gcd(a+b-c,P),\qquad
+ d_3=\gcd(a-b,a^2-ac+c^2).
+ \label{eq:three}
+\end{equation}
+\textbf{Common factor.} We have $D=d_1d_2d_3$, and the three positive integers $d_i$ are pairwise coprime.
+
+Let $g_0=\gcd(P,Q)$. Using $F_1+F_3=hQ$ and $F_2+F_4=-hP$ gives
+\[
+ D=g_0\gcd(h,F_1/g_0,F_2/g_0).
+\]
+If a prime $\ell$ divides $g_0$ and $h$, then $\ell\ne3$, and modulo $\ell$ we have $b=a$, $P=3a^2$, and $Q=3(a-c)^2$. This forces $\ell\mid a,b,c$, a contradiction. Thus $\gcd(g_0,h)=1$. Also $P\equiv h^2\not\equiv0\bmod3$, so $g_0=\gcd(P,c(a+b-c))$. If a prime divides both $d_1$ and $d_2$, then $c=0$, $a+b=0$, and $P=b^2=0$ modulo that prime, again contradicting primitivity. Therefore $g_0=d_1d_2$. Finally, substituting $b=a$ modulo $h$ gives
+\[
+ (F_1,F_2)\equiv 3(a^2-ac+c^2)(a,c-a)\pmod h.
+\]
+Since $\gcd(h,a,c-a)=1$ and $3\nmid h$, these formulas yield $\gcd(h,F_1,F_2)=d_3$. As $g_0$ and $h$ are coprime, this proves both the factorization and pairwise coprimality.
+
+This calculation explains the three parameter pairs below. We have $c=0$ modulo $d_1$, $c=a+b$ modulo $d_2$, and $b=a$ modulo $d_3$. In the first two cases $a^2+ab+b^2=0$ in the relevant residue ring, and in the third $a^2-ac+c^2=0$.
+
+\section{Recovering integer parameters from the three factors}\label{sec:recovery}
+\textbf{Norm lemma.} Suppose $d>0$, $d\mid m^2+mn+n^2$, and $\gcd(d,m,n)=1$. There are integers $r,s$ such that
+\[
+ d=r^2+rs+s^2,\qquad (m,n)\equiv u(r,s)\pmod d
+\]
+for some integer $u$. When $d>1$, we may additionally take $\gcd(s,d)=1$.
+
+When $d=1$, take $(r,s)=(1,0)$. For $d>1$, a prime dividing both $d$ and $n$ would also divide $m$, so $n$ is invertible modulo $d$. Let $z\equiv mn^{-1}\bmod d$. Then $z^2+z+1\equiv0\bmod d$. The map $\E\to\Z/d\Z$, $\om\mapsto z$, is onto and its kernel is an ideal of index $d$. The ideal is principal because $\E$ is Euclidean for the norm. Indeed, rounding the two coefficients of a quotient in the basis $1,\om$ gives an error of norm at most $3/4$. Let $r-s\om$ generate the kernel. Multiplication by this element in the integer basis has determinant $\Nm(r-s\om)=r^2+rs+s^2$, which therefore equals $d$. Moreover $r\equiv zs\bmod d$. If a prime divided both $s$ and $d$, it would divide $r$ too. The whole ideal would be contained in the ideal of multiples of that prime, contradicting $z-\om$ being in the kernel. Now choose $u\equiv ns^{-1}\bmod d$. The proof applies to arbitrary prime powers and their products.
+
+For $d_1$ and $d_2$ use $(m,n)=(a,b)$, and for $d_3$ use $(m,n)=(a,-c)$. Equation \eqref{eq:three} and $\gcd(a,b,c)=1$ give the coprimality required by the lemma. The resulting $(r_i,s_i)$ give three directions
+\begin{equation}
+ \begin{gathered}
+ d_i=r_i^2+r_i s_i+s_i^2,\qquad
+ V_1=(r_1,s_1,0),\quad V_2=(r_2,s_2,r_2+s_2),\quad
+ V_3=(r_3,r_3,-s_3).
+ \end{gathered}
+ \label{eq:directions}
+\end{equation}
+Thus $\T=(a,b,c)$ is a multiple of $V_i$ modulo $d_i$. Set
+$E_1=d_2d_3$, $E_2=d_1d_3$, and $E_3=d_1d_2$. Since $\gcd(E_i,d_i)=1$, we can prescribe a residue class for $t$ at each $d_i>1$ such that $tE_iV_i\equiv\T\bmod d_i$. By the Chinese remainder theorem, \textbf{one integer} $t$ satisfies all three prescriptions. The other two terms each contain $d_i$. Therefore
+\begin{equation}
+ \T=D\Zvec+t(E_1V_1+E_2V_2+E_3V_3),\qquad \Zvec=(u,v,n)\in\Z^3.
+ \label{eq:translation}
+\end{equation}
+In detail, each coordinate of the difference after removing $D\Zvec$ from the right side is divisible by all three pairwise coprime factors, hence by $D$.
+
+This accounts for the eleven parameters. Three pairs $(r_i,s_i)$ encode the norms, one $t$ combines the residue conditions, and three integers $(u,v,n)$ encode the remaining multiple. The last integer $k$ restores the common factor and sign of the target. For recovery take $k=M\sgn(B)$. In forward evaluation, all eleven integers are free and we cancel $D$ from \eqref{eq:content} algebraically, factor by factor.
+
+\section{Cancelling the common factor and proving coverage}\label{sec:coverage}
+The right side of \eqref{eq:translation} defines the vector polynomial $\R=D\Zvec+t\sum_{m=1}^{3}E_mV_m$. Write the two inputs to $V_i$ temporarily as $(r,s)$. Its norm vanishes at $r=\om s$ and $r=\ob s$. For the row's $i,j,\tau$, require $\ell$ to vanish on $V_i(\om,1)$ and $V_j(\tau,1)$. Solving the two linear equations gives each row up to a nonzero constant. In the first row the vectors are $(\om,1,0)$ and $(\om,1,\om+1)$, which yield $\ell=a-\om b$. By linearity and $P_m=V_m(1,0)$ we have
+\[
+ \ell(V_i)= e_i\ell(P_i),\qquad
+ \ell(V_j)=(r_j-\tau s_j)\ell(P_j).
+\]
+Apply $\ell$ to $\R$ and use $d_i=e_i\bar e_i$. Two factors come out in the polynomial ring over $\E$:
+\begin{equation}
+ \ell(\R)=e_i(r_j-\tau s_j)H_\nu.
+ \label{eq:extraction}
+\end{equation}
+The four products of three factors can also be obtained from the original equation. On the plane $\sum_m X_m+(\om-1)X_j=0$, the value $\om X_j$ is the negative of the sum of the other three coordinates and $(\om X_j)^3=X_j^3$. The identity $(p+q+r)^3-p^3-q^3-r^3=3(p+q)(q+r)(r+p)$ shows that the plane meets the four-cube surface in three lines. Factoring $\sum_m F_m+(\om-1)F_j$ gives the combinations below.
+
+For six elements $h=(h_1,\ldots,h_6)$, let
+\[
+ T(h)=(\bar h_1h_3h_6,\ -\bar h_2h_4\bar h_6,\
+             -h_1\bar h_4\bar h_5,\ h_2\bar h_3h_5).
+\]
+For integer indeterminates $a,b,c$, put $h_\nu=\ell_\nu(a,b,c)$. Then
+\begin{equation}
+ \sum_{m=1}^4 F_m+(\om-1)F_j=(\om-1)\,T_j(h)\qquad(1\le j\le4).
+ \label{eq:planes}
+\end{equation}
+For example, the right side for $j=1$ is
+$(\om-1)(a-\ob b)\big(a-\om b+(\om-\ob)c\big)(a+\ob c)$.
+Each row can be checked by expansion, using $\om^2=-1-\om$ and $\sum F_m=-3(a-b)c(a+b-c)$.
+For the geometry, the lines joining pairs of points and the configuration of six exceptional factors also appear in the Cox-ring description of a smooth cubic surface
+\cite[Section 2]{cox}. The present calculation uses the exact product of integer factors in \eqref{eq:extraction}.
+
+In each of the four products in $\T$, the factors extracted in \eqref{eq:extraction} multiply to
+$e_1\bar e_1e_2\bar e_2e_3\bar e_3=D$. For instance, the first product contributes
+$(\bar e_1\bar e_2)(e_1 e_3)(e_2\bar e_3)$. The coefficient of $\om$ in $(\om-1)(p+q\om)$ is $\lambda(p+q\om)$. Taking that coefficient in \eqref{eq:planes} yields the integer polynomial identity
+\begin{equation}
+ D\,G=k\,F(\R).
+ \label{eq:key}
+\end{equation}
+Thus $D^3\sum G_i^3=k^3\sum F_i(\R)^3=0$. The polynomial $D$ is nonzero over the integers, so $\sum G_i^3$ is identically zero, including at inputs where some $d_i$ evaluates to zero.
+
+Conversely, apply the recovery in Sections~\ref{sec:ratio}--\ref{sec:recovery} to any nonzero target. Then $D>0$, $\R=(a,b,c)$, and the common divisor in \eqref{eq:content} is exactly $D$. Put $k=M\sgn(B)$ in \eqref{eq:key} and undo the initial cycle to reproduce the target coordinate by coordinate. The nonvanishing needed in the derivation follows from \eqref{eq:order}; it also applies to nonzero solutions with zero coordinates or cancelling pairs. Take $k=0$ for the zero target. This proves the theorem.
+
+\section{A worked recovery and the order of the coordinates}
+To recover the inputs used in Section~\ref{sec:forward-example}, start from $(3,4,5,-6)$. The choice of order modulo $3$ gives $(3,-6,4,5)$, and
+\[
+ (A,B)=(7,1),\quad (h_0,p,q)=(57,30,-39),\quad
+ (a,b,c)=(10,-9,-13).
+\]
+Equation \eqref{eq:three} gives $(d_1,d_2,d_3)=(13,7,19)$, so $D=1729$. The unnormalized cubic gives precisely $1729$ times the target in the chosen order. Take
+\[
+ (r_1,s_1)=(3,-4),\qquad(r_2,s_2)=(3,-2),\qquad(r_3,s_3)=(-3,-2).
+\]
+The norms are $13,7,19$, respectively. With $t=4$, equation \eqref{eq:translation} gives $(u,v,n)=(-2,3,-1)$, and $k=1$ gives the input tuple displayed in Section~\ref{sec:forward-example}. Changing just $k$ to $5$ and taking the same cycle yields $(15,20,25,-30)$.
+
+\textbf{A direct witness for cancelling pairs.}
+For arbitrary $p,q\in\Z$, there is a shorter identity
+\[
+ G(-2,-1,-1,\ p,-q,\ 1,0,\ 1,0,\ 1,1)=(p,-p,q,-q).
+\]
+Indeed $V_2+V_3=(2,1,1)$, so $\R=V_1=(p,-q,0)$,
+$D=p^2-pq+q^2$, and $F(p,-q,0)=D(p,-p,q,-q)$.
+Cancellation in the polynomial ring also includes $p=q=0$. Cycling the last three coordinates can bring the term cancelling the first coordinate to the second position,
+and the other entries can be represented using a signed $q$. This covers cancelling pairs in any position, including zero and repeated entries.
+In the general recovery, $A$ and $B$ are units modulo $3$, with $h>0$ and $P>0$. The cases $c=0$, $a+b-c=0$, or $d_i=1$ cause no problem;
+conditions modulo $1$ may be dropped. Forward evaluation at $d_i=0$ is covered by the polynomial identity.
+
+\textbf{A primitive example distinguishing the formulas.}
+The ordinary sum of the four coordinates of Euler's formula \cite[p.~219]{gar} is $24xyz$. Thus no integer inputs and no rearrangement of its coordinates
+can produce $(1,6,8,-9)$, whose sum is $6$. The inputs $(1,3,6)$ in that paper give $72$ times this target.
+Our formula gives $G(0,4,-4,-3,-1,5,-3,-1,-5,15,-1)=(1,8,-9,6)$, and $\rot^2$ gives the target.
+
+\textbf{Why cycling is needed.}
+Let $(f_1,f_2,f_3,f_4)$ be any integer-coefficient polynomial map all of whose integer inputs give solutions. The integer lattice is Zariski dense, so $\sum f_i^3$ is the zero polynomial. Modulo $3$ we have $(\sum f_i)^3=0$, whence $\sum f_i=3m$ for an integer polynomial $m$. Set $s=f_1+f_2+f_3$. Expansion over the integers gives
+\[
+ (f_1+f_2)(f_2+f_3)(f_3+f_1)=3m(s^2-3ms+3m^2).
+\]
+The polynomial ring modulo $3$ is an integral domain. Hence one \emph{fixed} factor on the left vanishes identically, and the complementary pair also sums to zero modulo $3$. In $(3,4,5,-6)$ and its two cyclic rearrangements, the first coordinate $3$ must be paired with $-6$, which occurs in three different positions. A polynomial map with fixed output positions can reach at most one of these targets. A complete cover therefore needs at least three such maps, regardless of the number of free parameters. The three cyclic output orders of $G$ attain this bound.
+
+\section{Primitive solutions and the conjecture in the literature}
+Let $S_{\rm prim}=\{X\in S:\gcd(X)=1\}$. Gar-El and Vaserstein
+conjecture after Corollary~4 on p.~221 that a finite set of integer-coefficient polynomial families cannot cover $S_{\rm prim}$ \cite{gar}.
+Their wording is \emph{cannot be covered by a finite set of polynomial families with integral coefficients}.
+The subject of the clause specifies the primitive solution set, and the agent specifies the polynomial families. The beginning of the sentence concerns polynomial solutions of the whole equation.
+On this reading, every primitive ordered quadruple must occur at least once, and the families can also produce nonprimitive solutions.
+In Example~11 on p.~985, Vaserstein later asks the corresponding question for the whole solution set $S$ and attributes the negative conjecture to the earlier paper
+\cite{vaserstein}. The two existence statements are equivalent. If a finite union $Y$ of images satisfies
+$S_{\rm prim}\subseteq Y\subseteq S$, multiply the four coordinates of each family by one new integer parameter to cover $S$.
+The converse follows from $S_{\rm prim}\subseteq S$. Our theorem answers Example~11 affirmatively
+and refutes the conjecture on p.~221 in the reading above. It is consistent with Theorem~3 and Corollary~4 on the common factor in Euler's formula.
+
+The stronger requirement $Y=S_{\rm prim}$ would mean every choice of inputs gives a primitive solution and every primitive solution occurs.
+The construction also produces nonprimitive solutions. For example, take all three norm pairs to be $(1,0)$, set $t=0,k=1$,
+and take $(u,v,n)=(2,0,0)$ to obtain $(8,-8,0,0)$. Example~11 places no restriction on the degree or number of parameters.
+The theorem gives an upper bound of eleven parameters and a lower bound of three ordered output families.
+
+\textbf{An independent finite check.}
+We enumerate all ordered solutions of $\max|X_i|\le160$ by matching pairs with opposite sums of cubes. For recovery we solve
+$(2r+s)^2+3s^2=4d$ and check $ms-nr\equiv0\bmod d$, in place of the norm-Euclidean algorithm.
+We combine congruences one modulus at a time and evaluate the polynomials using integer addition, subtraction, and multiplication. All 320,065 ordered solutions were reproduced coordinate by coordinate.
+Among 192,618 primitive solutions, 187,338 are cancelling pairs and 5,280 are other solutions. Twelve primitive solutions have a zero coordinate.
+Each of the three choices $\rot^0,\rot^1,\rot^2$ occurs 64,206 times among primitive solutions. These counts check the implementation.
+The proof for unbounded coordinates is in Sections~\ref{sec:ratio}--\ref{sec:coverage}.
+
+\section{Comparison with other parametrizations}\label{sec:families}
+Recovering integer inputs separately at each point and giving one polynomial substitution in the old variables are different requirements.
+We first give an identity applicable to every polynomial family and then exact substitutions without a scale factor.
+
+\textbf{An identity for any family.}
+Let $X,Y,Z,W\in\Z[\boldsymbol{\theta}]$ form a nonzero polynomial family of four-cube solutions. A fixed permutation gives
+$V=-Y-W$ not identically zero. Otherwise all pair sums would vanish identically and all four entries would be zero. Write
+\[
+ U=X+Z,\quad H=U^2+UV+V^2,\quad a=(U+V)X-VY,\quad b=a-H,\quad c=VX+UY .
+\]
+Repeat the calculations of Sections~\ref{sec:ratio} and \ref{sec:common-factor} over the rational function field, retaining the original denominator $H$. This gives
+\[
+ G(a,b,c,\ 1,0,\ 1,0,\ 1,0,\ 0,V)
+   = V F(a,b,c)=H(a^2+ab+b^2)(X,Y,Z,W).
+\]
+The field is formally real and ordered. As $V\ne0$, we have $H\ne0$, and $a-b=H$ makes the scale factor nonzero.
+Both sides are integer polynomials. The identity therefore includes individual inputs where $V=0$, and the scale factor may be zero there.
+This gives an explicit preimage of a common polynomial multiple of any nonzero integer polynomial family.
+For rational functions one can first clear denominators and compare proportions. Any input-dependent common-factor division still needs to be accounted for.
+
+\textbf{Exact substitutions.}
+Write $C_0(a,b,c)=G(a,b,c,1,0,1,0,1,0,0,1)=F(a,b,c)$. Subscripts follow the coordinate order of the cited sources.
+\begin{align*}
+ C_0(x+y-z,x+y+z,2x)&=(s_1,s_2,s_4,s_3) &&\text{Euler's formula \cite{gar}},\\
+ C_0(\alpha,-\beta,-\beta-\gamma)&=(J_1,J_4,J_2,J_3) &&\text{Zajta, Eq. (12) \cite{zajta}},\\
+ C_0(-s,t-r,-r)&=(E_1,E_4,E_3,E_2) &&\text{Elkies's theorem \cite{elkies}}.
+\end{align*}
+The absolute determinants of the three substitutions are $4,1,1$. The last two are equivalent integer coordinates on the whole cubic slice.
+The first ranges over an index-$4$ sublattice. Hürlimann's equation (2.2) \cite{hurlimann}
+is $(s_1,s_3,s_4,s_2)(a,b,-c)$ and follows exactly from the first substitution. His equation (2.3) then normalizes to a primitive solution.
+
+Let $C(a,b,c)$ be the four numerators on the right of Choudhry's equation (4) \cite{choudhry}. We have
+\[
+ G(1,0,0,-1,1,1,-1,-b-c,-a,c,1)=C(a,b,c).
+\]
+The first two norms are $1$, and the third is $D=a^2+a(b+c)+(b+c)^2$.
+Here $\R=(D-c(b+c),-c(b+c),ac)$. Substitute these three entries into \eqref{eq:cubic} to get
+$F(\R)=DC(a,b,c)$, then use \eqref{eq:key}. The change of the three remaining parameters is invertible over the integers,
+so this slice gives the four numerators exactly. Substituting $(2b,a-b,1)$ and multiplying by $d$ gives
+the formula in Proposition 7 of Shabani-Solt and Janfada \cite{shabani}, as follows.
+\[
+ G(1,0,0,-1,1,1,-1,b-a-1,-2b,1,d)=(w,z,-u,-v).
+\]
+
+The one-variable cubic and quartic families in Butcher \cite[Theorems 2 and 3]{butcher} are given respectively by
+\begin{align*}
+ C_0(m+1,1-m,1)&=(x,-v,y,-u),\\
+ G(-m,-m-1,0,-1,1,1,-1,2m-2,1,2m^2,1)&=(x,-w,z,y).
+\end{align*}
+For the second substitution, $D=4m^2-6m+3$ and
+$\R=(2m^2-3m,-2m^2+3m-3,-2m^2)$. Inserting these into $F$ yields $D$ times the four target entries.
+All exact substitutions in this section hold in the polynomial ring in the original parameters.
+
+\section{An obstruction to uniform exact substitution}
+Ramanujan's quadratic identity \cite[Eq.~(1.1)]{reznick} gives
+\begin{align*}
+ B_1&=3x^2+5xy-5y^2, & B_2&=4x^2-4xy+6y^2,\\
+ B_3&=5x^2-5xy-3y^2, & B_4&=-6x^2+4xy-4y^2 .
+\end{align*}
+\textbf{Proposition.} Even if arbitrary rational-coefficient polynomials are substituted into the eleven inputs of $G$, finitely many branches and coordinate permutations cannot reproduce $B$ at every input.
+
+First consider a single branch. Absorb a fixed permutation into the order of $B$. The four entries have no nonconstant common factor:
+$B_2+B_4=-2(x-y)(x+y)$, while $B_2(x,x)=6x^2$ and $B_2(x,-x)=14x^2$. Thus $k$ is a nonzero constant.
+If a norm pair is identically $(0,0)$, then $G=0$. To see this, multiply both of that pair's inputs by a formal variable $\epsilon$.
+Then $D$ is divisible by $\epsilon^2$ and $\R$ by $\epsilon$. The cubic homogeneity and \eqref{eq:key} imply that $G$ is divisible by $\epsilon$.
+
+Let $\nu$ denote the least nonzero total degree at the origin. Take the minimum over components for vectors and set $\nu(0)=+\infty$.
+Write $m_i=\min(\nu(r_i),\nu(s_i))$, $s=\sum m_i$, $M=\max m_i$, and $q=\nu(\R)$.
+Positive definiteness of the norm over the reals gives $\nu(D)=2s$. The components of $F$ have no common nonzero real zero. If $a\ne b$,
+use $F_2+F_4=-(a-b)P$. If $a=b$, use $F_1=3a(a^2-ac+c^2)$ and $F_2(0,0,c)=3c^3$.
+Thus substituting the lowest homogeneous part of $\R$ into $F$ cannot make every component vanish, and $\nu(F(\R))=3q$.
+Termwise degrees in \eqref{eq:translation} give $q\ge2s-M$. Hence
+\[
+ 2=3q-2s\ \ge\ 4s-3M\ \ge\ s .
+\]
+We have $0\le s\le2$ and $3\mid(2+2s)$, so $s=M=q=2$. Exactly one pair begins in degree two.
+The quadratic part of $\R$ therefore comes only from its direction $V_i$ and satisfies one of $c=0$, $a+b-c=0$, or $a=b$.
+As $\sum F_i=-3(a-b)c(a+b-c)$, the degree-six term of $\sum F_i(\R)$ is zero.
+On the other hand, $D\sum B_i=6D(x^2-y^2)$ begins in degree six, contradicting \eqref{eq:key}.
+If finitely many branches give pointwise coverage of the same function, select a nonzero coordinate difference for each branch. Their product vanishes everywhere on $\Z^2$.
+This contradicts the fact that a nonzero polynomial cannot vanish on the whole integer lattice, proving the proposition.
+
+This specifies the sense in which the construction is a common formula in Section~\ref{sec:families}. Each integer point has a preimage, and every polynomial family admits a uniform proportional substitution.
+A uniform and coordinatewise exact polynomial substitution already fails for the integer-coefficient quadratic identity above.
+
+\textbf{Butcher's general construction.}
+Use equation (25) of that paper before its common-factor division, and take the final sums and differences without halving. Let
+$U=a^2+3b^2$, $V=c^2+3d^2$, $s=3(bU-dV)$, and $t=aU-cV$, and set
+\[
+ A=as-3bt,\quad B=at+bs,\quad C=cs-3dt,\quad E=ct+ds .
+\]
+The quartic family $H=(A+B,A-B,-C-E,-C+E)$ admits the proportional substitution from Section~\ref{sec:families}.
+Unlike the two single-variable families in Butcher's theorems, this four-variable family has no uniform exact substitution into $G$.
+To prove this, note that $A=3(bc-ad)V$ and $C=3(bc-ad)U$. If an irreducible polynomial divides all four entries of $H$,
+factor $A+B\sqrt{-3}$ and $C+E\sqrt{-3}$ into two factors over the complex numbers.
+The divisor must divide $s+t\sqrt{-3}$ and, by the corresponding conjugate factorizations, also $s-t\sqrt{-3}$.
+However, linear combinations of $s,t$ give constant multiples of $U(bc-ad)$ and $V(bc-ad)$. The polynomials $U,V$ are coprime,
+and the irreducible polynomial $bc-ad$ does not divide $t$, as shown by $(a,b,c,d)=(1,0,0,0)$. Thus $k$ must be constant.
+The previous estimate becomes $4=3q-2s_0\ge4s_0-3M\ge s_0$, with $s_0=\sum m_i$. It allows only $s_0=1,4$.
+For $s_0=4$, the lowest term comes from only one direction and the sum must vanish in that degree, contradicting $\sum H_i=6(bc-ad)(V-U)$.
+For $s_0=1$, we have $q=2$. The sole norm pair of order one forces the constant term of the translation parameter to be zero.
+The quadratic part of $D$ then depends only on the two linear parts of that norm pair. The quadratic part of $\R$ can additionally depend on the linear part of the translation parameter.
+The identity $D_{\rm low}H=kF(\R_{\rm low})$ makes $H$ depend on at most three linear forms. Its derivative in some nonzero constant direction must vanish.
+But the factors of $H_1+H_2=6(bc-ad)V$ are coprime, so $bc-ad$ would have to divide its own degree-one directional derivative.
+Thus $v_b c+v_c b-v_a d-v_d a=0$ identically. All four components are zero, a contradiction.
+
+\textbf{Primitive normalization and earlier formulas.}
+Even when all four original polynomials are obtained exactly, reproducing the primitive normalization at every point using the same old variables is an additional demand.
+Take Euler's formula at $(1,m,1)$ with $m$ a positive multiple of $4$. The first and third entries differ by $16$.
+All entries are divisible by $8$ and the first is $8$ modulo $16$. Its primitive normalization is $(3m^3+16m+8)/8$.
+If finitely many integer-coefficient substitutions succeeded for every such $m$, some first-coordinate polynomial would agree with this polynomial for infinitely many $m$,
+contradicting its cubic coefficient $3/8$. Each normalized integer point is still covered by the recovery procedure.
+
+For the four-parameter Euler formula and the two signs of Korneck's formula recorded by Dickson \cite[pp.~553--556]{dickson},
+and for Holden's sum-and-difference formula with $p=3$ \cite[p.~191]{holden}, the printed four entries can be used as
+$(X,Y,Z,W)$ in the universal identity in Section~\ref{sec:families}. Korneck's recorded formula satisfies
+$X+Y=12m^3tf$. Holden's first two entries sum to $6\alpha M_{\alpha\gamma}$.
+No pair in $(3,4,5,-6)$ sums to a multiple of $6$, so these original formulas miss the point even if rearrangements are allowed.
+The conclusion for these early formulas is proportional substitution. Missing a point alone does not determine whether an older formula can be substituted exactly into $G$.
+
+\paragraph{Acknowledgment of AI assistance.}
+Large language models assisted algebraic exploration, preparation of the manuscript, and computational checks. The mathematical claims are supported by the arguments in the text, and the finite checks are reported separately.
+
+\begingroup
+\small
+\begin{thebibliography}{99}
+\small
+\bibitem{choudhry} A. Choudhry. \emph{On Equal Sums of Cubes}. Rocky Mountain J. Math. 28 (1998), 1251--1257. \href{https://doi.org/10.1216/rmjm/1181071714}{doi:10.1216/rmjm/1181071714}.
+\bibitem{gar} R. Gar-El and L. Vaserstein. \emph{On the Diophantine Equation $a^3+b^3+c^3+d^3=0$}. J. Number Theory 94 (2002), 219--223. \href{https://doi.org/10.1006/jnth.2001.2737}{doi:10.1006/jnth.2001.2737}.
+\bibitem{vaserstein} L. Vaserstein. \emph{Polynomial parametrization for the solutions of Diophantine equations and arithmetic groups}. Ann. of Math. 171 (2010), 979--1009. \href{https://doi.org/10.4007/annals.2010.171.979}{doi:10.4007/annals.2010.171.979}.
+\bibitem{butcher} J. C. Butcher. \emph{A New Solution to a Cubic Diophantine Equation}. Axioms 11 (2022), 184. \href{https://doi.org/10.3390/axioms11050184}{doi:10.3390/axioms11050184}.
+\bibitem{cox} M. Donten-Bury, P. Görlach and M. Wrobel. \emph{Towards classifying toric degenerations of cubic surfaces}. Le Matematiche 75 (2020), 537--557. \href{https://doi.org/10.4418/2020.75.2.9}{doi:10.4418/2020.75.2.9}.
+\bibitem{zajta} A. J. Zajta. \emph{On the solution of the Diophantine equation $A^3+B^3+C^3+D^3=0$}. J. Number Theory 7 (1975), 357--360. \href{https://doi.org/10.1016/0022-314X(75)90037-2}{doi:10.1016/0022-314X(75)90037-2}.
+\bibitem{elkies} N. D. Elkies. \emph{Complete cubic parametrization of the Fermat cubic surface $w^3+x^3+y^3+z^3=0$}. \href{https://people.math.harvard.edu/~elkies/4cubes.html}{Author's page at Harvard University}.
+\bibitem{hurlimann} W. Hürlimann. \emph{Permutation invariant properties of primitive cubic quadruples}. Ramanujan J. 43 (2017), 649--662.
+\bibitem{shabani} H. Shabani-Solt and A. S. Janfada. \emph{A lower bound for the number of integral solutions of Mordell equation}. Kodai Math. J. 41 (2018), 160--166. \href{https://doi.org/10.2996/kmj/1521424830}{doi:10.2996/kmj/1521424830}.
+\bibitem{reznick} B. Reznick. \emph{Equal sums of two cubes of binary quadratic forms}. \href{https://arxiv.org/abs/2002.00888}{arXiv:2002.00888} (2020), Eq.~(1.1).
+\bibitem{dickson} L. E. Dickson. \emph{History of the Theory of Numbers}, vol. II, 1920, 553--556. \href{https://archive.org/download/historyoftheoryo02dickuoft/historyoftheoryo02dickuoft.pdf\#page=586}{Digitized original}.
+\bibitem{holden} H. Holden. \emph{On the complete solution in integers, for certain values of $a$, of $a(a^2+pb^2)=c(c^2+pd^2)$}. Messenger of Math., vol. 36 (1906--07), 189--192. \href{https://archive.org/download/messengerofmathe36cambuoft/messengerofmathe36cambuoft.pdf\#page=209}{p.~191}.
+\end{thebibliography}
+\endgroup
+\end{document}

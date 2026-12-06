@@ -201,7 +201,9 @@
   }
 
   function localize() {
-    language = location.hash === "#zh" ? "zh" : "en";
+    const localizedLink = new URLSearchParams(location.search).get("lang");
+    const useChineseLink = location.hash !== "#en" && localizedLink === "zh";
+    language = location.hash === "#zh" || useChineseLink ? "zh" : "en";
     const useChinese = language === "zh";
     document.documentElement.lang = useChinese ? "zh-CN" : "en";
     for (const [node, english] of localizedText) {
@@ -448,7 +450,16 @@
     calculate();
     forwardResult.focus();
   });
-  window.addEventListener("hashchange", localize);
-  localize();
+  function updateLocation() {
+    localize();
+    if (location.hash === "#formula-view") {
+      const formula = byId("formula-view");
+      formula.open = true;
+      requestAnimationFrame(() => formula.scrollIntoView());
+    }
+  }
+
+  window.addEventListener("hashchange", updateLocation);
+  updateLocation();
   calculate();
 })();
