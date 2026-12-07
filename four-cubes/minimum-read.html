@@ -4,10 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Why eleven free integer parameters? · Mandolin Maths Base</title>
-  <meta name="description" content="Ten parameters reach every primitive solution of the four-cube equation. Reaching every integer solution takes eleven. The proof starts with one missing multiple and ends by ruling out every finite collection of ten-parameter polynomial maps.">
+  <meta name="description" content="Start with four small integers and see what changes when you multiply all of them by five.">
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="../assets/site.css">
   <link rel="stylesheet" href="../assets/four-cubes-minimum-reader.css">
+  <link rel="stylesheet" href="../assets/four-cubes-reader-start.css">
   <link rel="alternate" hreflang="zh-CN" href="../zh/four-cubes/minimum-read.html">
   <script defer src="../assets/four-cubes-minimum-reader.js"></script>
 </head>
@@ -24,7 +25,7 @@
       <a class="min-back" href="index.html">Back to the four-cube project</a>
       <h1>Why eleven free integer parameters?</h1>
       <p class="min-edition">Wang Mite · Illustrated companion to the v1.1 minimum-parameter preprint</p>
-      <p class="intro">Ten parameters reach every primitive solution of the four-cube equation. Reaching every integer solution takes eleven. The proof starts with one missing multiple and ends by ruling out every finite collection of ten-parameter polynomial maps.</p>
+      <p class="intro">Start with four small integers and see what changes when you multiply all of them by five.</p>
       <nav aria-label="Reading resources"><ul class="resources">
         <li><a href="four-cubes-minimum-v1.1-en.pdf">Minimum-parameter preprint v1.1 · PDF</a></li>
         <li><a href="four-cubes-minimum-v1.0-en.pdf">v1.0 archive · PDF</a></li>
@@ -32,6 +33,22 @@
         <li><a href="#symbol-index">Symbol index</a></li>
       </ul></nav>
     </div>
+    <section class="reader-start" id="reader-start" aria-labelledby="reader-start-title">
+  <h2 id="reader-start-title">Why keep one more box for an integer?</h2>
+  <p>Think of a formula as a machine. You fill a few boxes with integers and it returns four numbers. <strong>Ten boxes are enough to reach every solution whose greatest common divisor is one</strong>, with other outputs allowed. Reaching every integer solution takes at least <strong>eleven boxes</strong>. With finitely many machines, count the boxes of the one that needs the most.</p>
+  <ol class="start-steps" aria-label="Check the fivefold solution">
+    <li><strong>Start with a primitive solution</strong><br>The cubes of <span class="start-math">(3, −6, 5, 4)</span> sum to zero, and the four numbers share no divisor greater than one.</li>
+    <li><strong>Multiply all four by 5</strong><br><span class="start-math">(15, −30, 25, 20)</span> is also a solution. The sum of the four numbers themselves is 30.</li>
+    <li><strong>Compare 30 and 25</strong><br>With the multiplier removed from our formula, if 5 divides every output, then 25 divides their sum. Since 25 does not divide 30, that ten-input formula misses this solution.</li>
+  </ol>
+  <p class="start-links"><a href="#missing-five">See why the formula misses the fivefold solution</a><a href="#upper-bound">See what ten and eleven inputs can achieve</a><a href="#conclusion">See how the two minima are proved</a></p>
+  <details>
+    <summary>How do we rule out every ten-parameter proposal?</summary>
+    <p>The fivefold solution only exposes a gap in our particular ten-input formula. To rule out other proposals, the proof starts with arbitrary candidate maps. It picks test solutions from which common-factor data can be recovered and shows that one candidate must reproduce those data polynomially. Covering all multiples then adds a constraint, enforced with a specially chosen prime. See <a href="#pairings">how the data are recovered</a>, <a href="#inverse-branch">why one inverse must be polynomial</a> and <a href="#inert-prime">how covering multiples restricts the inputs</a>.</p>
+    <p>A small example shows the idea behind the first-order count. Suppose you could write both <em>x</em> and <em>y</em> as polynomials in one intermediate polynomial. Their linear terms at the origin could only be multiples of the intermediate polynomial’s linear term. The linear terms of <em>x</em> and <em>y</em> point in different directions, so one intermediate polynomial cannot do this. The proof uses an analogous count on the common-factor data recovered from the test solutions. <a href="#cotangent">Read the formal first-order count</a></p>
+  </details>
+  <p class="start-note">Cubing, divisibility and greatest common divisors are enough for the statement and the fivefold example. The general lower bound also uses polynomial rings, algebraic geometry and algebraic number theory. The full argument and its sources are below.</p>
+</section>
     <div class="min-layout">
       <nav class="min-toc" aria-label="Contents">
         <h2>Contents</h2>

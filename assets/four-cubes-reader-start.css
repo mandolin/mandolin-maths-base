@@ -1,0 +1,40 @@
+.reader-start {
+  padding: clamp(1rem, 3vw, 1.5rem);
+  margin-block: 1.45rem 2rem;
+  border: 1px solid #b7cdc3;
+  border-radius: .55rem;
+  background: #f1f6f1;
+  scroll-margin-top: 4rem;
+}
+.reader-start h2 { margin: 0 0 .65rem; line-height: 1.25; }
+.reader-start p, .reader-start li, .reader-start dd { line-height: 1.65; }
+.reader-start p { margin: .65rem 0; }
+.reader-start .start-math { overflow-wrap: anywhere; }
+.reader-start .start-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  list-style-position: inside;
+  gap: .65rem;
+  padding: 0;
+  margin-block: 1rem;
+}
+.reader-start .start-steps li {
+  padding: .8rem;
+  margin: 0;
+  border: 1px solid #ccddd3;
+  border-radius: .35rem;
+  background: #fffefa;
+}
+.reader-start .start-steps li::marker { color: #17614c; font-weight: 700; }
+.reader-start .start-links { display: flex; flex-wrap: wrap; gap: .45rem 1.15rem; }
+.reader-start .start-links a { font-weight: 650; }
+.reader-start details { margin-block: .9rem .6rem; padding: .65rem .85rem; background: #fffefa; }
+.reader-start summary { cursor: pointer; font-weight: 650; }
+.reader-start .start-terms { margin-block: .8rem .15rem; }
+.reader-start .start-terms div + div { margin-top: .7rem; }
+.reader-start .start-terms dt { font-weight: 650; }
+.reader-start .start-terms dd { margin: 0; }
+.reader-start .start-note { margin-bottom: 0; font-size: .95em; }
+@media (max-width: 700px) {
+  .reader-start .start-steps { grid-template-columns: 1fr; }
+}

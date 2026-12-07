@@ -4,10 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>为什么最少需要十一个自由整数参数？ · Mandolin Maths Base</title>
-  <meta name="description" content="十个参数能取到四立方方程的每个本原解。要取到每个整数解，最少需要十一个。证明从原公式漏掉的一个倍数讲起，最后排除用任意有限套十参数多项式完成覆盖的可能。">
+  <meta name="description" content="先从四个小整数出发，看看把它们一起乘以 5，会遇到什么问题。">
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="../../assets/site.css">
   <link rel="stylesheet" href="../../assets/four-cubes-minimum-reader.css">
+  <link rel="stylesheet" href="../../assets/four-cubes-reader-start.css">
   <link rel="alternate" hreflang="en" href="../../four-cubes/minimum-read.html">
   <script defer src="../../assets/four-cubes-minimum-reader.js"></script>
 </head>
@@ -24,7 +25,7 @@
       <a class="min-back" href="index.html">返回四立方专题</a>
       <h1>为什么最少需要十一个自由整数参数？</h1>
       <p class="min-edition">Wang Mite · 最少参数预印本 v1.1 的图文溯源版</p>
-      <p class="intro">十个参数能取到四立方方程的每个本原解。要取到每个整数解，最少需要十一个。证明从原公式漏掉的一个倍数讲起，最后排除用任意有限套十参数多项式完成覆盖的可能。</p>
+      <p class="intro">先从四个小整数出发，看看把它们一起乘以 5，会遇到什么问题。</p>
       <nav aria-label="阅读资料"><ul class="resources">
         <li><a href="../../four-cubes/four-cubes-minimum-v1.1-zh.pdf">最少参数预印本 v1.1 · PDF</a></li>
         <li><a href="../../four-cubes/four-cubes-minimum-v1.0-zh.pdf">v1.0 历史版本 · PDF</a></li>
@@ -32,6 +33,22 @@
         <li><a href="#symbol-index">符号索引</a></li>
       </ul></nav>
     </div>
+    <section class="reader-start" id="reader-start" aria-labelledby="reader-start-title">
+  <h2 id="reader-start-title">为什么要多留一个整数格子？</h2>
+  <p>想象公式是一台机器。你填几格整数，它就给出四个数。<strong>10 格可以取到每组最大公因数为 1 的解</strong>，机器也允许输出其他解。要取到全部整数解，最少需要 <strong>11 格</strong>。允许准备有限多台机器，数的仍是其中用格子最多的一台。</p>
+  <ol class="start-steps" aria-label="检查五倍解">
+    <li><strong>先看一组本原解</strong><br><span class="start-math">(3, −6, 5, 4)</span> 的立方和为零，四个数没有大于 1 的公因数。</li>
+    <li><strong>把四个数都乘以 5</strong><br><span class="start-math">(15, −30, 25, 20)</span> 仍是一组解，四个数的普通和是 30。</li>
+    <li><strong>比较 30 和 25</strong><br>原公式去掉整体乘数后，只要四个输出都能被 5 整除，普通和就必须能被 25 整除。30 做不到，所以这组五倍解取不到。</li>
+  </ol>
+  <p class="start-links"><a href="#missing-five">看原公式为什么漏掉五倍解</a><a href="#upper-bound">看 10 格和 11 格分别怎么用</a><a href="#conclusion">看两种最小值如何得出</a></p>
+  <details>
+    <summary>怎样从「这套公式漏解」走到「任何十参数方案都不够」？</summary>
+    <p>上面的五倍解说明原来的十参数式漏解。要排除任何其他十参数方案，证明必须从任意一组候选公式出发。它挑出一批可以读出公因子数据的测试解，并证明总有一套候选公式必须用多项式承载这些数据。为了要求覆盖所有倍数，证明还用一个特选素数给候选参数加上一条约束。这三步可以分别读<a href="#pairings">公因子数据</a>、<a href="#inverse-branch">为什么有一支多项式逆</a>和<a href="#inert-prime">倍数带来的额外约束</a>。</p>
+    <p>一阶项的想法可以用小例子理解。假设你想只靠一个中间多项式写出 <em>x</em> 和 <em>y</em>。在原点附近，两边的一次项都只能是那个中间多项式一次项的倍数。<em>x</em> 和 <em>y</em> 的一次项方向不同，因此一个中间多项式不够。正文把这种计数用到从测试解恢复的公因子数据上。<a href="#cotangent">看正式的一阶计数</a></p>
+  </details>
+  <p class="start-note">只想理解结论和五倍算例，会立方、整除和最大公因数就够了。要逐行核对通用下界，还会用到多项式环、代数几何和代数数论。正文保留逐步推导和符号出处。</p>
+</section>
     <div class="min-layout">
       <nav class="min-toc" aria-label="目录">
         <h2>目录</h2>
