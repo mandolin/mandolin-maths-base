@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>惰性素数与范数的偶数赋值 · Mandolin Maths Base</title><link rel="icon" href="data:,">
+<link rel="alternate" hreflang="en" href="../../knowledge/inert.html">
+<link rel="stylesheet" href="../../assets/site.css"><link rel="stylesheet" href="../../assets/knowledge.css">
+<script defer src="../../assets/knowledge.js"></script></head>
+<body><header class="site-header"><div class="shell"><a class="wordmark" href="../index.html">Mandolin Maths Base</a>
+<a data-knowledge-language lang="en" href="../../knowledge/inert.html">English</a></div></header>
+<main class="shell knowledge-shell">
+
+<div class="knowledge-nav"><a data-knowledge-exit href="index.html">数学知识库</a></div>
+<article class="reading knowledge-entry" data-knowledge-entry data-minimum-steps="scope upper-bound missing-five test-family pairings cotangent inverse-branch specialization inert-prime conclusion">
+<p data-knowledge-context hidden><a data-knowledge-return data-knowledge-exit>返回刚才的证明步骤</a></p>
+<p data-knowledge-standalone hidden><a data-knowledge-exit href="inert.html">打开独立条目</a></p>
+<p class="knowledge-level">进阶定理</p>
+<h1>惰性素数与范数的偶数赋值</h1><p class="intro">有些素数在加入 ω 后仍是一个整块，不会拆成两个不同的素因子。这样的素数在一个数及其共轭中出现的次数相同。</p>
+<section><h2>小例子</h2><p>把 0、1、2、3、4 代入 u²+u+1，模 5 得 1、3、2、3、1，没有零。若 5 整除 r²+rs+s² 而 s 不被 5 整除，令 u=r/s（模 5），便会得到零，矛盾。故 s、r 都被 5 整除，范数便能被 25 整除。</p></section>
+<section><h2>确切结论与用法</h2><p>若 p≡2（模 3），则 p 在 ℚ(ω) 中惰性。对非零 K 元素 R，p 在 R·R̄ 中的赋值为偶数。在有理函数环中也可按共轭配对各不可约因子，固定因子指数成双；分子分母已互素时，分子可写成常数乘范数，再选 p 避开常数。</p></section>
+<section><h2>先修知识</h2><ul><li><a data-knowledge-related href="eisenstein.html">艾森斯坦整数、共轭和范数</a></li><li><a data-knowledge-related href="gcd.html">最大公因数、互素和素因子的指数</a></li><li><a data-knowledge-related href="polynomial-gcd.html">多项式公因子、消失阶与代入</a></li></ul></section>
+<section><h2>在哪些证明步骤用到</h2><ul><li><a data-knowledge-exit href="../four-cubes/minimum-knowledge.html#inert">十一参数最小性</a><div><a data-knowledge-exit href="../four-cubes/minimum-read.html#missing-five">把 k 固定为一会漏掉什么</a> · <a data-knowledge-exit href="../four-cubes/minimum-read.html#specialization">把公因子数据转到任意候选公式上</a> · <a data-knowledge-exit href="../four-cubes/minimum-read.html#inert-prime">迫使任意公式的整体因子承担倍数</a></div></li></ul></section>
+</article>
+</main>
+<footer class="site-footer"><div class="shell">Mandolin Maths Base</div></footer></body></html>

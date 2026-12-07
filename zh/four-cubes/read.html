@@ -32,7 +32,7 @@ main,article{min-width:0}.literal-source{margin:20px 0;max-width:100%}.literal-s
     </dl>
     <p>全文先<a href="#s05">从一组解读出比例</a>，再<a href="#s09">找出四项共同带着的因子</a>，最后<a href="#s18">在纸面上把这些因子消掉</a>。因此，等公式写好以后，实际填数时只需要做加减乘。</p>
   </details>
-  <p class="start-note">想跟完整证明，可以从<a href="#s01">第 1 步</a>顺读。符号可以悬停或轻点，大学数学可以点开每步的<a href="../knowledge/index.html">知识溯源</a>。想先了解参数为什么最少要 11 个，可看<a href="minimum-read.html#reader-start">最少参数版的入门算例</a>。</p>
+  <p class="start-note">想跟完整证明，可以从<a href="#s01">第 1 步</a>顺读。符号可以悬停或轻点，大学数学可以点开每步的知识链接，也可以查阅<a href="parametrization-knowledge.html">本篇知识索引</a>。想先了解参数为什么最少要 11 个，可看<a href="minimum-read.html#reader-start">最少参数版的入门算例</a>。</p>
 </section>
 <!-- end reader start -->
 <article><span id="opening" class="source-anchor" tabindex="-1"></span><h2 id="section-1">一　从四个未知整数出发</h2>
@@ -41,7 +41,7 @@ main,article{min-width:0}.literal-source{margin:20px 0;max-width:100%}.literal-s
 <div class="proof-guide">
 <p><strong>为什么要做这一步</strong> 先分清公式的两项职责：填任意整数都对，面对任意一组解又能找回来。</p>
 <p><strong>先看小例子</strong> 2n 总是偶数，也取到每个偶数；4n 同样总是偶数，却漏了 2。这两项职责要分别证明。</p>
-<div class="proof-background"><p>知识溯源</p><ul><li><a href="../knowledge/index.html#cover">本原解和多项式覆盖</a></li></ul></div>
+<div class="proof-background"><p>知识溯源</p><ul><li><a href="../knowledge/cover.html?from=s01">本原解和多项式覆盖</a></li></ul></div>
 </div><p class="proof-detail-label">严谨推导</p>
 <!-- end proof-guide -->
 
@@ -61,7 +61,7 @@ main,article{min-width:0}.literal-source{margin:20px 0;max-width:100%}.literal-s
 <div class="proof-guide">
 <p><strong>为什么要做这一步</strong> 先去掉公共倍数，余数才能揭示本原解的位置规律。</p>
 <p><strong>先看小例子</strong> 把 (6,8,10,−12) 除以 2，留下 (3,4,5,−6)。立方模 9 的余数依次是 0、1、−1、0。</p>
-<div class="proof-background"><p>知识溯源</p><ul><li><a href="../knowledge/index.html#cover">本原解和多项式覆盖</a></li><li><a href="../knowledge/index.html#gcd">最大公因数、互素和素因子的指数</a></li><li><a href="../knowledge/index.html#congruences">同余与立方余数</a></li></ul></div>
+<div class="proof-background"><p>知识溯源</p><ul><li><a href="../knowledge/cover.html?from=s02">本原解和多项式覆盖</a></li><li><a href="../knowledge/gcd.html?from=s02">最大公因数、互素和素因子的指数</a></li><li><a href="../knowledge/congruences.html?from=s02">同余与立方余数</a></li></ul></div>
 </div><p class="proof-detail-label">严谨推导</p>
 <!-- end proof-guide -->
 
@@ -79,7 +79,7 @@ main,article{min-width:0}.literal-source{margin:20px 0;max-width:100%}.literal-s
 <div class="proof-guide">
 <p><strong>为什么要做这一步</strong> 要挑一个方便计算的坐标次序。固定第一项后，只调整后面三项先配谁。</p>
 <p><strong>先看小例子</strong> 在 (3,4,5,−6) 中，和首项模 3 相加为零的伙伴是 −6。可以把末三项循环移动，使它进入合适的位置。</p>
-<div class="proof-background"><p>知识溯源</p><ul><li><a href="../knowledge/index.html#congruences">同余与立方余数</a></li></ul></div>
+<div class="proof-background"><p>知识溯源</p><ul><li><a href="../knowledge/congruences.html?from=s03">同余与立方余数</a></li></ul></div>
 </div><p class="proof-detail-label">严谨推导</p>
 <!-- end proof-guide -->
 
@@ -96,7 +96,7 @@ main,article{min-width:0}.literal-source{margin:20px 0;max-width:100%}.literal-s
 <div class="proof-guide">
 <p><strong>为什么要做这一步</strong> 把两数相加立方的式子拆成更小因子。艾森斯坦整数让另外两个因子也能写成一次式。</p>
 <p><strong>先看小例子</strong> 普通的 x³+y³=(x+y)(x²−xy+y²) 中，二次项在加入 ω 后又分为 (x+ωy)(x+ω²y)。</p>
-<div class="proof-background"><p>知识溯源</p><ul><li><a href="../knowledge/index.html#eisenstein">艾森斯坦整数、共轭和范数</a></li></ul></div>
+<div class="proof-background"><p>知识溯源</p><ul><li><a href="../knowledge/eisenstein.html?from=s04">艾森斯坦整数、共轭和范数</a></li></ul></div>
 </div><p class="proof-detail-label">严谨推导</p>
 <!-- end proof-guide -->
 
@@ -119,7 +119,7 @@ main,article{min-width:0}.literal-source{margin:20px 0;max-width:100%}.literal-s
 <div class="proof-guide">
 <p><strong>为什么要做这一步</strong> 把两个有关的分式写成同一分母，好比较不同坐标之间的比例。</p>
 <p><strong>先看小例子</strong> 7/5 和 2/5 相差 1。分母相同，分子差正好是一个分母；这里把同样的观察用在整数对上。</p>
-<div class="proof-background"><p>知识溯源</p><ul><li><a href="../knowledge/index.html#eisenstein">艾森斯坦整数、共轭和范数</a></li><li><a href="../knowledge/index.html#gcd">最大公因数、互素和素因子的指数</a></li></ul></div>
+<div class="proof-background"><p>知识溯源</p><ul><li><a href="../knowledge/eisenstein.html?from=s05">艾森斯坦整数、共轭和范数</a></li><li><a href="../knowledge/gcd.html?from=s05">最大公因数、互素和素因子的指数</a></li></ul></div>
 </div><p class="proof-detail-label">严谨推导</p>
 <!-- end proof-guide -->
 
@@ -142,7 +142,7 @@ main,article{min-width:0}.literal-source{margin:20px 0;max-width:100%}.literal-s
 <div class="proof-guide">
 <p><strong>为什么要做这一步</strong> 检查分母里是否还藏着 3。若 3 可以继续留下，稍后计算公因数就会多算一份。</p>
 <p><strong>先看小例子</strong> 如果某数模 3 余 1 或 −1，它就不是 3 的倍数。先把有关式子化成余数再作这个检查。</p>
-<div class="proof-background"><p>知识溯源</p><ul><li><a href="../knowledge/index.html#gcd">最大公因数、互素和素因子的指数</a></li><li><a href="../knowledge/index.html#congruences">同余与立方余数</a></li><li><a href="../knowledge/index.html#eisenstein">艾森斯坦整数、共轭和范数</a></li></ul></div>
+<div class="proof-background"><p>知识溯源</p><ul><li><a href="../knowledge/gcd.html?from=s06">最大公因数、互素和素因子的指数</a></li><li><a href="../knowledge/congruences.html?from=s06">同余与立方余数</a></li><li><a href="../knowledge/eisenstein.html?from=s06">艾森斯坦整数、共轭和范数</a></li></ul></div>
 </div><p class="proof-detail-label">严谨推导</p>
 <!-- end proof-guide -->
 
@@ -161,7 +161,7 @@ main,article{min-width:0}.literal-source{margin:20px 0;max-width:100%}.literal-s
 <div class="proof-guide">
 <p><strong>为什么要做这一步</strong> 用前面找出的比例，让原来四个未知整数共用更少的量。</p>
 <p><strong>先看小例子</strong> 如果两个数的比例是 2∶3，就先写成 2k、3k。这里先通过立方恒等式把类似比例化出来。</p>
-<div class="proof-background"><p>知识溯源</p><ul><li><a href="../knowledge/index.html#eisenstein">艾森斯坦整数、共轭和范数</a></li><li><a href="../knowledge/index.html#polynomial">多项式恒等式、整除和系数比较</a></li></ul></div>
+<div class="proof-background"><p>知识溯源</p><ul><li><a href="../knowledge/eisenstein.html?from=s07">艾森斯坦整数、共轭和范数</a></li><li><a href="../knowledge/polynomial.html?from=s07">多项式恒等式、整除和系数比较</a></li></ul></div>
 </div><p class="proof-detail-label">严谨推导</p>
 <!-- end proof-guide -->
 
@@ -186,7 +186,7 @@ main,article{min-width:0}.literal-source{margin:20px 0;max-width:100%}.literal-s
 <div class="proof-guide">
 <p><strong>为什么要做这一步</strong> 用三次式能先造出一组合法解，但原解可能小很多。下一步要找准确的共同倍数。</p>
 <p><strong>先看小例子</strong> 三次式若产出 (6,8,10,−12)，除以共同倍数 2 才回到 (3,4,5,−6)。我们想把这类除法提前消进公式。</p>
-<div class="proof-background"><p>知识溯源</p><ul><li><a href="../knowledge/index.html#gcd">最大公因数、互素和素因子的指数</a></li><li><a href="../knowledge/index.html#polynomial">多项式恒等式、整除和系数比较</a></li></ul></div>
+<div class="proof-background"><p>知识溯源</p><ul><li><a href="../knowledge/gcd.html?from=s08">最大公因数、互素和素因子的指数</a></li><li><a href="../knowledge/polynomial.html?from=s08">多项式恒等式、整除和系数比较</a></li></ul></div>
 </div><p class="proof-detail-label">严谨推导</p>
 <!-- end proof-guide -->
 
@@ -208,7 +208,7 @@ main,article{min-width:0}.literal-source{margin:20px 0;max-width:100%}.literal-s
 <div class="proof-guide">
 <p><strong>为什么要做这一步</strong> 分开检查每个素因子，比直接算四大项的公因数更容易保留信息。</p>
 <p><strong>先看小例子</strong> 2 在 12、18、20、30 中的指数分别是 2、1、2、1，共有一份。对 3 重复检查，就知道它不公有。</p>
-<div class="proof-background"><p>知识溯源</p><ul><li><a href="../knowledge/index.html#gcd">最大公因数、互素和素因子的指数</a></li><li><a href="../knowledge/index.html#polynomial-gcd">多项式公因子、消失阶与代入</a></li></ul></div>
+<div class="proof-background"><p>知识溯源</p><ul><li><a href="../knowledge/gcd.html?from=s09">最大公因数、互素和素因子的指数</a></li><li><a href="../knowledge/polynomial-gcd.html?from=s09">多项式公因子、消失阶与代入</a></li></ul></div>
 </div><p class="proof-detail-label">严谨推导</p>
 <!-- end proof-guide -->
 
@@ -227,7 +227,7 @@ main,article{min-width:0}.literal-source{margin:20px 0;max-width:100%}.literal-s
 <div class="proof-guide">
 <p><strong>为什么要做这一步</strong> 分出的因子要检查是否重叠，否则同一个素数可能被算两遍。</p>
 <p><strong>先看小例子</strong> 6 和 10 都有一份 2，把它们直接相乘会有两份。若几份数据两两互素，把它们相乘才不重复。</p>
-<div class="proof-background"><p>知识溯源</p><ul><li><a href="../knowledge/index.html#gcd">最大公因数、互素和素因子的指数</a></li><li><a href="../knowledge/index.html#congruences">同余与立方余数</a></li></ul></div>
+<div class="proof-background"><p>知识溯源</p><ul><li><a href="../knowledge/gcd.html?from=s10">最大公因数、互素和素因子的指数</a></li><li><a href="../knowledge/congruences.html?from=s10">同余与立方余数</a></li></ul></div>
 </div><p class="proof-detail-label">严谨推导</p>
 <!-- end proof-guide -->
 
@@ -246,7 +246,7 @@ main,article{min-width:0}.literal-source{margin:20px 0;max-width:100%}.literal-s
 <div class="proof-guide">
 <p><strong>为什么要做这一步</strong> 前两个公因子只处理了部分情形。换一组配对，就能看清第三个从什么条件产生。</p>
 <p><strong>先看小例子</strong> 若只检查 12 和 18，看不出再加入 10 后共有的 3 会消失。换配对能看出原先那一对没暴露的信息。</p>
-<div class="proof-background"><p>知识溯源</p><ul><li><a href="../knowledge/index.html#gcd">最大公因数、互素和素因子的指数</a></li><li><a href="../knowledge/index.html#eisenstein">艾森斯坦整数、共轭和范数</a></li></ul></div>
+<div class="proof-background"><p>知识溯源</p><ul><li><a href="../knowledge/gcd.html?from=s11">最大公因数、互素和素因子的指数</a></li><li><a href="../knowledge/eisenstein.html?from=s11">艾森斯坦整数、共轭和范数</a></li></ul></div>
 </div><p class="proof-detail-label">严谨推导</p>
 <!-- end proof-guide -->
 
@@ -267,7 +267,7 @@ main,article{min-width:0}.literal-source{margin:20px 0;max-width:100%}.literal-s
 <div class="proof-guide">
 <p><strong>为什么要做这一步</strong> 把整除关系变成余数表，找出两项可以一起移动的整数。</p>
 <p><strong>先看小例子</strong> 模 7 只需查看 0 到 6。若两数同余，它们的差是 7 的倍数，这就是余数格子能记录的约束。</p>
-<div class="proof-background"><p>知识溯源</p><ul><li><a href="../knowledge/index.html#congruences">同余与立方余数</a></li><li><a href="../knowledge/index.html#norm-recovery">把整除条件还原为两个整数</a></li></ul></div>
+<div class="proof-background"><p>知识溯源</p><ul><li><a href="../knowledge/congruences.html?from=s12">同余与立方余数</a></li><li><a href="../knowledge/norm-recovery.html?from=s12">把整除条件还原为两个整数</a></li></ul></div>
 </div><p class="proof-detail-label">严谨推导</p>
 <!-- end proof-guide -->
 
@@ -287,7 +287,7 @@ main,article{min-width:0}.literal-source{margin:20px 0;max-width:100%}.literal-s
 <div class="proof-guide">
 <p><strong>为什么要做这一步</strong> 余数表里找到可用的方向后，要知道为什么它一定来自一对整数。</p>
 <p><strong>先看小例子</strong> 二元范数式 r²+rs+s² 在 (2,1) 取 7，说明 7 可以编码成一对整数。后文的格点论证负责一般的 d。</p>
-<div class="proof-background"><p>知识溯源</p><ul><li><a href="../knowledge/index.html#norm-recovery">把整除条件还原为两个整数</a></li><li><a href="../knowledge/index.html#eisenstein">艾森斯坦整数、共轭和范数</a></li></ul></div>
+<div class="proof-background"><p>知识溯源</p><ul><li><a href="../knowledge/norm-recovery.html?from=s13">把整除条件还原为两个整数</a></li><li><a href="../knowledge/eisenstein.html?from=s13">艾森斯坦整数、共轭和范数</a></li></ul></div>
 </div><p class="proof-detail-label">严谨推导</p>
 <!-- end proof-guide -->
 
@@ -311,7 +311,7 @@ main,article{min-width:0}.literal-source{margin:20px 0;max-width:100%}.literal-s
 <div class="proof-guide">
 <p><strong>为什么要做这一步</strong> 有了两个方向分量，还要让同一个倍数同时还原它们。</p>
 <p><strong>先看小例子</strong> 模 7 时，(2,1) 同乘 3 得到 (6,3)。这里只选了同一个倍数 3，两格便同时合格。</p>
-<div class="proof-background"><p>知识溯源</p><ul><li><a href="../knowledge/index.html#congruences">同余与立方余数</a></li><li><a href="../knowledge/index.html#gcd">最大公因数、互素和素因子的指数</a></li><li><a href="../knowledge/index.html#norm-recovery">把整除条件还原为两个整数</a></li></ul></div>
+<div class="proof-background"><p>知识溯源</p><ul><li><a href="../knowledge/congruences.html?from=s14">同余与立方余数</a></li><li><a href="../knowledge/gcd.html?from=s14">最大公因数、互素和素因子的指数</a></li><li><a href="../knowledge/norm-recovery.html?from=s14">把整除条件还原为两个整数</a></li></ul></div>
 </div><p class="proof-detail-label">严谨推导</p>
 <!-- end proof-guide -->
 
@@ -332,7 +332,7 @@ main,article{min-width:0}.literal-source{margin:20px 0;max-width:100%}.literal-s
 <div class="proof-guide">
 <p><strong>为什么要做这一步</strong> 把两格的方向放回三坐标，以便三个公因子的资料能够一起使用。</p>
 <p><strong>先看小例子</strong> 把 (2,1) 写成 (2,1,0) 或 (2,1,3)，都是从两格按规则补出第三格。正文按每种因子的关系决定补法。</p>
-<div class="proof-background"><p>知识溯源</p><ul><li><a href="../knowledge/index.html#linear">线性组合、行列式与消失方向</a></li><li><a href="../knowledge/index.html#norm-recovery">把整除条件还原为两个整数</a></li></ul></div>
+<div class="proof-background"><p>知识溯源</p><ul><li><a href="../knowledge/linear.html?from=s15">线性组合、行列式与消失方向</a></li><li><a href="../knowledge/norm-recovery.html?from=s15">把整除条件还原为两个整数</a></li></ul></div>
 </div><p class="proof-detail-label">严谨推导</p>
 <!-- end proof-guide -->
 
@@ -382,7 +382,7 @@ main,article{min-width:0}.literal-source{margin:20px 0;max-width:100%}.literal-s
 <div class="proof-guide">
 <p><strong>为什么要做这一步</strong> 三种方向各有一个余数要求。用互素模数把它们拼成同一个平移量。</p>
 <p><strong>先看小例子</strong> t 模 2 余 1，模 3 余 2，模 5 余 4，可以取 t=29。以后加 30 的倍数仍行。</p>
-<div class="proof-background"><p>知识溯源</p><ul><li><a href="../knowledge/index.html#crt">中国剩余定理与整除格点</a></li></ul></div>
+<div class="proof-background"><p>知识溯源</p><ul><li><a href="../knowledge/crt.html?from=s16">中国剩余定理与整除格点</a></li></ul></div>
 </div><p class="proof-detail-label">严谨推导</p>
 <!-- end proof-guide -->
 
@@ -400,7 +400,7 @@ main,article{min-width:0}.literal-source{margin:20px 0;max-width:100%}.literal-s
 <div class="proof-guide">
 <p><strong>为什么要做这一步</strong> 方向都选好后，剩下的偏差必能除以那三个因子的乘积。把这一整倍数写成新的自由变量。</p>
 <p><strong>先看小例子</strong> 如果 X≡13（模 30），就可写成 X=13+30u。三个坐标各写一次，便得到三个表示剩余倍数的参数。</p>
-<div class="proof-background"><p>知识溯源</p><ul><li><a href="../knowledge/index.html#crt">中国剩余定理与整除格点</a></li><li><a href="../knowledge/index.html#cover">本原解和多项式覆盖</a></li></ul></div>
+<div class="proof-background"><p>知识溯源</p><ul><li><a href="../knowledge/crt.html?from=s17">中国剩余定理与整除格点</a></li><li><a href="../knowledge/cover.html?from=s17">本原解和多项式覆盖</a></li></ul></div>
 </div><p class="proof-detail-label">严谨推导</p>
 <!-- end proof-guide -->
 
@@ -424,7 +424,7 @@ main,article{min-width:0}.literal-source{margin:20px 0;max-width:100%}.literal-s
 <div class="proof-guide">
 <p><strong>为什么要做这一步</strong> 现在把随输入变化的除法在纸面上消掉，让最终公式不需要事后判断能不能除。</p>
 <p><strong>先看小例子</strong> (t²−1)/(t−1) 先整理成 t+1，实际代入时不做除法，t=1 也能直接代。</p>
-<div class="proof-background"><p>知识溯源</p><ul><li><a href="../knowledge/index.html#polynomial">多项式恒等式、整除和系数比较</a></li><li><a href="../knowledge/index.html#polynomial-gcd">多项式公因子、消失阶与代入</a></li></ul></div>
+<div class="proof-background"><p>知识溯源</p><ul><li><a href="../knowledge/polynomial.html?from=s18">多项式恒等式、整除和系数比较</a></li><li><a href="../knowledge/polynomial-gcd.html?from=s18">多项式公因子、消失阶与代入</a></li></ul></div>
 </div><p class="proof-detail-label">严谨推导</p>
 <!-- end proof-guide -->
 
@@ -478,7 +478,7 @@ main,article{min-width:0}.literal-source{margin:20px 0;max-width:100%}.literal-s
 <div class="proof-guide">
 <p><strong>为什么要做这一步</strong> 用少数几条线性式替代直接展开，方便每条都检查能消掉哪些因子。</p>
 <p><strong>先看小例子</strong> L(x,y,z)=x−y 在整个 x=y 平面都为零。挑线性式时，先指定它应该在哪些方向上为零。</p>
-<div class="proof-background"><p>知识溯源</p><ul><li><a href="../knowledge/index.html#linear">线性组合、行列式与消失方向</a></li><li><a href="../knowledge/index.html#eisenstein">艾森斯坦整数、共轭和范数</a></li></ul></div>
+<div class="proof-background"><p>知识溯源</p><ul><li><a href="../knowledge/linear.html?from=s19">线性组合、行列式与消失方向</a></li><li><a href="../knowledge/eisenstein.html?from=s19">艾森斯坦整数、共轭和范数</a></li></ul></div>
 </div><p class="proof-detail-label">严谨推导</p>
 <!-- end proof-guide -->
 
@@ -557,7 +557,7 @@ main,article{min-width:0}.literal-source{margin:20px 0;max-width:100%}.literal-s
 <div class="proof-guide">
 <p><strong>为什么要做这一步</strong> 把前面得到的线性式套到各方向，对四项同时提取公共因子。</p>
 <p><strong>先看小例子</strong> 把 6A+9B 写成 3(2A+3B)。正文同样按分配律提取成对因子，只是系数换成了艾森斯坦整数。</p>
-<div class="proof-background"><p>知识溯源</p><ul><li><a href="../knowledge/index.html#linear">线性组合、行列式与消失方向</a></li><li><a href="../knowledge/index.html#polynomial">多项式恒等式、整除和系数比较</a></li><li><a href="../knowledge/index.html#eisenstein">艾森斯坦整数、共轭和范数</a></li></ul></div>
+<div class="proof-background"><p>知识溯源</p><ul><li><a href="../knowledge/linear.html?from=s20">线性组合、行列式与消失方向</a></li><li><a href="../knowledge/polynomial.html?from=s20">多项式恒等式、整除和系数比较</a></li><li><a href="../knowledge/eisenstein.html?from=s20">艾森斯坦整数、共轭和范数</a></li></ul></div>
 </div><p class="proof-detail-label">严谨推导</p>
 <!-- end proof-guide -->
 
@@ -580,7 +580,7 @@ main,article{min-width:0}.literal-source{margin:20px 0;max-width:100%}.literal-s
 <div class="proof-guide">
 <p><strong>为什么要做这一步</strong> 每个坐标可以用三个小因子相乘再取系数。这样既能核对，也避免盯着很长的展开式。</p>
 <p><strong>先看小例子</strong> 要核对两个关于单个变量的三次式相同，只要试四个不同整数。多元式可按每个变量重复。</p>
-<div class="proof-background"><p>知识溯源</p><ul><li><a href="../knowledge/index.html#polynomial">多项式恒等式、整除和系数比较</a></li><li><a href="../knowledge/index.html#eisenstein">艾森斯坦整数、共轭和范数</a></li></ul></div>
+<div class="proof-background"><p>知识溯源</p><ul><li><a href="../knowledge/polynomial.html?from=s21">多项式恒等式、整除和系数比较</a></li><li><a href="../knowledge/eisenstein.html?from=s21">艾森斯坦整数、共轭和范数</a></li></ul></div>
 </div><p class="proof-detail-label">严谨推导</p>
 <!-- end proof-guide -->
 
@@ -633,7 +633,7 @@ main,article{min-width:0}.literal-source{margin:20px 0;max-width:100%}.literal-s
 <div class="proof-guide">
 <p><strong>为什么要做这一步</strong> 把参数、方向、因子和输出排成顺序。读任何一项时，都可以往上一层找出它用的量。</p>
 <p><strong>先看小例子</strong> 要求 (2+ω)(1−ω)，先乘开，再用 ω²=−1−ω 化简。最后再从普通系数取出所需结果。</p>
-<div class="proof-background"><p>知识溯源</p><ul><li><a href="../knowledge/index.html#polynomial">多项式恒等式、整除和系数比较</a></li><li><a href="../knowledge/index.html#eisenstein">艾森斯坦整数、共轭和范数</a></li></ul></div>
+<div class="proof-background"><p>知识溯源</p><ul><li><a href="../knowledge/polynomial.html?from=s22">多项式恒等式、整除和系数比较</a></li><li><a href="../knowledge/eisenstein.html?from=s22">艾森斯坦整数、共轭和范数</a></li></ul></div>
 </div><p class="proof-detail-label">严谨推导</p>
 <!-- end proof-guide -->
 
@@ -1020,7 +1020,7 @@ def four_cubes(u, v, n, r1, s1, r2, s2, r3, s3, t, k):
 <div class="proof-guide">
 <p><strong>为什么要做这一步</strong> 回到开头的两个问题。先证明任意参数都会输出解，再从任意目标倒推参数。</p>
 <p><strong>先看小例子</strong> 把原式与目标的共同倍数一起记在 k 里，才能回到给定的坐标，而不仅是和目标同比例。</p>
-<div class="proof-background"><p>知识溯源</p><ul><li><a href="../knowledge/index.html#cover">本原解和多项式覆盖</a></li><li><a href="../knowledge/index.html#polynomial">多项式恒等式、整除和系数比较</a></li></ul></div>
+<div class="proof-background"><p>知识溯源</p><ul><li><a href="../knowledge/cover.html?from=s23">本原解和多项式覆盖</a></li><li><a href="../knowledge/polynomial.html?from=s23">多项式恒等式、整除和系数比较</a></li></ul></div>
 </div><p class="proof-detail-label">严谨推导</p>
 <!-- end proof-guide -->
 
@@ -1042,7 +1042,7 @@ def four_cubes(u, v, n, r1, s1, r2, s2, r3, s3, t, k):
 <div class="proof-guide">
 <p><strong>为什么要做这一步</strong> 允许轮换是为了覆盖各种有序解。还要说明一套固定次序的多项式为何看不全。</p>
 <p><strong>先看小例子</strong> 在 (0,0,1,−1) 中，和首个 0 配成模 3 的零只能用另一个 0。把这个 0 放到三种不同位置，就得到三种固定配对必须区分的情形。</p>
-<div class="proof-background"><p>知识溯源</p><ul><li><a href="../knowledge/index.html#congruences">同余与立方余数</a></li><li><a href="../knowledge/index.html#polynomial">多项式恒等式、整除和系数比较</a></li><li><a href="../knowledge/index.html#cover">本原解和多项式覆盖</a></li></ul></div>
+<div class="proof-background"><p>知识溯源</p><ul><li><a href="../knowledge/congruences.html?from=s24">同余与立方余数</a></li><li><a href="../knowledge/polynomial.html?from=s24">多项式恒等式、整除和系数比较</a></li><li><a href="../knowledge/cover.html?from=s24">本原解和多项式覆盖</a></li></ul></div>
 </div><p class="proof-detail-label">严谨推导</p>
 <!-- end proof-guide -->
 
@@ -1063,7 +1063,7 @@ def four_cubes(u, v, n, r1, s1, r2, s2, r3, s3, t, k):
 <div class="proof-guide">
 <p><strong>为什么要做这一步</strong> 区分代入验算和一般证明。前者容易找错误，后者解释为什么不会在某个更大的数失效。</p>
 <p><strong>先看小例子</strong> 二次式 n(n−1) 在 n=0、1 时都等于零，但在 2 时不等于零。若提前知道次数上界，检查点的数目才足以证明恒等。</p>
-<div class="proof-background"><p>知识溯源</p><ul><li><a href="../knowledge/index.html#polynomial">多项式恒等式、整除和系数比较</a></li><li><a href="../knowledge/index.html#cover">本原解和多项式覆盖</a></li></ul></div>
+<div class="proof-background"><p>知识溯源</p><ul><li><a href="../knowledge/polynomial.html?from=s25">多项式恒等式、整除和系数比较</a></li><li><a href="../knowledge/cover.html?from=s25">本原解和多项式覆盖</a></li></ul></div>
 </div><p class="proof-detail-label">严谨推导</p>
 <!-- end proof-guide -->
 

@@ -33,7 +33,7 @@ main,article{min-width:0}.literal-source{margin:20px 0;max-width:100%}.literal-s
     </dl>
     <p>The guide starts by <a href="#s05">recovering a ratio</a> from a solution, then <a href="#s09">finds its common factors</a> and <a href="#s18">cancels them symbolically</a>. Once the formula is written, evaluating it takes only addition, subtraction and multiplication.</p>
   </details>
-  <p class="start-note">For the full construction, begin at <a href="#s01">step 1</a>. Hover over or tap a symbol to see its meaning, and follow each step’s <a href="../knowledge/index.html">background links</a> for unfamiliar mathematics. To see why the formula needs eleven inputs, try the <a href="minimum-read.html#reader-start">opening example in the companion guide</a>.</p>
+  <p class="start-note">For the full construction, begin at <a href="#s01">step 1</a>. Hover over or tap a symbol to see its meaning, and follow each step’s background links or consult the <a href="parametrization-knowledge.html">knowledge index for this proof</a>. To see why the formula needs eleven inputs, try the <a href="minimum-read.html#reader-start">opening example in the companion guide</a>.</p>
 </section><!-- end reader start -->
 <article><span id="opening" class="source-anchor" tabindex="-1"></span><h2 id="section-1">I. Start with four unknown integers</h2>
 <span id="s01" class="source-anchor" tabindex="-1"></span><h3 id="section-3">01 Two things the four formulas must do</h3>
@@ -41,7 +41,7 @@ main,article{min-width:0}.literal-source{margin:20px 0;max-width:100%}.literal-s
 <div class="proof-guide">
 <p><strong>Why this step matters</strong> A formula has two jobs: every input must work, and every target must be reachable.</p>
 <p><strong>Try a small example</strong> 2n always gives an even integer and reaches all even integers. 4n also always gives even integers but misses 2. Check the two jobs separately.</p>
-<div class="proof-background"><p>Background for this step</p><ul><li><a href="../knowledge/index.html#cover">Primitive solutions and polynomial covers</a></li></ul></div>
+<div class="proof-background"><p>Background for this step</p><ul><li><a href="../knowledge/cover.html?from=s01">Primitive solutions and polynomial covers</a></li></ul></div>
 </div><p class="proof-detail-label">Detailed argument</p>
 <!-- end proof-guide -->
 
@@ -61,7 +61,7 @@ main,article{min-width:0}.literal-source{margin:20px 0;max-width:100%}.literal-s
 <div class="proof-guide">
 <p><strong>Why this step matters</strong> Remove the common scale so residues reveal the pattern in a primitive solution.</p>
 <p><strong>Try a small example</strong> Divide (6,8,10,−12) by 2. The cubes of (3,4,5,−6) leave 0, 1, −1 and 0 modulo 9.</p>
-<div class="proof-background"><p>Background for this step</p><ul><li><a href="../knowledge/index.html#cover">Primitive solutions and polynomial covers</a></li><li><a href="../knowledge/index.html#gcd">GCD, coprimality and prime exponents</a></li><li><a href="../knowledge/index.html#congruences">Congruences and cube remainders</a></li></ul></div>
+<div class="proof-background"><p>Background for this step</p><ul><li><a href="../knowledge/cover.html?from=s02">Primitive solutions and polynomial covers</a></li><li><a href="../knowledge/gcd.html?from=s02">GCD, coprimality and prime exponents</a></li><li><a href="../knowledge/congruences.html?from=s02">Congruences and cube remainders</a></li></ul></div>
 </div><p class="proof-detail-label">Detailed argument</p>
 <!-- end proof-guide -->
 
@@ -79,7 +79,7 @@ main,article{min-width:0}.literal-source{margin:20px 0;max-width:100%}.literal-s
 <div class="proof-guide">
 <p><strong>Why this step matters</strong> Choose an order that simplifies the arithmetic. Keep the first entry fixed and choose its partner by cycling the last three.</p>
 <p><strong>Try a small example</strong> In (3,4,5,−6), the first entry needs −6 as its partner modulo 3. A cyclic move puts it in position.</p>
-<div class="proof-background"><p>Background for this step</p><ul><li><a href="../knowledge/index.html#congruences">Congruences and cube remainders</a></li></ul></div>
+<div class="proof-background"><p>Background for this step</p><ul><li><a href="../knowledge/congruences.html?from=s03">Congruences and cube remainders</a></li></ul></div>
 </div><p class="proof-detail-label">Detailed argument</p>
 <!-- end proof-guide -->
 
@@ -96,7 +96,7 @@ main,article{min-width:0}.literal-source{margin:20px 0;max-width:100%}.literal-s
 <div class="proof-guide">
 <p><strong>Why this step matters</strong> Factor a sum of two cubes into simpler pieces. Eisenstein integers make the two remaining factors linear.</p>
 <p><strong>Try a small example</strong> The quadratic factor of x³+y³ after x+y is (x+ωy)(x+ω²y).</p>
-<div class="proof-background"><p>Background for this step</p><ul><li><a href="../knowledge/index.html#eisenstein">Eisenstein integers, conjugation and norms</a></li></ul></div>
+<div class="proof-background"><p>Background for this step</p><ul><li><a href="../knowledge/eisenstein.html?from=s04">Eisenstein integers, conjugation and norms</a></li></ul></div>
 </div><p class="proof-detail-label">Detailed argument</p>
 <!-- end proof-guide -->
 
@@ -119,7 +119,7 @@ main,article{min-width:0}.literal-source{margin:20px 0;max-width:100%}.literal-s
 <div class="proof-guide">
 <p><strong>Why this step matters</strong> Put related fractions over the same denominator to compare ratios of coordinates.</p>
 <p><strong>Try a small example</strong> 7/5 and 2/5 differ by 1. The numerators differ by exactly one denominator. The same observation works with integer pairs.</p>
-<div class="proof-background"><p>Background for this step</p><ul><li><a href="../knowledge/index.html#eisenstein">Eisenstein integers, conjugation and norms</a></li><li><a href="../knowledge/index.html#gcd">GCD, coprimality and prime exponents</a></li></ul></div>
+<div class="proof-background"><p>Background for this step</p><ul><li><a href="../knowledge/eisenstein.html?from=s05">Eisenstein integers, conjugation and norms</a></li><li><a href="../knowledge/gcd.html?from=s05">GCD, coprimality and prime exponents</a></li></ul></div>
 </div><p class="proof-detail-label">Detailed argument</p>
 <!-- end proof-guide -->
 
@@ -142,7 +142,7 @@ main,article{min-width:0}.literal-source{margin:20px 0;max-width:100%}.literal-s
 <div class="proof-guide">
 <p><strong>Why this step matters</strong> Check whether a factor of 3 can survive in the denominator. A hidden 3 would distort the later GCD count.</p>
 <p><strong>Try a small example</strong> If a number leaves remainder 1 or −1 modulo 3, it is not divisible by 3. Simplify the expressions modulo 3 before checking.</p>
-<div class="proof-background"><p>Background for this step</p><ul><li><a href="../knowledge/index.html#gcd">GCD, coprimality and prime exponents</a></li><li><a href="../knowledge/index.html#congruences">Congruences and cube remainders</a></li><li><a href="../knowledge/index.html#eisenstein">Eisenstein integers, conjugation and norms</a></li></ul></div>
+<div class="proof-background"><p>Background for this step</p><ul><li><a href="../knowledge/gcd.html?from=s06">GCD, coprimality and prime exponents</a></li><li><a href="../knowledge/congruences.html?from=s06">Congruences and cube remainders</a></li><li><a href="../knowledge/eisenstein.html?from=s06">Eisenstein integers, conjugation and norms</a></li></ul></div>
 </div><p class="proof-detail-label">Detailed argument</p>
 <!-- end proof-guide -->
 
@@ -161,7 +161,7 @@ main,article{min-width:0}.literal-source{margin:20px 0;max-width:100%}.literal-s
 <div class="proof-guide">
 <p><strong>Why this step matters</strong> Use the ratio so the four unknowns can be described with fewer intermediate quantities.</p>
 <p><strong>Try a small example</strong> If two numbers are in the ratio 2:3, write them as 2k and 3k. Here an identity between cubes gives a related reduction.</p>
-<div class="proof-background"><p>Background for this step</p><ul><li><a href="../knowledge/index.html#eisenstein">Eisenstein integers, conjugation and norms</a></li><li><a href="../knowledge/index.html#polynomial">Polynomial identities, divisibility and coefficients</a></li></ul></div>
+<div class="proof-background"><p>Background for this step</p><ul><li><a href="../knowledge/eisenstein.html?from=s07">Eisenstein integers, conjugation and norms</a></li><li><a href="../knowledge/polynomial.html?from=s07">Polynomial identities, divisibility and coefficients</a></li></ul></div>
 </div><p class="proof-detail-label">Detailed argument</p>
 <!-- end proof-guide -->
 
@@ -186,7 +186,7 @@ main,article{min-width:0}.literal-source{margin:20px 0;max-width:100%}.literal-s
 <div class="proof-guide">
 <p><strong>Why this step matters</strong> A cubic already makes solutions, but it may output a multiple of the target. We need the exact common factor.</p>
 <p><strong>Try a small example</strong> If an expression gives (6,8,10,−12), divide by 2 to reach (3,4,5,−6). We want that cancellation built into the formula.</p>
-<div class="proof-background"><p>Background for this step</p><ul><li><a href="../knowledge/index.html#gcd">GCD, coprimality and prime exponents</a></li><li><a href="../knowledge/index.html#polynomial">Polynomial identities, divisibility and coefficients</a></li></ul></div>
+<div class="proof-background"><p>Background for this step</p><ul><li><a href="../knowledge/gcd.html?from=s08">GCD, coprimality and prime exponents</a></li><li><a href="../knowledge/polynomial.html?from=s08">Polynomial identities, divisibility and coefficients</a></li></ul></div>
 </div><p class="proof-detail-label">Detailed argument</p>
 <!-- end proof-guide -->
 
@@ -208,7 +208,7 @@ main,article{min-width:0}.literal-source{margin:20px 0;max-width:100%}.literal-s
 <div class="proof-guide">
 <p><strong>Why this step matters</strong> Track one prime at a time to keep more information than a GCD of four large expressions would show.</p>
 <p><strong>Try a small example</strong> The exponents of 2 in 12,18,20,30 are 2,1,2,1, so one factor of 2 is common. Repeating the check for 3 shows it is not common.</p>
-<div class="proof-background"><p>Background for this step</p><ul><li><a href="../knowledge/index.html#gcd">GCD, coprimality and prime exponents</a></li><li><a href="../knowledge/index.html#polynomial-gcd">Polynomial GCDs, vanishing order and specialization</a></li></ul></div>
+<div class="proof-background"><p>Background for this step</p><ul><li><a href="../knowledge/gcd.html?from=s09">GCD, coprimality and prime exponents</a></li><li><a href="../knowledge/polynomial-gcd.html?from=s09">Polynomial GCDs, vanishing order and specialization</a></li></ul></div>
 </div><p class="proof-detail-label">Detailed argument</p>
 <!-- end proof-guide -->
 
@@ -227,7 +227,7 @@ main,article{min-width:0}.literal-source{margin:20px 0;max-width:100%}.literal-s
 <div class="proof-guide">
 <p><strong>Why this step matters</strong> Check whether the pieces overlap, or a prime could be counted twice.</p>
 <p><strong>Try a small example</strong> Both 6 and 10 contain a factor of 2, so their product contains two. Pairwise coprime pieces multiply without this overlap.</p>
-<div class="proof-background"><p>Background for this step</p><ul><li><a href="../knowledge/index.html#gcd">GCD, coprimality and prime exponents</a></li><li><a href="../knowledge/index.html#congruences">Congruences and cube remainders</a></li></ul></div>
+<div class="proof-background"><p>Background for this step</p><ul><li><a href="../knowledge/gcd.html?from=s10">GCD, coprimality and prime exponents</a></li><li><a href="../knowledge/congruences.html?from=s10">Congruences and cube remainders</a></li></ul></div>
 </div><p class="proof-detail-label">Detailed argument</p>
 <!-- end proof-guide -->
 
@@ -246,7 +246,7 @@ main,article{min-width:0}.literal-source{margin:20px 0;max-width:100%}.literal-s
 <div class="proof-guide">
 <p><strong>Why this step matters</strong> The first two factors handle only part of the problem. A different pairing exposes the condition for the third.</p>
 <p><strong>Try a small example</strong> A GCD of 12 and 18 does not tell you that their common 3 disappears when 10 is included. Another comparison reveals missing information.</p>
-<div class="proof-background"><p>Background for this step</p><ul><li><a href="../knowledge/index.html#gcd">GCD, coprimality and prime exponents</a></li><li><a href="../knowledge/index.html#eisenstein">Eisenstein integers, conjugation and norms</a></li></ul></div>
+<div class="proof-background"><p>Background for this step</p><ul><li><a href="../knowledge/gcd.html?from=s11">GCD, coprimality and prime exponents</a></li><li><a href="../knowledge/eisenstein.html?from=s11">Eisenstein integers, conjugation and norms</a></li></ul></div>
 </div><p class="proof-detail-label">Detailed argument</p>
 <!-- end proof-guide -->
 
@@ -267,7 +267,7 @@ main,article{min-width:0}.literal-source{margin:20px 0;max-width:100%}.literal-s
 <div class="proof-guide">
 <p><strong>Why this step matters</strong> Turn divisibility into a grid of remainders to track pairs that can move together.</p>
 <p><strong>Try a small example</strong> Modulo 7, only remainders 0 through 6 matter. Two entries in the same residue class differ by a multiple of 7.</p>
-<div class="proof-background"><p>Background for this step</p><ul><li><a href="../knowledge/index.html#congruences">Congruences and cube remainders</a></li><li><a href="../knowledge/index.html#norm-recovery">Recovering two integers from divisibility</a></li></ul></div>
+<div class="proof-background"><p>Background for this step</p><ul><li><a href="../knowledge/congruences.html?from=s12">Congruences and cube remainders</a></li><li><a href="../knowledge/norm-recovery.html?from=s12">Recovering two integers from divisibility</a></li></ul></div>
 </div><p class="proof-detail-label">Detailed argument</p>
 <!-- end proof-guide -->
 
@@ -287,7 +287,7 @@ main,article{min-width:0}.literal-source{margin:20px 0;max-width:100%}.literal-s
 <div class="proof-guide">
 <p><strong>Why this step matters</strong> Once a grid direction is known, show it comes from a pair of ordinary integers.</p>
 <p><strong>Try a small example</strong> The norm expression r²+rs+s² is 7 at (2,1), so a pair can encode 7. The lattice argument handles an arbitrary allowed d.</p>
-<div class="proof-background"><p>Background for this step</p><ul><li><a href="../knowledge/index.html#norm-recovery">Recovering two integers from divisibility</a></li><li><a href="../knowledge/index.html#eisenstein">Eisenstein integers, conjugation and norms</a></li></ul></div>
+<div class="proof-background"><p>Background for this step</p><ul><li><a href="../knowledge/norm-recovery.html?from=s13">Recovering two integers from divisibility</a></li><li><a href="../knowledge/eisenstein.html?from=s13">Eisenstein integers, conjugation and norms</a></li></ul></div>
 </div><p class="proof-detail-label">Detailed argument</p>
 <!-- end proof-guide -->
 
@@ -311,7 +311,7 @@ main,article{min-width:0}.literal-source{margin:20px 0;max-width:100%}.literal-s
 <div class="proof-guide">
 <p><strong>Why this step matters</strong> A single multiplier must recover both coordinates of the direction.</p>
 <p><strong>Try a small example</strong> Modulo 7, multiplying (2,1) by 3 gives (6,3). One multiplier sets both residues at once.</p>
-<div class="proof-background"><p>Background for this step</p><ul><li><a href="../knowledge/index.html#congruences">Congruences and cube remainders</a></li><li><a href="../knowledge/index.html#gcd">GCD, coprimality and prime exponents</a></li><li><a href="../knowledge/index.html#norm-recovery">Recovering two integers from divisibility</a></li></ul></div>
+<div class="proof-background"><p>Background for this step</p><ul><li><a href="../knowledge/congruences.html?from=s14">Congruences and cube remainders</a></li><li><a href="../knowledge/gcd.html?from=s14">GCD, coprimality and prime exponents</a></li><li><a href="../knowledge/norm-recovery.html?from=s14">Recovering two integers from divisibility</a></li></ul></div>
 </div><p class="proof-detail-label">Detailed argument</p>
 <!-- end proof-guide -->
 
@@ -332,7 +332,7 @@ main,article{min-width:0}.literal-source{margin:20px 0;max-width:100%}.literal-s
 <div class="proof-guide">
 <p><strong>Why this step matters</strong> Lift the two-coordinate directions into three coordinates so the data for all three divisors fit together.</p>
 <p><strong>Try a small example</strong> From (2,1) we can make (2,1,0) or (2,1,3) by different rules. Each divisor supplies the rule for its direction.</p>
-<div class="proof-background"><p>Background for this step</p><ul><li><a href="../knowledge/index.html#linear">Linear forms, determinants and vanishing directions</a></li><li><a href="../knowledge/index.html#norm-recovery">Recovering two integers from divisibility</a></li></ul></div>
+<div class="proof-background"><p>Background for this step</p><ul><li><a href="../knowledge/linear.html?from=s15">Linear forms, determinants and vanishing directions</a></li><li><a href="../knowledge/norm-recovery.html?from=s15">Recovering two integers from divisibility</a></li></ul></div>
 </div><p class="proof-detail-label">Detailed argument</p>
 <!-- end proof-guide -->
 
@@ -382,7 +382,7 @@ main,article{min-width:0}.literal-source{margin:20px 0;max-width:100%}.literal-s
 <div class="proof-guide">
 <p><strong>Why this step matters</strong> Combine the three modular direction requirements into one shift.</p>
 <p><strong>Try a small example</strong> A shift leaving 1 modulo 2, 2 modulo 3 and 4 modulo 5 can be t=29. Adding multiples of 30 leaves all three conditions intact.</p>
-<div class="proof-background"><p>Background for this step</p><ul><li><a href="../knowledge/index.html#crt">The Chinese remainder theorem</a></li></ul></div>
+<div class="proof-background"><p>Background for this step</p><ul><li><a href="../knowledge/crt.html?from=s16">The Chinese remainder theorem</a></li></ul></div>
 </div><p class="proof-detail-label">Detailed argument</p>
 <!-- end proof-guide -->
 
@@ -400,7 +400,7 @@ main,article{min-width:0}.literal-source{margin:20px 0;max-width:100%}.literal-s
 <div class="proof-guide">
 <p><strong>Why this step matters</strong> After choosing the directions, the remaining differences are multiples of the product of the moduli. Record those multiples as new inputs.</p>
 <p><strong>Try a small example</strong> If X≡13 (mod 30), write X=13+30u. Doing this for three coordinates gives three inputs for the remaining multiples.</p>
-<div class="proof-background"><p>Background for this step</p><ul><li><a href="../knowledge/index.html#crt">The Chinese remainder theorem</a></li><li><a href="../knowledge/index.html#cover">Primitive solutions and polynomial covers</a></li></ul></div>
+<div class="proof-background"><p>Background for this step</p><ul><li><a href="../knowledge/crt.html?from=s17">The Chinese remainder theorem</a></li><li><a href="../knowledge/cover.html?from=s17">Primitive solutions and polynomial covers</a></li></ul></div>
 </div><p class="proof-detail-label">Detailed argument</p>
 <!-- end proof-guide -->
 
@@ -424,7 +424,7 @@ main,article{min-width:0}.literal-source{margin:20px 0;max-width:100%}.literal-s
 <div class="proof-guide">
 <p><strong>Why this step matters</strong> Cancel the input-dependent division symbolically so the final rule has no divisibility check.</p>
 <p><strong>Try a small example</strong> Rewrite (t²−1)/(t−1) as t+1. The resulting polynomial can be evaluated without division, including at t=1.</p>
-<div class="proof-background"><p>Background for this step</p><ul><li><a href="../knowledge/index.html#polynomial">Polynomial identities, divisibility and coefficients</a></li><li><a href="../knowledge/index.html#polynomial-gcd">Polynomial GCDs, vanishing order and specialization</a></li></ul></div>
+<div class="proof-background"><p>Background for this step</p><ul><li><a href="../knowledge/polynomial.html?from=s18">Polynomial identities, divisibility and coefficients</a></li><li><a href="../knowledge/polynomial-gcd.html?from=s18">Polynomial GCDs, vanishing order and specialization</a></li></ul></div>
 </div><p class="proof-detail-label">Detailed argument</p>
 <!-- end proof-guide -->
 
@@ -478,7 +478,7 @@ main,article{min-width:0}.literal-source{margin:20px 0;max-width:100%}.literal-s
 <div class="proof-guide">
 <p><strong>Why this step matters</strong> Use a short table of linear forms instead of expanding everything. Each row can be checked by where it vanishes.</p>
 <p><strong>Try a small example</strong> L(x,y,z)=x−y vanishes everywhere on x=y. Specify such directions first, then find the form.</p>
-<div class="proof-background"><p>Background for this step</p><ul><li><a href="../knowledge/index.html#linear">Linear forms, determinants and vanishing directions</a></li><li><a href="../knowledge/index.html#eisenstein">Eisenstein integers, conjugation and norms</a></li></ul></div>
+<div class="proof-background"><p>Background for this step</p><ul><li><a href="../knowledge/linear.html?from=s19">Linear forms, determinants and vanishing directions</a></li><li><a href="../knowledge/eisenstein.html?from=s19">Eisenstein integers, conjugation and norms</a></li></ul></div>
 </div><p class="proof-detail-label">Detailed argument</p>
 <!-- end proof-guide -->
 
@@ -557,7 +557,7 @@ main,article{min-width:0}.literal-source{margin:20px 0;max-width:100%}.literal-s
 <div class="proof-guide">
 <p><strong>Why this step matters</strong> Apply the linear forms to the directions and extract shared factors before multiplying.</p>
 <p><strong>Try a small example</strong> 6A+9B=3(2A+3B). The proof uses the same distributive rule with Eisenstein integer coefficients.</p>
-<div class="proof-background"><p>Background for this step</p><ul><li><a href="../knowledge/index.html#linear">Linear forms, determinants and vanishing directions</a></li><li><a href="../knowledge/index.html#polynomial">Polynomial identities, divisibility and coefficients</a></li><li><a href="../knowledge/index.html#eisenstein">Eisenstein integers, conjugation and norms</a></li></ul></div>
+<div class="proof-background"><p>Background for this step</p><ul><li><a href="../knowledge/linear.html?from=s20">Linear forms, determinants and vanishing directions</a></li><li><a href="../knowledge/polynomial.html?from=s20">Polynomial identities, divisibility and coefficients</a></li><li><a href="../knowledge/eisenstein.html?from=s20">Eisenstein integers, conjugation and norms</a></li></ul></div>
 </div><p class="proof-detail-label">Detailed argument</p>
 <!-- end proof-guide -->
 
@@ -580,7 +580,7 @@ main,article{min-width:0}.literal-source{margin:20px 0;max-width:100%}.literal-s
 <div class="proof-guide">
 <p><strong>Why this step matters</strong> Build each coordinate from three smaller factors and a coefficient extraction, so it is possible to check the identity without a huge expansion.</p>
 <p><strong>Try a small example</strong> Two cubics agreeing at four distinct integers coincide. Repeat the check one variable at a time for a multivariable identity.</p>
-<div class="proof-background"><p>Background for this step</p><ul><li><a href="../knowledge/index.html#polynomial">Polynomial identities, divisibility and coefficients</a></li><li><a href="../knowledge/index.html#eisenstein">Eisenstein integers, conjugation and norms</a></li></ul></div>
+<div class="proof-background"><p>Background for this step</p><ul><li><a href="../knowledge/polynomial.html?from=s21">Polynomial identities, divisibility and coefficients</a></li><li><a href="../knowledge/eisenstein.html?from=s21">Eisenstein integers, conjugation and norms</a></li></ul></div>
 </div><p class="proof-detail-label">Detailed argument</p>
 <!-- end proof-guide -->
 
@@ -633,7 +633,7 @@ main,article{min-width:0}.literal-source{margin:20px 0;max-width:100%}.literal-s
 <div class="proof-guide">
 <p><strong>Why this step matters</strong> Read the inputs, directions, factors and outputs in order. Each layer tells you what the next layer uses.</p>
 <p><strong>Try a small example</strong> Expand (2+ω)(1−ω), then simplify using ω²=−1−ω. The ordinary coefficients can now be read off.</p>
-<div class="proof-background"><p>Background for this step</p><ul><li><a href="../knowledge/index.html#polynomial">Polynomial identities, divisibility and coefficients</a></li><li><a href="../knowledge/index.html#eisenstein">Eisenstein integers, conjugation and norms</a></li></ul></div>
+<div class="proof-background"><p>Background for this step</p><ul><li><a href="../knowledge/polynomial.html?from=s22">Polynomial identities, divisibility and coefficients</a></li><li><a href="../knowledge/eisenstein.html?from=s22">Eisenstein integers, conjugation and norms</a></li></ul></div>
 </div><p class="proof-detail-label">Detailed argument</p>
 <!-- end proof-guide -->
 
@@ -1020,7 +1020,7 @@ def four_cubes(u, v, n, r1, s1, r2, s2, r3, s3, t, k):
 <div class="proof-guide">
 <p><strong>Why this step matters</strong> Return to the two jobs. Prove every input gives a solution, then recover inputs from an arbitrary target.</p>
 <p><strong>Try a small example</strong> The multiplier k records the target’s common scale, so the recovered output has the exact coordinates and not just the same ratios.</p>
-<div class="proof-background"><p>Background for this step</p><ul><li><a href="../knowledge/index.html#cover">Primitive solutions and polynomial covers</a></li><li><a href="../knowledge/index.html#polynomial">Polynomial identities, divisibility and coefficients</a></li></ul></div>
+<div class="proof-background"><p>Background for this step</p><ul><li><a href="../knowledge/cover.html?from=s23">Primitive solutions and polynomial covers</a></li><li><a href="../knowledge/polynomial.html?from=s23">Polynomial identities, divisibility and coefficients</a></li></ul></div>
 </div><p class="proof-detail-label">Detailed argument</p>
 <!-- end proof-guide -->
 
@@ -1042,7 +1042,7 @@ def four_cubes(u, v, n, r1, s1, r2, s2, r3, s3, t, k):
 <div class="proof-guide">
 <p><strong>Why this step matters</strong> Cycling lets the same rule reach different ordered solutions. A fixed-order map has a restriction modulo 3.</p>
 <p><strong>Try a small example</strong> In (0,0,1,−1), the first zero has only the other zero as its complementary partner modulo 3. Moving that zero into each of the last three positions gives three different pairing requirements.</p>
-<div class="proof-background"><p>Background for this step</p><ul><li><a href="../knowledge/index.html#congruences">Congruences and cube remainders</a></li><li><a href="../knowledge/index.html#polynomial">Polynomial identities, divisibility and coefficients</a></li><li><a href="../knowledge/index.html#cover">Primitive solutions and polynomial covers</a></li></ul></div>
+<div class="proof-background"><p>Background for this step</p><ul><li><a href="../knowledge/congruences.html?from=s24">Congruences and cube remainders</a></li><li><a href="../knowledge/polynomial.html?from=s24">Polynomial identities, divisibility and coefficients</a></li><li><a href="../knowledge/cover.html?from=s24">Primitive solutions and polynomial covers</a></li></ul></div>
 </div><p class="proof-detail-label">Detailed argument</p>
 <!-- end proof-guide -->
 
@@ -1063,7 +1063,7 @@ def four_cubes(u, v, n, r1, s1, r2, s2, r3, s3, t, k):
 <div class="proof-guide">
 <p><strong>Why this step matters</strong> Tell arithmetic checks apart from a general proof. Checks can expose mistakes; an identity explains why every input works.</p>
 <p><strong>Try a small example</strong> n(n−1) is zero at 0 and 1, but not at 2. A finite point check proves an identity only when there is a degree bound and enough points.</p>
-<div class="proof-background"><p>Background for this step</p><ul><li><a href="../knowledge/index.html#polynomial">Polynomial identities, divisibility and coefficients</a></li><li><a href="../knowledge/index.html#cover">Primitive solutions and polynomial covers</a></li></ul></div>
+<div class="proof-background"><p>Background for this step</p><ul><li><a href="../knowledge/polynomial.html?from=s25">Polynomial identities, divisibility and coefficients</a></li><li><a href="../knowledge/cover.html?from=s25">Primitive solutions and polynomial covers</a></li></ul></div>
 </div><p class="proof-detail-label">Detailed argument</p>
 <!-- end proof-guide -->
 

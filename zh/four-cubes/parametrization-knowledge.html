@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>四立方和完全参数化知识索引 · Mandolin Maths Base</title><link rel="icon" href="data:,">
+<link rel="alternate" hreflang="en" href="../../four-cubes/parametrization-knowledge.html">
+<link rel="stylesheet" href="../../assets/site.css"><link rel="stylesheet" href="../../assets/knowledge.css">
+<script defer src="../../assets/knowledge.js"></script></head>
+<body><header class="site-header"><div class="shell"><a class="wordmark" href="../index.html">Mandolin Maths Base</a>
+<a data-knowledge-language lang="en" href="../../four-cubes/parametrization-knowledge.html">English</a></div></header>
+<main class="shell knowledge-shell">
+<h1>四立方和完全参数化知识索引</h1>
+<p class="intro">条目按在证明中首次出现的顺序排列。展开「精要」可就地看一句解释和一个例子。</p>
+<nav class="knowledge-nav"><a href="read.html">阅读完整证明</a> · <a href="../knowledge/index.html">数学知识库</a></nav>
+<div class="knowledge-layout">
+<nav class="knowledge-index" id="concept-index" aria-label="条目索引" tabindex="-1">
+<section><h2><a href="read.html#s01" title="第一次用到的证明步骤">第 1 步</a></h2><ul><li id="cover"><a href="../knowledge/cover.html" data-knowledge-select>本原解和多项式覆盖</a><details><summary>精要</summary><p>把一组整数的共同倍数除掉，余下的形状叫本原。覆盖一组目标，指每个目标都能由某套公式取到。</p><p><strong>小例子</strong> (6,8,10,−12) 的最大公因数是 2，除后为 (3,4,5,−6)。公式 2n 一直输出整数，却漏了所有奇数。</p><p><strong>本篇用法</strong> 先明确哪些解要覆盖，以及怎样把本原解重新乘回公共倍数。</p></details></li></ul></section>
+<section><h2><a href="read.html#s02" title="第一次用到的证明步骤">第 2 步</a></h2><ul><li id="gcd"><a href="../knowledge/gcd.html" data-knowledge-select>最大公因数、互素和素因子的指数</a><details><summary>精要</summary><p>最大公因数只保留两边共有的素因子，而且每种素因子只保留较少的那一份。</p><p><strong>小例子</strong> 72=2³·3²，60=2²·3·5，最大公因数是 2²·3=12。另一个好用的算式是 gcd(72,60)=gcd(60,12)。</p><p><strong>本篇用法</strong> 先约去四项的最大公因数，后续再在本原解上使用互素条件。</p></details></li><li id="congruences"><a href="../knowledge/congruences.html" data-knowledge-select>同余与立方余数</a><details><summary>精要</summary><p>只关心除以某数的余数时，可以先把参与计算的数各自换成余数。</p><p><strong>小例子</strong> 14≡5（模 9）；14³ 和 5³ 都余 8。试算 −4 到 4，可得到整数立方模 9 只有 0、1、−1。</p><p><strong>本篇用法</strong> 用立方余数判断哪些坐标的配对适合进入还原构造。</p></details></li></ul></section>
+<section><h2><a href="read.html#s04" title="第一次用到的证明步骤">第 4 步</a></h2><ul><li id="eisenstein"><a href="../knowledge/eisenstein.html" data-knowledge-select>艾森斯坦整数、共轭和范数</a><details><summary>精要</summary><p>用 1 和 ω 作两格基底，可以像计算复数一样计算，其中 ω²＝−1−ω。共轭把 ω 换成 ω²；数与共轭的乘积叫范数。</p><p><strong>小例子</strong> (r−sω)(r−sω²)=r²+rs+s²。例如 (2−ω) 的范数是 7。又如 (2+ω)(1−ω)=3。</p><p><strong>本篇用法</strong> 分解两立方和，用范数承接其中的二次因子。</p></details></li></ul></section>
+<section><h2><a href="read.html#s07" title="第一次用到的证明步骤">第 7 步</a></h2><ul><li id="polynomial"><a href="../knowledge/polynomial.html" data-knowledge-select>多项式恒等式、整除和系数比较</a><details><summary>精要</summary><p>先在字母层面消因子，得到一个处处能求值的式子。要证明两个式子相同，可以比较所有系数，或者在已知次数上界时用足够多的点。</p><p><strong>小例子</strong> (t²−1)/(t−1)=t+1 在 t≠1 时相同。右边还能在 t=1 处取 2。两个至多三次的一元式在四个不同点相等，差式就只能恒为零。</p><p><strong>本篇用法</strong> 把推导中的消因子写成恒等式，让最终公式在特殊代入点也有定义。</p></details></li></ul></section>
+<section><h2><a href="read.html#s09" title="第一次用到的证明步骤">第 9 步</a></h2><ul><li id="polynomial-gcd"><a href="../knowledge/polynomial-gcd.html" data-knowledge-select>多项式公因子、消失阶与代入</a><details><summary>精要</summary><p>多项式公因子描述的是整条公式共有的因子。给字母代入后，两个数还可能碰巧多出公因子。</p><p><strong>小例子</strong> t 和 t+2 在 ℚ[t] 中互素，t=4 时得到 4 和 6，数值公因数却是 2。另如 t² 在 0 处消失两阶，而 t 在 0 处只消失一阶。</p><p><strong>本篇用法</strong> 追踪形式上的公因子，区分公式本身的整除和代入后碰巧的整除。</p></details></li></ul></section>
+<section><h2><a href="read.html#s12" title="第一次用到的证明步骤">第 12 步</a></h2><ul><li id="norm-recovery"><a href="../knowledge/norm-recovery.html" data-knowledge-select>把整除条件还原为两个整数</a><details><summary>精要</summary><p>知道 d 整除一个二元二次式时，可以把信息编码进由两根格子边生成的点阵。找到它的一根合适的边，就找回参数。</p><p><strong>小例子</strong> 7 整除 2²+2·1+1²。可直接试到 (r,s)=(2,1)，恰有 r²+rs+s²=7。若 d=1，则 (1,0) 已足够。</p><p><strong>本篇用法</strong> 把原解里的整除与余数信息转回两个整数参数。</p></details></li></ul></section>
+<section><h2><a href="read.html#s15" title="第一次用到的证明步骤">第 15 步</a></h2><ul><li id="linear"><a href="../knowledge/linear.html" data-knowledge-select>线性组合、行列式与消失方向</a><details><summary>精要</summary><p>线性式只做加权相加。让它在指定方向上等于零，就像要求光沿着那些方向移开时，线性式测不到变化。</p><p><strong>小例子</strong> L(x,y,z)=z 在 (1,0,0) 和 (0,1,0) 上消失。把这两个向量和 (x,y,z) 放入三阶行列式，展开得到 z。</p><p><strong>本篇用法</strong> 用两维基底下的行列式，把格点指数与范数联系起来。</p></details></li></ul></section>
+<section><h2><a href="read.html#s16" title="第一次用到的证明步骤">第 16 步</a></h2><ul><li id="crt"><a href="../knowledge/crt.html" data-knowledge-select>中国剩余定理与整除格点</a><details><summary>精要</summary><p>模数两两互素时，几份余数要求可以同时交给同一个整数。</p><p><strong>小例子</strong> t 除以 2 余 1、除以 3 余 2，从 2、5、8、11 中找出奇数，得到 t=5+6j，j 任取整数。</p><p><strong>本篇用法</strong> 把几个互素模数下的余数要求合起来，得到统一的平移参数。</p></details></li></ul></section>
+</nav>
+<section class="knowledge-preview" id="preview" aria-labelledby="preview-title" hidden>
+<div class="knowledge-preview-head"><h2 id="preview-title" tabindex="-1">在线阅读</h2>
+<a href="#concept-index">返回条目索引</a></div>
+<p data-knowledge-hint>点左侧或上方的条目标题，这里会显示全文。</p>
+<iframe title="知识条目全文" data-knowledge-frame hidden></iframe>
+</section></div>
+</main>
+<footer class="site-footer"><div class="shell">Mandolin Maths Base</div></footer></body></html>
