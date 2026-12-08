@@ -16,6 +16,13 @@
     solution: "有序整数解",
     reverse: "由解反推参数",
     pointLegend: "按顺序输入四个坐标",
+    examplePoint: "选择典型解组",
+    classicPointOne: "经典解组（3, 4, 5, −6）",
+    classicPointTwo: "经典解组（−1, 9, 10, −12）",
+    classicPointThree: "经典解组（1, 6, 8, −9）",
+    historicalPoint: "（19, 24, −10, −27）· 两套旧式直接求值均漏解",
+    multiplierPoint: "（15, −30, 25, 20）· 固定 k = 1 时漏解",
+    zeroPoint: "（0, −7, 0, 7）· 含零的相消解",
     recover: "标准反推",
     randomRecovery: "随机换一组",
     randomRecoveryNote: "从同范数方向中抽样，并在 −8 到 8 步内平移。",
@@ -93,6 +100,7 @@
   const useSolution = byId("use-solution");
   const parameterFields = [...forward.querySelectorAll("input")];
   const coordinateFields = [...reverse.querySelectorAll("input")];
+  const examplePoint = byId("example-point");
   const boundFields = parameterFields.map(field => {
     const row = document.createElement("tr");
     const name = document.createElement("th");
@@ -413,10 +421,22 @@
     clearError(forward);
     clearForwardResult();
   });
-  reverse.addEventListener("input", () => {
+  function clearPointResults() {
     clearError(reverse);
+    clearError(bounded);
     clearRange();
     clearReverseResult();
+  }
+
+  reverse.addEventListener("input", event => {
+    if (!coordinateFields.includes(event.target)) return;
+    examplePoint.value = "";
+    clearPointResults();
+  });
+  examplePoint.addEventListener("change", () => {
+    if (!examplePoint.value) return;
+    setInputs(coordinateFields, examplePoint.value.split(","));
+    clearPointResults();
   });
   bounded.addEventListener("input", () => {
     clearError(bounded);
@@ -429,6 +449,7 @@
     calculate();
   });
   useSolution.addEventListener("click", () => {
+    examplePoint.value = "";
     setInputs(coordinateFields, latestPoint);
     recover();
   });

@@ -9,6 +9,9 @@
 .calculator-panel h2 { font-size: clamp(1.35rem, 2.8vw, 1.8rem); }
 .calculator fieldset { min-width: 0; border: 0; padding: 0; margin: 0 0 1.15rem; }
 .calculator legend, .order-field > span { font-size: .9rem; font-weight: 650; margin-bottom: .5rem; }
+.point-heading { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .8rem; margin-bottom: .5rem; }
+.point-heading > span { font-size: .9rem; font-weight: 650; }
+.calculator .point-heading select { flex: 1 1 14rem; width: 0; min-width: min(14rem, 100%); font-size: .88rem; }
 .parameter-fields, .coordinate-fields { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .7rem; }
 .calculator label { display: grid; gap: .28rem; }
 .calculator var, .values dt { color: var(--muted); font-family: Cambria, Georgia, serif; }
