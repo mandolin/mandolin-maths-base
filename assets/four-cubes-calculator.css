@@ -143,3 +143,10 @@
 @media (max-width: 480px) {
   .formula-table :is(th, td) { padding-inline: .32rem; }
 }
+
+.example-comparison-list { margin: 0 .7rem .45rem; font-size: .82rem; }
+.example-comparison-list summary { cursor: pointer; font-weight: 650; }
+.example-comparison-list ul { margin: .35rem 0; padding-inline-start: 1.3rem; }
+.example-comparison-list li + li { margin-top: .25rem; }
+html[lang="en"] .example-comparison-list ul[lang="zh-CN"],
+html[lang="zh-CN"] .example-comparison-list ul[lang="en"] { display: none; }

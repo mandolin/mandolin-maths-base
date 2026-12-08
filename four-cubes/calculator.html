@@ -6,11 +6,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Four-cube calculator · Mandolin Maths Base</title>
   <link rel="stylesheet" href="../assets/site.css">
-  <link rel="stylesheet" href="../assets/four-cubes-calculator.css?v=1.4">
+  <link rel="stylesheet" href="../assets/four-cubes-calculator.css?v=1.5">
   <script defer src="../assets/four-cubes-math.js"></script>
   <script defer src="../assets/four-cubes-range.js"></script>
   <script defer src="../assets/four-cubes-expansion.js"></script>
-  <script defer src="../assets/four-cubes-calculator.js?v=1.4"></script>
+  <script defer src="../assets/four-cubes-calculator.js?v=1.5"></script>
 </head>
 <body>
   <header class="site-header">
@@ -91,7 +91,42 @@
                   <button type="button" data-point="1,6,8,-9" data-copy="classicPointThree">Classic: (1, 6, 8, −9)</button>
                   <div class="example-card">
                     <button type="button" data-point="19,24,-10,-27" data-copy="historicalPoint" aria-describedby="historical-point-note">(19, 24, −10, −27) · Published formulas compared</button>
-                    <p id="historical-point-note" data-copy="historicalPointNote">Direct integer evaluation of the versions in the comparison table misses this point, even allowing reordering and a common sign. Examples include Euler as printed by Gar-El and Vaserstein, Hürlimann (2.2), Zajta (12), Elkies’s cubic, Choudhry’s numerators (4), (12), (14), Ramanujan’s quadratic, and Butcher’s Theorems 2 and 3 and unreduced (25). Butcher’s full algorithm obtains it after division. The eleven-parameter formula obtains it directly.</p>
+                    <p id="historical-point-note" data-copy="historicalPointNote">The formulas listed below miss this point under direct integer evaluation, even allowing all coordinate permutations and a common sign change. The full eleven-parameter formula produces it directly.</p>
+                    <details class="example-comparison-list">
+                      <summary data-copy="exampleComparisonList">Full list of checked formulas</summary>
+                      <ul lang="en">
+                        <li>Euler’s four cubics as printed by Gar-El and Vaserstein (2002) and Hürlimann’s equation (2.2)</li>
+                        <li>Zajta (1975), equation (12), and Elkies’s three-parameter cubics</li>
+                        <li>Euler’s four-parameter formula in Dickson, combining (5), (8) and (9), Holden’s integer sums and differences at p=3 on p. 191, and Korneck’s two signs</li>
+                        <li>The numerators of Choudhry (1998), equations (4), (12) and (14), and integer inputs to Shabani-Solt and Janfada (2018), Proposition 7</li>
+                        <li>Ramanujan’s quadratics and the additional equalities in Reznick’s equations (1.3) and (1.4)</li>
+                        <li>Narayanan’s formula (1.2) with integer λ, and the third representation added in Reznick’s (1.14)</li>
+                        <li>Young–Martin (7.15), Young’s family (7.16) and Hirschhorn’s (7.18) and (7.19)</li>
+                        <li>Sándor’s original formulas with integer seeds, in Reznick’s (7.17) and Cereceda’s (4)</li>
+                        <li>Cereceda’s separately printed quadratics (6), (9) and (13); also equations (19), (21), (23), (24), and the quartics following (24).</li>
+                        <li>Butcher (2022), the one-variable cubic of Theorem 2, the one-variable quartic of Theorem 3, and the four-variable formula from equation (25) before gcd division and final halving</li>
+                        <li>Dickson, pp. 555–556, Binet’s four-parameter formula, (11) and its α,β version, Hermite (12), Catalan’s one-variable formula, and Euler’s two-parameter formula recorded in P49 (2020)</li>
+                        <li>Richaud’s seed transformation (Dickson, same volume, with B=D−1).</li>
+                        <li>Réalis–Sondat’s seed transformation (Dickson, p. 556).</li>
+                      </ul>
+                      <ul lang="zh-CN">
+                        <li>Gar-el–Vaserstein（2002）所列欧拉四个三次式；Hürlimann 式（2.2）</li>
+                        <li>Zajta（1975）式（12）；Elkies 的三参数三次式</li>
+                        <li>Dickson 转录的欧拉四参数式（5）、（8）、（9）联用；Holden 第 191 页在 p=3 的整系数和差；Korneck 的两个符号分支</li>
+                        <li>Choudhry（1998）式（4）、（12）、（14）的分子；Shabani-Solt–Janfada（2018）命题 7 的整数代入</li>
+                        <li>拉马努金二次式；Reznick 式（1.3）、（1.4）列出的附加等式</li>
+                        <li>Narayanan 的整数 λ 原式（1.2），连同 Reznick（1.14）增加的第三种表示</li>
+                        <li>Young–Martin 二次式（7.15）、Young 族（7.16）、Hirschhorn（7.18）、（7.19）</li>
+                        <li>Sándor 的整种子原式，按 Reznick（7.17）及 Cereceda（4）两种记号</li>
+                        <li>Cereceda 已单独印出的二次式（6）、（9）、（13）；另核对式（19）、（21）、（23）、（24）及式（24）之后的四次式。</li>
+                        <li>Butcher（2022）定理 2 的一元三次式、定理 3 的一元四次式、式（25）未约去公因数且取未减半和差的四元式</li>
+                        <li>Dickson 第 555–556 页 Binet 四参数式、（11）及其 α,β 版本；Hermite（12）、Catalan 一元式；2020 年 P49 所录欧拉双参数式</li>
+                        <li>Richaud 的种子变换（Dickson 同卷，条件 B=D−1）。</li>
+                        <li>Réalis–Sondat 的种子变换（Dickson 第 556 页）。</li>
+                      </ul>
+                    </details>
+                    <p data-copy="butcherDirectNote">Butcher’s direct formulas: Theorems 2 and 3 and the unreduced four-coordinate form of equation (25) do not produce this point by direct integer evaluation.</p>
+                    <p data-copy="butcherAlgorithmNote">Butcher’s full algorithm: Table 1 obtains this point by dividing the three numerators of equation (25) by their common divisor 3, then reordering and changing the common sign.</p>
                     <a id="example-comparison" href="ramanujan-butcher.html#inventory" data-copy="exampleComparison">All compared formulas and proofs</a>
                   </div>
                   <div class="example-card">
