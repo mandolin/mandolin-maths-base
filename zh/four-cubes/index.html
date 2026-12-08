@@ -49,6 +49,16 @@
           <li><a href="ramanujan-butcher.html">拉马努金与布切尔的四立方公式</a> · <a href="ramanujan-butcher.html#three-families">直达十三参数式的三套代入</a></li>
         </ul>
       </section>
+      <section id="lean">
+        <h2>Lean 形式化证明</h2>
+        <p>Lean 核对了公式的恒等式，并证明每个有序整数解都能由这套公式得到。最少参数的下界是另一项结果。</p>
+        <p><a href="https://github.com/mandolin/mandolin-maths-base/tree/main/formalization/four-cubes">Lean 源码与构建说明</a> · <a href="https://github.com/mandolin/mandolin-maths-base/blob/main/formalization/four-cubes/FourCubes/Coverage.lean">完整覆盖定理</a></p>
+        <p><a href="https://github.com/leanprover/elan">Elan</a> · 安装 Elan 后，运行以下命令。</p>
+        <pre tabindex="0" style="overflow-x: auto"><code>git clone https://github.com/mandolin/mandolin-maths-base.git
+cd mandolin-maths-base/formalization/four-cubes
+lake exe cache get Mathlib.Algebra.MvPolynomial.Eval Mathlib.Tactic.NormNum Mathlib.Tactic.Ring Mathlib.Data.Int.ModEq Mathlib.Data.Nat.Prime.Int Mathlib.RingTheory.Coprime.Lemmas Mathlib.Tactic.LinearCombination Mathlib.Tactic.Linarith
+lake build</code></pre>
+      </section>
       <section>
         <h2>引用格式</h2>
         <p>Wang Mite. <cite>《四立方和为零的整系数参数式及其还原推导》</cite>。中文预印本，v1.2，2026 年 12 月 7 日。</p>

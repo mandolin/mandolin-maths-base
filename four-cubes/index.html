@@ -49,6 +49,16 @@
           <li><a href="ramanujan-butcher.html">Ramanujan, Butcher and the thirteen-parameter extension</a> · <a href="ramanujan-butcher.html#three-families">Three exact substitutions</a></li>
         </ul>
       </section>
+      <section id="lean">
+        <h2>Lean formalization</h2>
+        <p>The Lean project verifies the formula identity and proves coverage of every ordered integer solution. The minimum-parameter lower bound is a separate result.</p>
+        <p><a href="https://github.com/mandolin/mandolin-maths-base/tree/main/formalization/four-cubes">Lean source and build instructions</a> · <a href="https://github.com/mandolin/mandolin-maths-base/blob/main/formalization/four-cubes/FourCubes/Coverage.lean">Coverage theorem</a></p>
+        <p><a href="https://github.com/leanprover/elan">Elan</a> · Install Elan, then run:</p>
+        <pre tabindex="0" style="overflow-x: auto"><code>git clone https://github.com/mandolin/mandolin-maths-base.git
+cd mandolin-maths-base/formalization/four-cubes
+lake exe cache get Mathlib.Algebra.MvPolynomial.Eval Mathlib.Tactic.NormNum Mathlib.Tactic.Ring Mathlib.Data.Int.ModEq Mathlib.Data.Nat.Prime.Int Mathlib.RingTheory.Coprime.Lemmas Mathlib.Tactic.LinearCombination Mathlib.Tactic.Linarith
+lake build</code></pre>
+      </section>
       <section>
         <h2>How to cite</h2>
         <p>Wang, Mite. <cite>A Complete Integer Polynomial Parametrization of the Four-Cube Equation</cite>. Preprint, v1.2, 7 December 2026.</p>
