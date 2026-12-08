@@ -20,8 +20,11 @@
     classicPointOne: "经典解组（3, 4, 5, −6）",
     classicPointTwo: "经典解组（−1, 9, 10, −12）",
     classicPointThree: "经典解组（1, 6, 8, −9）",
-    historicalPoint: "（19, 24, −10, −27）· 两套旧式直接求值均漏解",
-    multiplierPoint: "（15, −30, 25, 20）· 固定 k = 1 时漏解",
+    historicalPoint: "（19, 24, −10, −27）· 已发表公式对照",
+    historicalPointNote: "对照表所列版本，直接代入整数参数都取不到这组解，即使允许换序和整体变号。其中包括 Gar-El 与 Vaserstein 所列欧拉式、Hürlimann 式（2.2）、Zajta 式（12）、Elkies 三次式、Choudhry 式（4）（12）（14）的分子、拉马努金二次式，以及布切尔定理 2、3 和未约分的式（25）。布切尔的完整算法经约分可以得到这组解。本页的十一参数公式可直接得到。",
+    exampleComparison: "查看完整比较清单与逐式证明",
+    multiplierPoint: "（15, −30, 25, 20）· 整体乘数的作用",
+    multiplierPointNote: "本页完整公式可以直接生成这组解，例如取 k = 5。若把 k 固定为 1，得到的受限公式才无法生成它。",
     zeroPoint: "（0, −7, 0, 7）· 含零的相消解",
     recover: "标准反推",
     randomRecovery: "随机换一组",
@@ -101,6 +104,24 @@
   const parameterFields = [...forward.querySelectorAll("input")];
   const coordinateFields = [...reverse.querySelectorAll("input")];
   const examplePoint = byId("example-point");
+  const exampleOptions = byId("example-options");
+  const exampleLabel = byId("example-point-label");
+  let selectedExample = null;
+
+  function toggleExamples(open) {
+    exampleOptions.hidden = !open;
+    examplePoint.setAttribute("aria-expanded", String(open));
+  }
+
+  function renderExampleLabel() {
+    const defaultText = language === "zh" ? chinese.examplePoint : "Choose an example solution";
+    exampleLabel.textContent = selectedExample
+      ? tuple(selectedExample.dataset.point.split(","))
+      : defaultText;
+    examplePoint.setAttribute("aria-label", selectedExample
+      ? `${defaultText}: ${exampleLabel.textContent}`
+      : defaultText);
+  }
   const boundFields = parameterFields.map(field => {
     const row = document.createElement("tr");
     const name = document.createElement("th");
@@ -221,6 +242,10 @@
       const label = useChinese ? chinese[node.dataset.aria] : english;
       node.setAttribute("aria-label", node.dataset.symbol ? `${node.dataset.symbol} ${label}` : label);
     }
+    renderExampleLabel();
+    byId("example-comparison").href = useChinese
+      ? "../zh/four-cubes/ramanujan-butcher.html#inventory"
+      : "ramanujan-butcher.html#inventory";
     document.title = `${document.querySelector("h1").textContent} · Mandolin Maths Base`;
     byId("home").href = useChinese ? "../zh/index.html" : "../index.html";
     byId("project").href = useChinese ? "../zh/four-cubes/index.html" : "index.html";
@@ -430,13 +455,30 @@
 
   reverse.addEventListener("input", event => {
     if (!coordinateFields.includes(event.target)) return;
-    examplePoint.value = "";
+    selectedExample = null;
+    renderExampleLabel();
     clearPointResults();
   });
-  examplePoint.addEventListener("change", () => {
-    if (!examplePoint.value) return;
-    setInputs(coordinateFields, examplePoint.value.split(","));
+  examplePoint.addEventListener("click", () => toggleExamples(exampleOptions.hidden));
+  exampleOptions.addEventListener("click", event => {
+    const choice = event.target.closest("button[data-point]");
+    if (!choice) return;
+    selectedExample = choice;
+    setInputs(coordinateFields, choice.dataset.point.split(","));
     clearPointResults();
+    renderExampleLabel();
+    toggleExamples(false);
+    examplePoint.focus();
+  });
+  document.addEventListener("click", event => {
+    if (!event.target.closest(".example-picker")) toggleExamples(false);
+  });
+  examplePoint.parentElement.addEventListener("keydown", event => {
+    if (event.key === "Escape" && !exampleOptions.hidden) {
+      event.preventDefault();
+      toggleExamples(false);
+      examplePoint.focus();
+    }
   });
   bounded.addEventListener("input", () => {
     clearError(bounded);
@@ -449,7 +491,8 @@
     calculate();
   });
   useSolution.addEventListener("click", () => {
-    examplePoint.value = "";
+    selectedExample = null;
+    renderExampleLabel();
     setInputs(coordinateFields, latestPoint);
     recover();
   });

@@ -6,11 +6,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Four-cube calculator · Mandolin Maths Base</title>
   <link rel="stylesheet" href="../assets/site.css">
-  <link rel="stylesheet" href="../assets/four-cubes-calculator.css?v=1.3">
+  <link rel="stylesheet" href="../assets/four-cubes-calculator.css?v=1.4">
   <script defer src="../assets/four-cubes-math.js"></script>
   <script defer src="../assets/four-cubes-range.js"></script>
   <script defer src="../assets/four-cubes-expansion.js"></script>
-  <script defer src="../assets/four-cubes-calculator.js?v=1.3"></script>
+  <script defer src="../assets/four-cubes-calculator.js?v=1.4"></script>
 </head>
 <body>
   <header class="site-header">
@@ -81,15 +81,26 @@
           <fieldset aria-labelledby="point-legend">
             <div class="point-heading">
               <span id="point-legend" data-copy="pointLegend">Four coordinates in order</span>
-              <select id="example-point" aria-label="Choose an example solution" data-aria="examplePoint">
-                <option value="" data-copy="examplePoint">Choose an example solution</option>
-                <option value="3,4,5,-6" data-copy="classicPointOne">Classic: (3, 4, 5, −6)</option>
-                <option value="-1,9,10,-12" data-copy="classicPointTwo">Classic: (−1, 9, 10, −12)</option>
-                <option value="1,6,8,-9" data-copy="classicPointThree">Classic: (1, 6, 8, −9)</option>
-                <option value="19,24,-10,-27" data-copy="historicalPoint">(19, 24, −10, −27) · missed by two historical formulas as directly evaluated</option>
-                <option value="15,-30,25,20" data-copy="multiplierPoint">(15, −30, 25, 20) · missed when k = 1</option>
-                <option value="0,-7,0,7" data-copy="zeroPoint">(0, −7, 0, 7) · cancellation with zeros</option>
-              </select>
+              <div class="example-picker">
+                <button type="button" id="example-point" aria-expanded="false" aria-controls="example-options">
+                  <span id="example-point-label" data-copy="examplePoint">Choose an example solution</span><span aria-hidden="true">▾</span>
+                </button>
+                <div id="example-options" class="example-options" hidden>
+                  <button type="button" data-point="3,4,5,-6" data-copy="classicPointOne">Classic: (3, 4, 5, −6)</button>
+                  <button type="button" data-point="-1,9,10,-12" data-copy="classicPointTwo">Classic: (−1, 9, 10, −12)</button>
+                  <button type="button" data-point="1,6,8,-9" data-copy="classicPointThree">Classic: (1, 6, 8, −9)</button>
+                  <div class="example-card">
+                    <button type="button" data-point="19,24,-10,-27" data-copy="historicalPoint" aria-describedby="historical-point-note">(19, 24, −10, −27) · Published formulas compared</button>
+                    <p id="historical-point-note" data-copy="historicalPointNote">Direct integer evaluation of the versions in the comparison table misses this point, even allowing reordering and a common sign. Examples include Euler as printed by Gar-El and Vaserstein, Hürlimann (2.2), Zajta (12), Elkies’s cubic, Choudhry’s numerators (4), (12), (14), Ramanujan’s quadratic, and Butcher’s Theorems 2 and 3 and unreduced (25). Butcher’s full algorithm obtains it after division. The eleven-parameter formula obtains it directly.</p>
+                    <a id="example-comparison" href="ramanujan-butcher.html#inventory" data-copy="exampleComparison">All compared formulas and proofs</a>
+                  </div>
+                  <div class="example-card">
+                    <button type="button" data-point="15,-30,25,20" data-copy="multiplierPoint" aria-describedby="multiplier-point-note">(15, −30, 25, 20) · Why the multiplier matters</button>
+                    <p id="multiplier-point-note" data-copy="multiplierPointNote">The full formula produces this point with k = 5. The restriction k = 1 has no preimage for it.</p>
+                  </div>
+                  <button type="button" data-point="0,-7,0,7" data-copy="zeroPoint">(0, −7, 0, 7) · Cancellation with zeros</button>
+                </div>
+              </div>
             </div>
             <div class="coordinate-fields">
               <label><var>x</var><input name="x" data-symbol="x" value="3" spellcheck="false" required></label>

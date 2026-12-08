@@ -11,7 +11,14 @@
 .calculator legend, .order-field > span { font-size: .9rem; font-weight: 650; margin-bottom: .5rem; }
 .point-heading { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .8rem; margin-bottom: .5rem; }
 .point-heading > span { font-size: .9rem; font-weight: 650; }
-.calculator .point-heading select { flex: 1 1 14rem; width: 0; min-width: min(14rem, 100%); font-size: .88rem; }
+.example-picker { position: relative; flex: 1 1 14rem; min-width: 0; }
+.example-picker > button { display: flex; justify-content: space-between; gap: .5rem; width: 100%; text-align: left; }
+.example-options { position: absolute; z-index: 2; inset: calc(100% + .25rem) 0 auto auto; width: min(31rem, calc(100vw - 3.5rem)); max-height: min(25rem, 60vh); overflow-y: auto; padding: .4rem; border: 1px solid var(--line); border-radius: .4rem; background: #fffefa; box-shadow: 0 .25rem .8rem #24332124; }
+.example-options[hidden] { display: none; }
+.example-options button { display: block; width: 100%; text-align: left; border: 0; background: transparent; }
+.example-card { border-top: 1px solid var(--line); padding-bottom: .35rem; }
+.example-card p, .example-card a { font-size: .82rem; margin: 0 .7rem .35rem; }
+.example-card a { display: inline-block; text-decoration: underline; }
 .parameter-fields, .coordinate-fields { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .7rem; }
 .calculator label { display: grid; gap: .28rem; }
 .calculator var, .values dt { color: var(--muted); font-family: Cambria, Georgia, serif; }
