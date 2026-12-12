@@ -1,0 +1,574 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,array,longtable}
+\setlength{\LTcapwidth}{\textwidth}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\usepackage{microtype}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,pdftitle={Mathematical Practitioners in the Age of AI},pdfauthor={Mite Wang}}
+\urlstyle{same}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\N}{\mathbb N}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Hist}{\mathcal H}
+\newcommand{\PH}{P_{\mathrm H}}
+\newcommand{\CH}{C_{\mathrm H}}
+\newcommand{\D}{D_R}
+
+\title{Mathematical Practitioners in the Age of AI:\\Knowledge Interfaces, Research Architecture,\\and the Limits of Human Understanding}
+\author{Mite Wang}
+\date{12 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+AI assistance changes which mathematical activities require a researcher to personally reconstruct the knowledge on which a proof depends. This observation raises two distinct questions: how can reliable knowledge interfaces broaden mathematical participation, and can such interfaces indefinitely preserve human understanding as mathematical production advances? We formulate a conditional framework in which a research history includes learning, collaboration, external storage, computation, verification, and explanation. For a fixed research frontier and acceptance standard, its optimal cognitive demand is the infimum of the peak simultaneous human demand over admissible candidate histories. Elementary order arguments then separate optional tool expansion, increasingly demanding standards of human participation, and capacity constraints. We distinguish a strict feasibility margin from an unattained boundary infimum, prove eventual stabilization of a capacity-bounded integer frontier, and derive a conditional separation between production and understanding frontiers. A bounded-interface theorem supplies a converse sufficient condition, with explicit continuation and scheduling assumptions. An infinite-branching counterexample shows why separate feasibility at every finite level does not establish one indefinitely progressing research history. We also distinguish time-varying capacity from cumulative work and research throughput. The framework organizes questions about mathematical roles, education, contribution assessment, and independent participation without identifying proof certification with human understanding. Its formal conclusions are conditional and elementary; it establishes neither an empirical cognitive lower bound nor the eventual cessation of mathematics as a whole.
+\end{abstract}
+
+\noindent\textbf{Keywords:} mathematical understanding; AI-assisted mathematics; knowledge interfaces; cognitive offloading; formal verification; research organization.
+
+\begin{center}
+\small Version 1.0
+\end{center}
+
+\section{Introduction}
+
+A mathematical proof may depend on substantially more knowledge than any one of its users can reconstruct. A researcher can correctly apply a theorem while leaving its proof to a trusted, inspectable body of literature. This division of work is already part of mathematical practice. AI assistance may enlarge its scale: systems can search for relevant results, propose intermediate statements, construct formal proofs, and help reorganize explanations. The important question is therefore not simply how much mathematics an individual knows. It is which knowledge that individual, or an explicitly specified team, must actively understand to accomplish a particular research goal.
+
+This paper is the third contribution in a series. The first examines mathematical difficulty through structural insight, theoretical compression, and computational limits \cite{wang-difficulty}. The second considers the organization and healthy growth of mathematical knowledge, including the costs of refusing forms of cognitive extension \cite{wang-methodology}. The present paper changes the object of analysis from problems and knowledge systems to mathematical practitioners. It asks how knowledge reuse changes the demands placed on people, how those demands depend on the intended form of human participation, and what would justify predicting a separation between mathematical production and human understanding.
+
+Our starting point is the distinction between \emph{logical dependence} and \emph{personal cognitive dependence}. A conclusion must have an adequate chain of justification relative to its declared foundations. It does not follow that every user must internally reproduce the whole chain. Conversely, distributing work among people and machines does not by itself establish that the resulting statement answers the intended question, that a specified person understands its mechanism, or that a team has integrated its members' local understanding.
+
+The contribution is an organizing framework with explicit quantifiers. We optimize over complete candidate research histories rather than over one fixed proof or one investigator's attempted route. We then distinguish several conclusions that are easily conflated: a lower infimum after tools become optional; existence of a history below a capacity bound; a uniform bound on all attainable frontier levels; and existence of a single research process that continues through arbitrarily high levels. These distinctions yield elementary propositions and counterexamples. Their value is to expose assumptions required by substantive forecasts, rather than to introduce a new deep theorem about cognition.
+
+The paper also distinguishes four acceptance standards: certified production, correct human use, human understanding of a mechanism, and creative human contribution grounded in such understanding. These are nested requirements on the same research target, not a universal ranking of people. The subject of understanding can be an author, a reader, a designated team, or a wider community, provided the corresponding criterion is specified. This matters because a proof can become understandable to a later reader even when its original producer did not understand its essential mechanism.
+
+Several parts of this perspective have established antecedents. Mathematical understanding and communication are central to Thurston's account of mathematical progress \cite{thurston}; mathematical proof reading admits different strategies \cite{weber}; modularity and information hiding are familiar in software engineering \cite{parnas}; and cognitive offloading, extended cognition, and distributed cognition have substantial literatures \cite{risko,clark,hutchins}. We do not claim to originate those ideas. The proposed increment is to combine them with a history-based optimization model, explicit acceptance standards, and careful capacity and continuation arguments. In particular, neither the growth of a library nor an observed increase in proof length establishes the lower bounds required by our conditional horizon theorem.
+
+Sections~\ref{sec:interfaces}--\ref{sec:model} introduce knowledge interfaces and the model. Sections~\ref{sec:orders}--\ref{sec:continuation} analyze feasibility, bounded frontiers, understanding, and continuation. Section~\ref{sec:time} separates capacity from work and time. The remaining sections examine a formalization case, changing mathematical roles, and an empirical research agenda.
+
+\section{Proof reuse and inspectable knowledge interfaces}\label{sec:interfaces}
+
+\subsection{Using a theorem and reconstructing its proof}
+
+Fermat's Last Theorem gives a simple example of the distinction. The work of Wiles and Taylor--Wiles established the relevant modularity result from which the theorem follows through previously developed connections \cite{wiles,taylor-wiles}. A researcher who wants to rule out nonzero integer solutions of
+\[
+ a^{2p}+b^{3p}=c^{5p},\qquad p\in\{3,4,\ldots\},
+\]
+can set $x=a^2$, $y=b^3$, and $z=c^5$, and apply Fermat's Last Theorem with exponent $p$. This is an elementary illustration of reuse, not a claim of research novelty. The user must check the integer domain, the exponent condition, and nonvanishing. Reconstructing the entire modularity proof is a different task.
+
+Conditional mathematics provides another example. In its historical setting, Schoenfeld's result under the Riemann Hypothesis gives, for $x\geq2657$,
+\[
+ \bigl|\pi(x)-\operatorname{li}(x)\bigr|
+ <\frac{\sqrt{x}\log x}{8\pi},
+\]
+with the corresponding convention for the logarithmic integral \cite{schoenfeld}. If $H$ denotes the hypothesis and $T$ the estimate, the proven implication is $H\Rightarrow T$. A record of this implication remains useful even while the status of $H$ is unresolved in the relevant setting. It must not be silently converted into an unconditional assertion of $T$. Conditional results therefore illustrate both the usefulness of organized dependencies and the importance of preserving their logical status.
+
+Large collaborative proofs make personal reconstruction an especially demanding requirement. Gorenstein's 1983 account described the finite simple group classification as involving approximately one hundred group theorists, five hundred papers, and ten thousand printed pages \cite{gorenstein}. These are historical estimates, not present-day totals. The pertinent organizational issue is how subsequent researchers can use, inspect, repair, and explain a body of work distributed across many sources. Reuse does not remove the need for foundational expertise; it creates continuing demand for people who maintain the reliability of shared results.
+
+Thurston emphasizes understanding and communication alongside proof \cite{thurston}. Weber and Mejia-Ramos's exploratory interviews with nine mathematicians document different proof-reading strategies, including reliance on trusted sources and reading at different levels of detail \cite{weber}. The small sample does not justify population proportions. It nevertheless provides a concrete point of contact with the distinction between understanding a theorem's use and reading every line of its derivation.
+
+\subsection{What an interface must preserve}
+
+We use \emph{knowledge interface} for the information through which a result can be reliably reused. At minimum, an interface identifies the objects and quantifiers, the complete hypotheses and conclusion, the proof status and foundational dependencies, and the conventions needed to connect it to other results. It should also provide examples of misuse and a route into the proof when deeper inspection becomes necessary. A change of representation is itself a mathematical claim and may require a separate proof.
+
+An interface hides detail during routine use without making that detail uninspectable. For instance, a number-theoretic result involving a norm representation may require positivity, divisibility, primitivity, a direction congruence, and a coprimality conclusion. Omitting the last condition may invalidate a subsequent integer-lifting step even though the broad description of the theorem sounds appropriate; the four-cube project discussed below provides a concrete setting for this issue \cite{four-cubes,lean-project}. The relevant distinction is therefore not between knowing everything and knowing nothing. It is between knowledge necessary for the present composition and knowledge that remains reliably accessible at another level.
+
+There are costs on both sides. Search, notation translation, hypothesis checking, version maintenance, communication, and repair can outweigh the savings from reuse. Moreover, a new research problem may require reopening a proof to locate precisely where a restrictive assumption is used. A mature interface supports both routine application and selective descent into its implementation. Permanent opacity would constrain future generalization.
+
+\subsection{The software analogy and its limits}
+
+Software development offers an organizational comparison. IBM's historical account identifies the delivered Fortran compiler in 1957 as a milestone in higher-level scientific programming \cite{ibm}. Subsequent layers of reusable systems allow an application developer to create value without reconstructing an operating system, compiler, database engine, and network stack for each project. Parnas's account of module decomposition explains why the design of boundaries, rather than merely dividing a program into pieces, matters for comprehensibility and change \cite{parnas}.
+
+Mathematics already has powerful abstractions. The proposed analogy concerns the maintenance, discovery, composition, and checking of knowledge, not the invention of abstraction itself. Nor does it imply that mathematical discovery can be converted into a fixed production line. Brooks's distinction between essential and accidental difficulties in software engineering \cite{brooks} is useful here: removing repeated translation and reconstruction does not remove the need to discover a new structure or overcome a computational obstacle. The desired infrastructure makes more resources available for such work and preserves access to the underlying mathematics.
+
+\section{Candidate histories and peak cognitive demand}\label{sec:model}
+
+\subsection{What is fixed before comparison}
+
+The model starts with a declared class of mathematical targets and a grading of research achievement by $n\in\N_0$. A grade may describe successive generalizations of a problem family or milestones defined in advance. It is not publication date, proof length, or the number of generated instances. The grading must be chosen before making capacity claims. Distinct branches of mathematics need not share a useful scalar order.
+
+A research regime $R$ specifies allowed tools, participants, forms of collaboration, external storage, learning, and noncognitive resource policies. An acceptance standard $U$ specifies what must be achieved and, when human understanding is required, whose understanding counts and how it is assessed. Background knowledge and the permitted treatment of earlier results are part of the specification. Thus a comparison cannot quietly give one regime a prepared theory and charge the other for creating it.
+
+A \emph{candidate research history} is a finite process, including its duration and internal organization, that meets these conditions. Its record may contain mathematical exploration, study, failed attempts, AI interaction, machine calculation, verification, explanation, coordination, and revisions. Candidates are defined \emph{before} imposing the human capacity ceiling under investigation. Otherwise an empty feasible set could merely reflect that the desired obstruction was built into the definition.
+
+One may impose other resource constraints at this stage, but must state which ones are included. If candidates ignore the cost of finding a route or assume an ideal machine, later existence results apply to that idealization. A candidate is not automatically an algorithm for discovering itself. Where unlimited-duration progress is discussed, each finite segment still has finite duration and resource use; no infinitely large machine or infinite achievement at a finite time is assumed.
+
+\subsection{The demand functional}
+
+Fix a common operational scale of simultaneous human cognitive demand. For a history $h$ of duration $T_h<\infty$, write $q_h(s)\in[0,\infty]$ for the demand assigned to humans at local time $s$. It includes coordination and checking that the specified understanding standard requires. Define its peak by
+\begin{equation}\label{eq:peak}
+ \PH(h)=\sup_{0\leq s\leq T_h}q_h(s).
+\end{equation}
+This is an abstract cost functional. The paper supplies no empirical calibration converting a proof into units of brain capacity. A more detailed treatment could use a vector of demands and allocation constraints. The scalar model is useful only when its aggregation convention and subject of assessment remain fixed.
+
+\begin{definition}[Optimal demand]\label{def:demand}
+Let $\Hist_R(n,U)$ consist of candidate histories that attain grade at least $n$ under regime $R$ and acceptance standard $U$. The optimal peak demand is
+\begin{equation}\label{eq:demand}
+ D_R(n,U)=\inf_{h\in\Hist_R(n,U)}\PH(h),
+ \qquad \inf\varnothing=+\infty.
+\end{equation}
+\end{definition}
+
+The infimum includes every allowed way to divide work, store intermediate results, use old theorems, change representations, or obtain an explanation. It need not be attained. A lower bound on $D_R$ must rule out all such permitted alternatives, rather than only show that one familiar proof is difficult. An observed successful route gives an upper bound. Failed attempts generally do not give a lower bound.
+
+The distinction between stored knowledge and simultaneous demand is essential. A finite agent can perform a long sequence of tasks, recording completed steps externally. A recursive rule may describe an arbitrarily long derivation with little active state. The number of facts in an archive and the total work completed therefore need not be bounded by the peak in \eqref{eq:peak}. What matters for a capacity obstruction is the demand remaining after permitted compression, sequencing, storage, and delegation.
+
+Jones's study of the burden of knowledge connects accumulated knowledge with learning, specialization, and teamwork \cite{jones}. Risko and Gilbert examine cognitive offloading through external actions and resources \cite{risko}. Neither supplies the claim that $D_R(n,U)$ must diverge for every mathematical frontier. Such divergence is an additional mathematical or empirical hypothesis about a specified task class and standard.
+
+\subsection{Capacity and the subject of understanding}
+
+A constant ceiling $C<\infty$ makes a candidate \emph{capacity-feasible} when $q_h(s)\leq C$ throughout, equivalently $\PH(h)\leq C$. All other requirements already included in the candidate definition remain in force. Where individual capacities can be aggregated in a common additive scale, an idealized community bound may be written
+\begin{equation}\label{eq:community}
+ \CH(t)\leq\sum_{i=1}^{N(t)}k_i(t)
+ \leq N_{\max}k_{\max}=C_{\max}<\infty.
+\end{equation}
+The uniform bounds and the aggregation convention are assumptions. The inequality does not assert that communication is free or that distributed pieces of understanding automatically compose.
+
+For an author, a reader, and a team, the same proof may generate different histories and demands. A team standard must specify which connections must be jointly checked and what communication counts as integrating local understanding. Merely saying that every line is understood by someone is insufficient when no one verifies how the parts fit. Conversely, requiring one individual to reconstruct every foundation would impose a much stronger standard than most uses of a theorem require.
+
+The focus on internal demand is a modeling choice, not a rejection of extended or distributed cognition \cite{clark,hutchins}. External resources are already included in the histories. The residual functional asks which requirements a declared standard still assigns to the designated human subjects. If an expanded cognitive system itself is the subject, its state space, cost convention, and acceptance criterion must be specified accordingly.
+
+\section{Order properties and the boundary of feasibility}\label{sec:orders}
+
+\begin{proposition}[Three nesting relations]\label{prop:nesting}
+With a common demand functional, the following hold.
+\begin{enumerate}
+\item If $\Hist_{R_0}(n,U)\subseteq\Hist_{R_A}(n,U)$, then
+\[
+ D_{R_A}(n,U)\leq D_{R_0}(n,U).
+\]
+\item If $\Hist_R(n,U')\subseteq\Hist_R(n,U)$, then
+\[
+ D_R(n,U)\leq D_R(n,U').
+\]
+\item If achievement means attaining at least the stated grade, then
+\[
+ \Hist_R(n+1,U)\subseteq\Hist_R(n,U),
+ \qquad D_R(n,U)\leq D_R(n+1,U).
+\]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Taking an infimum over a larger set cannot increase its value. This remains true for empty sets under the convention in Definition~\ref{def:demand}. The first two conclusions apply this fact to their assumed inclusions. The third inclusion follows because attaining grade at least $n+1$ also attains grade at least $n$.
+\end{proof}
+
+The first relation formalizes \emph{optional} AI assistance. Regime $R_0$ can already permit ordinary computation, literature, and collaboration. Regime $R_A$ adds AI activity while retaining all earlier candidates. The relation does not say that every AI-assisted attempt is better. Coordination and verification may make an attempt more expensive, and a researcher may choose an earlier route. If a policy forces AI use, changes the participants, removes other resources, or raises the acceptance standard, the inclusion requires a new argument.
+
+The third relation gives nondecreasing demand, not strict increase or unbounded growth. It also depends on cumulative grading. Arbitrary unrelated problems do not inherit it merely because they are listed in an order.
+
+\begin{proposition}[Strict margin and boundary infimum]\label{prop:margin}
+Fix $n,R,U$ and a finite ceiling $C\geq0$.
+\begin{enumerate}
+\item If $D_R(n,U)<C$, there exists $h\in\Hist_R(n,U)$ with $\PH(h)<C$.
+\item If a capacity-feasible candidate exists, then $D_R(n,U)\leq C$.
+\item If $D_R(n,U)>C$, no capacity-feasible candidate exists.
+\item The equality $D_R(n,U)=C$ alone decides neither existence nor nonexistence.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For the first assertion choose a real $a$ with $D_R(n,U)<a<C$. By the defining property of the infimum, some candidate has peak below $a$. The second assertion follows by evaluating the infimum at a feasible candidate, and the third is its contrapositive. For the last assertion, a singleton candidate set with peak $C$ is feasible, whereas candidates with peaks $C+1/m$, $m\geq1$, have the same infimum and none is feasible.
+\end{proof}
+
+The first assertion is an existence statement within the chosen candidate space. It does not produce a search method, and it cannot repair resource constraints omitted from that space. The boundary example also explains why a non-strict inequality between a lower envelope and a capacity line is not sufficient without attainment. Compactness or another attainment hypothesis could close that gap, but it is not part of the present general model.
+
+As illustrative demand functions, let $D_0(n)=n$. Both
+\[
+ D_A(n)=\min\{n,4\sqrt n\},\qquad
+ \widetilde D_A(n)=\min\{n,23(1-e^{-n/30})\}
+\]
+obey the direction expected from optional assistance. For $C=40$, the first still crosses the ceiling, while the second stays strictly below it. These are mathematical examples, not measured trajectories. A lower curve can delay a barrier or avoid a particular barrier altogether. A claim that abstraction can \emph{only} delay a barrier needs an additional unbounded-demand assumption.
+
+\section{A conditional finite-frontier theorem}\label{sec:horizon}
+
+We now distinguish candidates from one actual research process $\xi$. Every certified achievement by time $t$ is required to come from an executed finite prefix that qualifies as a candidate under the declared regime. Let
+\[
+ F_{R,U}^{\xi}(t)\in\N_0
+\]
+be the highest grade achieved by that time, with grade $0$ as an initial convention. Assume finitely many achievement events in every finite time interval. Because it records the highest grade ever attained, $F_{R,U}^{\xi}$ is nondecreasing. It is not a claim that a particular person's present memory never deteriorates; a current-understanding measure would be a different function.
+
+\begin{theorem}[Capacity barrier and eventual stabilization]\label{thm:horizon}
+Fix $R,U$ and a process $\xi$ whose human demand never exceeds a constant $C_{\max}<\infty$. If, for some integer $n_0\geq1$,
+\begin{equation}\label{eq:barrier}
+ D_R(n_0,U)>C_{\max},
+\end{equation}
+then $F_{R,U}^{\xi}(t)\leq n_0-1$ for all $t\geq0$. Moreover, there exist a finite time $t_*$ and a grade $m\leq n_0-1$ such that
+\[
+ F_{R,U}^{\xi}(t)=m\qquad\text{for all }t\geq t_*.
+\]
+\end{theorem}
+
+\begin{proof}
+Reaching grade at least $n_0$ would supply an executed candidate in $\Hist_R(n_0,U)$ with peak at most $C_{\max}$, contradicting Proposition~\ref{prop:margin}. Thus the frontier takes values in the nonempty finite set $\{0,\ldots,n_0-1\}$. Its actual range has a largest value $m$. Some finite time $t_*$ realizes that value. Nondecrease prevents subsequent values below $m$, and maximality of the actual range prevents values above it.
+\end{proof}
+
+\begin{corollary}\label{cor:divergence}
+If $D_R(n,U)\to\infty$ as $n\to\infty$, every process with the stated fixed capacity ceiling has an eventually constant frontier under $U$.
+\end{corollary}
+
+\begin{proof}
+Choose $n_0$ satisfying \eqref{eq:barrier} and apply Theorem~\ref{thm:horizon}.
+\end{proof}
+
+The theorem is an order argument whose substantive premise is \eqref{eq:barrier}. It does not establish that premise for real mathematical research. In particular, an expanding archive, longer training, or a difficult known proof does not show that every allowed route has a large peak. The infimum already includes potential unifying theories and better explanations permitted by the regime.
+
+Eventual constancy concerns a specified integer frontier. It does not rule out infinitely many discoveries, repairs, explanations, or new connections within its attained levels. To infer cessation of mathematics as a whole one would additionally need an adequate grading on which every sustained, meaningful form of progress necessarily advances. That assumption would have to address alternative research directions and changes in the organization of knowledge. No such global grading or coverage claim is established here.
+
+\section{Production, use, understanding, and creative contribution}\label{sec:standards}
+
+\subsection{Four standards for a common target}
+
+For a fixed mathematical goal, distinguish the standards in Table~\ref{tab:standards}. The standards are deliberately cumulative. A different taxonomy is possible, but the subsequent inequalities apply only when its nesting is real.
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{@{}L{0.12\textwidth}L{0.23\textwidth}L{0.57\textwidth}@{}}
+\toprule
+Standard & Achievement & Additional requirement concerning humans\\
+\midrule
+$U_0$ & Certified production & A correctly specified mathematical result is obtained with the stipulated evidence; no mechanism-understanding requirement is added.\\[3pt]
+$U_1$ & Correct use & Designated people can state the meaning, hypotheses, and scope and apply the result appropriately.\\[3pt]
+$U_2$ & Mechanism understanding & In addition to $U_1$, they can explain key structure, proof strategy, and relevant failure boundaries.\\[3pt]
+$U_3$ & Understanding-based creation & In addition to $U_2$, an identified human contribution introduces a substantively new question, structure, or proof route.\\
+\bottomrule
+\end{tabular}
+\caption{Nested acceptance requirements, not ranks assigned to people.}\label{tab:standards}
+\end{table}
+
+The designated subjects can include authors, readers, or teams. Under $U_2$, a later reader's explanation and transfer to a related problem can be relevant evidence even if the original author worked differently. For teams, the specification must include how understanding of interacting modules is connected. Hamami and Morris's account of understanding proofs through a reasonable reconstruction of proof plans provides one pertinent philosophical treatment \cite{hamami}. We use operational tasks to make the requirement discussable without claiming that one test exhausts mathematical understanding.
+
+Standards $U_0$ and $U_1$ already require fidelity to the intended target. A machine proof of proportional representation is not a certificate of exact integer parametrization. Similarly, a theorem proved under an additional hypothesis does not fulfill an unconditional request. Formal checking principally establishes derivability of the formal statement; semantic fidelity and mathematical value require their own checks \cite{mathlib}.
+
+The label $U_3$ does not define all creativity. A person can make a fruitful observation before understanding it, and machine search may generate a novel result. The added criterion concerns a particular objective: evidenced human creation grounded in mechanism understanding. It neither denies originality to other processes nor settles whether machines understand in a human sense.
+
+\subsection{Ordering and conditional separation}
+
+For genuinely nested standards, Proposition~\ref{prop:nesting} gives
+\begin{equation}\label{eq:standard-order}
+ D_R(n,U_0)\leq D_R(n,U_1)\leq D_R(n,U_2)\leq D_R(n,U_3).
+\end{equation}
+For the same actual process, subject specification, resource constraints, and cumulative grading, the corresponding certified achievement records satisfy
+\begin{equation}\label{eq:frontier-order}
+ F_{R,U_0}^{\xi}(t)\geq F_{R,U_1}^{\xi}(t)
+ \geq F_{R,U_2}^{\xi}(t)\geq F_{R,U_3}^{\xi}(t).
+\end{equation}
+These inequalities alone establish no strict or growing gap.
+
+\begin{theorem}[Conditional separation of frontiers]\label{thm:separation}
+Under the setting of Theorem~\ref{thm:horizon}, suppose the four standards are nested, $F_{R,U_0}^{\xi}$ is unbounded, and
+\[
+ D_R(n_0,U_2)>C_{\max}
+\]
+for some $n_0$. Then
+\[
+ F_{R,U_0}^{\xi}(t)-F_{R,U_2}^{\xi}(t)\longrightarrow\infty,
+ \qquad
+ F_{R,U_0}^{\xi}(t)-F_{R,U_3}^{\xi}(t)\longrightarrow\infty
+\]
+as $t\to\infty$.
+\end{theorem}
+
+\begin{proof}
+Theorem~\ref{thm:horizon} bounds the $U_2$ frontier by $n_0-1$, and \eqref{eq:frontier-order} gives the same bound for $U_3$. A nondecreasing unbounded function on $[0,\infty)$ tends to infinity: after it exceeds any fixed threshold it never falls below that threshold. Subtracting a uniformly bounded frontier proves both assertions.
+\end{proof}
+
+The assumption concerns one actually unbounded production process, not merely a separate possible history for every grade. This distinction will be important below. The result is also tied to the chosen scale of grades; it is not a measurement of psychological distance between people and machines.
+
+Our main long-term research conjecture is that, if AI continues to advance mathematically significant frontiers while human cognitive organization remains broadly comparable, some production frontiers will eventually outrun human mechanism understanding and understanding-based creation. Earlier expansion of participation is compatible with this conjecture. More people could reach previously inaccessible research levels while the most demanding levels move further ahead. Theorem~\ref{thm:separation} identifies sufficient conditions; it does not prove that real frontiers satisfy them. Persistent theoretical compression and improved explanation could instead prevent the required understanding barrier and defeat this conjecture for the frontier under study.
+
+Statements about successive historical stages need the same care. One fixed demand function cannot be globally bounded and unbounded. An early period of apparent saturation followed by later difficulty may reflect only a finite-range improvement, a broader target class, a different regime, or a stronger acceptance criterion. A forecast should identify which specification has changed.
+
+\section{Bounded interfaces and compatible continuation}\label{sec:continuation}
+
+\subsection{Separate attainment is weaker than a sustained history}
+
+If $D_R(n,U)<C$ for every finite $n$, Proposition~\ref{prop:margin} supplies a capacity-feasible candidate for every level. This proves that the capacity constraint imposes no \emph{uniform finite upper bound across all candidates}. It does not yet provide a single process with unbounded frontier. Histories suitable for different levels may make incompatible early commitments.
+
+\begin{example}[Arbitrarily long finite branches without an infinite branch]\label{ex:branches}
+Consider a rooted research tree. Its first step irrevocably chooses a positive integer $m$. That choice opens a branch of exactly $m$ successive achievements, of grades $1,\ldots,m$, and no further achievement is possible on that branch. Every step takes one unit of time and has cognitive demand $1$. No reset or transition to another branch is allowed.
+
+For every $n\geq1$ there is a finite history reaching grade $n$: choose $m\geq n$. Thus $D_R(n,U)=1$ for every $n$, with attained infima. Yet every actual process chooses one finite $m$ at its first step and has frontier at most $m$. There is no process that reaches all finite grades.
+\end{example}
+
+The candidates are nested by achieved grade, but their separate existence does not make them coherent prefixes of one history. In quantifier form, separate attainability is $\forall n\,\exists h_n$, whereas sustained progress requires $\exists\xi\,\forall n\,\exists t_n$ at which that one process reaches grade $n$. This is a failure of a continuation or compactness property: the root has infinitely many finite branches and no infinite branch. It is distinct from the unattained-infimum example in Proposition~\ref{prop:margin}. An attainment hypothesis repairs the latter and does not repair the former. The example is an abstract research organization, not a claim about the physical limits of writing arbitrary integers; its declared cost functional assigns the same demand to each choice.
+
+\subsection{A sufficient condition with scheduling made explicit}
+
+We formulate a strong sufficient condition in terms of certified boundary states. Such a state records completed achievements, relevant resources, and the active human state. An external record may grow while the active human demand remains bounded, but accessing and managing that record must be included in the assigned costs.
+
+\begin{definition}[Continuable bounded interface]\label{def:interface}
+For a regime $R$, standard $U$, and constant $K<\infty$, a continuable bounded interface consists of an initial boundary state $s_0$ and a continuation rule $E$ with the following properties.
+\begin{enumerate}
+\item For every boundary state $s$ reachable using the rule and every finite requested grade $n$, $E(s,n)$ is an allowed finite-duration segment ending at a boundary state with certified grade at least $n$ and at least the grade already certified at $s$.
+\item Every such segment, including preparation, communication, verification, explanation, and transitions, has human demand at most $K$. Earlier certification records are preserved under the chosen standard.
+\item Finite concatenations produced by the rule are allowed by the same resource policy. No uncounted cumulative obligation or incompatible initial commitment invalidates a later segment. Execution is prefix-local: a locally finite infinite concatenation is admitted whenever all its finite prefixes are admitted, with no additional global exclusion of their union.
+\item Segments can be scheduled without finite-time accumulation. In particular, it is sufficient that allowed idle periods with demand at most $K$ can make each stage last at least one unit of time.
+\end{enumerate}
+\end{definition}
+
+The continuation rule may be nonconstructive unless effectiveness is separately assumed. The definition also includes goal-index management: an external controller that selects successive targets cannot be treated as costless if the declared standard requires humans to understand those selections. There is no assertion that such an interface exists for mathematics as a whole.
+
+\begin{theorem}[Bounded-interface sufficiency]\label{thm:interface}
+If a continuable bounded interface exists for $R,U,K$, then for every constant capacity $C\geq K$ there is an allowed process with human demand at most $C$ whose certified frontier is unbounded. Every finite requested grade is attained at a finite time, while the stage-completion times tend to infinity.
+\end{theorem}
+
+\begin{proof}
+Starting at $s_0$, apply $E(s_0,1)$, and then successively apply the continuation rule to the resulting boundary state with requested grades $2,3,\ldots$. Induction gives a finite allowed concatenation for every finite number of stages. The concatenations agree on their prefixes, so they define one process. Each finite stage has finite duration; the scheduling condition prevents infinitely many stages from being completed in a finite interval. The demand bound holds within every segment and at its transitions, hence throughout the concatenated process. Its $n$th completion certifies grade at least $n$.
+\end{proof}
+
+A common reset protocol is one way to satisfy the definition. Independently solvable tasks can be run successively if every run can return to an admissible common active state, previously certified outputs remain accessible, the reset and control costs stay within $K$, and the resource policy permits indefinite repetition in time. Those conditions must be verified; the word ``reset'' alone does not supply them.
+
+For $U_0$, a fixed interface might delegate most mathematical activity to machines. For $U_2$, the same theorem requires a much stronger hypothesis: each stage must genuinely meet the designated human understanding tests within the common bound. A fixed set of buttons is not evidence for that property. Conversely, finite capacity alone does not imply that only finitely many propositions can be understood. Induction and general descriptions can cover infinite families. The open question is whether increasingly significant research targets necessarily impose demand that resists all allowed compression and sequencing.
+
+\section{Changing capacity, cumulative work, and throughput}\label{sec:time}
+
+\subsection{A necessary condition for time-varying capacity}
+
+Suppose capacity is a function $\CH(t)$ rather than a fixed ceiling. Candidate histories, their demand scale, and the acceptance standard must remain comparable. Set
+\[
+ \CH^{\uparrow}(t)=\sup_{0\leq s\leq t}\CH(s).
+\]
+
+\begin{proposition}[Historical-maximum necessary condition]\label{prop:timecapacity}
+If an allowed process respects the pointwise capacity constraint and attains grade $n$ by time $t$, then
+\[
+ D_R(n,U)\leq \CH^{\uparrow}(t).
+\]
+\end{proposition}
+
+\begin{proof}
+The executed prefix supplies a candidate history whose demand at each of its times is bounded by the available capacity at the corresponding global time. Its peak is therefore at most $\CH^{\uparrow}(t)$. The defining infimum is no larger than that peak.
+\end{proof}
+
+This is a deliberately weak necessary condition. For example, a task may require demand $2$ continuously for one noninterruptible time unit, while capacity reaches $2$ only for half a time unit and is otherwise $1$. Its demand infimum and historical maximum can both be $2$, although the required interval is unavailable. Timing, coordination, and other resources still matter.
+
+If capacity has a uniform finite upper bound, Theorem~\ref{thm:horizon} still applies using that bound. If it does not, that theorem cannot simply be invoked. Nor does increasing capacity guarantee that understanding keeps pace with production. More radical changes in human cognition may require a new cost scale or a new definition of the understanding subject, rather than merely a larger number in the same inequality.
+
+\subsection{Slow progress without a capacity barrier}
+
+A bounded peak is compatible with arbitrarily large total work. To formalize a separate throughput restriction, suppose attaining successive grades incurs an additive accounting lower bound
+\[
+ S_n=\sum_{k=1}^{n}w_k,
+\]
+where $w_k\geq0$ is marginal work that cannot be counted twice through reuse. This condition is an assumption about the chosen progression, not something that follows from the cognitive model. Suppose the available cumulative work by time $t$ is at most $B_0+vt$, where $B_0,v<\infty$.
+
+\begin{proposition}[Vanishing average throughput]\label{prop:rate}
+If $S_n/n\to\infty$ and attaining grade $n$ requires at least $S_n$ units of the accounted work, then every process satisfying the stated work budget has
+\[
+ \frac{F(t)}{t}\longrightarrow0\qquad(t\to\infty).
+\]
+In particular, the premise holds if $w_k\to\infty$.
+\end{proposition}
+
+\begin{proof}
+Fix $M>0$. There is a constant $A_M<\infty$ such that $S_n\geq Mn-A_M$ for every $n$. With $n=F(t)$, the budget gives
+\[
+ MF(t)-A_M\leq B_0+vt.
+\]
+Hence $\limsup_{t\to\infty}F(t)/t\leq v/M$. Letting $M\to\infty$ proves the claim. If $w_k\to\infty$, its nonnegative arithmetic averages $S_n/n$ tend to infinity, giving the final assertion.
+\end{proof}
+
+The conclusion is zero long-run average speed, not eventual constancy. For example, $w_k=k$ gives completion times of quadratic order and an unbounded frontier of square-root order at a constant work rate. Conversely, a bounded increasing sequence such as $w_k=1-1/(k+1)$ has average tending to $1$; increasing marginal work alone does not imply vanishing throughput. Capacity and rate constraints answer different questions and can occur independently.
+
+\section{Formalization as a case of research architecture}\label{sec:case}
+
+The author's four-cube project gives a bounded illustration of the tasks involved in making mathematical work reusable \cite{four-cubes,lean-project,prove2me}. Its target is the equation
+\[
+ x^3+y^3+z^3+w^3=0
+\]
+over ordered integer quadruples. The independent Lean project's public README describes two directions: an eleven-parameter integer polynomial formula produces solutions, and every ordered integer solution is obtained using one of three fixed cyclic output orders. This is exact integer coverage, rather than merely a representation of proportional directions. The README identifies existence of a preimage as the coverage statement and places the minimum-parameter lower bound outside the project's formalization scope \cite{lean-project}.
+
+These claims should be separated from all other claims in the associated papers. Formal verification of the stated generation and coverage results does not automatically verify every additional optimality assertion. Nor does a public project record alone establish that a particular reader or author has understood every mechanism in the proofs.
+
+The repository also records a successful Lean 4.33.1 migration and complete-replay workflow, and a successful workflow for Prove2Me upload and resumption \cite{lean-project}. A Prove2Me theorem record is linked separately \cite{prove2me}. An upload workflow's success is evidence about the work it performed; it should not be silently enlarged into a claim about every platform publication or validation detail. The relevant methodological point is that a theorem's mathematical target, formal statement, dependencies, executable proof, and accessible explanation are distinct maintained objects.
+
+For either an author or a reader, understanding this project requires attention to such distinctions as exact coverage versus proportional coverage, treatment of common divisors, zero solutions, and nonprimitive solutions. Different contributors can specialize in mathematical construction, reverse coverage, formal transcription, software migration, or exposition. Research architecture connects these contributions and preserves the original target across them. The case illustrates the proposed categories; it does not measure $D_R$, establish a cognitive lower bound, or demonstrate general gains from AI.
+
+\section{Mathematical roles, participation, and education}\label{sec:roles}
+
+\subsection{Capabilities and possible divisions of labor}
+
+A practitioner's contribution cannot be adequately summarized by the complexity of derivations performed without assistance. Relevant capabilities include knowledge of definitions and techniques, mechanism understanding, reliable knowledge use, structural insight, research architecture, and auditing and organization. These capabilities can be combined in one person or distributed across a team. They should be assessed through the work actually performed rather than inferred from a title.
+
+The resulting roles may become more differentiated. Foundational theorists develop concepts and unifying structures that reduce future fragmentation. Domain specialists resolve technical obstacles and recognize subtle misuse. Mathematical knowledge engineers maintain formal libraries, interfaces, dependencies, explanations, and version compatibility. Research architects choose mathematical languages, decompose targets, and identify the conditions under which parts compose. Research coordinators schedule already specified tasks, allocate resources, and decide when evidence warrants continuing or suspending a route. Independent explorers can contribute observations, examples, and questions outside conventional institutions. These are proposed functional distinctions, not an established occupational taxonomy.
+
+Architecture and scheduling have related but different purposes. The former asks what must be proved and why the parts suffice. The latter asks which activities should occur when, with which people and tools. The continuation conditions in Definition~\ref{def:interface} show why scheduling is more than an administrative detail: independently successful local plans may not form one executable program. A good organization must also identify which mathematical connections need joint human understanding and which can be checked sequentially.
+
+\subsection{Participation and the persistence of standards}
+
+AI and public knowledge resources may allow an interested learner to start from a concrete problem, discover missing prerequisites, test examples, and acquire theory as the investigation develops. Such a route supplements sustained specialist training; it does not eliminate the need to understand objects, quantifiers, assumptions, and the difference between a conjecture and a proof.
+
+The collaboration around the aperiodic ``hat'' monotile supplies a pre-AI example of an important observation by an independent explorer joining specialist mathematical work \cite{smith,waterloo}. It does not estimate the success rate of independent research and is not evidence for an AI effect. Its relevance is organizational: observation, structural judgment, and technical proof need not originate from the same background.
+
+Three barriers should be distinguished. Entry requires time, knowledge access, and tools. Original contribution requires a worthwhile question or new mathematical insight. Credibility requires faithful statements, adequate proofs, provenance, and independently inspectable evidence. Assistance may lower some entry and execution costs without lowering the standard of correctness. An increase in submissions is consequently not sufficient evidence of an increase in valuable contributions.
+
+Resource inequalities can also change form. Access to powerful models, computation, curated libraries, and expert discussion may remain uneven even when some learning costs fall. Public infrastructure matters because otherwise new forms of dependence can replace old barriers. These are institutional questions to investigate, not automatic consequences of tool availability.
+
+\subsection{Education and contribution assessment}
+
+Education should cultivate both independent judgment and reliable assisted work. An independent exercise can ask a learner to explain an essential lemma, locate an error, or solve a perturbed problem. An assisted exercise can assess route design, appropriate theorem selection, evidence recording, and fidelity to the final goal. The relevant auxiliary resources should be declared rather than assuming that all understanding must be measured without notes or tools.
+
+A project claiming to improve understanding should provide more than a certified artifact. Explanations of critical hypotheses, transfer to related problems, identification of plausible but invalid variants, and delayed reassessment can provide complementary evidence. These tasks concern the knowledge actually claimed, not the ability to reconstruct the entire mathematical foundation.
+
+Assessment should likewise distinguish correctness, novelty, explanatory depth, reuse, and the contributions of individuals and teams. A unifying invariant can support many subsequent theorems while producing few separate publications. Repairing a definition may prevent widespread error without adding a new theorem. Such work has an identifiable effect on mathematical knowledge and should not disappear when evaluation counts isolated results. Production and human understanding remain mutually supporting aims, but they require different evidence.
+
+\section{Empirical questions and limitations}\label{sec:empirical}
+
+The formal results do not supply cognitive measurements. A first empirical program could compare matched mathematical tasks under three arrangements: ordinary literature and conventional tools; the same resources with a structured, verifiable knowledge library; and the same library with optional AI assistance. All groups should retain legitimate traditional computation and literature access. Otherwise the comparison risks attributing an artificial handicap to the absence of AI.
+
+Relevant measurements include independently accepted outcomes, human time, machine and financial resources, search and translation costs, correction cycles, target drift, and later transfer to unfamiliar problems. Timing only the first candidate proof omits verification and repair. Comparing the same participant across conditions can reduce some background differences but introduces learning effects; paired tasks, declared ordering, and background stratification are therefore important design questions.
+
+Table~\ref{tab:hypotheses} states research hypotheses rather than established effects. Each requires an agreed task population and assessment protocol.
+
+\begin{longtable}{@{}L{0.27\textwidth}L{0.31\textwidth}L{0.34\textwidth}@{}}
+\caption{Possible empirical comparisons and contrary evidence.}\label{tab:hypotheses}\\
+\toprule
+Hypothesis & Relevant observation & Evidence that would weaken it\\
+\midrule
+\endfirsthead
+\toprule
+Hypothesis & Relevant observation & Evidence that would weaken it\\
+\midrule
+\endhead
+Verifiable interfaces reduce reuse costs & Total learning, search, adaptation, and checking effort for matched targets & Maintenance, coordination, and repair absorb the savings\\[5pt]
+AI broadens effective participation & Independently assessed contributions from varied backgrounds & More entrants without more correct and worthwhile contributions\\[5pt]
+Knowledge engineering has distinct research value & Reuse, repaired dependencies, and reduced downstream cost & Added organization brings no net improvement or creates fragility\\[5pt]
+Production can outpace mechanism understanding & Different trends in accepted results and fixed understanding assessments & Explanation and education consistently close the observed gap\\[5pt]
+AI shifts particular cognitive barriers & Higher achieved grades under unchanged understanding tests & Apparent gains disappear when target fidelity and checking are controlled\\[5pt]
+Public infrastructure affects access & Opportunities and contributions across resource backgrounds & Tool concentration and access costs increase exclusion\\
+\bottomrule
+\end{longtable}
+
+Estimating the optimum in \eqref{eq:demand} is substantially harder than comparing observed workflows. An unsuccessful sample searches only a small part of the candidate space. A new successful abstraction gives an upper bound and can refute a proposed lower bound, but repeated failure does not certify that every possible abstraction fails. Restricted computational models may provide genuine lower bounds for defined tasks. Relating such bounds to human mechanism understanding would then require an explicit bridge between the formal memory or communication measure and the declared cognitive standard.
+
+Several limitations are structural. The grades, candidate histories, and demand scale are idealizations. Acceptance standards require operational elaboration and may vary by subject. The scalar aggregation can omit important allocation constraints unless they are included in candidates or costs. Optional-tool inequalities are consequences of set inclusion, not empirical estimates of effect size. The horizon theorem assumes a lower bound rather than proving it. The bounded-interface theorem assumes a robust continuation property rather than establishing it for actual mathematics. The long-term separation conjecture remains open to compression, improved explanation, changes in human capacity, and alternative frontier definitions.
+
+These limitations suggest useful research rather than eliminating the framework's purpose. A well-defined task family can reveal where coordination is costly, which interfaces reduce simultaneous demand, and which forms of explanation support transfer. Reporting the distinction between a measured upper bound, a model-specific lower bound, and a speculative forecast would make debates about AI and mathematical understanding more precise.
+
+\section{Conclusion}
+
+Reliable knowledge reuse allows finite individuals and teams to work with mathematics that exceeds what they can reconstruct internally. AI may strengthen this capability and alter the relative value of derivation, structural insight, interface maintenance, research architecture, and verification. The resulting opportunities do not require treating every mathematical practitioner as a less complete version of an unaided specialist.
+
+The same development requires care about what is growing. Certified output, correct use, mechanism understanding, and understanding-based human creation are different achievements. A fixed capacity ceiling produces an eventual frontier only when an appropriate lower bound on optimal demand is established. Conversely, uniformly bounded local demands support a sustained process only with compatible continuation and scheduling. Growing work can slow an unbounded process even when no capacity barrier is present.
+
+The practical aim is consequently twofold: build research systems that discover, verify, and preserve valuable mathematics, and build explanations, educational paths, and theories through which people can understand and continue that mathematics. The conditional framework identifies where these aims can diverge and which assumptions a prediction must defend. Determining their actual long-term relationship remains a mathematical, empirical, and institutional research program.
+
+\section*{AI assistance and provenance}
+
+This manuscript was prepared with extensive assistance from ChatGPT in developing the organization, articulating the formal model, drafting and checking elementary arguments and counterexamples, and preparing English prose and LaTeX. The mathematical case study and the preceding papers belong to the author's research program. AI is not listed as an author. Responsibility for the claims and disclosures in any submitted version rests with the named human author.
+
+No empirical cognitive experiment is reported; numerical demand curves and research trees in the text are illustrative mathematical constructions. The disclosure of AI assistance does not constitute an assessment of any author's or reader's understanding of every part of the manuscript.
+
+\begin{thebibliography}{99}
+\raggedright
+
+\bibitem{wang-difficulty}
+M. Wang, \emph{Mathematical Difficulty in the Age of AI: Structural Insight, Theoretical Compression, and Computational Limits}, preprint, 2026. Hexagon 2612.01074v1.
+\url{https://hexagonmath.org/2612.01074v1}.
+
+\bibitem{wang-methodology}
+M. Wang, \emph{Mathematical Methodology in the Age of AI: A Two-Level Framework for the Healthy Growth of Mathematics}, preprint, 2026. Hexagon 2612.01208v1.
+\url{https://hexagonmath.org/2612.01208v1}.
+
+\bibitem{wiles}
+A. Wiles, Modular elliptic curves and Fermat's Last Theorem, \emph{Annals of Mathematics} \textbf{141}(3) (1995), 443--551.
+\href{https://doi.org/10.2307/2118559}{doi:10.2307/2118559}.
+
+\bibitem{taylor-wiles}
+R. Taylor and A. Wiles, Ring-theoretic properties of certain Hecke algebras, \emph{Annals of Mathematics} \textbf{141}(3) (1995), 553--572.
+\href{https://doi.org/10.2307/2118560}{doi:10.2307/2118560}.
+
+\bibitem{schoenfeld}
+L. Schoenfeld, Sharper bounds for the Chebyshev functions $\theta(x)$ and $\psi(x)$. II, \emph{Mathematics of Computation} \textbf{30}(134) (1976), 337--360.
+\href{https://doi.org/10.1090/S0025-5718-1976-0457374-X}{doi:10.1090/S0025-5718-1976-0457374-X}.
+
+\bibitem{gorenstein}
+D. Gorenstein, \emph{The Classification of Finite Simple Groups}, vol.~1, Springer, 1983.
+\href{https://doi.org/10.1007/978-1-4613-3685-3}{doi:10.1007/978-1-4613-3685-3}.
+
+\bibitem{thurston}
+W. P. Thurston, On proof and progress in mathematics, \emph{Bulletin of the American Mathematical Society} \textbf{30}(2) (1994), 161--177.
+\href{https://doi.org/10.1090/S0273-0979-1994-00502-6}{doi:10.1090/S0273-0979-1994-00502-6}.
+
+\bibitem{weber}
+K. Weber and J. P. Mejia-Ramos, Why and how mathematicians read proofs: an exploratory study, \emph{Educational Studies in Mathematics} \textbf{76}(3) (2011), 329--344.
+\href{https://doi.org/10.1007/s10649-010-9292-z}{doi:10.1007/s10649-010-9292-z}.
+
+\bibitem{ibm}
+IBM, \emph{Fortran}, historical account.
+\url{https://www.ibm.com/history/fortran}.
+
+\bibitem{parnas}
+D. L. Parnas, On the criteria to be used in decomposing systems into modules, \emph{Communications of the ACM} \textbf{15}(12) (1972), 1053--1058.
+\href{https://doi.org/10.1145/361598.361623}{doi:10.1145/361598.361623}.
+
+\bibitem{brooks}
+F. P. Brooks, Jr., No silver bullet---essence and accidents of software engineering, \emph{Computer} \textbf{20}(4) (1987), 10--19.
+
+\bibitem{mathlib}
+The mathlib Community, The Lean mathematical library, in \emph{Proceedings of the 9th ACM SIGPLAN International Conference on Certified Programs and Proofs (CPP 2020)}, 2020.
+\href{https://doi.org/10.1145/3372885.3373824}{doi:10.1145/3372885.3373824}.
+
+\bibitem{jones}
+B. F. Jones, The burden of knowledge and the ``death of the Renaissance man'': is innovation getting harder?, \emph{Review of Economic Studies} \textbf{76}(1) (2009), 283--317.
+\href{https://doi.org/10.1111/j.1467-937X.2008.00531.x}{doi:10.1111/j.1467-937X.2008.00531.x}.
+
+\bibitem{risko}
+E. F. Risko and S. J. Gilbert, Cognitive offloading, \emph{Trends in Cognitive Sciences} \textbf{20}(9) (2016), 676--688.
+\href{https://doi.org/10.1016/j.tics.2016.07.002}{doi:10.1016/j.tics.2016.07.002}.
+
+\bibitem{hamami}
+Y. Hamami and R. L. Morris, Understanding in mathematics: the case of mathematical proofs, \emph{No\^us} \textbf{58}(4) (2024), 1073--1106.
+\href{https://doi.org/10.1111/nous.12489}{doi:10.1111/nous.12489}.
+
+\bibitem{smith}
+D. Smith, J. S. Myers, C. S. Kaplan, and C. Goodman-Strauss, An aperiodic monotile, \emph{Combinatorial Theory} \textbf{4}(1) (2024).
+\href{https://doi.org/10.5070/C64163843}{doi:10.5070/C64163843}.
+
+\bibitem{waterloo}
+University of Waterloo, \emph{A trick of the hat}, 13 April 2023.
+\url{https://uwaterloo.ca/news/mathematics/trick-hat}.
+
+\bibitem{four-cubes}
+M. Wang, \emph{A Complete Integer Polynomial Parametrization of the Four-Cube Equation}, preprint v1.2, 2026. Hexagon 2612.00824v1.
+\url{https://hexagonmath.org/2612.00824v1}.
+
+\bibitem{lean-project}
+M. Wang, \emph{Four-cube equation in Lean}, independent source project and reproducibility records, 2026.
+\url{https://github.com/mandolin/mandolin-maths-four-cubes-lean}.
+Lean 4.33.1 migration and complete replay:
+\url{https://github.com/mandolin/mandolin-maths-four-cubes-lean/actions/runs/48836387501}.
+Upload and resumption workflow:
+\url{https://github.com/mandolin/mandolin-maths-four-cubes-lean/actions/runs/48847791714}.
+
+\bibitem{prove2me}
+\emph{Four-cube main theorem}, Prove2Me theorem record, linked from the associated Hexagon entry.
+\url{https://prove2.me/theorems/c3137528-3a42-5a82-b126-f5d6443b3d83}.
+
+\bibitem{clark}
+A. Clark and D. J. Chalmers, The extended mind, \emph{Analysis} \textbf{58}(1) (1998), 7--19.
+\href{https://doi.org/10.1093/analys/58.1.7}{doi:10.1093/analys/58.1.7}.
+
+\bibitem{hutchins}
+E. Hutchins, \emph{Cognition in the Wild}, MIT Press, 1995.
+\url{https://mitpress.mit.edu/9780262581462/cognition-in-the-wild/}.
+
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,617 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,tabularx,array,microtype}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage[hidelinks]{hyperref}
+\usepackage[capitalise,noabbrev]{cleveref}
+\usepackage{enumitem}
+\setlist{nosep,leftmargin=*}
+\newtheorem{definition}{Definition}
+\newtheorem{proposition}[definition]{Proposition}
+\newtheorem{remark}[definition]{Remark}
+\newtheorem{example}[definition]{Example}
+% Preserve shared theorem numbering while giving cleveref the actual environment type.
+\AddToHook{env/proposition/begin}{\crefalias{definition}{proposition}}
+\AddToHook{env/remark/begin}{\crefalias{definition}{remark}}
+\AddToHook{env/example/begin}{\crefalias{definition}{example}}
+\newcommand{\K}{\mathcal K}
+\newcommand{\A}{\mathcal A}
+\newcommand{\F}{\mathcal F}
+\newcommand{\B}{\mathbf B}
+\newcommand{\dom}{\Omega}
+\newcommand{\ind}{\mathrm{ind}}
+\newcommand{\joint}{\mathrm{joint}}
+\newcommand{\sat}{\models}
+\definecolor{forest}{HTML}{245447}
+\definecolor{sage}{HTML}{E7F0E8}
+\definecolor{clay}{HTML}{B9874E}
+\definecolor{sand}{HTML}{F6EBDD}
+\definecolor{steel}{HTML}{527EAE}
+\definecolor{mist}{HTML}{E7EFF5}
+\tikzset{nodebox/.style={draw=forest,fill=sage,rounded corners=3pt,align=center,inner sep=7pt,font=\small},arr/.style={-{Stealth[length=2mm]},draw=forest,thick},fb/.style={arr,dashed,draw=clay}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\title{Mathematical Methodology in the Age of AI:\\ A Two-Level Framework for the Healthy Growth of Mathematics}
+\author{Mite Wang\\\small Independent researcher, Mandolin Maths Base}
+\date{12 December 2026\\\small Version 1.2}
+\hypersetup{pdftitle={Mathematical Methodology in the Age of AI: A Two-Level Framework for the Healthy Growth of Mathematics},pdfauthor={Mite Wang},pdfsubject={Mathematical methodology and research infrastructure},pdfkeywords={AI-assisted mathematics, problem families, evidence maintenance, mathematical computing}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Artificial intelligence (AI) changes not only the cost of mathematical investigations but also the feasible ways of organizing them. We distinguish accumulated knowledge, simultaneous human cognitive demand and cumulative research work, and propose a two-level framework for the sustained development of mathematics. Two counterfactual refusals of computational and cognitive assistance motivate a conditional finite-time frontier plateau for a bounded human community, even with ideal cooperation, as well as separate work-rate bounds. The plateau requires a justified demand lower bound for a declared frontier, understanding subject and acceptance standard; it does not follow from the growth of the knowledge stock alone. Four macro-level directions concern systematic knowledge development, human--AI division of research labour, shared computational infrastructure, and reciprocal support between mathematics and the empirical sciences. Eight micro-level principles concern problem families, structural reformulation, bidirectional reasoning, theory--computation feedback, adversarial inquiry, dynamic allocation, layered verification, and reusable research outputs. The two levels are connected by an evidence-aware lifecycle: an investigation may contribute a versioned mathematical asset to a maintained knowledge system, whose subsequent use, correction and extension feed back into research. We specify a finite support-closure model, prove a localized revalidation criterion for withdrawal of evidence, and state exact conditions for safe reuse and incremental completion of finite catalogues. Conditional cost identities separate reuse from new structural discoveries. A classical extremal-graph example, a reproducible graph census, and 52,224 evidence-withdrawal tests illustrate the proposed mechanisms. Four comparative research hypotheses and an evaluation protocol distinguish reliable mathematical progress from output volume. This is a methodological and expository proposal, not a claim of universal optimality or an empirical demonstration of superior AI research performance.
+\end{abstract}
+\noindent\textbf{Keywords:} mathematical methodology; AI-assisted research; problem families; mathematical knowledge infrastructure; computational reuse; research verification.\\
+\textbf{MSC 2020:} 00A35 (primary); 68T01, 05C35 (secondary).
+
+\section{Introduction: from difficulty to development}
+A research breakthrough can have at least two distinct consequences. It can close a particular mathematical question, and it can enlarge the collection of tools, concepts and reliable knowledge available for future research. These consequences often occur together, but neither the number of closed questions nor the amount of generated proof text measures the latter adequately. Our preceding article \cite{wang} considered the distinction between mathematical insight, theoretical compression, goal precision and finite computational resources. Here we ask a complementary question: how should researchers and institutions change their methods when some of the costs of exploration, cross-disciplinary learning, implementation and verification change?
+
+The question is not whether classical mathematics lacked collaboration, abstraction, generalization or computer assistance. It did not. The structural approach of Bourbaki \cite{bourbaki}, P\'olya's treatment of problem-solving heuristics \cite{polya}, Lakatos's analysis of conjectures and refutations \cite{lakatos}, and Thurston's discussion of proof and understanding \cite{thurston} already offer substantial foundations. The distinctive opportunity is to make practices that formerly required considerable specialist labour more systematic and accessible. This opportunity remains conditional on actual capabilities, costs, mathematical reliability and institutional choices.
+
+Recent proposals emphasize that mathematical communities should actively shape their research practices, education, infrastructure and ethical standards rather than merely react to technological change \cite{commelin,leiden}. Tao \cite{tao} considers the goals and values of research conditional on the arrival of research-capable AI, rather than treating a prediction of model capability as the primary question. Barkeshli, Douglas and Freedman explore the global organization of mathematical knowledge using proof and structural hypergraphs \cite{barkeshli}. Research-agent proposals likewise distinguish open-ended mathematical investigation from solving a fully specified task \cite{jiang,zimmer}. The present work is complementary: it combines a community-level programme with an investigation-level methodology and makes their feedback relationship explicit.
+
+\paragraph{Scope and contributions.} This is a selective methodological synthesis and research proposal. We make four contributions: (i) a distinction between several forms of mathematical growth and a two-level architecture linking collective infrastructure to individual investigation; (ii) an evidence-aware lifecycle with a finite support-closure model and a localized revalidation proposition; (iii) explicit conditions for finite catalogue reuse and conditional accounting models, illustrated by reproducible computations; and (iv) a practical evaluation programme separating cooperation, parallelism, verification and long-term reuse. We do not claim priority for the individual classical heuristics, a general complexity lower bound, or a validated measure of the intrinsic importance of a theorem. Our goal is to organize established ideas and emerging capabilities into a coherent programme of research. The cognitive-horizon argument in Section~\ref{sec:capacity} gives a further motivation for this programme; its conditional capacity and work bounds identify distinct mechanisms for frontier stagnation without assuming that the growth of the knowledge stock alone proves either one.
+
+\paragraph{Position relative to related work.} The distinction is one of emphasis and integration rather than a claim that the ingredients are unprecedented. Commelin et al.\ and the Leiden Declaration articulate community priorities; Tao asks what mathematical activity is for; Barkeshli et al.\ analyze proof and structural networks, including abstraction and proof search. We take a more operational perspective: how a scoped investigation consumes, develops, checks, transfers and subsequently maintains shared mathematical assets. Truth maintenance \cite{doyle} and database view maintenance \cite{gupta} supply important antecedents for our finite revision and reuse models. Their application here is a design contract for mathematical research records, not a new general theory of belief revision or database optimization. This perspective also differs from evaluating a single theorem prover: the desired outcome is cumulative improvement across a collection of research tasks. The subsequent companion study on mathematical practitioners \cite{practitioners} develops the distinction between knowledge interfaces, human understanding and system production in more detail. The present revision clarifies that connection while retaining this paper's two-level methodology, finite evidence-maintenance model and reproducible reuse examples.
+
+\section{An open, structured and cumulative mathematics}
+Mathematical knowledge can be open-ended and still possess stable structures. The integers, groups and vector spaces show how finite descriptions can support rich and indefinitely extensible families of objects. Mathematical statements proved from specified assumptions retain their logical consequences under those assumptions. Different foundational choices or representations can coexist. Unification means finding genuine common structure, not requiring every mathematical object or proof to use one language.
+
+G\"odel's incompleteness theorems apply to appropriately expressive, consistent, effectively axiomatized formal theories \cite{godel}. They do not imply that mathematics is arbitrary, that all mathematical statements are uncertain, or that the physical universe must have a particular form of open-ended evolution. We use open-ended growth as a methodological orientation, not as a theorem about the ontology of mathematical objects. There need not be a final list of all worthwhile mathematical questions for a specified theory fragment to be developed systematically.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Five forms of mathematical development. These are qualitative categories, not mutually exclusive stages.}\label{tab:growth}
+\begin{tabularx}{\linewidth}{@{}p{.22\linewidth}YY@{}}
+\toprule
+Form & Main activity & Indicative output\\\midrule
+Expansion & Introduce new objects, results and questions & A theorem or a new theory\\
+Completion & Supply missing intermediate structures and cases & A useful lemma or a classification of a specified domain\\
+Connection & Relate previously separated mathematical descriptions & A verified equivalence, reduction or shared invariant\\
+Compression & Replace duplicated or expensive derivations with common mechanisms & A shorter proof or reusable theory with measured cost benefit\\
+Repair & Correct errors, clarify scope and improve dependencies & A corrected theorem, assumption or proof library\\\bottomrule
+\end{tabularx}
+\end{table}
+The five forms in \cref{tab:growth} should not be collapsed into a count of new theorems. An indefinite mathematical frontier need not be an obstacle to development. It is precisely the possibility of further questions and deeper connections that makes the construction of stable, reusable foundations valuable. We advocate growth through a combination of reliable local consolidation and open exploration, not a terminal ``complete mathematics.'' The analogy of a living mathematical structure is a normative metaphor: its claims about organization and maintenance concern human and machine representations of mathematics, rather than a biological or metaphysical model. A unified proof of several known theorems may produce important mathematical understanding even if no new terminal statement is established. A carefully corrected library may improve reliability without increasing its size. Conversely, a newly solved problem may yield substantial expansion and structural insight; its value cannot be judged simply by the number of intermediate lemmas it leaves behind.
+
+\section{The cost of refusing cognitive extension}
+\label{sec:capacity}
+The preceding discussion of open-ended mathematics raises a methodological question distinct from the existence of undecidable statements. Mathematical knowledge may grow indefinitely, whereas an individual's available learning time, working life and capacity for integration are finite. It is not enough for knowledge to exist in an archive: it must become usable in a new investigation. We argue that a blanket refusal to extend the means of mathematical research can become a constraint on the accessible frontier. The claim concerns the feasible development of mathematical practice, not an absolute limit on mathematical truth.
+
+\subsection{Two counterfactual research regimes}
+Consider two counterfactual institutional choices, rather than predictions about precisely dated events.
+
+\textit{First, reject computation as part of mathematical proof.} Suppose that the mathematical community had categorically rejected computer-assisted proof, while still accepting ordinary mathematical argument. The demonstrated proof routes of the four-colour theorem and the Kepler conjecture would not have met that acceptance policy. The 1976 four-colour breakthrough \cite{appelhaken} combined theoretical reduction with extensive computational checking. The later Flyspeck project supplied a formal proof of the Kepler conjecture using HOL Light and Isabelle \cite{hales}. A categorical rejection removes these demonstrated routes from the admissible methods. If no admissible alternative is available, the corresponding results and the frontier measured by them remain inaccessible within that regime. The historical use of computation does not establish that no alternative human proof could ever exist, nor that all mathematical fields would stop developing. The counterfactual therefore distinguishes the directly established exclusion of a route from the additional premise required to exclude every route to the same target.
+
+\textit{Second, accept computation but reject AI participation in research-level cognition.} Suppose that a community accepts calculation, numerical experimentation, conventional software, automated deduction, formal verification, external archives and human collaboration, but categorically excludes AI from suggesting definitions, bridging theories, proposing conjectures, selecting proof strategies or carrying out parts of mathematical reasoning. Its immediate work need not stop. However, this policy would preserve a more subtle limitation: the available human capacity to acquire, connect and apply knowledge at research depth. If the effective prerequisite and integration burden grows faster than the community's ability to compress, distribute and use it, some investigations will become progressively less accessible. Under a uniform population bound and a uniform ceiling on each person's simultaneous internal capacity, even ideal human cooperation leaves a finite aggregate ceiling. If the irreducible demand of a specified frontier exceeds that ceiling after all permitted compression, delegation and sequencing have been allowed, the corresponding frontier must stop advancing. The human subjects and the required form of understanding must be fixed before asserting such a demand barrier. This is a conditional statement about the regime, not a forecast of the date at which mathematics will stop. It motivates proactive cognitive extension, not compulsory AI use in each proof.
+
+The two restrictions are related but not identical. Conventional computation chiefly extends execution and checking, while AI may also extend retrieval, mathematical translation, strategy formation and exploratory inference. The historical distinction is functional, not a sharp division between software eras: symbolic computation, automated deduction, human collaboration and abstraction already externalized some cognitive work before contemporary AI. The proposed transition changes the scale and range of possible delegation.
+
+\subsection{The accumulated-knowledge bottleneck}
+Jones's knowledge-burden theory \cite{jones} describes how the growing stock of knowledge can lengthen training, narrow specialization and encourage collaborative innovation. Wuchty, Jones and Uzzi \cite{teams} document increasing teamwork across scientific and other knowledge-producing fields. Mathematical bibliometric research by Mihaljevi\'c-Brandt, Santamar\'ia and Tullney \cite{mathteams} also reports a historical shift toward coauthorship in mathematics. These studies provide relevant evidence about adaptation to knowledge growth, not a proof that mathematics must stagnate, or that AI reverses the trend. Risko and Gilbert's work on cognitive offloading \cite{offloading} provides a broader conceptual antecedent for transferring some information-processing tasks to external aids; it is not a study of research-level mathematical AI.
+
+The important distinction is between the \emph{total stock} of mathematical knowledge and the \emph{effective acquisition burden} of a particular task. A mature abstraction may replace years of rederiving its prerequisites. Textbooks, specialists, libraries and certified interfaces already serve this function. A new investigation may require several areas not because it uses every result in them, but because the relevant connections, hypotheses and exceptions must be recognized together. The difficult part can be the integration of knowledge, rather than its storage. If every researcher has to reconstruct the relevant specialist background before making a contribution, training can absorb an increasing part of a finite career. Merely expanding the archive does not solve that problem.
+
+
+\subsection{From individual finitude to a collective frontier plateau}
+\label{sec:collective-horizon}
+We strengthen the argument by allowing the most favourable possible human cooperation. Fix the counterfactual regime $r$ that refuses AI participation in research-level cognition. Conventional calculation, proof checking, external archives, human collaboration, abstraction, and intergenerational transfer remain available. The population bound is a premise about this regime on the time horizon considered, not a demographic forecast. We distinguish the accumulated external record from the knowledge and integration state that must actually be present in human cognition during an investigation. A fixed abstract capacity unit is used throughout; no numerical value for human mathematical memory is asserted.
+
+Suppose the number $N(t)$ of available humans at time $t$ is bounded by $N_{\max}$, and each person's usable simultaneous internal cognitive capacity $k_i(t)$ is bounded by $k_{\max}$ throughout the scenario. Learning rates and lifespans constrain cumulative acquisition budgets, considered separately below; they are not units of instantaneous capacity. Let $C_H(t)$ be the jointly usable \emph{human-resident} cognitive capacity. Even if every human is a mathematician and all knowledge can be coordinated without loss, a generous additive upper bound is
+\begin{equation}\label{eq:collective-capacity}
+ C_H(t)\leq\sum_{i=1}^{N(t)}k_i(t)
+ \leq N_{\max}k_{\max}=:C_{\max}<\infty.
+\end{equation}
+This bound assumes compatible capacity units and no additional nonhuman cognitive capacity in the quantity being bounded. Overlap, communication and integration difficulties can reduce the usable capacity below the additive ceiling. Collaboration does not remove the ceiling; successive generations can preserve more external knowledge, but they do not thereby make the simultaneous human-resident state unbounded. The archived knowledge stock and the cumulative labour over indefinitely many generations are different quantities, and need not be bounded by \cref{eq:collective-capacity}.
+
+For an ex ante defined ordered frontier, let $F_r(t)$ record the highest milestone attained by time $t$, with $0$ denoting an initial level. It is a nondecreasing nonnegative integer-valued function, not a measure of a person's present memory. A milestone is attained only when its declared mathematical acceptance requirements are met. Those requirements identify who must understand---an author, a reader, a designated team or a community---and whether correct production, correct use, mechanism understanding or understanding-based creative contribution is required. A team criterion must specify how local understanding is integrated at the connections requiring joint judgement.
+
+Candidate histories are specified before imposing the human capacity ceiling under examination; otherwise the proposed exclusion could be built into the candidate set. Let $D_r(n)$ be a justified lower bound, in the same capacity units, on the peak simultaneous \emph{irreducibly human-resident} demand of every candidate history attaining level $n$ or higher. The peak is the supremum of demand over the finite history and need not be attained at an instant. A valid bound must account for all permitted team allocations, new abstractions, external storage, sequential use of knowledge, reuse, prior discoveries and generational transfer. It is a bound on the residual human demand after these options are allowed, not the cost of one familiar proof.
+
+Throughout this paper, $D_r(n)$ denotes a \emph{certified lower bound}, not necessarily the optimal demand itself. The latter could be defined as the infimum of peak demands over candidate histories, and any claimed $D_r(n)$ must lie below that infimum. A candidate with small peak gives an upper bound on the optimum; failed attempts do not ordinarily establish a lower bound. Neither the number of referenced papers nor proof length alone supplies the required cognitive lower bound.
+
+\begin{proposition}[Collective capacity and a finite-time frontier plateau]\label{prop:collective-horizon}
+Under the fixed regime $r$, suppose that \cref{eq:collective-capacity} holds uniformly for all times and that $D_r(n)$ is a valid lower bound as above. If there is a finite $n_0$ with $D_r(n_0)>C_{\max}$, then
+\[
+ F_r(t)<n_0\quad\text{for every }t\geq 0.
+\]
+In particular, divergence of $D_r(n)$ is sufficient for such a barrier. Moreover there is a finite $t_*$ such that $F_r(t)=F_r(t_*)$ for all $t\geq t_*$. This conclusion is independent of the number of possible human cooperative arrangements and holds even in the idealized lossless case.
+\end{proposition}
+\begin{proof}
+A capacity-respecting executed history has simultaneous demand at most $C_{\max}$ at every time, so its peak supremum is at most $C_{\max}$. If that history attained level $n_0$ or higher, validity of the lower bound would give a peak of at least $D_r(n_0)>C_{\max}$, a contradiction. Thus the set of attained integer levels is a nonempty subset of $\{0,\ldots,n_0-1\}$ and has a maximum. That maximum belongs to the range of $F_r$ and is attained at some finite time $t_*$. Monotonicity implies that the index stays at that maximum thereafter. Divergence supplies a finite barrier index, without requiring numerical values of the capacity ceiling or the barrier.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=.88cm,y=.66cm,font=\small]
+\fill[sage] (0,0) rectangle (6,3);
+\fill[sand] (6,0) rectangle (11,5.2);
+\draw[->,gray!80] (0,0)--(11.3,0) node[below left]{Frontier level};
+\draw[->,gray!80] (0,0)--(0,5.6) node[above right,align=left]{Cognitive demand};
+\draw[steel,thick,dashed] (0,3)--(11,3) node[above left,fill=white,inner sep=2pt] {$C_{\max}$};
+\draw[forest,very thick] (0,.45)--(2,.85)--(4,1.7)--(6,3)--(8,4.1)--(10,5.1);
+\draw[clay,densely dotted,thick] (6,0)--(6,3);
+\node[font=\scriptsize,align=center] at (3,.25) {Below capacity ceiling};
+\node[font=\scriptsize,align=center] at (8.45,.62) {Beyond the ceiling\\(if the bound holds)};
+\node[anchor=west,align=left,text=forest] at (7.5,4.85) {$D_r(n)$};
+\end{tikzpicture}
+\caption{Schematic capacity barrier, not measured human capacities or observed mathematical difficulty. The shaded lower-demand region is not guaranteed solvable; the upper-demand region above the uniform capacity ceiling is inaccessible if the lower bound is valid.}
+\label{fig:collective-horizon}
+\end{figure}
+
+\paragraph{Dependencies and scope.} The logical chain is: finite individual capacity, a uniform population bound, finite collective capacity, a barrier in irreducible frontier demand, and finally a plateau of the specified index. To call this a halt of all substantive mathematical development, one would additionally need a frontier measure with the property that every indefinitely advancing admissible research trajectory attains unbounded levels. Under that property the same proposition excludes indefinite substantive advancement. Without it the conclusion is local to the chosen frontier: other branches, new formulations or lower-demand discoveries may continue. The extra property and the irreducible demand barrier are substantive premises about mathematics, not consequences of finite human biology. In particular, finite rules can support an unbounded sequence of mathematical consequences generated and checked successively; a finite cognitive state does not imply a finite historical output. Even an increasingly large external archive need not raise peak human demand when a new abstraction compresses its useful content. The barrier is therefore a conditional impossibility result for the no-AI regime, not an unconditional theorem that all mathematics ends, nor a proof that only AI can avoid such a barrier. Permitting reliable AI can reduce the residual demand assigned to humans or increase the capability of the wider research system. Changing the regime requires rechecking any proposed lower bound; adding a tool does not itself increase the human-resident capacity in \cref{eq:collective-capacity}. The wider system remains subject to physical resources and assurance costs.
+
+\paragraph{Optional assistance and lower bounds.}
+Compare regimes at the same target, acceptance standard, human subject and other resource constraints. If AI is an additional option and every old candidate history remains available with the same demand assignment, the enlarged candidate set cannot have a larger infimum of peak demands. An unhelpful AI workflow can be declined. This is an order consequence of optionality, not a measured improvement in every application. Arbitrarily chosen certified lower bounds $D_r(n)$ for different regimes need not inherit that ordering.
+
+In particular, $D_r(n)\leq C_{\max}$ does not establish feasibility: a valid lower bound may be loose. If one instead uses the actual optimal infimum, a \emph{strict} value below capacity guarantees that some candidate lies below capacity, whereas equality can involve a nonattained infimum. Such existence still need not provide a discovery algorithm, and omitted time or computational constraints must be assessed separately. We retain the lower-bound notation here to avoid conflating these claims; the companion study treats the optimal-envelope and boundary distinctions explicitly \cite{practitioners}.
+
+The plateau proposition applies in an AI-permitting regime as well if a valid residual human-demand bound still crosses its ceiling. In the other direction, executable histories within the same capacity ceiling for every finite level exclude a capacity-only barrier at any finite level. A \emph{single} indefinitely progressing process additionally requires compatible continuation or a uniformly admissible reset and scheduling protocol, with finite stages and completion times tending to infinity; separate task-wise histories need not concatenate. A bounded human-interface condition must include learning, checking, coordination and transitions rather than merely the visible act of submitting a query.
+
+\paragraph{Work budgets are a separate constraint.}
+The next proposition concerns cumulative acquisition and execution work, not peak simultaneous demand. Its designated responsible researcher is fixed by the task contract and need not always be the original author. Costs may be reassigned only when that reassignment is permitted by the same contract.
+
+\begin{proposition}[A conditional cognitive horizon and a rate bound]\label{prop:horizon}
+Fix a research regime $r$, an ordered sequence of frontier targets $(T_n)_{n\geq 1}$ with specified acceptance contracts, and the resources, delegation and reuse permitted by that regime. Suppose every admissible route for $T_n$ requires at least $\ell_r(n)$ units of nontransferable acquisition and integration work by a single responsible researcher. If that researcher's remaining budget is at most $B$, then a necessary condition for completion is $\ell_r(n)\leq B$. In particular, if $\ell_r(n)\to\infty$, a uniformly bounded individual budget implies a finite index beyond which these targets cannot be completed by such routes.
+
+Separately, suppose completion of the first $N$ targets requires at least $\sum_{n=1}^N c_r(n)$ units of \emph{additional} collective work, with all allowed reuse and overlap already accounted for. Assume total available work over time $t$ is at most $Rt$ for a fixed $R>0$. If $c_r(n)>0$ and $c_r(n)\to\infty$, the mean completed-prefix rate tends to zero as the completed prefix grows without bound.
+\end{proposition}
+\begin{proof}
+The first conclusion follows from the required work bound and the budget. Divergence of $\ell_r(n)$ implies that all sufficiently large indices violate the necessary condition. For the second, let $N(t)$ be the length of the completed prefix at time $t$. For $N(t)>0$,
+\[
+ \frac{N(t)}{t}\leq\frac{R}{N(t)^{-1}\sum_{n=1}^{N(t)}c_r(n)}.
+\]
+The denominator diverges as $N(t)\to\infty$, by the elementary property of arithmetic means of a divergent positive sequence. Thus the rate tends to zero. If the completed prefix remains bounded, its mean rate also tends to zero as $t\to\infty$.
+\end{proof}
+
+The rate premise requires $c_r(n)\to\infty$, not merely a nondecreasing cost sequence: a bounded increasing sequence can have bounded average cost. Reused or overlapping work must not be charged again in the cumulative lower bound. These are separate conditional accounting consequences, not newly discovered lower bounds on mathematical knowledge. The first concerns an irreducibly individual responsibility within a declared regime; the second concerns a fixed ordered frontier and fixed collective work supply. An infinite sequence can still be completed over unbounded time at a diminishing average rate, unlike the bounded-capacity plateau in \cref{prop:collective-horizon}. Increasing team size within the population ceiling may change a work bound or the irreducible demand, but not remove the ceiling itself. Redistributing tasks between generations, better teaching, new abstractions or unexpectedly short proofs may invalidate a proposed demand lower bound. Total library size alone does not imply divergence of a capacity or work bound. The point is that the resource barrier can exist even when all the intended statements have finite proofs. The first paper's distinction between mathematical compression and raw computational scale \cite{wang} has a cognitive analogue: the amount of specialist work that must be reconstructed for a new task is not the amount of knowledge in existence.
+
+\subsection{From accumulated knowledge to usable knowledge}
+For a fixed investigation, let $L$ be the human learning and integration work needed by a baseline route, $P$ the subsequent human proof and other execution work, and $V$ the required human verification and understanding work, using a common work unit. An assisted route may reduce these costs to $L',P',V'$, but introduces coordination, conversion and oversight work $H$. The human-work benefit condition is
+\[
+ (L-L')+(P-P')+(V-V')>H.
+\]
+All necessary assurance work must be counted; a reduction in checking that weakens the acceptance contract is not a saving at a common target. Machine time, memory, energy and financial costs are additional resources, not zero merely because the human budget is relieved. If the bottleneck is an individual role rather than aggregate human hours, the accounting must also check the work required from each such role. The inequality makes clear why outsourcing more work is not automatically better: the new system must reduce the burden net of coordination and verification.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=0.115cm,y=0.75cm,font=\small]
+\draw[gray!55,dashed] (40,-.2)--(40,3.1);
+\node[anchor=south,font=\scriptsize,align=center] at (40,3.1) {Illustrative budget\\40 units};
+\foreach \x in {0,10,20,30,40,50}{\draw[gray!30] (\x,0)--(\x,2.65);\node[font=\scriptsize,anchor=north] at (\x,-.05) {\x};}
+\node[anchor=east,align=right] at (-1,2.05) {Direct\\acquisition};
+\fill[steel!75] (0,1.75) rectangle (36,2.35);
+\fill[clay!90] (36,1.75) rectangle (44,2.35);
+\node[font=\scriptsize,white] at (18,2.05) {36};\node[font=\scriptsize,white] at (40,2.05) {8};
+\node[anchor=east,align=right] at (-1,.8) {Verified\\interfaces};
+\fill[steel!75] (0,.5) rectangle (20,1.1);
+\fill[clay!90] (20,.5) rectangle (28,1.1);
+\fill[forest!85] (28,.5) rectangle (32,1.1);
+\node[font=\scriptsize,white] at (10,.8) {20};\node[font=\scriptsize,white] at (24,.8) {8};\node[font=\scriptsize,white] at (30,.8) {4};
+\node[anchor=west] at (44.5,2.05) {44};\node[anchor=west] at (32.5,.8) {32};
+\end{tikzpicture}
+\caption{A hypothetical acquisition bottleneck, not estimated career data. Three specialist modules cost 12 units each and proof/checking costs 8, exceeding a budget of 40. With one full module and two verified interfaces at 4 units each, plus the same proof/checking cost and 4 additional coordination/validation units, the total is 32. Blue denotes acquisition, ochre proof and checking, and green additional assurance. Such interfaces may be human-built or AI-assisted; their adequacy is an assumption of the example.}\label{fig:cognitive}
+\end{figure}
+
+The proposed direction is to turn stored mathematics into accessible, executable and verifiable knowledge without requiring a single person to internalize every underlying detail. This makes the two levels of the framework more than an efficiency programme. Shared definitions, proof interfaces and certified catalogues can reduce the acquisition and reconstruction load of individual investigations; the micro-level work of mapping problem families and translating structures can return better interfaces to the shared system. Human understanding remains part of the design: one must preserve the competence to state the problem, judge the scope of a borrowed result, evaluate evidence and accept responsibility. Delegation of a reasoning operation is not abdication of that responsibility. Where independently checkable interfaces are not available, full specialist engagement may still be necessary.
+
+The historical lesson is not that each new tool is indispensable or that unassisted reasoning has no value. It is that imposing a permanent prohibition on a whole class of potentially sound methods creates an avoidable restriction. Under growing cognitive burdens this restriction can threaten the long-run accessibility of the frontier. Accordingly, we advocate allowing and improving verifiable cognitive cooperation while retaining plural research practices, not treating unreviewed AI output as established mathematics.
+
+\subsection{Production and human understanding as distinct objectives}
+Reliable production and human understanding should be developed together, but they require separate evidence. A formal certificate establishes a statement relative to its declared definitions and foundations; it does not automatically establish that an author, reader or team can explain its mechanism. Correctly applying a theorem, explaining its key structure and failure boundaries, and making a creative contribution through that understanding can be specified as progressively stronger requirements on the same target by retaining each preceding requirement. None should be inferred solely from the existence of a verified output.
+
+The reverse inference also needs care. Finite cognitive capacity does not imply that people can understand only finitely many mathematical statements. Finite rules, induction and unifying structures can cover infinitely many instances, and sequential activity can update the active knowledge state. A genuine understanding barrier therefore requires a demand bound that survives permitted abstraction, explanation, distribution and external storage for the specified understanding standard.
+
+The companion study \cite{practitioners} develops the distinction between production and understanding frontiers and advances long-term separation as a principal research conjecture under explicit premises. Earlier broadening of participation and later separation at some deeper frontiers can coexist; neither is proved merely by the finitude of humans. The present paper draws the organizational implication: invest both in reliable mathematical production and in explanations, education and interfaces that help humans understand, transmit and creatively use important results. Changes in human cognitive capacity or in the understanding subject require the capacity and demand assumptions to be reconsidered.
+
+\section{A two-level architecture}
+At the macro level, a community develops the research environment. At the micro level, researchers use that environment to conduct specific investigations. The two levels are linked by the accumulation of validated assets. The distinction is one of scale, not institutional membership: an independent researcher can develop shared infrastructure, while a large institution can conduct a single investigation.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[node distance=5mm]
+\node[nodebox,text width=12.1cm] (goal) {\textbf{Goal: open-ended, reliable and generative mathematical development}};
+\node[nodebox,below=6mm of goal,text width=12.1cm,fill=mist,draw=steel] (macro) {\textbf{Macro level}\quad Knowledge development $\cdot$ Research roles $\cdot$ Shared computation $\cdot$ Scientific applications};
+\node[nodebox,below=13mm of macro,text width=12.1cm,fill=sand,draw=clay] (micro) {\textbf{Micro level}\quad Problem families $\cdot$ Reformulation $\cdot$ Two-way reasoning $\cdot$ Theory and computation\\ Adversarial inquiry $\cdot$ Allocation $\cdot$ Verification $\cdot$ Accumulation};
+\node[nodebox,below=6mm of micro,text width=12.1cm] (base) {Evidence standards, provenance, governance, incentives and human understanding};
+\draw[arr] (goal)--(macro);
+\draw[arr] ([xshift=-28mm]macro.south)--node[left,font=\scriptsize]{Infrastructure}([xshift=-28mm]micro.north);
+\draw[arr] ([xshift=28mm]micro.north)--node[right,font=\scriptsize]{Validated assets}([xshift=28mm]macro.south);
+\draw[arr] (micro)--(base);
+\end{tikzpicture}
+\caption{The two levels form a feedback system; the four macro directions and eight micro principles are roles rather than mandatory chronological stages.}\label{fig:architecture}
+\end{figure}
+A useful distinction is between changes to the objectives of mathematical research and changes to its means. Famous conjectures can remain valuable focal points, including as probes of missing mathematics. The methodological proposal is not to stop attacking them, but to treat the construction of robust and transferable knowledge as a simultaneous objective. Such a shift requires incentives for infrastructure, repair and explanation as well as discovery.
+
+\section{Macro-level methodology}
+\subsection{Systematic mathematical development}
+Begin by delimiting a domain, its objects, assumptions, and known dependencies. Within that domain, undertake organization, verification, repair, completion, optimization and unification. The scope must be revisable: a prerequisite discovered in an adjacent field may change which fragment is worth developing. Systematic work is not synonymous with rewriting every known result in a single formal system. It includes original mathematical work on weaker assumptions, stronger reductions, simpler structures and missing links.
+
+A dependency model is useful because mathematical arguments typically require several premises jointly. A directed edge of ordinary bibliographic citation does not express logical sufficiency. A proof hyperedge can represent a certified inference from a set of premises. Structural relationships such as analogy and candidate equivalence are valuable for search, but are not certified inferences. The proof- and structure-hypergraph perspective in \cite{barkeshli} motivates this distinction. TheoremGraph combines formal and informal statement-level relations; its extracted candidate dependencies must be distinguished from verified entailments \cite{theoremgraph}.
+
+The direction has concrete precedents. MathlibLemma develops reusable folklore-style intermediate results \cite{mathliblemma}. Formal Frontier sets out an agenda for composability, source fidelity, community standards and maintenance of formalized mathematical artifacts \cite{frontier}. These examples suggest that making mathematics available as a reliable library is different from maximizing generated proofs. Recent work on repository-level proof optimization (OPAL) explicitly uses preservation requirements to constrain changes to a formal development \cite{opal}. It supplies a technical example of why optimization must be assessed at a level larger than a single proof. We propose developing the actual mathematical theory as well as its representations: a reduction of code length and a new, more general theorem are different achievements, and neither follows from the other.
+
+Two complementary flows can guide priorities. A bottom-up flow establishes robust foundations and common modules. A top-down flow identifies gaps exposed by frontier research and application. Centrality or measured reuse may guide investment, but they should not eliminate research into presently peripheral structures. Exploratory resources must remain available where downstream benefits cannot yet be estimated.
+
+\subsection{Human--AI research roles and orchestration}
+The four-colour theorem illustrates a historically important division of labour between mathematical reductions and machine computation \cite{appelhaken}. Polymath demonstrates the possibility of a different organizational innovation: open, distributed collaboration among human mathematicians \cite{polymath}. AI may extend both ideas to problem formulation, strategy generation, implementation, formalization, verification and maintenance. The distinction between a research objective and its technical implementation increasingly matters.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Illustrative responsibilities, not measurements of historical workloads. Human-led and AI-assisted modes may coexist.}\label{tab:roles}
+\begin{tabularx}{\linewidth}{@{}p{.30\linewidth}YYY@{}}
+\toprule
+Responsibility & Classical research & Computer-assisted research & Proposed mature AI workflow\\\midrule
+Value and scientific objective & Human & Human & Human/community accountable\\
+Route choice and research design & Human & Human-led & Human--AI collaboration\\
+Local proof and technical work & Human & Human with software & Delegable where reliable\\
+Large computation and checking & Human & Machine execution & Machine execution with certificates\\
+Acceptance, attribution and release & Human & Human & Human/community accountable\\\bottomrule
+\end{tabularx}
+\end{table}
+
+The cognitive-extension argument in Section~\ref{sec:capacity} motivates this division of labour: it can reduce the effective prerequisite burden, not just the cost of execution. A useful analogy is a research leader who gradually delegates technical responsibilities while retaining the ability to choose goals, coordinate alternatives and evaluate evidence. This is an option, not a compulsory role for every mathematician. AI may also assist in deciding which questions to ask. The choice of research values, allocation of public resources, authorship responsibility and acceptance of claims cannot simply be inferred from a system's ability to produce plausible arguments.
+
+Research orchestration here means specifying tasks, dependencies, budgets, roles, evidence standards and communication between investigators. Recent multi-agent work such as QED separates decomposition, proving and verification \cite{qed}; the agentic research guide \cite{zimmer} addresses practical integration and autonomy. Such separation offers opportunities, but does not establish that several agents constitute independent mathematical verification. Shared training, tools and assumptions may lead to correlated errors. The Leiden Declaration provides a wider normative context for human responsibility and research autonomy \cite{leiden}.
+
+\subsection{Shared mathematical computing infrastructure}
+Finite computation remains a resource problem even if mathematical reasoning improves. Independent teams can repeatedly generate the same mathematical objects, implement the same algorithms and test overlapping search spaces. Public infrastructure can reduce the avoidable duplication, while retaining independent replication where it is needed for reliability.
+
+We propose logical interoperability with physical distribution, rather than requiring a single institution to own every computing node. Existing resources provide partial precedents: graph databases \cite{housegraphs}, shared high-throughput computing \cite{ospool} and the FAIR principles of research data stewardship \cite{fair}. The OSPool serves eligible US-associated research communities; it is not an unrestricted worldwide resource. The existence of these projects does not imply that the proposed mathematical interoperability and coverage certification are already implemented globally.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[node distance=6mm]
+\node[nodebox,text width=11.4cm] (request) {Mathematical request: objects, predicates, coverage and acceptance contract};
+\node[nodebox,below=of request,text width=11.4cm,fill=mist,draw=steel] (query) {Find reusable records; prove compatibility and inclusion; identify uncovered region};
+\node[nodebox,below=9mm of query,xshift=-31mm,text width=4.4cm,minimum height=14mm] (reuse) {Reuse certified data or a validated algorithm};
+\node[nodebox,below=9mm of query,xshift=31mm,text width=4.4cm,minimum height=14mm,fill=sand,draw=clay] (new) {Schedule uncovered work and independent checks};
+\coordinate (mid) at ($(reuse.south)!0.5!(new.south)$);
+\node[nodebox,below=8mm of mid,text width=11.4cm] (out) {Merge only compatible, certified coverage; record provenance, cost and remaining gaps};
+\draw[arr](request)--(query);\draw[arr](query)--(reuse);\draw[arr](query)--(new);\draw[arr](reuse)--(out);\draw[arr](new)--(out);
+\draw[fb](out.east)--++(.45,0)|-(query.east);
+\end{tikzpicture}
+\caption{Proposed service workflow. Computation on a new region does not inherit completeness merely because another region is cached.}\label{fig:pool}
+\end{figure}
+
+The infrastructure should support at least five kinds of resource: mathematical knowledge, object collections, algorithms, execution capacity, and evidence or certificates. An object collection needs a specification of its universe, equivalence conventions, predicate, coverage, generation algorithm and validation assumptions. For instance, the number of stored graphs alone cannot establish that a catalogue is complete. The word ``certified'' in this paper means that the stated contract is supported by the specified admissible evidence, not that every data file has been formally verified in a proof assistant.
+
+Access, allocation and governance are integral to the proposal. Shared protocols should not impose a single research agenda. A scheduler may advise on expected resource benefits, but independent oversight, transparent criteria, privacy-preserving workspaces, exploratory allocations, attribution and correction procedures are needed. A complete open dataset and an unpublished research direction require different access policies. Independent checks that materially increase confidence should not be counted as avoidable duplication.
+
+\subsection{Reciprocal mathematical and scientific development}
+Mathematics contributes to other sciences through modelling, solution methods, error analysis and interpretation. The sciences in turn create new mathematical problems. AI may reduce the friction of locating relevant models and techniques across disciplinary boundaries. The MathModDB project provides an example of organizing mathematical models and links to computational tasks and numerical algorithms \cite{mathmoddb}.
+
+A research pipeline should preserve separate acceptance contracts for a mathematical derivation, its numerical implementation and its empirical adequacy. For example, a heat equation $\partial_t u=\kappa\Delta u$ may be solved correctly under its mathematical assumptions without accurately representing a material with nonuniform conductivity or unmodelled sources. Calibration, boundary conditions, identifiability and external validity require separate investigation. In the social sciences, a mathematical association does not establish a causal relationship without appropriate identification assumptions. Work on verification and validation in scientific machine learning is relevant here \cite{jakeman}. The aim is reciprocal development, not the replacement of domain expertise by mathematical consistency alone.
+
+\section{Micro-level methodology: a state-based representation}
+We first specify a research representation that can serve both an individual investigator and a multi-agent workflow. It is intentionally independent of any particular formal language or AI architecture.
+
+\begin{definition}[Investigation contract and typed research state]\label{def:state}
+An investigation contract is a tuple
+\[
+ T=(\K_0,\sigma_0,o,\A,\B),
+\]
+where $\K_0$ is a specified starting knowledge background, $\sigma_0$ is an original statement or task, $o$ is the precision and nature of the objective, $\A$ is the acceptance contract, and $\B$ is a resource budget. At a finite stage an investigation has a state
+\[
+ S=(\F,\mathcal R,\mathcal P,\mathcal L,\mathcal E).
+\]
+Here $\F$ is a collection of related statements with distinct identifiers; $\mathcal R$ is a set of typed relations between them; $\mathcal P$ records proposed or active proof and computation routes; $\mathcal L$ records artifacts, provenance, scope and costs; and $\mathcal E$ records evidence and verification status. An inferred relation is not marked certified solely because it is plausible, analogous, or generated by a model.
+\end{definition}
+For mathematical propositions, types in $\mathcal R$ include implication, equivalence, specialization, relaxation, and heuristic analogy. An equivalence requires both directions; an implication used to discharge a goal must have the appropriate direction. For an existence problem, a finite relaxation may not preserve witness recovery. A new statement is recorded separately from the original one. This representation does not prescribe an automatic means to find useful relations, but it provides a place to store and audit their mathematical meaning.
+
+A recorded inference is a finite set of premises together with a conclusion and an evidence reference. An admissible inference is one that has been checked against the specified logic, statement and dependency contract. A proved result may be conditional; all of its undischarged assumptions must travel with it. We use the following elementary safety invariant.
+
+\begin{proposition}[Closure under certified inferences]\label{prop:closure}
+Suppose each proposition in a starting set $K_0$ holds in a fixed intended mathematical interpretation, and a finite sequence of admitted results is constructed such that every admitted result is a logical consequence of a set of premises already admitted or in $K_0$. Then every admitted result holds in that interpretation. Merely exhibiting a cycle of mutually dependent candidate results does not satisfy the admission rule.
+\end{proposition}
+\begin{proof}
+Induct on the admission sequence. The base set holds by hypothesis. All premises of each next inference hold by the induction hypothesis; soundness of the inference yields the conclusion. The ordering requirement prevents circular support from admitting a new result without an independently justified entry point.
+\end{proof}
+The conclusion is deliberately conditional. It does not prove that an automated verifier is sound or that its formal statement matches an informal question. When the intended claims include assumptions, the invariant is applied to the correctly scoped statements or implications. Corrections to a premise require rechecking the support of affected dependent entries; history should remain available. Exploratory work can use conjectures explicitly as hypotheses without admitting them to the trusted set. A result with a revoked proof need not be false, and a result with more than one valid proof need not lose its accepted status.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[node distance=6mm]
+\node[nodebox,text width=4.0cm] (k) {Trusted knowledge\\ scoped statements and evidence};
+\node[nodebox,right=of k,text width=5.5cm,fill=sand,draw=clay] (f) {Exploration frontier\\ candidates, analogies, routes, partial data};
+\node[nodebox,below=9mm of f,text width=5.5cm,fill=mist,draw=steel] (v) {Admission checks\\ statement fidelity, closed premises, evidence};
+\node[nodebox,below=9mm of k,text width=4.0cm] (a) {Versioned archive\\ provenance and rejected or superseded claims};
+\draw[arr](k)--node[above,font=\scriptsize]{Reuse}(f);\draw[arr](f)--(v);\draw[arr](v.west)--(k.south east);\draw[fb](v)--(a);\draw[fb](a)--(k);
+\end{tikzpicture}
+\caption{Evidence-aware state transitions. Exploratory relations can guide research without being imported into the trusted set. Corrections require dependency-aware rechecking.}\label{fig:state}
+\end{figure}
+
+\subsection{A finite model of evidence withdrawal and repair}
+\label{sec:maintenance}
+A knowledge system needs a maintenance rule as well as an admission rule. Proof records have versions, and different admissible records may establish the same claim. A claim identifier must encode its statement, interpretation or foundational context and assumptions, or refer unambiguously to those data. A change of statement is not an in-place correction to its logical meaning. It introduces a new identifier, and an appropriate new evidence record. The following model deliberately ignores heuristics and records only accepted support. It is related to truth maintenance \cite{doyle}; the distinction between historical evidence and currently usable evidence is essential.
+
+\begin{definition}[Supported knowledge in a finite snapshot]\label{def:support}
+Let $V$ be a finite set of scoped claim identifiers, $B\subseteq V$ the independently supported roots, and $E$ a finite set of active inference records, each with premise set $P_e\subseteq V$ and head $h_e\in V$. Records with identical premises and head may have different identifiers. Write
+\[
+ F_{B,E}(X)=B\cup X\cup\{h_e:e\in E,\ P_e\subseteq X\}.
+\]
+The supported set $K(B,E)$ is the least fixed point of $F_{B,E}$, equivalently the set obtained by iterating it from $\varnothing$ until stabilization. A claim is supported in this snapshot exactly when it has a finite derivation from the active roots and records. Each record is assumed admissible under its scoped contract; mathematical soundness is conditional on this assumption and the roots.
+\end{definition}
+Monotonicity and inflationarity imply stabilization after at most $|V|$ strict increases. Every admitted claim has a finite derivation by induction on the first iteration in which it appears, and conversely each finite derivation is admitted by induction on its depth. In particular a cycle alone cannot establish a result. The model is not a decision procedure for mathematical truth; it computes support within recorded evidence. A claim outside the closure might have a proof not yet recorded.
+
+\begin{proposition}[Localized revalidation after withdrawal]\label{prop:maintenance}
+Let $K=K(B,E)$ and suppose some evidence is withdrawn, so that $B'\subseteq B$ and $E'\subseteq E$. Form the affected region $A$ by starting with
+\[
+ A_0=(B\setminus B')\cup\{h_e:e\in E\setminus E'\}
+\]
+and closing it under all old premise-to-head links: if $u\in A$ and $u\in P_e$ for $e\in E$, include $h_e$ in $A$. Retain $L=K\setminus A$. Let $X$ be the least set containing $L\cup(B'\cap A)$ and closed under the surviving records whose heads belong to $A$. Then
+\[
+ \boxed{X=K(B',E').}
+\]
+In particular, every formerly supported claim outside $A$ retains support, and every claim that loses support lies in $K\cap A$.
+\end{proposition}
+\begin{proof}
+Put $K'=K(B',E')$. Since only evidence is removed, monotonicity in roots and records gives $K'\subseteq K$. For $v\in K\setminus A$, choose a finite old derivation. Every claim in that derivation lies outside $A$: membership of an ancestor in $A$ would propagate along premise-to-head links to $v$. None of the roots or records in the derivation was withdrawn, since a withdrawn root or the head of a withdrawn record belongs to $A_0$. Thus $v\in K'$, so $L\subseteq K'$. The local closure starts with surviving support and uses only surviving records; consequently $X\subseteq K'$. Conversely $B'\subseteq X$ because $B'\setminus A\subseteq L$. Every surviving record with head in $A$ is respected by construction. For any surviving record with head outside $A$ and all premises in $X$, those premises lie in $K$, hence its head lies in $K\setminus A=L\subseteq X$. Therefore $X$ contains $B'$ and is closed under all of $E'$. Leastness gives $K'\subseteq X$. This proves equality.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[node distance=9mm]
+\node[nodebox,fill=sand,draw=clay] (a) {root $a$ withdrawn};
+\node[nodebox,right=of a] (p) {claim $p$};
+\node[nodebox,right=of p] (q) {claim $q$};
+\node[nodebox,below=10mm of q,fill=mist,draw=steel] (b) {optional root $q$};
+\node[nodebox,below=10mm of a] (r) {unrelated root $r$};
+\draw[arr](a)--(p);\draw[arr,bend left=18](p) to (q);\draw[arr,bend left=18](q) to (p);\draw[fb](b)--(q);
+\end{tikzpicture}
+\caption{A cyclic dependency is not independent support. Removing $a$ removes support for $p,q$ unless an independent entry (here the optional root for $q$) survives. The unrelated root $r$ remains supported. Solid arrows denote recorded unary inferences; the dashed link denotes optional independent support.}\label{fig:repair}
+\end{figure}
+
+The affected region is an overestimate of claims that actually lose support. Recomputing it from surviving roots and unaffected support is safer than merely marking a claim supported whenever some predecessor is still marked supported: that procedure can leave an ungrounded cycle. Independent alternative derivations must be retained. One may also add new roots or admissible records after withdrawal by saturating from the repaired closure, which gives the new least closure. A replacement of an inference or its evidence is a withdrawal followed by addition. There is no guarantee that the affected region is small; a foundational correction can affect the entire library. We are describing evidence availability, not retracting a mathematical truth.
+
+\paragraph{Reproducible check.} We enumerate all eight root sets on three identifiers and all $2^9$ subsets of the nine candidate inference records: the six directed unary rules between distinct identifiers and the three rules using both other identifiers as premises. For each of the 4,096 starting networks we test deletion of each active root, each active rule, and every pair consisting of an active root and an active rule. A local-repair implementation using reachability and repeated scans of affected heads is compared with a separate from-scratch synchronous closure algorithm. All 52,224 comparisons pass (\cref{tab:maintenance}); the code also checks that unaffected support survives and explicitly tests the cyclic example. These are checks of the finite combinatorial implementation, not tests of real mathematical proof soundness or a speed benchmark. The column ``proper region'' counts cases where $A\ne V$, not cases of measured runtime saving.
+\begin{table}[htbp]
+\centering\small
+\caption{Executed synthetic evidence-maintenance check. Local repair and full recomputation agree in every case. ``Unchanged'' refers to the supported set, not to unchanged evidence records.}\label{tab:maintenance}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Withdrawal & Cases & Proper region & Unchanged closure\\\midrule
+One root & 6,144 & 1,536 & 3,456\\
+One rule & 18,432 & 4,608 & 16,512\\
+One root and one rule & 27,648 & 4,608 & 13,728\\\midrule
+Total & 52,224 & 10,752 & 33,696\\\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Eight principles for an individual investigation}
+\subsection{Problem-family research and structural reformulation}
+Instead of limiting an investigation to a single proposition, identify a family of related questions around common structures. Six useful directions are generalization, specialization, lateral extension, cross-domain transfer, counterexamples and converses, and reformulation. P\'olya's classical heuristics are important antecedents \cite{polya}. Mechanism-centered conjecture generation \cite{meca} and research-agent roadmaps \cite{jiang} provide recent computational motivations. Our proposed unit of research is the family, not merely the collection of independent requests issued to agents.
+
+A larger research scope is not a command to investigate infinitely many questions. Retain a direct route for the original goal, develop closely related branches in parallel where justified, and screen distant analogies or generalizations at lower cost. Shared results and genuine structural relations may alter these priorities. Wider visibility is different from unlimited expenditure.
+
+Structural reformulation changes the mathematical language rather than just the number of questions. Algebraic, geometric, combinatorial, analytic, logical and computational formulations make different tools accessible. Each proposed transformation should be assessed for its fidelity to the target, the direction of its logical implications, recoverability of witnesses, additional assumptions, and cost. The aim is not to accumulate many descriptions but to find a useful representation.
+
+\paragraph{A classical example.} Let $G=(V,E)$ be a nonempty finite simple graph, let $\omega(G)$ be its clique number, and put $\Delta=\{x\in\mathbb R_{\geq0}^{V}:\sum_i x_i=1\}$. The Motzkin--Straus theorem \cite{motzkin} states
+\begin{equation}\label{eq:ms}
+ \max_{x\in\Delta}\sum_{\{i,j\}\in E}x_ix_j=\frac12\left(1-\frac1{\omega(G)}\right).
+\end{equation}
+Here is a short complete derivation, included as an illustration of a known result. Choose a maximizer with minimal support. If two positively weighted vertices $i,j$ are nonadjacent, fix the other coordinates and the sum $x_i+x_j$. The objective is affine in $x_i$ over the corresponding interval, since there is no $x_ix_j$ term. One endpoint attains a value at least as large as the original maximum, contradicting minimality of the support. Thus the support is a clique of size $r\leq\omega(G)$. Cauchy--Schwarz gives
+\[
+ \sum_{\{i,j\}\in E}x_ix_j=\tfrac12(1-\sum_i x_i^2)
+ \leq\tfrac12(1-1/r)\leq\tfrac12(1-1/\omega(G)).
+\]
+Uniform weights on a maximum clique attain the last bound, proving \eqref{eq:ms}. For a triangle-free graph on $n\geq1$ vertices, $\omega(G)\leq2$, so uniform weights on all vertices give $e(G)/n^2\leq1/4$. Since $e(G)$ is integral, $e(G)\leq\lfloor n^2/4\rfloor$, and the balanced complete bipartite graph attains equality. This is Mantel's bound. Tur\'an-type forbidden-clique problems, stability, supersaturation and weighted optimization form a related mathematical family; the example illustrates how an exact discrete conclusion can follow from a more general continuous formulation with a verified return path. It is not a claim about the historical order of the discoveries, nor a new proof of an open problem.
+
+\subsection{Bidirectional reasoning and theory--computation feedback}
+For a target $H\Rightarrow C$, forward exploration seeks implications $H\Rightarrow A$; backward exploration seeks sufficient conditions $B\Rightarrow C$. A candidate bridge is $A\Rightarrow B$. This is useful only when the first and last implications have been justified with the correct assumptions. If the bridge fails, the intermediate targets can be revised. A stronger sufficient condition $B_1\Rightarrow B_2\Rightarrow C$ may be unnecessarily difficult; it can be replaced by $B_2$ when that suffices. The aim is to shrink the actual proof gap, not to increase the quantity of intermediate deductions.
+
+Theory and computation should interact throughout the investigation. A theoretical reduction can constrain search; carefully chosen instances can distinguish competing conjectures and expose exceptions. Davies et al. show how machine learning can guide mathematical intuition and the discovery of relationships \cite{davies}, and AlphaEvolve-based studies illustrate constructive exploration and some generalizations from finite parameter cases \cite{alphaevolve}. These are complementary precedents, not evidence that every data pattern has a general proof.
+
+The information value of an example depends on the research objective. A critical counterexample may be more useful than many ordinary confirmations for the purpose of choosing between conjectures. In contrast, a proof of nonexistence in a finite domain must cover that domain, either through a complete computation with an appropriate correctness argument or through mathematical reasoning. Selective sampling cannot substitute for complete exclusion. This distinction connects directly to the precision of objectives in \cite{wang}.
+
+\subsection{Adversarial inquiry and dynamic allocation}
+Research roles can be arranged to seek proofs, search for counterexamples and perform independent audits. Lakatos's analysis of conjectures, proofs and refutations provides a classical conceptual basis \cite{lakatos}. A counterexample to a supporting lemma can be decisive even when the main theorem remains true. In the preceding example, $C_5$ is triangle-free but not bipartite, so a route that requires every triangle-free graph to be bipartite cannot prove Mantel's theorem by that premise. The failure is a precise piece of negative knowledge. A failed search for a counterexample, however, is not proof of the conjecture.
+
+A high-volume AI workflow can produce the appearance of progress while circling the same obstacle. Periodically audit a route's remaining gaps, scope changes, duplicated work, excessive hypotheses, new transferable structures and verification costs. Reallocation may mean adding resources, changing the representation, weakening a sufficient condition, or pausing a route. A pause is an allocation decision, not a proof of impossibility. Retaining an exploratory budget protects against an excessive preference for immediately measurable results.
+
+\subsection{Layered verification and reusable outputs}
+Observation, candidate conjecture, bounded verification, conditional or unconditional lemma, complete target proof and independent checking are distinct evidence states. They are not a single chronological ladder: a counterexample can terminate a conjecture, and an independently useful local lemma may be an enduring result. In particular, a completed special case does not close the original universal question. Preserve the original statement and acceptance criteria while assigning new identifiers to modified statements. Formalization helps check specified statements and proof objects; source fidelity, trusted assumptions and external computations remain explicit concerns \cite{frontier}.
+
+Research should leave more than a terminal proof. A useful handover records certified lemmas, structural connections, algorithms and object collections, verified barriers, and new questions, together with unresolved assumptions and provenance. Open-source software practices provide practical analogies for modularity, versioning, review and regression checks. The analogy must be limited: tests of finitely many instances cannot certify a general mathematical statement unless coupled to an appropriate completeness argument.
+
+\begin{table}[htbp]
+\centering\small
+\caption{The eight micro principles as operational outputs and audit questions.}\label{tab:eight}
+\begin{tabularx}{\linewidth}{@{}p{.25\linewidth}YY@{}}
+\toprule
+Principle & Expected record & Audit question\\\midrule
+Problem family & Related statements and typed relations & Is the original goal preserved?\\
+Reformulation & Alternative representations and return maps & Is the relation equivalent, one-way or heuristic?\\
+Two-way reasoning & Forward consequences and backward sufficient conditions & Which bridge is still missing?\\
+Theory--computation & Experiments and theoretical reductions & What scope does the computation certify?\\
+Adversarial inquiry & Counterexamples and independently checked arguments & Is a failed route truly excluded?\\
+Dynamic allocation & Stage costs and next-route decision & Is there new mathematical information?\\
+Layered verification & Evidence status and closed dependencies & Does the certificate match the target?\\
+Accumulation & Reusable outputs and provenance & Can an independent later task actually reuse them?\\\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{From investigation to maintained knowledge: the transfer contract}
+The research state is not itself a public library. In order for an investigation to improve the macro-level environment, a proposed asset needs to cross an explicit interface. The unit may be a theorem, a representation map, an algorithm, a finite catalogue, a proved obstruction, or a reusable specification. A release record should describe (i) its exact mathematical scope and stable identifier, (ii) its accepted evidence, assumptions and versioned dependencies, (iii) how it is used and, where relevant, its return map and costs, (iv) provenance, attribution and access rights, and (v) how corrections or superseding records are to be linked. A private tentative result can remain in an exploration workspace. The purpose of standardization is interoperability, not compulsory disclosure of unpublished ideas.
+
+The Mantel--Motzkin--Straus example illustrates this interface without any speculative research claim. A proof of the weighted formula can be exported as a reusable theorem with its simplex constraint, graph hypotheses and exact edge-sum normalization. Its application to uniform weights gives an admissible implication to Mantel's bound; the extremal construction certifies sharpness. A proof of the stronger forbidden-clique upper bound can similarly use the formula, but integer rounding alone is not enough to identify the exact Tur\'an graph edge count in all cases. The $C_5$ example is a negative record against the false universal bipartiteness premise, not against Mantel's bound. An agent exploring a new weighted or discrete task can therefore retrieve precisely the relevant facts without confusing a known counterexample with a failed proof of the main result. If a dependency later needs correction, \cref{prop:maintenance} specifies which recorded support can be retained. This is the connection between local problem-family research and the five forms of system-wide development.
+
+\section{Conditional models of reusable mathematical resources}
+The proposed research architecture needs more than an intuition about sharing. The following elementary propositions specify two mechanisms and their limits. The scalar costs are measured in a chosen common unit, or evaluated separately for each resource component. They are not general complexity-theoretic lower bounds or empirical estimates of AI speed.
+
+\subsection{Certified finite-set reuse}
+\begin{definition}[Coverage record]\label{def:coverage}
+Fix a finite object universe $\Omega$ and an explicit equality convention. For a predicate $Q$ and a specified region $S\subseteq\Omega$, a complete coverage record consists of $D$ together with admissible evidence for
+\[
+ D=\{x\in S:Q(x)\}.
+\]
+Both membership validity and absence of omissions are required. The evidence may depend on the equality convention, generation algorithm, version, and proof assumptions.
+\end{definition}
+\begin{proposition}[Safe restriction and incremental completion]\label{prop:reuse}
+Let $P,Q$ be decidable predicates on $\Omega$. Suppose a complete record $D$ covers $Q$ on $S$ and $P(x)\Rightarrow Q(x)$ for every $x\in S$. Then
+\[
+ \{x\in D:P(x)\}=\{x\in S:P(x)\}.
+\]
+If $D'$ is a complete record for $P$ on $\Omega\setminus S$, the union of the filtered record and $D'$ is a complete record for $P$ on $\Omega$. More generally, records satisfying these contracts on regions $S_i$ can be merged to cover $\bigcup_i S_i$; duplicates must be reconciled under the common equality convention.
+\end{proposition}
+\begin{proof}
+If $x\in D$ and $P(x)$, the coverage contract gives $x\in S$. Conversely, if $x\in S$ and $P(x)$, the implication gives $Q(x)$, so completeness of $D$ puts $x$ in $D$. The first equality follows. The second assertion follows by partitioning $\Omega$ into $S$ and its complement. For overlapping regions the same equality holds in each region; the set union is therefore the desired set on their union.
+\end{proof}
+The hypotheses matter. A sample of $Q$ does not establish complete coverage. A cached catalogue on a differently labelled or quotient universe must first be transported by a justified mapping. If only $Q\Rightarrow P$ holds, the record may supply examples but need not contain every $P$-object. New computations must retain evidence of their scope, rather than inherit a label of completeness from unrelated data. The proposition is a simple set-theoretic fact used as an engineering contract; its mathematical novelty is not claimed. It has a direct relation to materialized-view maintenance \cite{gupta}, but mathematical computation often requires an additional obligation of exhaustiveness or a verified correspondence between object representations.
+
+For a collection of compatible complete records $(D_i,Q_i,S_i)$ and a new target $P$ on $U\subseteq\Omega$, the transferable regions are those on which the inclusion $P\Rightarrow Q_i$ is established. More precisely, let $U_i\subseteq U\cap S_i$ be such a region. Then the union of $\{x\in D_i\cap U_i:P(x)\}$ is exactly the $P$-set on $\bigcup_i U_i$. The residual obligation is to establish complete coverage on $U\setminus\bigcup_i U_i$. It may be discharged by a new enumeration, another certified record, or a theorem proving that no target objects occur there. Overlap of coverage regions is harmless under exact set semantics; a count-only record cannot generally be merged by adding counts without accounting for intersections. In the absence of an inclusion proof, a filter can still supply valid examples in a smaller scope, but it cannot close the residual obligation. Different encodings or isomorphism quotients require justified translations before these identities apply.
+
+\subsection{Reproducible illustration}
+We demonstrate the reuse contract on labelled graphs, not on an unsolved Ramsey problem. For $n=5,6$, $\Omega_n$ contains the $2^{\binom n2}$ simple graphs on the fixed vertex set $\{0,\ldots,n-1\}$. Let $Q$ be triangle-freeness. The three target predicates are $Q$ together with maximum degree at most two, bipartiteness, or independence number at most three. All targets are subsets of $Q$. A cached region is the set of graphs in which edge $\{0,1\}$ is absent; its complement is the region in which that edge is present.
+
+The supplied Python script \texttt{verify\_reuse.py} constructs the complete triangle-free set in two ways: exhaustively testing each edge mask, and inductively adjoining a new vertex whose neighbour set is independent in the earlier graph. The latter procedure is complete because the restriction of any triangle-free graph to its preceding vertices is triangle-free, and its new vertex has independent neighbours. The script compares the full sets and then compares each direct target query with a filtered full record and with the union of its two regional filters. The checked output appears in \cref{tab:reuse}. We count labelled graphs, not isomorphism classes.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Executed finite-set experiment: all direct, filtered and regional-union sets agree exactly. The two base records contain 388 and 5789 graphs for $n=5,6$, respectively.}\label{tab:reuse}
+\begin{tabular}{@{}clrrr@{}}
+\toprule
+$n$ & Added constraint & No edge $01$ & Edge $01$ & Total\\\midrule
+5 & $\Delta(G)\leq2$ & 160 & 73 & 233\\
+5 & Bipartite & 241 & 135 & 376\\
+5 & $\alpha(G)\leq3$ & 196 & 126 & 322\\\addlinespace
+6 & $\Delta(G)\leq2$ & 1255 & 453 & 1708\\
+6 & Bipartite & 3442 & 1735 & 5177\\
+6 & $\alpha(G)\leq3$ & 1720 & 1092 & 2812\\\bottomrule
+\end{tabular}
+\end{table}
+In the stipulated direct algorithm, each of the three queries tests $Q$ on all $N=|\Omega_n|$ inputs, for $3N$ base-predicate evaluations. Reuse tests $Q$ on $N$ inputs to construct the record once and then evaluates the three additional predicates on the $M$ stored graphs. Both workflows evaluate the additional predicates $3M$ times. Thus for $n=6$, base-predicate evaluations decrease from 98,304 to 32,768 and the additional-predicate evaluation count is 17,367 in either workflow. These counts exclude the independent generator, certification, storage and indexing, which are separately necessary for the demonstrator. The numerical comparison is conditional on the specified algorithm; it is neither a wall-clock speed measurement nor evidence about the complexity of high-order graph problems. If the three targets are evaluated together in a single traversal even without persisting the catalogue, the same base-predicate count can be achieved. The added value of the persistent record is reuse across separate investigations and later time horizons; the relevant baseline must therefore specify which opportunities for joint processing are already available. Likewise, if a predicate implementation or object universe changes, a versioned catalogue must be rechecked or transported by a justified map. A new label alone cannot preserve its coverage certificate.
+
+\subsection{Cost of sharing and joint research}
+Let $G$ be a common generation cost, $S$ a fixed cost for verification, curation and maintenance of a common record, $c$ the per-user retrieval and local-processing cost, and $q$ the number of uses over a specified horizon. Relative to $q$ independent generations, reuse yields
+\begin{equation}\label{eq:shared}
+ W_{\ind}=qG,\qquad W_{\joint}=G+S+qc.
+\end{equation}
+When $G>c$, net saving occurs precisely for $q>(G+S)/(G-c)$ in this scalar model. If $G\leq c$ and $S\geq0$, the stipulated model cannot yield strictly positive saving. The cost of an independent verification should appear in the relevant workflow, not be assumed away.
+
+A related model concerns theory development for a family of $m$ tasks. Suppose each isolated task would require building the same not-yet-shared theory at cost $A$, with task-specific cost $B_i$. Joint work builds the theory once at the same cost and incurs extra coordination $H$. With additive costs and unchanged task-specific work,
+\begin{equation}\label{eq:family}
+ W_{\ind}=mA+\sum_i B_i,\quad W_{\joint}=A+H+\sum_i B_i,\quad
+ W_{\ind}-W_{\joint}=(m-1)A-H.
+\end{equation}
+This model should not be used when all isolated researchers already have free access to the common theory. To make that caveat precise, consider a set $J$ of potentially reusable components, with component $j$ independently needed by $k_j$ tasks and built at cost $a_j$. Components already available without duplicated building can be excluded from $J$. Let $d_j$ be the joint cost of constructing and curating component $j$, and let $c_{ij}$ be additional retrieval or adaptation cost for using it in task $i$. Let $H$ collect joint coordination costs not already counted, and assume all task-specific costs remain unchanged.
+\begin{proposition}[Shared-component cost identity]\label{prop:cost}
+Under these assumptions the net saving from the joint workflow is
+\[
+ \sum_{j\in J}(k_j a_j-d_j)-\sum_{i,j:\,i\text{ uses }j}c_{ij}-H.
+\]
+It is strictly beneficial in the chosen resource unit if and only if this expression is positive.
+\end{proposition}
+\begin{proof}
+The isolated workflow incurs component costs $\sum_j k_j a_j$; the joint workflow incurs $\sum_j d_j$, adaptation costs and $H$. Subtract and cancel the unchanged task-specific costs.
+\end{proof}
+The identity distinguishes reuse from genuine new mathematical structure. Joint research may also change task-specific costs or discover a previously unrecognized reduction. Those effects require a comparison of the actual resulting routes, not an extrapolation of \eqref{eq:family}. If resources are measured in a vector of compute, human effort, elapsed time, memory, and other constraints, a scalar saving in one component need not imply overall dominance. Fix the horizon, accounting units, and acceptance contract before comparing methods. In particular, parallel execution may reduce wall-clock time without reducing total compute.
+
+\section{Knowledge quality, governance and education}
+The term \emph{healthy growth} denotes desirable properties of a particular organized knowledge system. It does not measure the truth of mathematics itself. The following dimensions should be reported separately where feasible, rather than combined into an arbitrary global score.
+
+\begin{table}[htbp]
+\centering\small
+\caption{A qualitative and potentially measurable knowledge-quality profile. No total ordering or universal weighting is imposed.}\label{tab:health}
+\begin{tabularx}{\linewidth}{@{}p{.20\linewidth}YY@{}}
+\toprule
+Dimension & Possible evidence & Misleading proxy\\\midrule
+Reliability & Checked dependencies, statement fidelity, independent evidence & Successful compilation alone\\
+Coverage & Completeness relative to a registered scope & Count of all known theorems\\
+Connectedness & Verified cross-domain relationships & Number of similarity links\\
+Reusability & Actual use in independent downstream tasks & Downloads or citation counts alone\\
+Evolvability & Versioned corrections, maintained interfaces and dependency checks & Merely shorter code\\
+Generativity & New questions, tools and transferable structure assessed by researchers & Number of generated conjectures\\\bottomrule
+\end{tabularx}
+\end{table}
+
+The profile in \cref{tab:health} is neither an invariant nor an estimate of the value of a mathematical truth. It is an organizational aid. ``Mathematical knowledge debt'' can describe the future maintenance obligations associated with unverified premises, unclear scopes, incompatible representations, redundant derivations and missing provenance. This is a descriptive analogy, not a rigorously quantified stock. Producing more statements without increasing capacity for verification, curation and understanding can increase such obligations. Conversely, redundant independent representations can be useful; elimination of duplication is not itself a universal aim.
+
+The archive, current knowledge and exploration frontier need different update rules. Preserve original publications and historical credit. Permit the maintained knowledge layer to add corrected, generalized or simplified forms with versioned links. Keep unverified candidates clearly separated, and disclose assumptions of results that depend on them. A correction should be propagated to affected records with an opportunity for independent assessment. Public infrastructure should support multiple foundations and mathematical languages where their relationships can be made explicit.
+
+As researchers delegate more execution, human understanding remains valuable for problem selection, explanation, appraisal, teaching and responsibility. Thurston's distinction between proving and advancing mathematical understanding is particularly relevant \cite{thurston}. Education should retain opportunities for independent reasoning and add training in source checking, representation change, mathematical tool selection, research coordination and evidence evaluation. The same AI output may be an efficient answer for a production task and a poor learning exercise if it replaces the learner's intended practice. Understanding assessments should identify the subject---including authors, later readers and designated teams---and test the mechanisms actually claimed, rather than demand reconstruction of every foundational dependency or equate system performance with individual mastery. Research autonomy includes the freedom not to delegate a mathematical activity.
+
+\section{An evaluation programme}
+The two-level framework makes proposals about organization, not universal laws about intelligence. We propose four comparative studies. Their outcome categories must be determined before observing results. An investigation's original target is scored against a fixed acceptance contract; a related theorem can be valuable without being counted as resolution of the original target. Verified novelty is distinct from a rediscovery of an established result.
+
+\subsection{Separating shared knowledge from parallelism}
+Use a fixed panel of related tasks with individually registered acceptance criteria. Every treatment receives the same panel, baseline library, allowed tools and total resource envelope. Compare A, a sequential investigator processing the panel; B, parallel agents assigned to the same current task and subsequently moving through the panel; C, parallel agents assigned different tasks with isolated intermediate records; and D, the same initial assignment as C with controlled sharing and feedback. Each treatment may preserve its own artifacts within the permitted scope. A versus B primarily characterizes same-task parallelism; C versus D tests the proposed collaboration package. For the latter comparison a two-by-two design (sharing enabled/disabled, adaptive scheduling enabled/disabled) separates effects of access to new knowledge from changes in routing. Set the information boundary before each run; prevent leakage of generated intermediate results between treatments. Repeat on families with different degrees of known or suspected shared structure. Use matched models, equal total inference and computation budgets (not merely equal elapsed time), equal verification policy, and comparable human effort. If a resource cannot be matched, report the discrepancy instead of claiming an exactly controlled experiment.
+
+\subsection{Four hypotheses and proposed outcomes}
+\begin{table}[htbp]
+\centering\small
+\caption{Primary empirical hypotheses and diagnostics. A panel and the cost/acceptance rules must be frozen before testing.}\label{tab:hyp}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.19\linewidth}YY@{}}
+\toprule
+Hypothesis & Primary contrast & Failure to support / important diagnostic\\\midrule
+H1: Family collaboration & Higher mean fraction of registered targets closed with shared rather than isolated family research (C vs. D) & No positive effect; count verified transfers separately from repeated output\\
+H2: Reformulation & Higher mean fraction of targets closed by budgeted representation search than by a fixed initial representation & No positive effect; conversion costs and fidelity failures\\
+H3: Adversarial inquiry & Lower mean invalid-admission count with refutation and audit, while valid closed targets are noninferior & No error reduction or loss of valid outcomes beyond a preregistered margin\\
+H4: Accumulation & Lower end-to-end cost for a fixed subsequent task panel using versioned assets versus ordinary logs, at equal acceptance level & No net saving after curation, correction and retrieval costs\\\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Outcome and accounting contracts.} For run $r$ on a family of $m$ registered tasks, let $Y_{ri}=1$ only if task $i$ is accepted under its original contract and $0$ otherwise. The family closure fraction is $m^{-1}\sum_iY_{ri}$. An unresolved or timed-out target counts as not closed by that budget, not as a false proposition. A stronger or modified statement counts only through a checked implication satisfying the registered objective. Report the number of additional accepted lemmas and realized transfers separately; deduplicate equivalent claims and do not count known results as novel discoveries. For H3, fix the review population in advance and assess every admitted claim in the panel, including those not used in a final proof. Report invalid-admission counts and valid closure fractions; no acceptance is not evidence of superior research. For H4, include construction, failed attempts, curation, transport, verification and corrections through a specified reuse horizon. A workflow that fails to reach the common acceptance level is not credited with a cheaper completed solution. The primary cost unit and treatment of failed runs must be defined before observing outcomes.
+
+\paragraph{Analysis plan.} The research family, not the individual correlated subproblem, is the natural unit for H1 and H2. Pair comparable families across treatments; randomize treatment order or seeds where appropriate, and report the distribution of paired differences as well as mean differences with uncertainty intervals. The noninferiority margin for H3, the target closure requirement and horizon for H4, sample size and stopping rules should be chosen at registration, not fitted to outcomes. A negative or inconclusive result must be retained. If budgets or evaluation are not comparable, label the contrast descriptive. Additional evidence may include distinct downstream uses of shared artifacts, the cost of conversion, dependency errors, reviewer disagreements, and repair scope. Model quality changes during a long study require versioned strata rather than unqualified comparisons. For an additional diagnostic of the cognitive-burden argument, register required background modules and the roles responsible for integration, measure acquisition, translation, oversight and verification work separately, and compare the same target contracts across assistance policies. Include prior expertise, all machine resources and failed attempts; assess retained understanding and independent verification rather than assuming that faster retrieval is effective mastery. Such a task-level comparison can test whether usable knowledge expands under assistance, not whether all of mathematics would eventually stagnate without it. These are proposed protocols; no trial, effect size, statistical significance or calibrated probability is claimed here.
+
+\paragraph{Evidence of new mathematics.} Known problems with held-out variations are useful for examining correctness and workflow efficiency, but cannot demonstrate new mathematical discovery. For a research panel, independent evaluators should check statements, claims of novelty and proof validity without knowing the assigned treatment where feasible. Contamination, missing information and unresolved novelty should be explicit. The accompanying study-record templates are intended to support this process, not to constitute a completed empirical study.
+
+\section{Implementation and limitations}
+An independent researcher can start with a small versioned repository: freeze the original goal; map its problem family; separate confirmed dependencies from heuristics; maintain proof and computation routes; periodically audit gaps; and release verified reusable modules with appropriate attribution. An institution can extend this practice through interoperable registries, resource scheduling, curated libraries, independent review and research access policies. It is prudent to pilot the infrastructure in a well-defined fragment before expanding its coverage. A minimal pilot can register one finite graph domain, several related queries, a small library of scoped lemmas, and one revision exercise. The catalogue service accepts only records with explicit coverage; the proof service maintains versioned evidence; the investigator retains a direct target route while exploring alternative structures; a separate reviewer checks release contracts. Only after measured downstream reuse and maintenance costs are available should the pilot be expanded. The same architecture can later be applied to symbolic or analytic problems, but finite enumeration contracts do not automatically extend to infinite domains.
+
+\paragraph{Operational quality indicators.} For a fixed, declared reference task set $\mathcal T$, one can record the fraction of tasks with supported answers, the realized reuse of each asset on held-out tasks, and the resources needed to obtain these answers. Such coverage is explicitly relative to $\mathcal T$; extending the reference set may reduce the fraction even as knowledge improves. Verified cross-representation links and accepted new research directions supply additional evidence, but the value of a theory cannot be reduced to graph density or centrality. A versioned maintenance report can separately record unsupported claims, corrected records, retained alternative support, and revalidation costs. Use these indicators as a multidimensional profile, not as a single score that determines public funding. In particular, retain room for long-horizon exploration with no predictable immediate payoff.
+
+The cognitive-horizon argument is conditional on uniform human-capacity bounds and independently justified irreducible frontier demands for declared human subjects and acceptance standards, not the size of the mathematical literature alone. Its $D_r(n)$ is a justified lower bound and need not be tight; a value below capacity is not a feasibility certificate. Optional AI changes the candidate set, whereas compulsory use or altered resources need a new comparison. A finite-time plateau of a specified index is not a proof of the extinction of all mathematical development; the latter requires a progress-complete frontier measure and a barrier valid against all permitted histories. The historical counterfactuals cannot be directly observed and do not rule out alternative unassisted routes. The proposal is intentionally pluralistic. Some investigations gain from narrow specialization; some problems have no useful shared component; some transformations increase difficulty or lose precision. Collaboration costs, verification costs, incentives and privacy may make a shared workflow inferior in particular cases. The conditional identities do not model every interaction in mathematical discovery. Our finite experiments demonstrate exact reuse and support maintenance in small specified domains, not the feasibility of solving difficult general problems by computation. Neither is an experiment comparing human and AI research policies. The discussion of scientific applications is methodological rather than an experimentally validated modelling result. The selected literature is not a systematic survey. Some recent works are preprints or project descriptions, and their reported external results have not been independently reproduced here.
+
+\section{Conclusion}
+The transition to AI-assisted mathematics may change not just the difficulty of individual problems but the organization of knowledge production. A healthy mathematical system expands, completes, connects, compresses and repairs its structures while remaining open to new questions and preserving stable conclusions within their scope. At the macro level, knowledge development, division of research labour, shared computation and scientific feedback can strengthen the environment for research. At the micro level, problem-family exploration, structural reformulation, two-way reasoning, theory--computation interaction, refutation, allocation, verification and accumulation can give each investigation more cumulative value.
+
+The crucial distinction is between faster production and better development. The finite capacities of researchers and an open-ended body of knowledge make cumulative, verifiable access to mathematics a long-run concern. Even ideal human cooperation has a finite aggregate capacity under uniform biological and population bounds. If the irreducible demand of a declared frontier crosses that ceiling, a regime refusing cognitive extension must encounter a finite-time plateau of that frontier. This separates the open-endedness of mathematics from the limited reach of a research regime. We do not establish that all mathematical progress satisfies the additional global premises, or that only AI could relax them. Mathematical breakthroughs remain meaningful; their potential to create transferable structure, understanding and future research opportunities is also meaningful. We propose that AI-assisted research be organized and evaluated with both goals in view. Reliable production and human understanding should likewise be assessed separately and supported together, rather than treating growth in either as automatic evidence of growth in the other. Whether particular implementations achieve these objectives is a question for careful comparative studies.
+
+\paragraph{Data and reproducibility.} The deterministic algorithms for \cref{tab:maintenance,tab:reuse} are fully specified in the text. The source bundle includes an \nolinkurl{anc/} directory containing the two original Python scripts, CSV outputs, study-record templates and an archived verification log. The scripts are \nolinkurl{anc/verify_maintenance.py} and \nolinkurl{anc/verify_reuse.py}; run each with Python 3.10 or later from that directory, without the \nolinkurl{-O} option, to regenerate the reported finite checks and CSV outputs. Only the Python standard library is required. The data consist entirely of synthetic finite networks and labelled graph enumerations; no private data or external research computations were used. The bundled files preserve the reproducibility materials accompanying manuscript version 1.1; this conceptual revision does not change their algorithms or reported finite counts. Their availability is established by inclusion in the source bundle, not inferred from the existence of the illustrated article. The framework and proposed protocols are not evidence of large-scale AI performance. The illustrated website article, on which this manuscript builds, is available in \href{https://mandolin.github.io/mandolin-maths-base/ai-observations/mathematical-methodology.html}{English} and \href{https://mandolin.github.io/mandolin-maths-base/zh/ai-observations/mathematical-methodology.html}{Chinese}.
+
+\paragraph{AI use and responsibility.} The author developed the article's guiding ideas through discussions with ChatGPT. AI assistance was extensive in literature discovery, development and organization of the framework, drafting, translation, mathematical illustrations, code generation and typesetting. The human author is the sole listed author. AI tools are not listed as authors. The human author is responsible for the submitted work, including its mathematical statements, citations and disclosures. No new open-problem solution is claimed.
+
+\begin{thebibliography}{99}\small\raggedright
+\bibitem{wang} Mite Wang, \emph{Mathematical Difficulty in the Age of AI: Structural Insight, Theoretical Compression, and Computational Limits}, Hexagon preprint 2612.01074v1 (2026), \url{https://hexagonmath.org/2612.01074v1}.
+\bibitem{bourbaki} N. Bourbaki, The architecture of mathematics, \emph{American Mathematical Monthly} \textbf{57} (1950), 221--232. \url{https://doi.org/10.2307/2305937}.
+\bibitem{polya} G. P\'olya, \emph{How to Solve It}, Princeton University Press, 1945.
+\bibitem{lakatos} I. Lakatos, \emph{Proofs and Refutations: The Logic of Mathematical Discovery}, Cambridge University Press, 1976. \url{https://doi.org/10.1017/CBO9781139171472}.
+\bibitem{thurston} W. P. Thurston, On proof and progress in mathematics, \emph{Bulletin of the American Mathematical Society} \textbf{30} (1994), 161--177. \url{https://arxiv.org/abs/math/9404236}.
+\bibitem{commelin} J. Commelin, M. Jamnik, R. Ochigame, L. Taelman and A. Venkatesh, Shaping the future of mathematics in the age of AI, \emph{Notices of the American Mathematical Society} \textbf{73} (2026), 480--483. \url{https://doi.org/10.1090/noti3347}.
+\bibitem{leiden} Leiden Declaration on Artificial Intelligence and Mathematics, 2 June 2026. \url{https://doi.org/10.5281/zenodo.20302944}; \url{https://leidendeclaration.ai/}.
+\bibitem{barkeshli} M. Barkeshli, M. R. Douglas and M. H. Freedman, Artificial intelligence and the structure of mathematics, arXiv:2604.06107 (2026). \url{https://arxiv.org/abs/2604.06107}.
+\bibitem{jiang} E. Jiang et al., From solvers to research: large language model-driven formal mathematics at the research frontier, arXiv:2607.07779 (2026). \url{https://arxiv.org/abs/2607.07779}.
+\bibitem{zimmer} M. Zimmer, N. Pelleriti, C. Roux and S. Pokutta, The agentic researcher: a practical guide to AI-assisted research in mathematics and machine learning, arXiv:2603.15914 (2026). \url{https://arxiv.org/abs/2603.15914}.
+\bibitem{godel} Stanford Encyclopedia of Philosophy, G\"odel's incompleteness theorems, revised 2025, \url{https://plato.stanford.edu/entries/goedel-incompleteness/}.
+\bibitem{theoremgraph} S. Kurgan et al., TheoremGraph: bridging formal and informal mathematics, arXiv:2606.25363 (2026). \url{https://arxiv.org/abs/2606.25363}.
+\bibitem{mathliblemma} X. Liu et al., MathlibLemma: folklore lemma generation and benchmark for formal mathematics, arXiv:2602.02561v3 (2026). \url{https://arxiv.org/abs/2602.02561v3}.
+\bibitem{frontier} Mathlib Initiative, Formal Frontier, project announcement. \url{https://mathlib-initiative.org/formal-frontier/}.
+\bibitem{appelhaken} MacTutor History of Mathematics, The four colour theorem. \url{https://mathshistory.st-andrews.ac.uk/HistTopics/The_four_colour_theorem/}.
+\bibitem{polymath} T. Gowers and M. Nielsen, Massively collaborative mathematics, \emph{Nature} \textbf{461} (2009), 879--881. \url{https://doi.org/10.1038/461879a}.
+\bibitem{qed} C. An, Q. Ye, M. Pan and J. Zhang, QED: an open-source multi-agent system for generating mathematical proofs on open problems, arXiv:2604.24021v4 (2026). \url{https://arxiv.org/abs/2604.24021v4}.
+\bibitem{housegraphs} K. Coolsaet, S. D'hondt and J. Goedgebeur, House of Graphs 2.0: a database of interesting graphs and more, \emph{Discrete Applied Mathematics} \textbf{325} (2023), 97--107. \url{https://houseofgraphs.org/}.
+\bibitem{ospool} OSG Consortium, Open Science Pool (OSPool), service description. \url{https://osg-htc.org/services/ospool/}.
+\bibitem{fair} M. D. Wilkinson et al., The FAIR guiding principles for scientific data management and stewardship, \emph{Scientific Data} \textbf{3} (2016), 160018. \url{https://doi.org/10.1038/sdata.2016.18}.
+\bibitem{mathmoddb} J. Fiedler et al., MathModDB: a database for mathematical models, arXiv:2606.27933 (2026). \url{https://arxiv.org/abs/2606.27933}.
+\bibitem{jakeman} J. D. Jakeman, L. A. Barba, J. R. R. A. Martins and T. O'Leary-Roseberry, Verification and validation for trustworthy scientific machine learning, \emph{Machine Learning: Science and Technology} \textbf{7} (2026), 025055. \url{https://doi.org/10.1088/2632-2153/ae59ec}.
+\bibitem{meca} W. Long, Y. Zhang, C. Li and Z. Wen, MECA: a mechanism-centered agent for constructing well-specified and valuable mathematical conjectures, arXiv:2607.27709 (2026). \url{https://arxiv.org/abs/2607.27709}.
+\bibitem{motzkin} T. S. Motzkin and E. G. Straus, Maxima for graphs and a new proof of a theorem of Tur\'an, \emph{Canadian Journal of Mathematics} \textbf{17} (1965), 533--540. \url{https://doi.org/10.4153/CJM-1965-053-6}.
+\bibitem{davies} A. Davies et al., Advancing mathematics by guiding human intuition with AI, \emph{Nature} \textbf{600} (2021), 70--74. \url{https://doi.org/10.1038/s41586-021-04086-x}.
+\bibitem{tao} T. Tao, Mathematics in the age of AI, arXiv:2608.16753 (2026). \url{https://arxiv.org/abs/2608.16753}.
+\bibitem{opal} C. Liu et al., OPAL: optimizing proofs at library scale via metric-driven coding agents, arXiv:2611.40707 (2026). \url{https://arxiv.org/abs/2611.40707}.
+\bibitem{doyle} J. Doyle, A truth maintenance system, \emph{Artificial Intelligence} \textbf{12} (1979), 231--272. \url{https://doi.org/10.1016/0004-3702(79)90008-0}.
+\bibitem{gupta} A. Gupta and I. S. Mumick, Maintenance of materialized views: problems, techniques, and applications, \emph{IEEE Data Engineering Bulletin} \textbf{18}, no. 2 (1995), 3--18. \url{https://www.vldb.org/dblp/db/journals/debu/GuptaM95.html}.
+\bibitem{alphaevolve} B. Georgiev, J. G\'omez-Serrano, T. Tao and A. Z. Wagner, Mathematical exploration and discovery at scale, arXiv:2511.02864v3 (2025). \url{https://arxiv.org/abs/2511.02864v3}.
+\bibitem{hales} T. Hales et al., A formal proof of the Kepler conjecture, \emph{Forum of Mathematics, Pi} \textbf{5} (2017), e2. \url{https://doi.org/10.1017/fmp.2017.1}.
+\bibitem{jones} B. F. Jones, The burden of knowledge and the ``death of the Renaissance man'': Is innovation getting harder?, \emph{Review of Economic Studies} \textbf{76} (2009), 283--317. \url{https://doi.org/10.1111/j.1467-937X.2008.00531.x}.
+\bibitem{teams} S. Wuchty, B. F. Jones and B. Uzzi, The increasing dominance of teams in production of knowledge, \emph{Science} \textbf{316} (2007), 1036--1039. \url{https://doi.org/10.1126/science.1136099}.
+\bibitem{mathteams} H. Mihaljevi\'c-Brandt, L. Santamar\'ia and M. Tullney, The effect of gender in the publication patterns in mathematics, \emph{PLOS ONE} \textbf{11} (2016), e0165367. \url{https://doi.org/10.1371/journal.pone.0165367}.
+\bibitem{offloading} E. F. Risko and S. J. Gilbert, Cognitive offloading, \emph{Trends in Cognitive Sciences} \textbf{20} (2016), 676--688. \url{https://doi.org/10.1016/j.tics.2016.07.002}.
+\bibitem{practitioners} Mite Wang, \emph{Mathematical Practitioners in the Age of AI: Knowledge Interfaces, Research Architecture, and the Limits of Human Understanding}, companion study, 2026. Illustrated Chinese companion essay: \url{https://mandolin.github.io/mandolin-maths-base/zh/ai-observations/mathematical-practitioners.html}.
+\end{thebibliography}
+\end{document}
