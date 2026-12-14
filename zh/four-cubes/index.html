@@ -37,6 +37,7 @@
         <p>配套预印本证明，用有限套多项式覆盖全部整数解，至少一套需要十一个自由整数参数。若只要求取到每个本原解，并允许输出非本原解，最少需要十个。</p>
         <p><a href="minimum-read.html">图文溯源版</a> · <a href="minimum-knowledge.html">最少参数知识索引</a> · <a href="../../four-cubes/four-cubes-minimum-v1.1-zh.pdf">中文预印本 v1.1 · PDF</a> · <a href="../../four-cubes/four-cubes-minimum-v1.1-en.pdf">英文预印本 v1.1 · PDF</a></p>
         <p><a href="https://hexagonmath.org/2612.00896v1">Hexagon 公开记录 · 2612.00896v1</a> · <a href="https://hexagonmath.org/pdf/2612.00896v1">PDF</a></p>
+        <p id="minimum-formalization"><strong>Lean 形式化验证（2026 年 12 月 14 日）：</strong> Prove2Me 已将最终定理 <code>FourCubesMinimum.sharp_parameters</code> 标记为 PROVED，证明提交为 ACCEPTED。定理同时验证可达性与匹配的下界：有限套整值有理系数多项式映射允许坐标置换时，覆盖本原目标（允许非本原输出）最少需要 10 个自由整数参数，覆盖全部整数目标最少需要 11 个。证明复用已验证的素数计数极限与 Chebotarev 密度定理。验证记录已在登录后的工作区核实，匿名公开访问权限尚未确认。形式化验证不等同于独立数学同行评审。</p>
         <p>v1.0 历史版本 · <a href="../../four-cubes/four-cubes-minimum-v1.0-zh.pdf">中文 PDF</a> · <a href="../../four-cubes/four-cubes-minimum-v1.0-en.pdf">英文 PDF</a></p>
       </section>
       <section id="extension-research">
@@ -59,7 +60,7 @@
       </section>
       <section id="lean">
         <h2>Lean 形式化证明</h2>
-        <p>Lean 核对了公式的恒等式，并证明每个有序整数解都能由这套公式得到。最少参数的下界是另一项结果。</p>
+        <p>Lean 核对了公式的恒等式，并证明每个有序整数解都能由这套公式得到。最少参数定理在独立的 Prove2Me Lean 工程中已通过验证，详见<a href="#minimum-formalization">上方验证状态</a>。</p>
         <p><a href="https://github.com/mandolin/mandolin-maths-base/tree/main/formalization/four-cubes">Lean 源码与构建说明</a> · <a href="https://github.com/mandolin/mandolin-maths-base/blob/main/formalization/four-cubes/FourCubes/Coverage.lean">完整覆盖定理</a></p>
         <p><a href="https://github.com/leanprover/elan">Elan</a> · 安装 Elan 后，运行以下命令。</p>
         <pre tabindex="0" style="overflow-x: auto"><code>git clone https://github.com/mandolin/mandolin-maths-base.git

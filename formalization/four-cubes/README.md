@@ -15,4 +15,4 @@ The Lean toolchain and Mathlib revision are pinned in the project. The cache com
 - [Coverage.lean](FourCubes/Coverage.lean) proves ordered coverage, including the equivalence in `ordered_four_cube_equation`.
 - [Verification.lean](FourCubes/Verification.lean) contains example checks.
 
-The coverage theorem states existence of a preimage. The minimum-parameter lower bound is outside the scope of this Lean project.
+The coverage theorem states existence of a preimage. The minimum-parameter lower bound is outside the scope of this particular Lean project. The separate theorem `FourCubesMinimum.sharp_parameters` has been accepted in the Prove2Me workspace (confirmed 14 December 2026); see the [minimum-parameter verification status](https://mandolin.github.io/mandolin-maths-base/four-cubes/index.html#minimum-formalization) for its scope and access status.
