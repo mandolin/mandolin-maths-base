@@ -186,6 +186,35 @@ function sample(n){
 }
 // A bounded fast path. Both secants are scaled transpositions. Solve the
 // remaining diagonal equation by meeting two tables of small squares.
+// A zero of the tangent functional for every transposition is unavoidable
+// when all squares agree. Use a non-pair quartic in the second center.
+function mixed(P,y,thin,z,a,b){
+ const n=P.length;
+ if(n===11)return null;
+ const plus=new Map(),minus=new Map();
+ for(let i=0;i<n;i++){
+  if(!y[i])continue;
+  const map=y[i]>0n?plus:minus,key=abs(y[i]);
+  if(!map.has(key))map.set(key,[]);
+  map.get(key).push(i);
+ }
+ for(const [h,p] of plus){
+  const q=minus.get(h)||[];
+  if(thin?p.length!==5||q.length!==5:p.length<6||q.length<2)continue;
+  const head=thin?[1,1,-1,1,-1,-1,1,-1,-1,1]:[1,1,1,1,1,-1,-1,1];
+  let i=0,j=0;
+  const slots=head.map(s=>s===1?p[i++]:q[j++]);
+  const order=slots.concat(seq(n).filter(k=>!slots.includes(k)));
+  const t=z.slice();t[a]=0n;
+  t.splice(a+(thin?3:2),5,-1n,-1n,-1n,1n,1n);
+  if(thin)t.splice(b,5,0n,0n,1n,0n,2n);
+  else t.splice(b,4,1n,1n,2n,2n);
+  const hit=recover(P,order,t);
+  if(hit){Object.defineProperty(hit,"viaMixed",{value:true});return hit}
+ }
+ return null;
+}
+
 function search(P){
  const n=P.length,f=content(P);
  if(n<10||n>120||!f||C(P)!==0n)return null;
@@ -195,6 +224,7 @@ function search(P){
  if(thin){z[0]=1n;z[3]=1n}
  else{z[0]=1n;z[1]=-1n;z[4]=1n}
  z[a]=1n;
+ const mixedResult=mixed(P,y,thin,z,a,b);if(mixedResult)return mixedResult;
  const pairs=thin?[[6,1],[0,7],[2,8],[3,4],[5,9]]:[[0,1],[2,3],[4,5],[6,7]];
  if(!thin&&n%2===0)pairs.push([8,9]);
  const k=pairs.length;
