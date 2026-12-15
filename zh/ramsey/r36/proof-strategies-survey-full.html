@@ -1,0 +1,899 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>Ramsey 数 R(3,6)=18 的证明方法综述：局部构型、邻域标签与计数方法 · 中文全文 · Mandolin Maths Base</title><link rel="stylesheet" href="../../../assets/ramsey-layout.css"><link rel="canonical" href="https://mandolin.github.io/mandolin-maths-base/zh/ramsey/r36/proof-strategies-survey-full.html"><meta name="description" content="Ramsey 数 R(3,6)=18 的证明方法综述：局部构型、邻域标签与计数方法 · 中文全文 — Wang Mite, V1.0, 2026-12-15."><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script><style>.survey-full{max-width:100%;overflow-wrap:anywhere}.survey-full h2{margin:2.1rem 0 1rem}.survey-full h3{margin:1.4rem 0 .7rem}.survey-full .table-wrap{overflow-x:auto;margin:1rem 0}.survey-full table{min-width:500px}.survey-full pre{overflow:auto}.survey-full mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden}.survey-full a{overflow-wrap:anywhere}</style></head><body id="top"><header class="site-header"><div class="shell"><a class="wordmark" href="../../index.html"><svg aria-hidden="true" viewbox="0 0 36 36"><path d="M5 28V8l13 13L31 8v20" fill="none" stroke="#17614c" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path><circle cx="5" cy="8" fill="#17614c" r="2.3"></circle><circle cx="18" cy="21" fill="#17614c" r="2.3"></circle><circle cx="31" cy="8" fill="#17614c" r="2.3"></circle></svg>Mandolin Maths Base</a><nav aria-label="主导航" class="navigation"><a href="../../index.html">首页</a><a aria-current="page" href="../../research/index.html">个人研究成果</a><a href="../../knowledge/index.html">数学知识库</a><a href="../../ai-observations/index.html">AI 观察</a></nav><div class="language"><strong>中文</strong><span>/</span><a href="../../../ramsey/r36/proof-strategies-survey.html" hreflang="en">English</a></div></div></header><main class="inner portal-main"><p class="crumb"><a href="index.html">R(3,6)</a> / <a href="proof-strategies-survey.html">论文 II</a> / 中文全文</p><div class="actions"><a href="../../../ramsey/r36/papers/R36_Survey_v1.0_zh.md" download>下载 Markdown</a><a href="proof-strategies-attribution.html">P01–P58 归属总账</a><a href="../../../ramsey/r36/papers/r36-proof-strategies-survey-v1.0-en.pdf">英文 PDF</a></div><article class="survey-full"><h1 id="ramsey-数-r3618-的证明方法综述局部构型邻域标签与计数方法">Ramsey
+数 R(3,6)=18 的证明方法综述：局部构型、邻域标签与计数方法</h1>
+<p><strong>Proof Strategies for the Ramsey Number R(3,6)=18: A Survey of
+Local Configurations, Neighbourhood Labelling, and Counting
+Methods</strong></p>
+<p>Wang Mite · 独立研究者，中国<br />
+V1.0 · 2026-12-15（UTC）</p>
+<h2 id="摘要">摘要</h2>
+<p>Ramsey 数 R(3,6)=18
+是已知经典定值，但排除十八点反例的方式并不唯一。本文从五正则归约出发，将现有理论证明及形式化证明组织为若干结构性方法族，比较单根邻域标签、红边根匹配、黑边根双团容量、局部六点见证以及全局计数的作用。我们既回顾
+Kéry、Graver–Yackel、Cariolaro、Uzikov 等人的研究，也讨论近期公开的 Lean
+证明及其简化，着重区分共有引理、不同的证明机制、已有路线的改写，以及暂未发现同类公开成果的独立研究路线。本文不追求重新确定已知
+Ramsey
+数，也不主张首次形式化；目标是建立可核查、可持续修订的证明方法谱系，为更高阶三角
+Ramsey 数的理论研究提供参考。</p>
+<p><strong>关键词：</strong> Ramsey
+数；无三角图；邻域标签；匹配；容量计数；证明比较；Lean 形式化。</p>
+<h3 id="abstract">Abstract</h3>
+<p>The value R(3,6)=18 is classical, but its upper bound admits
+substantially different proof strategies. Starting from the reduction to
+a hypothetical five-regular counterexample, this survey organizes
+classical and recent arguments into families based on single-root
+neighbourhood labels, edge-rooted matchings, two-block capacity
+constraints, small forcing configurations, and counting. We compare the
+mathematical mechanisms behind these arguments and their recent Lean
+formalizations, distinguishing shared lemmas from distinct completions
+and distinguishing independent rediscovery from prior public work. The
+aim is not a new numerical value or a claim of the first formalization,
+but a revisable account of reusable proof ideas, their relationships,
+and their possible relevance to higher triangle Ramsey numbers.</p>
+<h2 id="范围归属与修订原则">1. 范围、归属与修订原则</h2>
+<p>研究对象为十八点上界 R(3,6)≤18。取普通图的边为红边，非边为黑边；黑 k
+团指 k 个两两不红连的不同顶点。十七点下界采用已知的 McKay 图目录记录
+[P04]，不计入独立上界证法数量；Graver–Yackel Computation T、Sobczyk
+§4、Krüger Example 1.1.1均有十七点构造。</p>
+<p>本文按“根与分块—核心中间限制—最终矛盾”比较证明，不按作者、代码文件数、字符数简单累计路线数。变换顶点名字、拆换共同前置、把同一数学证明翻译成
+Lean，均不自动产生新的证明方法。正式期刊论文、公开学位论文、预印本、已合并的形式化提交及尚未合并的公开
+PR
+分别记录；内部笔记日期仅能支持独立研究历程，不等于公开发表优先权。</p>
+<p>归属分为四类：</p>
+<ul>
+<li><strong>已有公开路线：</strong>
+明确注明原作者、原始资料和公开时间；后来的独立发现、改写或修补单独说明。</li>
+<li><strong>本研究独立路线：</strong>
+仅在可追溯的本地证明及文献对照支持时使用如下表述：“该证明路线系本研究独立获得。就目前所核查的公开文献与形式化资料而言，暂未发现具有相同核心论证的更早成果（若后续发现相关先行工作，我们将在修订版本中补充引证并相应调整归属）。”</li>
+<li><strong>同族变体或局部改进：</strong>
+指明所依赖的既有结构和实质差别，不将全部证明归为新发现。</li>
+<li><strong>待审计路线：</strong>
+原始证明、历史版本或外部先行资料未取得时，不作原创性结论，也不将未闭合的路线计为完整证明。</li>
+</ul>
+<p>English attribution template: <em>This route was developed
+independently in our investigation. Within the public literature and
+formalization records examined to date, we have not identified an
+earlier argument with the same central mechanism. If relevant earlier
+work is identified, we will acknowledge it and revise the attribution in
+a subsequent version.</em></p>
+<p>本稿检索截点为
+2026-12-15。这里的“暂未发现”有明确检索范围，不构成关于全部文献的唯一性断言。</p>
+<p><strong>逐组件归属原则（适用于全文及未来修订）。</strong>
+不仅对整条证明，还对每一子路线、归约、引理、结构识别、计数恒等式、强制边、终结和形式化实现分别标注已知来源。下文
+[Pxx]
+指向随稿《R36_Proof_Component_Attribution_v1.0.md》的稳定组件记录；P编号不是新证明编号。某路整体独立获得不意味着其所有组件原创；即使本项目内部取得日期早于某公开工作，只要已知同一/近似论证，均注明双方关系与日期，不能把内部时间当作公开优先权。基本图论工具单列为标准工具，不为其主张独立发现。对有本项目原始推导且在已核范围内暂未见相同先行核心的组件，使用“本研究独立发现（在目前查核范围内暂未发现更早的同机制工作）”；取得先行论文的新证据即更正该组件及继承它的路线，保留修订历史。原证缺失、对照未完成或无来源支撑时标作待核，而非默认原创。</p>
+<p><strong>全文开放性声明：</strong>
+本文尽可能逐项确认并引证与所讨论的每条证法、子路线及中间论证相关的先行工作。文中标记为本研究独立发现的部分，是指根据现有可追溯研究记录并在目前已核查的公开文献、预印本和形式化资料范围内，暂未发现更早的同一核心论证；这不构成首次发现或绝对原创的断言。若发现更早或此前遗漏的相关成果，我们将及时在后续版本中补充相应引证、修订归属和有关表述，并记录变更。</p>
+<p><em>Attribution and revision policy.</em> We seek to acknowledge
+prior work for each proof, subargument, and substantive intermediate
+step, not merely for complete proofs. Components marked as independently
+developed in this work are supported by our research records; within the
+public literature, preprints and formalizations examined to date, we
+have not identified an earlier argument with the same central mechanism.
+This is a qualified statement, not a claim of first discovery or
+absolute originality. If earlier or previously overlooked relevant work
+is identified, we will promptly acknowledge it, revise the relevant
+attributions and claims in subsequent versions, and record the
+changes.</p>
+<h2 id="共用前置引理l1l4">2. 共用前置引理：L1–L4</h2>
+<p>设 G 是假想十八点反例，即无红三角且无黑六团。</p>
+<p><strong>组件归属 [P01–P04]：</strong>
+低阶值、邻域递推、握手及正则化是共用已知工具。五正则归约至少见Graver–Yackel
+1968 Computation I、Sobczyk 1968 Lemma 6.1/Theorem 6.2及Cariolaro 2007
+Claim 1；Krüger 2019 Example 1.1.1
+给出利用十三点唯一图的版本。这里只采用初等改写，不主张这些工具原创。</p>
+<p><strong>L1.</strong>
+R(3,3)≤6，R(3,4)≤9，R(3,5)≤14。这些是古典工具。九点界可由每点度恰为3与握手定理矛盾推出；十四点界由红度至多4及九点界推出。</p>
+<p><strong>L2. 五正则。</strong> 任一点红度介于4和5之间。若 v 红度4，令
+A=N(v)，B 为其十三个黑邻。B 内无红三角、无黑五团，由 R(3,4)≤9 可得 B
+内四正则。任选 a∈A，它至少有三个红邻在 B；这些点彼此黑连，且在 B
+内已有四度，又红连 a，故黑连 A{a} 的三个点。于是得到黑六团。因此 G
+五正则。Cariolaro Claim 1
+已有同类归约；本文不需十三点临界图的唯一性。</p>
+<p><strong>[P05–P06]</strong>
+共同红邻界、四单八双是Cariolaro的共用机制（Claim
+2附近），亦见Graver–Yackel Computation K/Sobczyk Lemma
+6.3的等价十二点度数分布。</p>
+<p><strong>L3. 共邻数。</strong> 对黑边 xy 定义 λ(xy)=|N(x)∩N(y)|。若
+λ=0，N(x)∪{y} 为黑六团；若 λ≥3，xy 的共同黑邻数为 6+λ≥9，由 R(3,4)≤9
+得黑四团，再补 xy 为黑六团。因此 1≤λ≤2。</p>
+<p><strong>L4. 一度黑边存在。</strong> 对任意根
+v，五个红邻向十二个黑邻发出20条红边；十二点各接收1或2条，故其中恰四点接收1条、八点接收2条。于是每个
+v 都有四个一度黑邻、八个二度黑邻。L3–L4 同 Cariolaro Claim 2
+密切相关。</p>
+<h2 id="单根标签的共同结构1512">3. 单根标签的共同结构：1+5+12</h2>
+<p><strong>[P07–P09]</strong>
+单、双标签唯一性、缺失分割及轮图布局均单独列账；Cariolaro Claim
+2–3、Uzikov §7、后期公开号#240898等具有重叠结构。</p>
+<p>取根 v，令 A=N(v)，B 为其十二个黑邻。对 b∈B 定义标签
+S(b)=N(b)∩A。单标签不能重复，否则两点与 A
+中其余四点构成黑六团。双标签不能重复，否则 A 中两个坐标有三个共同红邻（v
+及两个标签点）。因此实际标签是十五个非空一、二元子集中的十二个不同子集，每个坐标出现四次。</p>
+<p>完整十五标签中每个坐标出现五次，故三个未出现标签恰好使每个坐标出现一次。这三个缺失标签两两不交且覆盖
+A，大小必为1、2、2。重命名为 A={a,b,c,d,e}，缺失标签为
+{e}、{a,b}、{c,d}。记单标签点为 a<em>,b</em>,c<em>,d</em>，双标签点为
+ac<em>,ad</em>,ae<em>,bc</em>,bd<em>,be</em>,ce<em>,de</em>。双标签的辅助图是以
+e 为中心的轮图，外围是四圈 a-c-b-d-a；辅助图边不是 G 的原图红边。</p>
+<p><strong>归属：</strong> Cariolaro 2007 Claim 2
+已给出标签重数及唯一性，Claim 3 的布局隐含此结构；Uzikov 2020 §7
+显式使用等价布局。MrSeizy 2026-11-27 用有限标准化表形式化；hrishikeshio
+2026-12-09 公开 PR #240898
+给出缺失标签分割的直接证明，当前未合并。本项目9月30日至10月5日历史原稿已经使用等价的四单八双及缺失双标签匹配关系。此节只作为共有基础，不列作本研究的新证明。</p>
+<h2 id="红四圈与局部追边族cariolaro历史-a1">4.
+红四圈与局部追边族：Cariolaro（历史 A1）</h2>
+<p>来源：Cariolaro, 1999
+年研究报告（由2007论文回溯）；正式论文2007，pp.302–304。以下为机制复述，原文见参考文献。</p>
+<p><strong>[P09–P11]</strong>
+四单点红四圈及4/8度约束已有Graver–Yackel、Sobczyk；具体五点逼边、三组匹配和末段归Cariolaro。</p>
+<p>固定根 v，以 t 为唯一没有单标签的坐标，另外四个坐标为
+s_i，其单标签点为 p_i。含 t 的双标签点记为
+t_i（按随后匹配重新编号），其余四个双标签点记为 w_i。分块为 {v,t} 及
+S、P、T、W 四个四点集。</p>
+<p>对每个共享某个 w 的两个坐标 s_i,s_j，其单标签点 p_i,p_j 与 s_i,s_j,w
+构成五点无红三角且无黑三团的诱导图：若有黑三团，可与剩余三坐标组成黑六团。因此该五点图必须是红五圈，迫使
+p_i p_j 为红边。四组共享关系给 P 中四条红边，构成红四圈。两个 P
+点不能共享外部红邻：相邻点由无三角性排除，对顶点已有两个圈内共邻，由 L3
+排除额外共邻。</p>
+<p>P 向 T∪W 剩余八条红边，八个目标各至多接一条，故恰各接一条。T
+内全黑，T 的剩余八个度数位置完全用尽 W 的八个剩余度数位置，故 W
+亦全黑；P 中每点都必须向 T、W
+各发红边（否则与根及一个黑四团组成黑六）。于是 P 分别与 S、T、W
+构成三个四边完美匹配。对 w_1，其在 S 与 T
+各有两个红邻；两组编号都避开1，必共享一个编号 i。若 i 是 p_1 在 P
+中的邻点，则 p_i 与 w_1 有三个共邻（p_1,s_i,t_i），违背
+L3。故共同编号只能是对顶点3。不妨 w_1 红连 s_2、s_3 和 t_3、t_4。s_2 向
+T 的唯一红邻不能是 t_2、t_3、t_4（分别造成红三角），只能是 t_1；于是 p_1
+与 s_2 共享 p_2、w_1、t_1，矛盾。</p>
+<p><strong>归属：Cariolaro。</strong> ysanatomic PR #1699 的 1294 行完整
+Lean 源码 formalizes 此路线；zariuq/ai-agents 的 Ramsey36
+工程也明确采用此证明。它们是形式化实现，不应视为新的上界机制。</p>
+<h2 id="单根辅助轮图与零共邻族uzikov历史-a6">5.
+单根辅助轮图与零共邻族：Uzikov（历史 A6）</h2>
+<p>来源：Uzikov 2020 学位论文 §7；本项目 2026-10-08
+逐页对照记录。原文若干处论证有缺口，下文采用本项目既有修补，不将修补说成整条路线的原创。</p>
+<p><strong>[P12–P13]</strong> 轮图与余度平衡、零共邻终结依Uzikov
+§7的核心论证；严谨化/修补单独归属。其学位论文原件尚未复取，证据为本项目10月8日完整核读笔记。C4/C8构型还有更早的Sobczyk
+1968。</p>
+<p>沿用上一节的 S、P、T、W：T 为含中心 t 的四个双标签，W
+为外围辅助圈的四个双标签。P 形成红四圈。任一 T 或 W 点至多红连一个 P
+点，否则与 P 的相邻点构成红三角，或为 P 的对顶点提供第三个共同红邻。P
+四点各在根邻及圈内已占三度，剩余共八条红边通向 T∪W，故后者每点恰连一个 P
+点。</p>
+<p>T∪W 每点已有两个根坐标邻点和一个 P 邻点，剩两度。T 内部全黑（共同红邻
+t），所以 T 向 W 发出八条红边，恰用尽 W 的剩余总度；故 W
+内部全黑。这是对 Uzikov 引理7.3 中不成立的逐点对称计数的修补。</p>
+<p>取 W 中两个标签互补的外围对边点。它们在根邻中无共邻，v 和 W
+不能作共邻；T∪P
+中每点至少具有一个外围坐标红邻，因四个外围坐标分属这两个互补标签，该点不能同时红连两者。于是得到一条零共同红邻的黑边，违背
+L3。</p>
+<p><strong>归属：Uzikov 的先行核心机制；本项目 A6
+是同族独立研究及严格化。</strong> 本项目早期对照还指出 Uzikov §6
+的四度点归约有误，可用 L2
+修补。两处修补均不改变其已公开的核心构型的优先归属。A5
+的全局九对点及共享四圈变体均已找回（见9.4、9.9）。它共享局部标签构型，但采用不同全局收尾。</p>
+<p><strong>Krüger 2019 的极小图换根证明 [P58]。</strong> 在博士论文
+<em>On linear graph invariants related to Ramsey and edge
+numbers</em>，Example
+1.1.1（pp.21–23）中，先用R(3,5)与十三点唯一极小图归约五正则，再由十二点20边极小图
+BC4
+的唯一性要求每个根余域同构；其性质是每条红C4至少有两个四度点。取一个只连余域三度点的根邻，换根后出现全三度红C4，矛盾。与Sobczyk的换根/八圈判据及A3/A5局部换根有紧密关系，但原文使用C4度数判据而非Sobczyk的缺少C8或A5交错零共邻。文献的极小图唯一性是额外结构前置；本稿不以“已知唯一性”替代本研究各手工证明，也不把这一完整先行路线漏出谱系。该论文本身还明确陈述A9所用标准
+e≥n−α 界（§1.2, t₁≥0，中间工具P44），故该界不能登记为A9原创。</p>
+<h2 id="单根六点见证与私有邻点族">6. 单根六点见证与私有邻点族</h2>
+<h3 id="mrseizy-的-h22026-11-27">6.1 MrSeizy 的 H2（2026-11-27）</h3>
+<p><strong>[P14–P16]</strong>
+见证强制边与最终黑六是MrSeizy公开实现的具体链；Kejriwal私有邻点论证及共同强制引理比较分别标注，不把解释性重述当原创。</p>
+<p>原始源码 PR
+#1854，<code>canonical_impossible</code>。采用第3节标准标签。利用同标签元素的两个点必黑连、标签点与未出现在其标签中的坐标黑连、五个坐标内部全黑等事实。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>六点集合</th>
+<th>唯一可能的红边</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>a,d,e,b<em>,c</em>,bc*</td>
+<td>b<em>–c</em></td>
+</tr>
+<tr class="even">
+<td>a,c,e,b<em>,d</em>,bd*</td>
+<td>b<em>–d</em></td>
+</tr>
+<tr class="odd">
+<td>a,d,b<em>,bc</em>,be<em>,ce</em></td>
+<td>b<em>–ce</em></td>
+</tr>
+<tr class="even">
+<td>a,c,b<em>,bd</em>,be<em>,de</em></td>
+<td>b<em>–de</em></td>
+</tr>
+</tbody>
+</table></div>
+<p>每一集合若无所列红边就全黑，因此四条边均被强制。于是
+c<em>,d</em>,ce<em>,de</em> 都是 b* 的红邻，内部全黑；它们又黑连
+a,b，形成黑六团，矛盾。</p>
+<p>H2 的标准化本来采用有限枚举表；第3节给出理论替代，公开 PR #240898
+也提供了该替代。H2
+的六点验证可以直接写成上述四条显式构造及一次补团，无需全图搜索。归属为
+MrSeizy；改写成中文数学证明不等于原创整条路线。</p>
+<h3 id="kejriwal-的私有邻点论证arxiv2612.04412">6.2 Kejriwal
+的私有邻点论证（arXiv:2612.04412）</h3>
+<p><strong>[P15]</strong>
+私有邻点逼边及四共邻终结，明确归Kejriwal公开证明。</p>
+<p>源码 <code>SmallRamsey/RamseyR36.lean</code> 的
+<code>exists_pair</code>、<code>private_adj</code>、<code>no_good</code>
+给出：存在两个各有私有邻点的坐标 u,w，且没有双标签
+{u,w}；其私有邻点分别记为 u<em>,w</em>。剩余十二点中至少四个点不红连
+u,w；两私有点均红连这四个点，因而它们是黑边且共同红邻至少四个，违背
+L3。</p>
+<h3 id="两条路线的统一局部引理比较性重述不主张新引理的优先权">6.3
+两条路线的统一局部引理（比较性重述，不主张新引理的优先权）</h3>
+<p><strong>[P16]</strong>
+统一局部引理是对应两公开论证的比较性重写，不主张新引理优先权。</p>
+<p>在标准标签布局中，取 {u,w} 为一个缺失双标签（例如 {a,b}）。令 d0
+为任意标签不含 u,w 的余点，J=S(d0)，k=|J|∈{1,2}。因为 u
+唯一缺失的双标签是 {u,w}，对所有 x∈J，标签 {u,x} 均存在。取 u* 及这些 k
+个双标签点，它们共享 u，因而两两黑连；双标签点又与 d0 共享各自的
+x，因此也黑连 d0。再取 A({u}∪J) 的 4-k 个坐标。这些坐标与前述标签点及 d0
+全黑连。</p>
+<p>共得到 1+(k+1)+(4-k)=6 个点，唯一可能的红边为
+u*–d0，故该边必须为红。这是 H2
+前四组六点见证所实例化的同一个强制机制，也是 Kejriwal
+<code>private_adj</code> 在标准标签构型下的直接写法。</p>
+<p>若 u=b、w=a，四个 d0 就是 c<em>,d</em>,ce<em>,de</em>，仅用 u*
+的强制红边，即得到 H2 的黑六团收尾。若同时对 w* 使用同一论证，则得到
+Kejriwal
+的四共邻矛盾。这表明二者共享实质局部机制，不能仅因为最终矛盾形式不同，就计为完全独立的证明族。二者仍是不同收尾变体；这项联系在此作为综述的解释性比较，而非原创优先权主张。</p>
+<h3 id="形式化变体的归属">6.4 形式化变体的归属</h3>
+<p><strong>[P17–P18]</strong>
+公开形式化中的边数证书、标签标准化、H2复用按作者与PR分别登记；平台验证不等价本稿已独立构建。</p>
+<p>Oceanswave PR #163992
+于2026-11-30创建、12-07合并：通过最小红边数证书得到
+e(G)≥45，由度上界推得五正则；后半段复用
+H2，不另计完整证明族。hrishikeshio PR #240898
+于12-09公开，归约和标准化改写，仍使用 H2
+式见证；截至本次核查未合并。已合并与已公开但未合并须分别标注。</p>
+<h2 id="红边根三匹配法本项目-paper-i-路线-m">7. 红边根三匹配法：本项目
+Paper I 路线 M</h2>
+<p>来源：本项目《Two Short
+Proofs…》V1.0（2026-12-14），V1.1（2026-12-15）§3；另见 R(3,7)
+固定初根图文稿中的十八点模块。以下保留原证明机制。</p>
+<p><strong>[P19–P21]</strong>
+一度入口继承P05–P06，匹配是标准工具；本研究独立获得的特定三匹配选根与两个孤点单向覆盖链（A7变体／M）有历史原稿，已核范围内暂未找到更早同核心。</p>
+<p>由 L4 取黑边 uz，共同红邻唯一为 v。以红边 uv 为根，令
+C=N(u){v}、D=N(v){u}，两者各四点、内部全黑且不交。对 D 任一点 b，ub
+已有共同红邻 v，故 b 在 C 至多有一个红邻；反向亦然。C–D
+红边构成匹配。z∈D 且在 C 无红邻，故匹配最多三边。若至多两边，D
+的两个未匹配点与 C 构成黑六团。故恰三边，设 C 的未匹配点为 a。</p>
+<p>余区 W 有八点，a 的四个红邻（除 u 外）都在 W，故在 W
+恰有四个黑邻，记作 T。若 w∈T 黑连 z，从三条匹配边各选一个黑连 w
+的端点（否则红三角），所选三点与 a,z,w 组成黑六团。于是 T 全红连 z；v
+也红连 z，故 T∪{v} 为黑五团，再加入 a 构成黑六团。矛盾。</p>
+<p><strong>归属：本研究独立路线。</strong>
+就目前实际核查的公开文献与形式化资料而言，暂未发现具有相同核心论证的更早成果（若后续发现相关先行工作，我们将在修订版本中补充引证并相应调整归属）。L2–L4
+与匹配思想有先行来源，不是新颖性所在；差异在跨两个黑四团恰三条匹配边、两个未匹配点及余区直接收尾，区别于
+Cariolaro 的三组四边完美匹配和单标签红四圈。</p>
+<h2 id="双黑四团-x-线容量法本项目-paper-i-路线-x历史-a2">8. 双黑四团 X
+线容量法：本项目 Paper I 路线 X（历史 A2）</h2>
+<p><strong>[P22–P25]</strong>
+单标签目标唯一性继承P07；七点C5⊔K2的六边极值见Graver–Yackel Computation
+G。独立发现的是双团X容量预算和特定辅助点提升，非七点极值或九点工具。</p>
+<p>来源：本项目 Paper I §4。取黑边 uz，共同红邻唯一为 v，令
+P=N(u){v}、Q=N(z){v}，余区 L 七点。P,Q 内部全黑且不交，L 无黑四团；每个
+L 点各向 P,Q 至少发一条红边，v 恰有三条红边通向 L。</p>
+<p>对 s∈L，定义组合标签 (N(s)∩P,N(s)∩Q)，每个单元素分量称一条 X
+线。向同一团发出的两个 X
+线不能拥有相同目标，否则两余点、团内其余三点及对侧根点形成黑六团。故总容量至多八。记
+x(s) 为其 X 线数，r(s) 为 L 内红度，ε(s) 表示 sv
+是否红连。由度数预算：</p>
+<p><span
+class="math display">\[5-r(s)-\epsilon(s)\ge4-x(s).\]</span></p>
+<p>记 L 内边数 e_L。求和得</p>
+<p><span class="math display">\[8\ge\sum_{s\in L}x(s)\ge
+2e_L+3-7,\]</span></p>
+<p>故 e_L≤6。L
+无黑四团，所以不是二部图；最短奇圈至少五边且总边数至多六，故只能是五圈
+H。其余两点 p,q 若黑连，则五圈之外至多一条红边，至少四个圈点同时黑连
+p,q，从中可选黑边补成黑四团。故 pq 红，且 L=C5⊔K2。</p>
+<p>v 向 L 三条红边不能全部落在独立数为2的 H，故不妨 vp 红。p 在 P∪Q
+仅三条红边，分布必为1+2；不妨 p 向 P 的唯一红邻为 p0。考察八点
+(P{p0})∪H，引入辅助点 h，红连前三点、黑连 H。新九点图无红三角，由
+R(3,4)≤9 含黑四团；该团不能含 h（H 无黑三团），故原八点有黑四团。它与
+p,z 拼成黑六团。</p>
+<p><strong>归属：本研究独立路线。</strong>
+就目前实际核查的公开文献与形式化资料而言，暂未发现具有相同核心论证的更早成果（若后续发现相关先行工作，我们将在修订版本中补充引证并相应调整归属）。单标签目标的唯一性与
+Cariolaro Claim 2 同源；本路线的区别在双团联合容量、七点边数界和 C5⊔K2
+后的辅助点提升，而非首次使用邻域标签。</p>
+<h2 id="全局计数历史路线与后续变体">9. 全局计数、历史路线与后续变体</h2>
+<h3 id="已有计数机制">9.1 已有计数机制</h3>
+<p>Graver–Yackel 1968 使用枚举性计数技术，Kejriwal 和 Oceanswave
+等给出相关边数计数形式化。无红三角时，删除根 v 及其红邻，恰删除
+Σ_{u∈N(v)}d(u) 条红边，因此若 B(v) 为黑邻区，则
+e(G)=e(G[B(v)])+Σ_{u∈N(v)}d(u)。全局求和得 n e(G)=Σ_v e(G[B(v)])+Σ_v
+d(v)^2。此为先行方法，不主张原创。Oceanswave 的证书给
+e(G)≥45，只完成正则性步骤，H2 完成矛盾。</p>
+<p><strong>[P03,P26–P28,P38]</strong>
+Graver–Yackel的边数方法、五正则归约及红五圈末段是已发表结果。</p>
+<p><strong>Graver–Yackel 1968 的五圈短证（Computation
+K，pp.133–134）。</strong> V0.3 查到原论文的公开正文OCR转录，核对
+Computation
+I、K；其记号R是允许反例的最大阶而非现代最小必现阶。归约全五度后，任意十二点黑邻域B的20边给8个三度、4个四度点。在B中取一个三度点x，若其三个红邻中有r个四度点，删x及其红邻留下8点无红三、无黑四，边数20−(9+r)=11−r≥10，故r≤1（原文由
+Corollary 2
+得到）。所以三度点向四度点至多8边；四度点内部至多4边、总度16，向三度点至少8边。取等后，三度—三度、三度—四度、四度—四度分别为8、8、4条。因为两种点各向根坐标发2、1红边，每根五圈数4·8+2·8+4=52，得全图18·52/5非整数。这是已发表完整上界机制；本文基于原文重述，非原创。10月26日A9单根五圈变体与此收尾实质相同，区别仅为采用二元层覆盖不等式代替八点边数界来取得同样的边数分布。A8的10月红五圈收尾亦要引用这一已知整除目标，前置双根路径取等仍需比较。原PDF影印版校读与Kéry原稿另待完成。</p>
+<p><strong>Sobczyk 1968 的十二点分类与换根（§6，Lemma 6.3、Theorem
+6.4，pp.532–534）。</strong>
+原始PDF已取得并核读目标段落。作者将12点20边无红三无黑五图的4个四度点、8个三度点锁定为红C4与红C8，并限制附件结构；利用有限构型检查排除两个分离C4和其他附件，继而把根换为特殊红邻，新的十二点核不含所需八圈，矛盾。与本项目A3的完整十二点附件思想确有明确先行关系（具体终端见证仍不同或待对照），也与A6及A5变体的局部换根构型相关。原文个别分类以有限检查略述，本稿不假装已复现全部检查。其引言同时记录Kéry、Kalbfleisch、Graver和作者本人独立确定十八点值的历史；优先采用Radziszowski对Kéry
+1964的定值归属，其他独立工作另记。</p>
+<h3 id="三点共同黑邻域的精确恒等式局部工具">9.2
+三点共同黑邻域的精确恒等式（局部工具）</h3>
+<p><strong>[P29]</strong>
+容斥标准公式；其十八点特定共同黑域约束见本项目10月25日记录。不给容斥本身原创归属；这一特定使用与先行完整路线的关系仍待专项对照。</p>
+<p>对黑三角 a,b,c，记
+t_ab=|N(a)∩N(b)|，t_abc=|N(a)∩N(b)∩N(c)|，以此类推。五正则时，容斥给共同黑邻数
+t_ab+t_ac+t_bc-t_abc。共同黑邻区若有六点，由 R(3,3)≤6 得黑三团，补 a,b,c
+得黑六团。因此该数≤5；若三个两两共邻数皆为2，则
+t_abc≥1。此是严格局部约束，不能代替历史三点路线的完整全局收尾。相关2026-10-25计数稿已经恢复（见9.6），不可因此声明独立发现优先权。</p>
+<h3 id="黑三角及黑四团计数可核验的中间结果">9.3
+黑三角及黑四团计数（可核验的中间结果）</h3>
+<p><strong>[P30]</strong>
+黑三角/黑四团的276、306为标准容斥与关联计数的本题推导。Goodman 1959
+是单色三角计数的重要先行文献（书目已核，本文式子与原文逐项定位尚待）；不能把一般三角计数技术或独立集关联本身称为本研究原创。</p>
+<p>在五正则假设下，红边45条、红二步路180条。容斥得全图黑三角数
+C(18,3)-45·16+18·C(5,2)=276。任一十二点黑邻区 B(v)
+中，四单标签点的内部红度4，八双标签点的内部红度3，故红边20条。其黑三角数为
+C(12,3)-20·10+4·C(4,2)+8·C(3,2)=68。因此全图黑四团数为
+18·68/4=306，尚不矛盾。这些是可独立复核的计数中间量，不宣称是历史 A8
+的证明。</p>
+<p>历史 A8 的原稿已于 V0.3 恢复（见9.7）。V0.2
+的轮图黑团计数是另一种到达相同算式的重建，另列9.8。</p>
+<h3 id="九对点配对与全局压缩历史-a5原始正文已恢复">9.4
+九对点配对与全局压缩（历史 A5，原始正文已恢复）</h3>
+<p><strong>[P31–P32]</strong>
+单标签红四圈与唯一附件继承P09–P12；配对矩阵、对合与九点商图矛盾有历史原稿，本研究独立获得，尚未查到相同完整收尾的更早公开来源。九点四正则无三角的排除使用基本度数计数。</p>
+<p>直接来源：2026-09-24《R36-十八点全五度特殊度盘点-间接度配对与九点归约.md》，第4–8节。9月25日总包内嵌的旧研究档案含完整正文；10月8日
+Uzikov 对照笔记明确把这一机制标为
+A5。此处采用第3–5节的共有四单八双及单标签红四圈取等结论，省去原稿经八点十边引理到达该结论的步骤；保留独立的全局收尾。</p>
+<p>对每个根 v，令 Y(v)
+为恰有一个共同红邻的黑邻点集合（四个单标签点），X(v)
+为八个双标签点，p(v) 为 N(v) 中唯一不承接单标签的坐标。令 A
+为红邻接矩阵，H 为一度黑边邻接矩阵，I 为单位矩阵，J 为全一矩阵，P_{vu}=1
+当且仅当 u=p(v)。矩阵 A² 的非对角项为共同红邻数，逐项有</p>
+<p><span class="math display">\[H=2J+3I-2A-A^2.\]</span></p>
+<p>同时 (HA)_{vu} 数 u 向 Y(v) 的红边：当 u=v 或 p(v) 时为0；u
+是其他四个红邻时为1；u∈Y(v) 时为2；u∈X(v) 时为1。因此</p>
+<p><span class="math display">\[HA=J-I+H-P.\]</span></p>
+<p>五正则给 AJ=JA，所以 AH=HA，HA 对称，P 对称。P
+每行恰一个1，且在非对角红边位置，故 P 是无不动点的对合置换；进一步 P 与
+A 交换，PAP=A。因而十八点恰分成九对红边，换为配对点保持红黑边色。</p>
+<p>将每对缩成一点得辅助图 F：两对若有红连接，由 PAP=A
+必有两条匹配红边；若有第三条红边则造成红三角。每个原点除配对红邻外恰有四个红邻，位于四个不同点对，因此
+F 为九点四正则。若 F 中三对成三角，选代表使 vu、vw 红，则 u,w
+必黑；第三对之间的匹配迫使 u–p(w)、p(u)–w 红。于是 u,w 同时红连
+v,p(u),p(w)，违反共同红邻数≤2。因此 F 无三角。</p>
+<p>任取 F 中一点 r，四个邻点独立，与余下四点间恰有12条边；F
+总边数18，余下四点内部恰2边。取其中一条边 xy，内部度数和≤3，两端向 r
+的四个邻点至少发5条边，故共享一个邻点，形成三角，矛盾。也可直接调用已知的九点三角自由图必含独立四点及相关度数规则，但上述边数闭合自包含。</p>
+<p><strong>归属与分族：</strong> A5 同 Cariolaro/Uzikov
+共享标签四圈，但利用矩阵交换性得到九个全局配对及降阶图，终结机制不同。已恢复带日期的内部证明，未找到同核心的外部先行工作不能代替全面文献核查，暂标“内部独立研究，外部归属待专项审计”。A5
+的 p(v)
+还可直接由每条红边所含红四圈数（唯一4、其余3）刻画；该对称性直接给配对，但仍需交换关系或等价点线证明才能推出全图保色。</p>
+<h3 id="二度黑边与四黑三团容量法历史-a4">9.5
+二度黑边与四黑三团容量法（历史 A4）</h3>
+<p><strong>[P33–P34]</strong>
+共邻上界及小图极值继承P05、P26；二度黑边四团分区、QR两分支及取等覆盖是本研究独立获得的这套容量链，尚未查到同核心先行。数学文本沿用V0.2复核，不因新编号恢复就声称全世界首创。</p>
+<p>直接来源：2026-09-13《R36-十八点二度黑线段-四黑三团X线容量证明.md》。这是不同于
+Paper I 一度黑边分区的完整五正则后半段，接 L1–L4
+即得十八点上界。以二度黑边 AB
+为根（由每根20个两步红路径与12个黑邻点必有二度边），共同红邻为
+C,D。四根构成红 C4，AB、CD 黑。各根有独有三点红邻团
+T1,T2,T3,T4，四团互不相交：A,B 的三团不交；C,D 的额外邻点落在 AB
+的八点共同黑邻区，亦不能交叠，否则 CD 有第三个共同红邻。余两点 Q,R
+黑连四根。分区为 2+2+3+3+3+3+2。</p>
+<p>T1∪T2∪{Q,R}、T3∪T4∪{Q,R} 都无黑四团（分别可添 C,D 或
+A,B）。每点向同半配对团的度为1或2；向另一半任一团的度至多1，由已有四根提供一个共同红邻及全局共邻上界得到。Q、R
+各向四团至少一边。</p>
+<p><strong>QR 黑分支。</strong> R
+的五个红邻分布为2+1+1+1，可选同半两团分别只有一个目标 E,H；将两团写为
+EFG、HIJ。R 在此八点核的五个黑邻 Q,F,G,I,J 必成红
+C5，因为无黑三也无红三。重命名可写 Q–F–J–G–I–Q。J、G
+向配对团已各占两边，排除 EJ、GH；EH 亦黑（同红连 R）。由两团间度下界强制
+EI、HF 红。由无红三角 QE、QH 黑。故 Q,E,G,H 黑四，添 C,D 得黑六。</p>
+<p><strong>QR 红分支。</strong> 每团 i 中区分三点 q_i（只连
+Q）、r_i（只连 R）、z_i（均黑连）。U={q_i}、V={r_i}
+各是黑四团。对同半配对团 i,j，若 z_i 与 r_j 黑，则 Q,r_i,z_i,r_j
+为该八点核黑四，矛盾；对 q_j 同理。因此每个 z_i 向同半团恰红连
+q_j,r_j，并向另一半的两个三团各发一边。</p>
+<p>取 X 线为 U–V 间红边（注意与旧 X 线定义不同）。它们构成匹配：q_i 与 R
+已共有 Q，不能再共有两个 r 点；反向同理。设 x 为这些边数，k 为 Z={z_i}
+内部红边数，e 为 Z–(U∪V) 红边数。度数守恒给</p>
+<p><span class="math display">\[24-2x=e=16-2k,qquad x=4+k.\]</span></p>
+<p>由于 x≤4、k≥0，x=4、k=0。每个 q_i,r_i 除连根、Q/R、X 线，还恰连两个
+z，分别来自同半配对团和另一半。下半 z_3,z_4 向上半的附件恰覆盖
+q_1,r_1,q_2,r_2；每份各取一个团的点，不能同取两个 q 或两个 r（否则与 Q
+或 R 有至少三个共同红邻）。所以两份必为
+{q_1,r_2}、{r_1,q_2}，顺序任意；这两对各为黑边。同团黑边及 U,V
+内黑边一起使 q_1,r_1,q_2,r_2 全黑，再添 C,D，得黑六。</p>
+<p><strong>归属与边界：</strong> 10月5日原始总表明确编号 A4。新旧 X
+线共享容量取等思想，却分别以一共邻、二共邻黑边做根并有不同的最终构型；应作为容量方法族中两个明确的证明变体，尚待外部同机制查重。</p>
+<h3 id="三红路径零余量与三点共同黑邻域恢复-2026-10-25-计数稿">9.6
+三红路径零余量与三点共同黑邻域（恢复 2026-10-25 计数稿）</h3>
+<p><strong>[P29,P37]</strong>
+10月25日用户带回计数稿及10月26日主机复核按来源分别注明。三点共同黑域引出的局部C4仍属已知结构，576零余量等价于A8取等，不能当独立方法另计。</p>
+<p>已找回《R36-多基准计数实验-20261025.md》及第二轮记录，原稿的路线 A
+以三点共同黑邻域强制单标签 C4，其四个五点核与 Cariolaro §2
+的局部机制相同；另一个收尾只取辐条双标签
+t1：它的两个双标签红邻是与其标签不交的两条圈边。它的单标签红邻只能再红连一个与
+t1
+共外围标签的圈边（否则红三角或与其他辐条的匹配冲突），由共邻上界迫使该单标签为外围对点，继而产生三个共同红邻。详见原稿第3节。这个是轮图方法族的短终结变体，不将其计为全新核心。</p>
+<p>另一个真正不同的前置压缩是全图三红路径零余量。m=45，红四圈数为72/2=36；不回头三红路径按中边计数45·4²=720，其中两端红连的144条（每红四圈四条）。两端黑连的总数是576。若黑边
+uv 共有 j∈{1,2} 个红邻，两侧独有红邻 C,D，余核 S（共同黑邻）有6+j点，令
+t=e(C,D) 为这条黑边两端的三红路径数，则五正则给</p>
+<p><span class="math display">\[e(S)=5j-5+t.\]</span></p>
+<p>7点不含红三角与黑四的图至少6边，等号
+C5⊔K2；8点同类图至少10边（见9.4来源的局部边数证明：度数2/3，8边全二度不行，9边时所有二度点只邻二度点，两个三度点无法达度）。故一度边
+t≥6、二度边
+t≥5。36·6+72·5=576，恰使全局总数达到下界。因此所有这些局部核都取极值。对根
+v 的十二点区 B，一度黑邻 w 的 B 内4红邻中若有 k 个单标签点，则删去 w
+及其红邻后的7点核边数=20−[4k+3(4−k)]=8−k=6，故
+k=2；双标签点类似得11−k=10，故 k=1。这直接得到单标签 C4
+和八个双标签点各连一个单标签点，然后任选既有轮图族收尾。</p>
+<p>三红路径法的意义在于全局计数强迫所有双根余核同时极值，不是仅重新计算已知
+R(3,6) 的值。与 Graver–Yackel 的计数思想及已读 Computation K
+有共性；不将它的全链断言为新。历史10月26日复核将外来路线A归入A1/A6，将路线B归入A8；后者是原A8取等机制的等价计数表达，不另列新方法。逐条关系
+e(U)=5λ−5+t，全图差为5·180−5·108=360，故936−576=360。</p>
+<h3 id="共同黑域双计数与黑五整除历史-a8">9.7
+共同黑域双计数与黑五整除（历史 A8）</h3>
+<p>据9月25日首稿（提交
+5b00adf1）、澄清稿（5b63a7df），以及10月5日原总表。沿用
+L1–L4，设一度、二度黑边数分别为 L₁=36、L₂=72，红四圈数为36。对红边
+uv，两侧各四个其他红邻之间有 q(uv) 条跨边，恰等于包含 uv
+的红四圈数；共同黑邻域 W 有8点。数全图边得到 e(W)=4+q(uv)，且
+Σq=144。</p>
+<p><strong>[P26]</strong>
+七点、八点边数下界与等号度数信息见Graver–Yackel Computation
+G（pp.131–132）；八点直接度数证明为本文重述，不将已知结论冒称新。</p>
+<p>需要如下小图引理。无红三角、无黑四的七点图至少6条红边，等号为
+C5⊔K2。无红孤点（否则其余6点含黑三）；边数至多6时至少有一个一度点，它的5个黑邻无同色三角，必须是红C5；再加该点的一条边，得到6边及等号结构。八点图的度数必为2或3，若边数≤9，则有二度点
+s，其5个黑邻成红C5。两个红邻 a,b 彼此黑连，故
+e=5+d(a)+d(b)≥9；若等于9，则所有二度点只邻二度点。此时仅两个三度点，不可能各达三度。所以至少10边，等号度数谱为四个2、四个3。</p>
+<p><strong>[P35–P36]</strong>
+9月25日原始A8的混色关联取等与黑五整除是有具体内部原稿的独立发现候选；在已查先行文献中未发现相同核心的更早完整论证。已知七、八点极值、双计数及容斥标准工具不是这一独立性所在。</p>
+<p>数一个红边、一个黑边且四条跨边全黑的双色边对 I。按红边计数：</p>
+<p><span class="math display">\[I=45(28-4)-144=936.\]</span></p>
+<p>按黑边计数，其共同黑域 U 有7或8点且无黑四，所以</p>
+<p><span class="math display">\[I=\sum_{xy\ \mathrm{black}}
+e(U_{xy})\ge36\cdot6+72\cdot10=936.\]</span></p>
+<p>取等迫使所有一度黑边共同黑域为
+C5⊔K2，所有二度黑边共同黑域10边且度数谱2⁴3⁴。这里无严格边数矛盾，必须继续利用结构。</p>
+<p>每条黑边与其共同黑域中的任一黑三团构成黑五团。对七点域黑三团数为5·2=10；对八点域用容斥得到
+C(8,3)−10·6+4C(2,2)+4C(3,2)=12。每个黑五团恰被其中十条黑边计数，故</p>
+<p><span
+class="math display">\[10I_5(G)=36\cdot10+72\cdot12=1224,\]</span></p>
+<p>不能被10整除。该证明没有调用单标签红四圈、轮图或十二点附件分类。</p>
+<p><strong>[P37–P38]</strong>
+红五圈整除目标及实际数值确切先行见Graver–Yackel Computation
+K；双根路径取等及黑对角线关联是本研究的不同入口/计数组织，已有相同一般方法或更早的完整机制仍可进一步发现。</p>
+<p><strong>10月26日同族简化：红五圈整除。</strong>
+由9.6中的576路径计数逐条取等，黑边 xy 的三红路径数 t
+为6或5。选择其一条三红路径，再选一个共同红邻，得到五点互异红C5；无三角性确保共同红邻不与路径内部点重合。每个红C5有五条黑对角线，因此</p>
+<p><span class="math display">\[5C_5(G)=\sum_{xy\
+\mathrm{black}}\lambda(xy)t(xy)=36\cdot1\cdot6+72\cdot2\cdot5=936,\]</span></p>
+<p>不可整除。这条简化不需7、8点等号结构，只需边数下界。两处936分别统计双色边对与指定黑对角线的五圈关联，不可混同。</p>
+<p>归属：9月首稿及10月增补有可追溯内部时间。黑五端与红五端分别查重；后者的同一计数目标已由Graver–Yackel
+1968 Computation
+K完成（见9.1）；本项目双根路径入口与其单根余域边数入口不同。原稿黑五端仍须专项先行查重，暂不作原创性断言。</p>
+<h3 id="轮图黑五团整除v0.2-重建非历史-a8-原证明">9.8
+轮图黑五团整除（V0.2 重建，非历史 A8 原证明）</h3>
+<p>V0.2 在原稿缺失时，从十二点轮图及附件结构重新推出 I₅=1224/10。V0.3
+原稿已恢复，证实这是不同前置的同一黑五整除结论。以下保留复建本身，作为轮图族与黑团计数族之间的连接，不另报历史编号。</p>
+<p><strong>[P39]</strong> V0.2
+轮图重建于2026-12-15，依赖P09、P12的已知C4/C8结构及附件预算；34个黑四计数并接黑五非整除是这次独立构造出的替代尾段，非历史A8原文。</p>
+<p>固定任一根 v。使用第3–5节标准标签：N(v) 的坐标为 t 和
+s_i（i∈Z/4Z），外围双标签辅助图为四圈，单标签点 p_i
+的红图亦按外围同次序成 C4。八个双标签点分成辐条 T_i={t,s_i} 和圈边
+W_i={s_i,s_{i+1}}；这些名称只表示它们在 N(v) 中的标签。</p>
+<p><strong>八点内结构。</strong> 每个双标签点已占两条坐标红边和一条 p
+邻边，故双标签区内恰2度。T_i 不能红连另一辐条（共享 t），也不能红连带
+s_i 的圈边，所以必须红连另外两条圈边
+W_{i+1},W_{i+2}。由八个边端的度数取等，所有圈边的双标签区度数也用满，双标签区恰是交替的红
+C8，辐条与圈边各成黑四。每个 p_i
+恰有两个双标签红邻，必须一辐条一圈边，否则会黑连另一侧黑四，加根 v
+成黑六。二者不能彼此红连（否则与 p_i
+成红三角），因此它们的辅助标签必须相交：若辐条 T_j，则搭配 W_j 或
+W_{j-1}。</p>
+<p><strong>四种配对，但不逐案计数。</strong> 双标签点各恰红连一个
+p，故配对覆盖所有 T,W。把辐条匹配到圈边的可选关系正是一条二分
+C8；任何完美匹配只能是全取 T_j–W_j 或全取
+T_j–W_{j-1}（一处选择沿圈传播）。前一情形每对由 p_{j+2} 或 p_{j+3}
+接收，后一情形由 p_{j+1} 或 p_{j+2} 接收，因为 p
+的坐标不能出现在双标签中。一一对应又迫使整圈采用同一偏移（若某点选后一目标，下一个点不能选前一目标，沿圈推得一致）。因此有
+2×2=4 种安排；无论哪种，p 的对顶点对应索引相差2的附件对。</p>
+<p><strong>数十二点黑邻域 B(v) 的黑四团。</strong> 令 Q 为红 C8
+双标签区，P 为红 C4 单标签区。黑四团只能使用0、1或2个 P 点。 - 0 个 P
+点：C8 的独立四点集只有两套交替点，数量2。 - 1 个 P 点：对每个
+p，删掉它在 Q 中的两个红邻。这两个点属于不同二分侧、彼此不红连，在 C8
+上距离恰3，剩下 P2⊔P4（此处 P_j 是 j 点红路径）。独立三点必须在 P2
+取一个、P4 取两个；数量 2·3=6。四个 p 共24。 - 2 个 P 点：必须是 C4
+的一对对顶点。删去它们的四个双标签红邻，余四 Q 点是另外一对对顶 p
+的两份附件。两个附件各为一辐条一相交圈边，索引相差2；它们之间恰两条红边（两条交叉的辐条–圈边标签不交），其余全黑。因此余四
+Q 点有 C(4,2)−2=4 个独立二点集；两对 P 对顶点共8。</p>
+<p>所以每一个根的十二点黑邻域恰含</p>
+<p><span class="math display">\[I_4(B(v))=2+24+8=34.\]</span></p>
+<p>现在双计数一个黑五团及其指定顶点的关联：指定顶点 v 之外的四点恰是
+B(v) 的黑四团。每个黑五团被其5个顶点各数一次。因此</p>
+<p><span class="math display">\[5I_5(G)=18\cdot34=612,\qquad
+I_5(G)=612/5=1224/10\notin\mathbb Z.\]</span></p>
+<p>矛盾，十八点假反例不存在。这条路线只依赖共同前置和轮图/附件结构，不调用第一篇
+M/X 或 Uzikov
+的零共同红邻末段。它是共享轮图结构的<strong>黑团整除收尾</strong>，与
+Graver–Yackel 转述中的红五圈 936/5
+不是同一个计数对象；现有证据仍不足以声称全球首次。注意 1224
+同时等于4I4(G)，不能据该巧合直接把黑四团计数当作黑五团双计数；本节给出了真正的根–黑四团关联。</p>
+<h3 id="a3a5变体与-a7-原稿">9.9 A3、A5变体与 A7 原稿</h3>
+<p><strong>[P40–P41]</strong>
+共同黑域容量是由低阶Ramsey界得到的标准约束。十二点临界结构、C4/C8及附件分类已有Sobczyk
+1968（§6）；Krüger 2019（Example
+1.1.1）也以唯一十二点20边核换根闭合，A3完整附件的逐分支新颖性须分别审计。</p>
+<p><strong>A3：K4–K3–K2 黑团度数降级与外围附件。</strong>
+9月完整图文稿由黑团共同黑域容量开始，得到十二点核的单标签四圈、双标签八圈、附件条件；最后按有限手工表排除剩余四种附件匹配和三种单标签圈型（反射后六个分支）。历史原文与图文均已恢复。前置和收尾是理论分支与显式见证，不把全部十八点图穷举作为证明；这里只作历史机制介绍，不重复9.8的共同构型。六个终端分支尚未逐个复审，因此本节不作为一条自足的完整证明，也暂不判断其分支的原创性。Sobczyk
+1968 Lemma 6.3与Theorem
+6.4已经使用C4/C8及十二点核换根机制，A3必须明确引用，不宣称此结构首次发现。</p>
+<p><strong>[P42]</strong>
+局部双根共享四圈及交错四行的具体零共邻链，9月26日修补稿可溯源；Sobczyk、Krüger的特殊邻点换根及Uzikov的零共邻尾段是必须注明的先行相关组件，未发现相同四行强制链的更早来源。</p>
+<p><strong>A5变体：</strong> 取根 A 与无单标签的特殊红邻
+B，两侧红邻四点集 U,V。利用第5节中每个双标签点恰有一个单标签红邻，A
+的单标签红C4 Y 也恰为 B 的单标签红C4；U–Y、V–Y、U–V 均完美匹配。按 Y
+的圈序 y_i 命名其 U,V 邻点 u_i,v_i。余四点 Z
+各有二U、二V、一Y红邻，故彼此全黑，且 Y–Z 一一对应，记 y_i 红连 z_i。z_i
+不能连 u_i,v_i；在相邻位置 i±1 各至多连一个（否则与 y_{i±1}
+有3共邻），迫使同时连 u_{i+2},v_{i+2}，另两条连接分别取 i+1 和
+i−1，且分去U,V。若 z_i 选择 u_{i+1}，则 z_{i-1} 不能选择
+u_{i-2}=u_{i+2}，否则两者的 U
+双标签重复。因此沿四圈反向传播迫使方向一致；可设每个 z_i 邻点恰为</p>
+<p><span
+class="math display">\[\{u_{i+1},u_{i+2},v_{i-1},v_{i+2},y_i\}.\]</span></p>
+<p>z_i 与 z_{i+2}
+互黑且红邻不交，矛盾。此局部双根收尾为9月26日修补稿；用户原图不能直接推出“四共邻”，保留修补记录。共享
+A5 的配对选择及 A6 的零共邻终结，但不需全局矩阵。</p>
+<p><strong>[P43,P19–P21]</strong>
+红四圈关联与匹配是标准手段；本研究9月25日有三跨边选择及八对八覆盖原稿，10月9日为单向删减，未见相同完整机制的更早公开来源。</p>
+<p><strong>A7：</strong> 9月25日原稿按全图36个红四圈选择红边
+uv，使所处四圈数平均16/5&lt;4，因此两侧四点间至多三条红边；少于三条，或三条共端，都能删至多两个点取得黑六，故恰三条匹配。随后原稿八点余域必须命中两个未匹配点，8条边覆盖8点取等，得到零共邻矛盾。同族
+A7变体改用单标签平均20/12选红边；10月9日单向覆盖简化即第一篇路线
+M（§7），非新增第15条编号。</p>
+<h3 id="a9-标签子层计数20-与-22">9.10 A9 标签子层计数：20 与 22</h3>
+<p><strong>[P44–P46]</strong> 基本覆盖不等式 e≥n−α 已有明确文献：Krüger
+2019
+§1.2（p.23；公式t₁≥0）。四单点红C4与4/8边数分布先行见Graver–Yackel/Sobczyk；本研究独立获得的是同根二、三元标签子层累计及20&lt;22矛盾，尚未查到更早同机制。</p>
+<p>固定根 v，A 为五个红邻，B 为十二点黑邻。四单八双由 L4
+给出；B的单标签点内部红度4，双标签点内部红度3。对于 T⊆A，令 B_T
+为标签包含于T的点诱导图，记 n_T,e_T 分别为点、边数。若 |T|=k，则
+α(B_T)≤k，否则添 A成黑六。逐边选择一个端点作覆盖，得到
+e_T≥n_T−k。若有两条相接边，覆盖节省一点，得到 e_T≥n_T−k+1。</p>
+<p>遍历十个二元
+T，每单标签点出现4次，每双标签点1次，Σn_T=24；红边两端标签不交，因此
+Σe_T 正好是单单边数 E₁₁。由下界
+E₁₁≥24−20=4，又四点无三角至多4边，故四单点成红C4。单点4度给
+E₁₂=16−2E₁₁=8。</p>
+<p>遍历十个三元
+T，Σn_T=4·6+8·3=48；单单边出现3次、单双边一次、双双边零次，所以
+Σe_T=3·4+8=20。四个单标签互异，任选其中三个坐标的四个三元层各包含两条相接边，其余使用基本覆盖界，得
+Σe_T≥48−30+4=22，矛盾。</p>
+<p><strong>[P47]</strong>
+四圈子集覆盖节省属标准覆盖思路在该子层上的特定组织；本项目10月26日原稿给出统一推导，暂未检出更早相同完整加强式及其R36应用。</p>
+<p><strong>10月26日统一覆盖版：</strong>
+无需先证单标签互异。设层内单点数 s_T，单单边数 f_T。C4的任意 s_T
+点诱导图均可用≤f_T−s_T+2点覆盖（0、1、2点逐边选，3点用中点，4点用两个对顶点）。加入其余边的逐边覆盖，得到
+e_T≥n_T+s_T−5。求和得
+Σe_T≥72−50=22，仍与20矛盾。这个覆盖节省更适合向一般 R(3,k)
+的标签层迁移。</p>
+<p><strong>[P48]</strong>
+明确归属Graver–Yackel的单根五圈乘积与非整除机制；本项目的差异仅为二元标签层入口，不称全新五圈证法。</p>
+<p><strong>同日单根红五圈版：</strong> 只需二元层得 E₁₁=4。经过根 v
+的红五圈唯一对应 B 内一条红边 xy
+和从两端标签各选一个坐标，故贡献为标签大小乘积。逐单单、单双、双双边计数，得
+c(v)=E₁₁+2Σ_{q为双点}
+d_B(q)=4+2·8·3=52。由于每个红五圈有五顶点，5C₅=18·52=936，矛盾。不用七、八点下界，也不需缺失配对；与9.7红五圈端共享计数对象，其终结正是Graver–Yackel
+Computation
+K（9.1）；差别是二元层入口替代八点边数界，按已知机制的不同前置归类。</p>
+<p><strong>[P49–P50]</strong>
+五单分支排除与六对坐标度数预算是10月26日独立研究的特定链；单/双标签不重复及禁黑六见证的通用思想已有Cariolaro及其他局部见证路线。</p>
+<p><strong>同日无九点工具的六对红度版：</strong>
+只假设五正则。B标签非空、总大小20。单标签不重复，所以单点数
+s≤5；20≥s+2(12−s) 得
+s≥4。双标签不重复：其两坐标至少一有单点，该单点与两个重复双点及其余三坐标为黑六。若双标签两坐标都有单点，则这两个单点必红连（否则与该双点及其余三坐标成黑六）。
+若 s=5，余七点为六双一点三标签
+z；z标签之外两个坐标各出现在三个双标签中，故其对应单点各至少红连三个单点。二者不能红连（否则在其他三个单点中有共同红邻），于是都红连其余三单点，这三点互黑；它们与
+z 及其标签外两个坐标成黑六。故 s=4，余点全为双标签。 记
+a₀为无单点坐标，s_i为其余四坐标的单点，p_i为标签 {a₀,a_i}
+的双点（四个必全存在）。另四个双点 q_ij 取四坐标间六对中的四对。每个
+i&lt;j，三边 s_i s_j、s_i p_j、s_j p_i
+至少一红，否则四点加未命中两坐标成黑六；存在 q_ij
+时三边全红：先用该双点迫单单红，再用 s_i,p_i,p_j,q_ij 及两未命中坐标迫
+s_i
+p_j，对称迫另一边。单单红边占两个单点度数位置、另外两条各占一，故六对总占至少4·4+2·1=18；而四单点在B总度仅16。矛盾。此版本不用
+L3 或九点工具（但一般十八点五正则归约仍需支付自身前置）。</p>
+<h3 id="a10aa10ba11-与公开局部见证的关系">9.11 A10a、A10b、A11
+与公开局部见证的关系</h3>
+<p><strong>[P51]</strong>
+结构基础为已知标签布局；三种黑三角共同域骨架、换根及本证两组六点迫边按内部原稿登记，外部同机制仍待专项核查。</p>
+<p><strong>A10a（10月5日）：</strong> 依共同根坐标轮图，任取其三点黑三角
+T。共同黑域的三种精确形状为
+2K2、P4、C5，分别在10种三点子集中出现2、4、4次。前两型替换一个坐标即可进入五圈型。取五圈型标准命名（原稿
+§4，辅助圈 B–C–O–Q–B，轮心 A），单点 I,L,Z,R 的标签分别为 B,C,O,Q；双点
+G,H,K 对应 AB,AC,BC；F,J 对应 AQ,BQ。六点 {L,G,H,K,O,Q} 迫 GL
+红，{R,G,F,J,C,O} 迫 GR 红；L,R 已有 I,Z 两共邻，新增 G
+矛盾。该路线强调三角共同黑域与换根，未用完整双标签八圈。</p>
+<p><strong>[P52]</strong> 本项目三迫红链与后公开MrSeizy
+H2、Kejriwal均共享小禁形迫边思想；具体链有差异。独立研究的时间记录不等价于公开优先，均给出确切引文。</p>
+<p><strong>A10b（10月5日图文稿）：</strong> 在同一标签表中 E={A,O},
+F={A,Q}, H={A,C}, M={C,O}, P={O,Q}，L={C},R={Q},Z={O}；缺失对为
+BO,CQ。六点见证如下：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>集合</th>
+<th>结论</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>R,Z,P,A,B,C</td>
+<td>迫 RZ 红</td>
+</tr>
+<tr class="even">
+<td>L,Z,M,A,B,Q</td>
+<td>迫 LZ 红</td>
+</tr>
+<tr class="odd">
+<td>R,E,F,P,B,C</td>
+<td>迫 ER 红</td>
+</tr>
+<tr class="even">
+<td>L,E,H,M,B,Q</td>
+<td>显式黑六</td>
+</tr>
+</tbody>
+</table></div>
+<p>前三集合各由共享标签、未命中坐标及坐标内全黑给出其余14黑边。EZ因共享O为黑，已有两个共同红邻O、R；若
+EL 红，L即成为第三个共同红邻。因此 EL
+黑，第四组15边全黑。此为三迫红、一共邻上限及一个直接黑六，不等同
+§6中H2的四次迫红集中于同一单点。二者同属小型六点见证机制，具体强制链不同；历史日期不构成公开优先权。Kejriwal
+的双私有点强制则与 H2 的统一引理更直接相关，参 §6.3。</p>
+<p><strong>[P53]</strong>
+180/108全局黑三角计数入口为本研究独立获得的替代前置，五圈后的局部禁形收尾来自A10b；相关先行共邻界、Goodman类型三角计数与Sobczyk/Krüger换根应注明。</p>
+<p><strong>A11（10月5日，无标签）：</strong> 不需 L4 及标签分割；只用
+λ≤2。180个黑点对-共同红邻关联给一度黑边数至多36。每个黑三角至多一个共同红邻（否则两个共同红邻共享该三角三个点）。从18个根选取红邻三元组得180个一度黑三角，每条一度黑边只属于3个这样的三角，因此至多108个含一度黑边；存在三边均二度的一度黑三角
+ABC。其唯一共同红邻为D，红邻并集15−6+1=10点，余5点共同黑连ABC，既无红三又无黑三，故成红C5。沿圈O–P–Q–R–Z–O编号使D邻O,Q。AB、AC、BC的第二共邻为G,H,K（互异）；每个A,B,C有两个私有红邻。O,Q各剩两度，只能落于私有点中：它们不能连G,H,K，否则与D存在第三共邻；每个O或Q不能命中同一私有组两次，亦不存在被二者同时命中的私有点，均由共邻上限。若两者漏同一组，则该组二私有点、另外两个三角顶点及O,Q成黑六。故两者共覆盖三个组，命中数2,1,1；重命名共同组为A，O独有组C，Q独有组B。令E,F为A组中分别命中O,Q的点，M,L为C组中命中O与未命中的点。随后直接用A10b的第二、第三、第四见证，第一迫红
+RZ 已由原五圈提供，得到黑六。具体边色逐条核对见原稿
+§3–4。此法前置与A10b不同、收尾共享，不能把两者合并为完全相同证明，也不能说全链彼此独立。</p>
+<h3 id="月30日未编号黑三角扣重48-对-36">9.12
+10月30日未编号黑三角扣重：48 对 36</h3>
+<p><strong>[P54–P55]</strong>
+黑三角总数及局部四单点约束继承P05–P09、P30；本研究10月30日的144&gt;132及48&gt;36是独立获得的特定重叠计数链，已核范围内暂未检出相同更早机制。一般容斥与边对去重不属于原创主张。</p>
+<p>这是应在第二篇重点展示的简短纯计数证。由
+L3–L4，每根4一度8二度，故全图36一度、72二度。每条黑边有7或8个共同黑邻，所以黑三角总数
+(36·7+72·8)/3=276。任意根的八个双标签各使其五红邻中的不同坐标对成为二度黑边，因此该五点内部恰8二度、2一度。其10个黑三角中至少4个全二度（两一度边每条最多覆盖3个）。黑三角至多一个共同红邻，所以全图全二度黑三角至少18·4=72。</p>
+<p>四个一度黑邻的唯一坐标互异；八个双标签中至少四个为这四坐标之间的配对，每个配对迫两对应单点红连（与该双点及其余三坐标组成黑六见证）。故每根的一度黑邻内部至少4红、至多2黑边。</p>
+<p>含一度边的黑三角最多276−72=204。36条一度边各属于7个黑三角，共252次关联。每个含j条一度边的黑三角选定一条保留，将其余j−1条与保留边配对，产生至少252−204=48个不同共端一度边对；每对唯一确定一个黑三角。另一方面，每个中心的一度邻内部最多2黑边，所以这样的边对至多18·2=36，矛盾。不需排除三条全一度的黑三角，不能把普通容斥下界误写成等式。</p>
+<p>这是10月30日三点总账144&gt;132的进一步简化，内部原稿完整字数874（汉字604），同口径三匹配901（汉字627）。仅能说明两份自足五正则短稿编辑长度相近且本稿略短，非全球最短性或认知复杂度结论。</p>
+<h3 id="月跨文稿十二点黑四度数引理">9.13
+11月跨文稿：十二点黑四度数引理</h3>
+<p><strong>[P56–P57]</strong>
+这类十二点图的度数范围与20边4/8分布已有Graver–Yackel、Sobczyk及Krüger；在外点至多双接条件下黑四必须全三度的具体引理、及其十八点收尾有本项目11月6–7日独立原稿。须与先行“特殊邻点仅连接三度点”的结论及不同证明比较。</p>
+<p>在任意12点无红三角、无黑五图J中，各点度3或4（由九点界及红邻独立）。若黑四
+S 外每个点至多红连 S 两点，则 S
+中四点均度3。证明：外八点必须命中S，每个单标签不可重复；双标签 {a,b}
+若a或b有单标签，则不能重复（单点、两个双点及其余两坐标成黑五）。任意三个坐标中的双标签总数≤3（四个双标签点两两共享坐标，与剩余坐标成黑五）。设a为度4，无单点时三种双标签至少一种重复（设ab），a,b均无单点；两个包含ab的三元子集各有至多3双标签，推出
+d(a)+d(b)≤6，矛盾。有单点r时，另三种双标签ab,ac,ad各一个；其余四外点w的标签落于b,c,d，单接b时
+{c,d,r,w,x_ab} 迫 rw 红，双接b,c时 {d,r,x_ab,x_ac,w} 同样迫 rw
+红，对称涵盖所有类型。r至少5度，矛盾。</p>
+<p>应用于五正则反例的十二点黑邻域 B，e(B)=20，故有内部四度点。每根红邻 a
+在 B 内的四个红邻为黑四 S_a；B中其他点向 S_a
+至多两红邻（L3对a的黑边），因此
+S_a全为B内三度点，而B的四度点必有一个根坐标红邻、属于某个S_a，矛盾。这一跨稿收尾有完整所用引理，非新编号；前置仍用九点上界及五正则。可作为高阶共享引理的例证。</p>
+<h2 id="证明谱系历史编号与迁移">10. 证明谱系、历史编号与迁移</h2>
+<p>外部完整路径另列：GY68单根红五圈（§9.1）、S68十二点分类换根（§9.1）、K19唯一极小核换根（§5末）、C07局部追边（§4）、U20轮图零共邻（§5）、H2/J局部见证（§6）；与历史本项目14条登记分别计口径，不合计为原创数。</p>
+<p>下表按历史总表的14条登记，不将外部作者、后续改写或形式化份数并入同一数字。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>编号</th>
+<th>主要机制</th>
+<th>综述入口及核查状态</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A1</td>
+<td>Cariolaro局部追边</td>
+<td>§4；已有公开机制</td>
+</tr>
+<tr class="even">
+<td>A2</td>
+<td>一度黑边双团X容量</td>
+<td>§8 / Paper I X</td>
+</tr>
+<tr class="odd">
+<td>A3</td>
+<td>黑团降级与完整附件</td>
+<td>§9.9；历史图文及分支表，待逐支复审</td>
+</tr>
+<tr class="even">
+<td>A4</td>
+<td>二度黑边四三团容量</td>
+<td>§9.5；原编号已核</td>
+</tr>
+<tr class="odd">
+<td>A5</td>
+<td>九对点配对与商图</td>
+<td>§9.4</td>
+</tr>
+<tr class="even">
+<td>A5变体</td>
+<td>共享单圈、双侧交错</td>
+<td>§9.9；修补原图，非独立新族</td>
+</tr>
+<tr class="odd">
+<td>A6</td>
+<td>辅助轮图零共邻</td>
+<td>§5；Uzikov已有、修补版</td>
+</tr>
+<tr class="even">
+<td>A7</td>
+<td>红四圈平均选三匹配</td>
+<td>§9.9</td>
+</tr>
+<tr class="odd">
+<td>A7变体</td>
+<td>单根平均、单向覆盖</td>
+<td>§7 / Paper I M</td>
+</tr>
+<tr class="even">
+<td>A8</td>
+<td>共同黑域双计数、黑五整除</td>
+<td>§9.7；原首稿恢复，红五变体另列</td>
+</tr>
+<tr class="odd">
+<td>A9</td>
+<td>二元三元层双计数</td>
+<td>§9.10；五圈、六对、覆盖均保留</td>
+</tr>
+<tr class="even">
+<td>A10a</td>
+<td>三种黑三角骨架与换根</td>
+<td>§9.11</td>
+</tr>
+<tr class="odd">
+<td>A10b</td>
+<td>三迫红一显式黑六</td>
+<td>§9.11</td>
+</tr>
+<tr class="even">
+<td>A11</td>
+<td>无标签黑三角保证五圈</td>
+<td>§9.11；共享A10b尾段</td>
+</tr>
+</tbody>
+</table></div>
+<p>10月12日历史七个机制家族：①单根标签／轮图／附件降级（A1,A3,A6与A5局部变体）；②黑边根X容量（A2,A4）；③红边根匹配（A7及变体）；④全局对合配对（A5）；⑤标签子层计数（A9及变体）；⑥共同域整除（A8及变体）；⑦黑三角、局部禁形见证（A10a/b,A11）。这是历史整理口径，并非证明机制唯一分类。后续未编号48&gt;36与十二点黑四引理、V0.2轮图黑五重建均按跨族关联补入，不虚构A12。H2、Kejriwal按公开来源分别记录，并与⑦和①的强制结构比较。边数证书仅作正则归约，十七点七型分类及依赖目录的计算框架不计作新增手工上界法。</p>
+<p><strong>形式化范围。</strong>
+本综述以可人工逐步核查的数学证明为主要表达形式。已公开的 Lean
+证明按其具体作者、版本及状态引证；第一篇 M、X
+两条代表性路线的独立形式化工作另行推进，不在本综述中重复。其他路线不要求逐一形式化；欢迎读者独立实现与核查。形式化未完成不等同于理论证明有缺口；尚待复审的历史分支不得当作本稿已给出的完整证明。</p>
+<p><strong>版本范围。</strong>
+初版的可用论证、已知来源和待核边界依现有证据定稿。Kéry、Kalbfleisch
+原文、Graver–Yackel 影印版、Uzikov 原论文复取、Deldor14 证书及 A3
+六个历史终端分支的进一步检查保留为后续版本任务；不以检索尚未完成代替证法完整性的要求。</p>
+<p>比较维度采用前置定理负担、根规模、分支数、局部结构用量、是否依赖枚举和可迁移性。对子层计数优先研究覆盖节省的高阶形式，对双根容量优先研究跨块端点预算，对黑三角扣重优先研究共邻数分布。所有更高阶闭合结论必须另外给出证明，不能从十八点直接外推。</p>
+<h2 id="参考文献与原始证明入口">11. 参考文献与原始证明入口</h2>
+<ol type="1">
+<li><p>G. Kéry, <em>Ramsey egy gráfelméleti tételéről</em>, Matematikai
+Lapok 15 (1964), 204–224. 书目信息由 Radziszowski/Leaps in Bounds
+核对；原文尚未逐页检查。</p></li>
+<li><p>J. E. Graver, J. Yackel, <em>Some graph theoretic results
+associated with Ramsey’s theorem</em>, J. Combin. Theory 4 (1968),
+125–175. <a href="https://doi.org/10.1016/S0021-9800(68)80038-9"
+class="uri">https://doi.org/10.1016/S0021-9800(68)80038-9</a>
+。Computation I、K（pp.132–134）已从公开OCR转录核读：<a
+href="https://www.academia.edu/34056506/Some_Graph_Theoretic_Results_Associated_with_Ramseys_Theorem"
+class="uri">https://www.academia.edu/34056506/Some_Graph_Theoretic_Results_Associated_with_Ramseys_Theorem</a>
+。须对照原始PDF校读，尤其旧记号与OCR错字。</p></li>
+<li><p>D. Cariolaro, <em>On the Ramsey number R(3,6)</em>, Australas. J.
+Combin. 37 (2007), 301–304. <a
+href="https://ajc.maths.uq.edu.au/pdf/37/ajc_v37_p301.pdf"
+class="uri">https://ajc.maths.uq.edu.au/pdf/37/ajc_v37_p301.pdf</a>
+（原始论文 pp.302–304
+本轮截图核读）。其1999研究报告由原文参考文献与致谢确认，未单独取得。</p></li>
+<li><p>A. Uzikov, <em>Determining Triangle Ramsey Numbers</em>, HSE,
+2020, §7. <a
+href="https://www.hse.ru/en/edu/vkr/366007639?vision=enabled"
+class="uri">https://www.hse.ru/en/edu/vkr/366007639?vision=enabled</a>
+（本轮核对学位论文登记，逐页内容依据本项目2026-10-08历史核读记录；尚须恢复PDF原件）。</p></li>
+<li><p>S. P. Radziszowski, <em>Small Ramsey Numbers</em>, DS1. <a
+href="https://doi.org/10.37236/21"
+class="uri">https://doi.org/10.37236/21</a></p></li>
+<li><p>B. McKay, Ramsey graph catalogue. <a
+href="https://users.cecs.anu.edu.au/~bdm/data/ramsey.html"
+class="uri">https://users.cecs.anu.edu.au/~bdm/data/ramsey.html</a> ; <a
+href="https://users.cecs.anu.edu.au/~bdm/data/r36_17.g6"
+class="uri">https://users.cecs.anu.edu.au/~bdm/data/r36_17.g6</a></p></li>
+<li><p>Left to Solve, R(3,6) problem. <a
+href="https://lefttosolve.com/p/RamseyNumbers.ramsey_number_three_six"
+class="uri">https://lefttosolve.com/p/RamseyNumbers.ramsey_number_three_six</a>
+; TheWaler R1 <a
+href="https://github.com/lefttosolve2/open-math-agents/pull/660"
+class="uri">https://github.com/lefttosolve2/open-math-agents/pull/660</a>
+; michielkosters H1 <a
+href="https://github.com/lefttosolve2/open-math-agents/pull/1319"
+class="uri">https://github.com/lefttosolve2/open-math-agents/pull/1319</a>
+; ysanatomic <a
+href="https://github.com/lefttosolve2/open-math-agents/pull/1699"
+class="uri">https://github.com/lefttosolve2/open-math-agents/pull/1699</a>
+; MrSeizy H2 <a
+href="https://github.com/lefttosolve2/open-math-agents/pull/1854"
+class="uri">https://github.com/lefttosolve2/open-math-agents/pull/1854</a>
+; Oceanswave <a
+href="https://github.com/lefttosolve2/open-math-agents/pull/163992"
+class="uri">https://github.com/lefttosolve2/open-math-agents/pull/163992</a>
+; hrishikeshio <a
+href="https://github.com/lefttosolve2/open-math-agents/pull/240898"
+class="uri">https://github.com/lefttosolve2/open-math-agents/pull/240898</a>
+. 其中 H2 实际源码：<a
+href="https://github.com/lefttosolve2/open-math-agents/blob/main/proofs/RamseyNumbers.ramsey_number_three_six.R1.H2.lean"
+class="uri">https://github.com/lefttosolve2/open-math-agents/blob/main/proofs/RamseyNumbers.ramsey_number_three_six.R1.H2.lean</a>
+（blob 4ed86f62fb0dbe2b2d03f7b1b28ef11e0e13a854）；完整当前版本：<a
+href="https://github.com/lefttosolve2/open-math-agents/blob/main/proofs/RamseyNumbers.ramsey_number_three_six.lean"
+class="uri">https://github.com/lefttosolve2/open-math-agents/blob/main/proofs/RamseyNumbers.ramsey_number_three_six.lean</a>
+（blob 132446f003a17a1fc23f2b2423f4848ece4b54e2）。</p></li>
+<li><p>zariuq, Ramsey36 Lean project. <a
+href="https://github.com/zariuq/ai-agents/tree/main/lean-projects/ramsey36"
+class="uri">https://github.com/zariuq/ai-agents/tree/main/lean-projects/ramsey36</a>
+（README 已核对，尚未逐行复核 Basic.lean；R1 PR 2026-11-26
+已公开引用）。</p></li>
+<li><p>M. Kejriwal, <em>Small Ramsey numbers in Lean</em>,
+arXiv:2612.04412, 2026. <a href="https://arxiv.org/abs/2612.04412"
+class="uri">https://arxiv.org/abs/2612.04412</a> ; <a
+href="https://github.com/mayankkejriwal/small-ramsey-lean/blob/main/SmallRamsey/RamseyR36.lean"
+class="uri">https://github.com/mayankkejriwal/small-ramsey-lean/blob/main/SmallRamsey/RamseyR36.lean</a>
+（blob 41757296eab52a796f7557d968c04f454dee9590）。arXiv
+官方版本历史已核对：v1 2026-12-01 16:52:51 UTC；v2 2026-12-05 20:03:24
+UTC，声明无结果更改。</p></li>
+<li><p>Leaps in Bounds, R(3,6). <a
+href="https://leapsinbounds.org/constants/ramsey-3-6/"
+class="uri">https://leapsinbounds.org/constants/ramsey-3-6/</a>
+（Deldor14 上界 Lean
+证书2026-12-05；尚待获取证书原文件，不据此另立证明族）。</p></li>
+<li><p>Wang Mite, <em>Two Short Proofs of the Upper Bound R(3,6)≤18:
+Red-Edge Matching and X-Line Capacity</em>, V1.0 2026-12-14; V1.1
+2026-12-15. <a
+href="https://mandolin.github.io/mandolin-maths-base/ramsey/r36/two-short-proofs.html"
+class="uri">https://mandolin.github.io/mandolin-maths-base/ramsey/r36/two-short-proofs.html</a>
+。作者报告该文已获 Hexagon
+收录；本文引用作者站版本，不将未经独立复核的预留编号作为正式发表编号。</p></li>
+<li><p>A. Sobczyk, <em>Graph-colouring and combinatorial numbers</em>,
+Canadian Journal of Mathematics 20 (1968), 520–534, <a
+href="https://doi.org/10.4153/CJM-1968-054-x"
+class="uri">https://doi.org/10.4153/CJM-1968-054-x</a> 。原始PDF
+§1、§4、§6，尤其 Lemma 6.3 与 Theorem 6.4，已核读。PDF: <a
+href="https://www.cambridge.org/core/services/aop-cambridge-core/content/view/FC370E96DD9498C88986392F91FB40AA/S0008414X00051920a.pdf/graph-colouring-and-combinatorial-numbers.pdf"
+class="uri">https://www.cambridge.org/core/services/aop-cambridge-core/content/view/FC370E96DD9498C88986392F91FB40AA/S0008414X00051920a.pdf/graph-colouring-and-combinatorial-numbers.pdf</a></p></li>
+<li><p>J. G. Kalbfleisch, <em>Chromatic graphs and Ramsey’s
+theorem</em>, Ph.D. thesis, University of Waterloo,
+1966（Sobczyk引言及书目确认，尚未取得原文）；<em>Upper bounds for some
+Ramsey numbers</em>, J. Combin. Theory 2 (1967), 35–42. <a
+href="https://doi.org/10.1016/S0021-9800(67)80112-1"
+class="uri">https://doi.org/10.1016/S0021-9800(67)80112-1</a>
+（摘要已核，具体十八点证明待查）。</p></li>
+<li><p>O. Krüger, <em>On linear graph invariants related to Ramsey and
+edge numbers</em>, doctoral thesis, Stockholm University, 2019. Example
+1.1.1, pp.21–23; §1.2, t₁≥0 (p.23). <a
+href="https://www.diva-portal.org/smash/get/diva2:1359821/FULLTEXT01.pdf"
+class="uri">https://www.diva-portal.org/smash/get/diva2:1359821/FULLTEXT01.pdf</a>
+（原PDF相关段落在线核读；唯一极小图所引原始分类依赖尚待核读）。</p></li>
+<li><p>A. W. Goodman, <em>On sets of acquaintances and strangers at any
+party</em>, Amer. Math. Monthly 66 (1959), 778–783. <a
+href="https://doi.org/10.2307/2310464"
+class="uri">https://doi.org/10.2307/2310464</a>
+（书目与单色三角计数主题已核；不把原论文全文声称为已读）。</p></li>
+</ol>
+</article></main><footer class="site-footer"><div class="shell"><span>Mandolin Maths Base · 数学研究与知识分享</span><div><a href="https://github.com/mandolin/mandolin-maths-base">GitHub</a> · <a href="#top">返回顶部</a></div></div></footer></body></html>
