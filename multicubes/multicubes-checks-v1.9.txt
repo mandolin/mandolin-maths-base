@@ -1,0 +1,49 @@
+Sections 14 and 15, 15 December 2026. Finite checks. No formal verification.
+Python 3.10+  python3 multicubes-verify-v1.9.py examples.json
+261,-319,-79,-74,393,-356 K=114: found 60 levels 64119 weights 0,-7,-15
+10,17,-9,-12,-12,-12 K=114: found 63 levels 35 weights -10,11,2
+33,-3,-8,-13,-25,-26 K=114: found 47 levels 152419 weights 7,3,-2
+1,15,15,-4,-7,-8,-18 K=114: found 93 levels 734915 weights 1,-5,1
+30,-4,-11,-13,-18,-26 K=114: found 114 levels 7122 weights 1,2,-1
+Height 30: K=64, no witness. Solved 111118 levels after divisibility checks.
+Height 30: K=113, no witness. Solved 195416 levels after divisibility checks.
+Verified 9 records. Preserved order and exact scale.
+
+E 1200 random forward-inverse checks, including 240 large common multiples
+M 1200 random forward-inverse checks, including 240 large common multiples
+S 1200 random forward-inverse checks, including 240 large common multiples
+Zero-product and Proposition 22 checks passed. Old six-variable example now has r=5.
+Progression step 82579396204313968079470350 Resultant and all 15 exclusions at 61 progression inputs passed.
+Proposition 23 on 1001 odd inputs. Observed absolute multipliers [3, 237]
+Theorem 26. Checked all crossing types at 48 primes.
+Height-30 target. Checked 241826 univariate polynomials in 180 crossing cases. Minimum one-move cost = 114. Two moves attain costs 59 and 4.
+cases.json 1639 replayed
+examples.json 9 replayed
+
+1000
+6 [ 257, 758, 139, 2, 0 ] direct, one, two, extended, miss. Maximum height in extended group: 33
+2000
+3000
+4000
+5000
+6000
+7000
+8000
+9000
+7 [ 869, 3992, 3089, 38, 0 ] direct, one, two, extended, miss. Maximum height in extended group: 34
+Number of ordered replays 9144
+
+E 1200 random forward-inverse checks, including 240 large common multiples
+M 1200 random forward-inverse checks, including 240 large common multiples
+S 1200 random forward-inverse checks, including 240 large common multiples
+Zero-product and Proposition 22 checks passed. Old six-variable example now has r=5.
+Progression step 82579396204313968079470350 Resultant and all 15 exclusions at 61 progression inputs passed.
+Proposition 23 on 1001 odd inputs. Observed absolute multipliers [3, 237]
+Theorem 26. Checked all crossing types at 48 primes.
+Height-30 target. Checked 241826 univariate polynomials in 180 crossing cases. Minimum one-move cost = 114. Two moves attain costs 59 and 4.
+all-cases.json 9144 replayed
+
+6 1156 unique canonical representatives. Exact ordered replays and independently regenerated box agree.
+7 7988 unique canonical representatives. Exact ordered replays and independently regenerated box agree.
+
+The JS solver discards some impossible levels in advance. The separate Python test of the lower bound counts every displayed polynomial before those prechecks. Repeated inputs are included in the edit tests. The larger sample excludes zeros and opposite pairs and is primitive up to sign and order. Height at most 34.

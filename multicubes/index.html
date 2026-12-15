@@ -18,25 +18,32 @@
   <main class="shell">
     <article class="reading">
       <h1>Polynomial parametrizations of zero sums of cubes in six or more variables</h1>
-      <p class="meta">Wang Mite · Preprint v1.8 · <time datetime="2026-12-15">15 December 2026</time></p>
+      <p class="meta">Wang Mite · Preprint v1.9 · <time datetime="2026-12-15">15 December 2026</time></p>
       <p class="equation">x₁³ + ⋯ + xₙ³ = 0 &nbsp; (n ≥ 6)</p>
       <ul class="resources">
-        <li><a href="multicubes-v1.8-en.pdf">Paper · PDF</a></li>
-        <li><a href="multicubes-v1.8-en.tex">LaTeX source</a></li>
-        <li><a href="multicubes-v1.8.bib">BibTeX</a></li>
+        <li><a href="multicubes-v1.9-en.pdf">Paper · PDF</a></li>
+        <li><a href="multicubes-v1.9-en.tex">LaTeX source</a></li>
+        <li><a href="multicubes-v1.9.bib">BibTeX</a></li>
         <li><a href="multicubes-verify-v1.5.py">Section 12 · Python verifier</a></li>
         <li><a href="multicubes-checks-v1.5.txt">Run log</a></li>
       </ul>
       <section>
+        <h2>v1.9 · Testing one move without a weight cutoff</h2>
+        <p><a href="multicubes-v1.9-en.pdf#page=52">Theorem 27 and Corollary 28 in Section 15</a> test for one paired secant reaching one of the sections in Section 14 with absolute cost at most a given K. The finite scalar list requires linear arithmetic and at most one univariate quadratic per level under the stated rank condition. The corollary covers general position for six entries and general position with nonzero sum for seven. The calculator reports any unresolved rank exceptions.</p>
+        <p><a href="sections/?lang=en&amp;demo=cost">Compare 113 and 114</a> for (30, −4, −11, −13, −18, −26). The minimum cost for one move is 114. With extended two-move recovery the costs are 59 and 4 in inverse order. The lower bound uses a reproducible finite computation. Try the <a href="sections/?lang=en&amp;demo=late">seven-entry example of height 33</a>.</p>
+        <p>The <a href="sections/height34-v1.9.zip" download>height-34 archive with 9,144 certificates</a> covers 1,156 six-term and 7,988 seven-term primitive representatives without zero entries or opposite pairs, up to permutation and overall sign. Forty needed extended search. Every coordinate replayed exactly. This finite check leaves universality of two moves open.</p>
+        <p><strong>The test concerns a specific construction and cost bound. Independent exact coverage for all six- and seven-term targets remains open here.</strong> <a href="multicubes-verify-v1.9.py" download>Python</a> · <a href="sections/examples.json" download>Nine records</a> · <a href="multicubes-checks-v1.9.txt">Checks</a>.</p>
+      </section>
+      <section>
         <h2>v1.8 · Nineteen inputs for three sections</h2>
-        <p><a href="multicubes-v1.8-en.pdf#page=47">Theorem 24 in Section 14.2</a> starts with four entries summing to zero. In six variables this suffices. In seven variables the remaining three must satisfy x + y = 2z or x + y + z = 0. Each section has an exact cover with nineteen free integers and an inverse without prime factorization. <a href="sections/?lang=en&amp;demo=six">Edit the inputs and replay the calculation</a>.</p>
+        <p><a href="multicubes-v1.9-en.pdf#page=47">Theorem 24 in Section 14.2</a> starts with four entries summing to zero. In six variables this suffices. In seven variables the remaining three must satisfy x + y = 2z or x + y + z = 0. Each section has an exact cover with nineteen free integers and an inverse without prime factorization. <a href="sections/?lang=en&amp;demo=six">Edit the inputs and replay the calculation</a>.</p>
         <p>Proposition 23 reduces the absolute residual multiplier for the entire family of Proposition 22 to 3 or 237. The <a href="sections/?lang=en&amp;demo=odd">same family</a> also lies in the first section. A different <a href="sections/?lang=en&amp;demo=family">infinite family in six variables</a> has all fifteen direct pairings obstructed and one-move recovery with |κ| = 1.</p>
-        <p><strong>The general six- and seven-variable cases require further work.</strong> <a href="multicubes-v1.8-en.pdf#page=50">Theorem 26</a> excludes universal recovery into these sections by one paired secant even with arbitrary rational weights. The two-move question is open here. The independent exact construction for all targets still starts at eight variables.</p>
-        <p>The new calculator replayed all 56 six-term and 260 seven-term primitive examples of height at most 15 without zeros or opposite pairs, up to permutation and simultaneous negation. <a href="sections/?lang=en&amp;demo=two">Seven terms in two moves</a> · <a href="multicubes-verify-v1.8.py" download>Python</a> · <a href="sections/examples.json" download>JSON samples</a> · <a href="multicubes-checks-v1.8.txt">Checks</a>.</p>
+        <p><strong>The general six- and seven-variable cases require further work.</strong> <a href="multicubes-v1.9-en.pdf#page=50">Theorem 26</a> excludes universal recovery into these sections by one paired secant even with arbitrary rational weights. The two-move question is open here. The independent exact construction for all targets still starts at eight variables.</p>
+        <p>The new calculator replayed all 56 six-term and 260 seven-term primitive examples of height at most 15 without zeros or opposite pairs, up to permutation and simultaneous negation. <a href="sections/?lang=en&amp;demo=two">Seven terms in two moves</a> · <a href="multicubes-verify-v1.8.py" download>Python</a> · <a href="sections/examples-v1.8.json" download>JSON samples</a> · <a href="multicubes-checks-v1.8.txt">Checks</a>.</p>
       </section>
       <section>
         <h2>v1.7 · Why the final tangent value can grow without bound</h2>
-        <p><a href="multicubes-v1.8-en.pdf#page=44">Section 13.3, Proposition 22</a>. For arbitrarily large odd t there are primitive six-term solutions with a tangent witness and all six squares equal modulo t. Paired centers have coordinate sum zero. Any number of paired secants preserves the equal-square condition if intermediate points are kept at their raw scales. Every nonzero final tangent value c is then a multiple of t.</p>
+        <p><a href="multicubes-v1.9-en.pdf#page=44">Section 13.3, Proposition 22</a>. For arbitrarily large odd t there are primitive six-term solutions with a tangent witness and all six squares equal modulo t. Paired centers have coordinate sum zero. Any number of paired secants preserves the equal-square condition if intermediate points are kept at their raw scales. Every nonzero final tangent value c is then a multiple of t.</p>
         <p>The center (3, 4, 5, −6, 0, 0) removes this local obstruction at every prime factor of t greater than three. Finding a single global weight vector meeting all requirements remains open here. <a href="paired/?demo=odd&amp;lang=en">Vary t and replay the witness</a> · <a href="multicubes-verify-v1.7.py" download>Python</a> · <a href="multicubes-checks-v1.7.txt">Checks</a>.</p>
       </section>
       <section>
@@ -46,7 +53,7 @@
           <li><a href="paired/?n=7&amp;lang=en">Seven terms · edit all inputs</a></li>
           <li><a href="paired/?demo=wasm&amp;lang=en">Convert an existing Wasm certificate</a></li>
         </ul>
-        <p><strong><a href="multicubes-v1.8-en.pdf#page=42">Section 13, Theorem 21</a>.</strong> Given a paired secant followed by a paired tangent, the new polynomial construction reduces the multiplier (3c)²D³ to (3c)². The matchings can differ. All free inputs may be zero. Recovery from such a witness uses gcd operations without factoring.</p>
+        <p><strong><a href="multicubes-v1.9-en.pdf#page=42">Section 13, Theorem 21</a>.</strong> Given a paired secant followed by a paired tangent, the new polynomial construction reduces the multiplier (3c)²D³ to (3c)². The matchings can differ. All free inputs may be zero. Recovery from such a witness uses gcd operations without factoring.</p>
         <p>In the six-term example (2, 7, 55, −1, −21, −54) the last fixed divisor falls from 4,115,479,104 to 5,645,376. In the WebAssembly test it falls from 228 to 182 digits. There is a separate fixed residue step modulo 16. Finding the weights can still require factorization. Neither existence of a one-step witness for every six- or seven-term target nor a uniform bound on c has been established.</p>
         <p><a href="multicubes-verify-v1.6.py" download>Section 13 · Python</a> · <a href="multicubes-checks-v1.6.txt">Run log</a>. The two six-term JSON files below can be supplied as arguments.</p>
       </section>
@@ -56,7 +63,7 @@
           <li><a href="secants/?lang=en">Eight terms · recover and edit</a></li>
           <li><a href="secants/?n=9&amp;k=2&amp;lang=en">Nine terms · two secants</a></li>
         </ul>
-        <p><strong><a href="multicubes-v1.8-en.pdf#page=35">Section 12, Theorem 20</a>.</strong> For each fixed n ≥ 8, the paper gives a finite family of integer polynomials in unrestricted integer inputs covering every ordered integral solution, including zero and nonprimitive points. The argument is independent of Grechuk’s simultaneous divisibility theorem and awaits independent review.</p>
+        <p><strong><a href="multicubes-v1.9-en.pdf#page=35">Section 12, Theorem 20</a>.</strong> For each fixed n ≥ 8, the paper gives a finite family of integer polynomials in unrestricted integer inputs covering every ordered integral solution, including zero and nonprimitive points. The argument is independent of Grechuk’s simultaneous divisibility theorem and awaits independent review.</p>
         <p>Reversing a secant introduces a factor D³. Congruence up to scale between its center and the inner output allows cancellation of d³ in the polynomial ring. Later centers preserve earlier congruences. With four pairs, fixing the linear value leaves a ternary quadratic form. A real sign condition and strong approximation bound the remaining multiplier in terms of n. In six and seven variables the corresponding equation is binary and the direct argument stops there.</p>
         <p>The eight-variable example (1, 12, −2, −11, 5, 8, −3, −10) takes d = D = −324900 and cancels D³ in full. The script also checks two steps and d = 0. The exhaustive inverse terminates in principle but can be prohibitively slow. General online recovery still awaits validation.</p>
       </section>
@@ -76,27 +83,27 @@
       </section>
       <section>
         <h2>v1.4 · Which residues lift to integral solutions?</h2>
-        <p><a href="multicubes-v1.8-en.pdf#page=30">Section 11, Theorem 19</a>. For n ≥ 6, fix a residue vector z modulo N &gt; 0. Set d = gcd(N, z₁, …, zₙ) and L = N / d. An integral zero sum with these residues exists exactly when the sum of the cubes of zᵢ / d is divisible by L × gcd(L, 3). No factorization is needed.</p>
+        <p><a href="multicubes-v1.9-en.pdf#page=30">Section 11, Theorem 19</a>. For n ≥ 6, fix a residue vector z modulo N &gt; 0. Set d = gcd(N, z₁, …, zₙ) and L = N / d. An integral zero sum with these residues exists exactly when the sum of the cubes of zᵢ / d is divisible by L × gcd(L, 3). No factorization is needed.</p>
         <p><a href="calculator/?n=6&amp;example=lift&amp;lang=en">Try the residue test</a>. For example, (1, 1, 2, 0, 0, 0) modulo 5 lifts to (6, −4, −3, −5, 0, 0). In six variables, for moduli 2 through 10, there are 1,113 liftable classes up to permutation. The calculator can show an independently found lift for each class and send it to the recovery panel.</p>
         <p>One finite polynomial family attains every liftable class for every modulus. The inputs may depend on the modulus. This argument alone gives no exact integral inverse for a single target.</p>
       </section>
       <section>
         <h2>v1.3 · Limits of paired tangents</h2>
-        <p><a href="multicubes-v1.8-en.pdf#page=26">Section 10, Theorems 15 and 16</a> concerns nonzero coordinates with pairwise distinct magnitudes. A direct paired tangent covers every such rational direction from ten terms on. For each of six through nine terms, infinitely many primitive targets have a local obstruction for every pairing. For six terms, even adding one paired secant leaves gaps in exact coverage with a finite set of fixed divisors. Sections 8 and 9 allow more general centers.</p>
-        <p>Try <a href="calculator/?n=6&amp;example=obstruction&amp;lang=en">(2, 7, 55, −1, −21, −54)</a>. All 15 direct pairings fail. A single secant makes exact recovery possible in this case. <a href="multicubes-v1.8-en.pdf#page=29">Page 29</a> gives the prime witnesses, the two centers and the reconstruction with 13 free inputs.</p>
-        <p>The separate bounded test for <a href="multicubes-v1.8-en.pdf#page=28">Corollary 18</a> assumes general position as above and primitive height at most 10<sup>80</sup>. It supports 6–120 terms and can require prohibitive time. It can be stopped. A missed fast search proves nothing. An exclusion by this test concerns direct paired tangents alone. Full online recovery is still in progress.</p>
+        <p><a href="multicubes-v1.9-en.pdf#page=26">Section 10, Theorems 15 and 16</a> concerns nonzero coordinates with pairwise distinct magnitudes. A direct paired tangent covers every such rational direction from ten terms on. For each of six through nine terms, infinitely many primitive targets have a local obstruction for every pairing. For six terms, even adding one paired secant leaves gaps in exact coverage with a finite set of fixed divisors. Sections 8 and 9 allow more general centers.</p>
+        <p>Try <a href="calculator/?n=6&amp;example=obstruction&amp;lang=en">(2, 7, 55, −1, −21, −54)</a>. All 15 direct pairings fail. A single secant makes exact recovery possible in this case. <a href="multicubes-v1.9-en.pdf#page=29">Page 29</a> gives the prime witnesses, the two centers and the reconstruction with 13 free inputs.</p>
+        <p>The separate bounded test for <a href="multicubes-v1.9-en.pdf#page=28">Corollary 18</a> assumes general position as above and primitive height at most 10<sup>80</sup>. It supports 6–120 terms and can require prohibitive time. It can be stopped. A missed fast search proves nothing. An exclusion by this test concerns direct paired tangents alone. Full online recovery is still in progress.</p>
       </section>
       <section>
         <h2>Added in v1.2 · Theorem 14 for ten and eleven variables</h2>
-        <p><a href="multicubes-v1.8-en.pdf#page=19">Section 9</a> extends the direct construction to ten and eleven variables, independently of the simultaneous divisibility theorem. A moving line on the Segre cubic occupies six slots. Cross pairs preserve the successive quadratic ranks 3, 4 and 5. The six-slot block has an additional linear constraint, so it does not settle the unrestricted six-variable case.</p>
-        <p>Each principal map has 69 inputs for ten variables and 163 for eleven. <a href="multicubes-v1.8-en.pdf#page=25">Page 25</a> gives two inverse examples. The v1.4 Python script also checks the determinant for fifteen coefficient columns, all twenty triples and nonprimitive multiples.</p>
+        <p><a href="multicubes-v1.9-en.pdf#page=19">Section 9</a> extends the direct construction to ten and eleven variables, independently of the simultaneous divisibility theorem. A moving line on the Segre cubic occupies six slots. Cross pairs preserve the successive quadratic ranks 3, 4 and 5. The six-slot block has an additional linear constraint, so it does not settle the unrestricted six-variable case.</p>
+        <p>Each principal map has 69 inputs for ten variables and 163 for eleven. <a href="multicubes-v1.9-en.pdf#page=25">Page 25</a> gives two inverse examples. The v1.4 Python script also checks the determinant for fifteen coefficient columns, all twenty triples and nonprimitive multiples.</p>
         <p><strong>Correction to v1.1.</strong> The local odd-block example in Section 8.2 needs the auxiliary vector (1, 1, 0, …). The old choice (1, −1, 0, …) gave zero. The corrected functional is 2(a² − b²). The twelve-variable example uses only even blocks and is unchanged.</p>
       </section>
       <section>
         <h2>Theorem 3 from twelve variables on</h2>
         <p>For every fixed n ≥ 12 a finite family of integer polynomials covers every ordered integral solution, including zero and nonprimitive points. All parameters in each map range freely over the integers. Evaluation uses only addition, subtraction and multiplication. The construction is independent of Grechuk’s simultaneous divisibility theorem.</p>
-        <p><a href="multicubes-v1.8-en.pdf#page=11">Equations (14)–(15) on page 11</a> give the formulas. With r = n − 8, the blocks change from (4, 4, r) to (2, 2, 4, r) and finally (2, 2, 2, 2, r). Two secants and a tangent give a controlled multiple. Fixed residue classes absorb that multiple into the coefficients. <a href="multicubes-v1.8-en.pdf#page=12">Equation (17)</a> proves exact recovery.</p>
-        <p><a href="multicubes-v1.8-en.pdf#page=18">The twelve-variable example on page 18</a> has 103 integer inputs. The check retains the tangent center’s content of 18 and verifies every output coordinate. Sections 8.4–8.6 give terminating procedures for the finite index bounds. The full tables have not been computed. The paper gives no practical running-time bound for inversion.</p>
+        <p><a href="multicubes-v1.9-en.pdf#page=11">Equations (14)–(15) on page 11</a> give the formulas. With r = n − 8, the blocks change from (4, 4, r) to (2, 2, 4, r) and finally (2, 2, 2, 2, r). Two secants and a tangent give a controlled multiple. Fixed residue classes absorb that multiple into the coefficients. <a href="multicubes-v1.9-en.pdf#page=12">Equation (17)</a> proves exact recovery.</p>
+        <p><a href="multicubes-v1.9-en.pdf#page=18">The twelve-variable example on page 18</a> has 103 integer inputs. The check retains the tangent center’s content of 18 and verifies every output coordinate. Sections 8.4–8.6 give terminating procedures for the finite index bounds. The full tables have not been computed. The paper gives no practical running-time bound for inversion.</p>
       </section>
       <section>
         <h2>From a direction to an integral point</h2>
@@ -114,6 +121,7 @@
         <h2>Status and checks</h2>
         <p>The five-variable case remains open here. This version is a preprint for scrutiny. It has no full formal verification. The v1.5 Python script checks Section 12 arithmetic, inverse examples and vanishing parameters using the standard library. It does not establish strong approximation or completeness. The new argument awaits independent review.</p>
         <p>This work continues the study of the <a href="../four-cubes/index.html">four-cube equation</a>. OpenAI ChatGPT and Codex were used extensively in developing arguments, especially the specialization and seven-variable norm arguments, and in literature searches, checks and drafting. This collaboration also covered the direct construction in Section 8.</p>
+        <p>Archive v1.8 · <a href="multicubes-v1.8-en.pdf">Paper</a> · <a href="multicubes-v1.8-en.tex">Source</a> · <a href="multicubes-verify-v1.8.py">Verification</a></p>
         <p>Archive v1.7 · <a href="multicubes-v1.7-en.pdf">Paper</a> · <a href="multicubes-v1.7-en.tex">Source</a> · <a href="multicubes-verify-v1.7.py">Verification</a></p>
         <p>Archive v1.6 · <a href="multicubes-v1.6-en.pdf">Paper</a> · <a href="multicubes-v1.6-en.tex">Source</a> · <a href="multicubes-verify-v1.6.py">Verification</a></p>
         <p>Archive v1.5 · <a href="multicubes-v1.5-en.pdf">Paper</a> · <a href="multicubes-v1.5-en.tex">Source</a> · <a href="multicubes-verify-v1.5.py">Verification</a></p>
