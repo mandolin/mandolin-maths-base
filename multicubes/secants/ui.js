@@ -1,5 +1,6 @@
 (function(){
 'use strict';
+const workerSrc=URL.createObjectURL(new Blob([document.getElementById('core').textContent,'\n',document.getElementById('background').textContent],{type:'text/javascript'}));
 const $=i=>document.getElementById(i),url=new URL(location.href),en=url.searchParams.get('lang')==='en',L=(a,b)=>en?b:a;
 const list=n=>Array.from({length:n},(_,i)=>i),samples={8:'1 12 -2 -11 5 8 -3 -10',9:'4 14 -3 -15 6 8 -1 -2 -5'};
 const title=L('割线消因子计算器','Secant cancellation');
@@ -96,8 +97,10 @@ function render(d,fresh){
 function launch(data){
  stop();const op=data.op;
  if(op==='recover'||op==='load'){last=null;current=null;base=null;undo=[];fields=[];$('params').replaceChildren();$('label').textContent='';$('meta').textContent='';$('count').textContent='';dirty=true;state()}
- const w=worker=new Worker('worker.js?v=15s1');document.body.classList.add('working');
- say(L('本机正在计算，可以随时停止。','Computing locally. You can stop at any time.'));
+ const light=op==='recover' ? data.mode!=='long'&&data.vector.length<=120&&data.vector.every(x=>x.length<=24) :
+    data.d && data.d.k<=1 && Array.isArray(data.d.b) && Array.isArray(data.d.u) && data.d.u.length<640 && data.d.b.length<640 && [...data.d.u,...data.d.b,data.d.M,data.d.g].every(x=>typeof x==='string'&&x.length<=80);
+ const w=worker=light?{terminate(){}}:new Worker(workerSrc);document.body.classList.add('working');
+ say(light?L('正在本机复算。','Evaluating locally.'):L('本机正在计算，可以随时停止。','Computing locally. You can stop at any time.'));
  w.onerror=()=>{stop();say(L('计算线程无法运行或设备资源不足。','Worker unavailable or resources exhausted.'),true)};
  w.onmessage=e=>{
   if(w!==worker)return;
@@ -111,6 +114,16 @@ function launch(data){
   if(op==='recover'&&data.mode==='locked'&&test8($('target').value))return say(L('原顺序的四对和去除 4 的幂后，模 8 不存在含奇权重的零点。这一固定配对的直接切线失败。一次割线已按原顺序精确还原。','After removing powers of four, the original form has no zero with an odd weight modulo 8. This fixed direct pairing fails. One secant recovers every coordinate.'));
   say(op==='recover'?L('仅用输入坐标恢复了参数，已验证整式并逐项比对。','Recovered from coordinates only. Verified the polynomial and every coordinate.'):op==='load'?L('已重新计算导入证书并逐项比对。','Recomputed the imported certificate and verified all terms.'):L('已按当前参数复算。','Evaluated the current inputs.'))
  }
+ if(!light){w.postMessage(data);return}
+ setTimeout(()=>{
+   if(worker!==w)return;
+   try{
+    let item;
+    if(op==='recover')item=Secants.quick(data.vector.map(Secants.read),data.mode);
+    else item={...data.d,vector:Secants.evaluate(data.d,op==='load')};
+    w.onmessage({data:{done:true,item}});
+   }catch(ex){if(worker===w)w.onmessage({data:{error:ex.message}});else throw ex}
+ },8);
 }
 const safe=f=>()=>{try{f()}catch{say(L('请检查整数格式、数量和项数。','Check the integer format and counts.'),true)}};
 $('go').onclick=safe(()=>{const vector=integers($('target').value);if(vector.length<8||vector.length>120)throw Error();launch({op:'recover',vector,mode:$('mode').value})});
