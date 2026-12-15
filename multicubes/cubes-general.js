@@ -1,28 +1,28 @@
-// Preprint v1.1, §8.1–8.2, equations (14)–(15) with b = 0, M = 1.
-// Compact variant omits the permutation gates on the odd block.
-// All operations on mathematical inputs use signed BigInt.
+// Preprint v1.2 §§8–9. A fixed label is compiled by the difference product (15).
+// All coordinates, branch constants and editable inputs stay in BigInt.
 (function(){
 'use strict';
-const check=b=>{if(!b)throw new Error('invalid')};
-const limit=(1n<<16384n)-1n;
-const bounded=x=>{if(x>limit||x< -limit)throw new Error('budget');return x};
-const C=x=>x.reduce((z,a)=>z+a*a*a,0n);
-const B=(x,y)=>x.reduce((z,a,i)=>z+a*a*y[i],0n);
-const scale=(x,k)=>x.map(u=>bounded(u*k));
-function sec(P,A){
- const d=B(A,P),h=B(P,A);
- return P.map((x,i)=>bounded(d*x-h*A[i]));
-}
-function tangent(X,V){
- const h=3n*B(X,V),f=C(X);
- return X.map((x,i)=>bounded(h*x-f*V[i]));
+const check=x=>{if(!x)throw Error('invalid')};
+const {C,B,gcd,abs,content}=CubeMath;
+const seq=n=>Array.from({length:n},(_,i)=>i);
+const zero=n=>Array(n).fill(0n);
+const rr=(x,M)=>((x+M/2n)%M+M)%M-M/2n;
+// Every exponent in L1, L2 and c* is positive, and p0 > 997.
+let low=1n;for(let p=2;p<=997;p++){let i=2;while(i*i<=p&&p%i)i++;if(i*i>p)low*=BigInt(p)}
+function inside(reg,M){
+ if(!Array.isArray(reg)||reg.length!==4||!reg.every(v=>typeof v==='bigint'&&abs(v)<=42n*low*low))return false;
+ const [d,f,c,e]=reg;
+ return !!d&&f>0n&&f<=low*low&&!!c&&abs(c)<=low&&e>0n&&c%e===0n&&M===(3n*e**6n*c)**4n*f**6n*abs(d)**3n;
 }
 function layout(n){
  const k=n-8;
+ if(n<12)return [[-6,n-6],[2,2,2,n-6],[2,2,2,2,2]];
  return [[4,4,k],[2,2,4,k],[2,2,2,2,k]];
 }
-function names(n,kind){
- check(Number.isInteger(n)&&n>=12&&n<=120&&['general','compact'].includes(kind)&&(kind==='general'||n%2));
+let cache;
+function names(n,mode){
+ const kind=mode==='atlas'?'general':mode;
+ check(Number.isInteger(n)&&n>=10&&n<=120&&['general','compact'].includes(kind)&&(kind==='general'||n%2));
  if(cache?.n===n&&cache?.kind===kind)return cache;
  const groups=[],labels=[],zeroBlocks=[];
  const fillK=(size,prefix)=>{
@@ -32,6 +32,7 @@ function names(n,kind){
   const layer=['A','A′','V'][j],start=labels.length;
   row.forEach((k,b)=>{
    const prefix=layer+(b+1)+'·';
+   if(k===-6){for(const a of ['x','y','z','t','u'])labels.push(prefix+a);return}
    if(k===2){labels.push(prefix+'t');return}
    if(!(k%2)){
     for(let i=1;i<=k;i++)labels.push(prefix+'x'+i);
@@ -52,64 +53,184 @@ function names(n,kind){
   groups.push([layer,labels.length-start]);
  });
  let pos=labels.length;fillK(n,'');groups.push(['K',labels.length-pos]);
- cache={n,kind,groups,labels,zeroBlocks};return cache;
+ cache={n,kind,groups,labels,zeroBlocks,offset:pos};return cache;
 }
-let cache;
-function run(s){
- const {n,kind,u,g}=s,info=names(n,kind);
- check(typeof g==='bigint'&&Array.isArray(u)&&u.length===info.labels.length);
- bounded(g);for(const x of u){check(typeof x==='bigint');bounded(x)}
+// With a label every wire is (constant, polynomial difference).
+// Only the constant inputs are checked and divided by M.
+function evaluate(s,centersOnly=false){
+ const {n,kind,u,g}=s,info=names(n,kind),jet=kind==='atlas',M=jet?s.M:1n;
+ const N=centersOnly?info.offset:info.labels.length;
+ check(typeof g==='bigint'&&Array.isArray(u)&&u.length===N);
+ if(jet){
+  check(inside(s.reg,M)&&s.b.length===N&&s.b.every(v=>typeof v==='bigint'&&v===rr(v,M)));
+  check(s.order.length===n&&new Set(s.order).size===n&&s.order.every(i=>Number.isInteger(i)&&i>=0&&i<n));
+ }
+ const limit=(1n<<(jet?65536n:16384n))-1n;
+ const keep=v=>{if(v>limit||v< -limit)throw Error('budget');return v};
+ const val=v=>jet?[v,0n]:v;
+ const add=jet?((x,y)=>[keep(x[0]+y[0]),keep(x[1]+y[1])]):((x,y)=>keep(x+y));
+ const sub=jet?((x,y)=>[keep(x[0]-y[0]),keep(x[1]-y[1])]):((x,y)=>keep(x-y));
+ const mul=jet?((x,y)=>[keep(x[0]*y[0]),keep(x[0]*y[1]+x[1]*y[0]+M*x[1]*y[1])]):((x,y)=>keep(x*y));
+ const nz=x=>jet?x[0]||x[1]:x, O=val(0n);
+ const sq=x=>mul(x,x),neg=x=>sub(O,x);
+ const dot=(a,b)=>a.reduce((v,x,i)=>add(v,mul(sq(x),b[i])),O);
+ const sec=(P,A)=>{const d=dot(A,P),h=dot(P,A);return P.map((x,i)=>sub(mul(d,x),mul(h,A[i])))};
+ const tan=(X,V)=>{const h=mul(val(3n),dot(X,V)),f=dot(X,X);return X.map((x,i)=>sub(mul(h,x),mul(f,V[i])))};
+ const z=u.map((v,i)=>{check(typeof v==='bigint');keep(v);return jet?[s.b[i],v]:v});
  let p=0;
  function skew(v){
-  const sq=v.map(x=>x*x),X=Array(v.length).fill(0n);
+  const r=v.map(sq),X=Array(v.length).fill(O);
   for(let i=0;i<v.length;i++)for(let j=i+1;j<v.length;j++){
-   const k=u[p++];X[i]+=k*sq[j];X[j]-=k*sq[i];
+   const k=z[p++];if(!nz(k))continue;
+   X[i]=add(X[i],mul(k,r[j]));X[j]=sub(X[j],mul(k,r[i]));
   }
-  return X.map(bounded);
+  return X;
  }
  function block(k){
-  if(k===2){let t=u[p++];return [t,-t]}
+  if(k===-6){
+   const [x,y,w,t,b]=z.slice(p,p+5);p+=5;
+   return [[x,y,w],[y,w,x],[w,x,y]].flatMap(([a,c,d])=>{
+     const h=mul(b,sub(sq(c),sq(d))),e=sub(mul(t,a),mul(b,mul(c,d)));
+     return [add(h,e),sub(h,e)];
+   });
+  }
+  if(k===2){const t=z[p++];return [t,neg(t)]}
   if(k%2===0){
-   const x=u.slice(p,p+k);p+=k;
-   const t=u[p++];if(!t)return Array(k).fill(0n);
-   const F=C(x);let H=0n;
-   for(let j=0;j<k;j+=2){let a=x[j],b=x[j+1];H+=(a-2n*b)*(a*a-a*b+b*b)}
-   return x.map((v,i)=>bounded(t*(i%2?(H+F)*v-F*x[i-1]:H*v+F*x[i+1])));
+   const x=z.slice(p,p+k);p+=k;const t=z[p++];
+   if(!nz(t))return Array(k).fill(O);
+   const F=dot(x,x);let H=O;
+   for(let i=0;i<k;i+=2){const a=x[i],b=x[i+1];H=add(H,mul(sub(a,add(b,b)),add(mul(a,sub(a,b)),sq(b))))}
+   return x.map((v,i)=>mul(t,i%2?sub(mul(add(H,F),v),mul(F,x[i-1])):add(mul(H,v),mul(F,x[i+1]))));
   }
-  const m=(k-1)/2,gates=kind==='general'?k*(k-1):0,end=p+k+m*(m-1)/2+2*gates;
-  if(!u[end]){p=end+1;return Array(k).fill(0n)}
-  for(let i=end-2*gates;i<end;i+=2)if(!u[i]&&!u[i+1]){p=end+1;return Array(k).fill(0n)}
-  const b=u.slice(p,p+m);p+=m;const x=u.slice(p,p+m);p+=m;
-  const z=u[p++],sums=skew(b),X=[],V=[];
-  for(let i=0;i<m;i++){X.push(x[i],sums[i]-x[i]);V.push(b[i],-b[i])}
-  X.push(z);V.push(0n);let Y=tangent(X,V);
+  const m=(k-1)/2,gates=kind==='compact'?0:k*(k-1),end=p+k+m*(m-1)/2+2*gates;
+  if(!nz(z[end])){p=end+1;return Array(k).fill(O)}
+  for(let i=end-2*gates;i<end;i+=2)if(!nz(z[i])&&!nz(z[i+1])){p=end+1;return Array(k).fill(O)}
+  const b=z.slice(p,p+m);p+=m;const x=z.slice(p,p+m);p+=m;
+  const last=z[p++],sums=skew(b),X=[],V=[];
+  for(let i=0;i<m;i++){X.push(x[i],sub(sums[i],x[i]));V.push(b[i],neg(b[i]))}
+  X.push(last);V.push(O);let Y=tan(X,V);
   for(let j=0;j<gates;j++){
-   const i=j%(k-1),a=u[p++],b=u[p++],A=Array(k).fill(0n);
-   A[i]=a;A[i+1]=-a;
-   let t=0;for(let h=0;h<k&&t<2;h++)if(h!==i&&h!==i+1){A[h]=t===0?b:-b;t++}
+   const i=j%(k-1),a=z[p++],b=z[p++],A=Array(k).fill(O);
+   A[i]=a;A[i+1]=neg(a);
+   let t=0;for(let h=0;h<k&&t<2;h++)if(h!==i&&h!==i+1){A[h]=t===0?b:neg(b);t++}
    Y=sec(Y,A);
-   if(Y.every(v=>!v)){p=end+1;return Y}
+   if(!Y.some(nz)){p=end+1;return Y}
   }
-  check(p===end);return scale(Y,u[p++]);
+  check(p===end);p++;return Y.map(x=>mul(x,z[end]));
  }
- const [A,A2,V]=layout(n).map(row=>row.flatMap(block));
- const X=skew(V);check(p===u.length);
- return scale(sec(sec(tangent(X,V),A2),A),g);
+ // Section 9 crosses 1,2,3 with 7,8,9 and pairs H in increasing order.
+ const [A,A2,V]=layout(n).map((row,j)=>{
+  const v=row.flatMap(block);
+  if(n>=12||j===0)return v;
+  if(n===11&&j===2)v.push(O);
+  return [0,2,4,6,7,8,1,3,5,9,10].slice(0,n).map(i=>v[i]);
+ });
+ if(centersOnly){check(!jet&&p===N);return [A,A2,V]}
+ const X=skew(V);check(p===N);
+ const out=sec(sec(tan(X,V),A2),A);keep(g);
+ if(!jet)return out.map(x=>keep(x*g));
+ const y=zero(n);
+ out.forEach(([a,b],i)=>{check(a%M===0n);y[s.order[i]]=keep(g*(a/M+b))});
+ return y;
 }
+function run(s){return evaluate(s)}
 function preset(n,kind='general'){
+ if(kind==='atlas')return sample(n);
  const info=names(n,kind);
  let s=2891+n;
  const next=()=>{s=(1664525*s+1013904223)>>>0;return BigInt((s>>>8)%5-2)};
  for(let trial=0;trial<50;trial++){
-  const t=info.labels.map((v)=>v.endsWith('·t')?(next()||1n):next());
-  // Neutralize exceptionally large odd blocks in this initial sample.
-  // All entries of the other blocks and of the final skew matrix stay active.
+  const t=info.labels.map(v=>v.endsWith('·t')?(next()||1n):next());
   for(const k of info.zeroBlocks)t[k]=0n;
   const d={kind,n,u:t,g:1n},P=run(d);
   if(P.some(x=>x!==0n)&&P.filter(x=>x!==0n).length*4>=3*n)return d;
  }
- throw new Error('invalid');
+ throw Error('invalid');
 }
-globalThis.CubeGeneral={run,preset,groups:(n,k)=>names(n,k).groups,label:(n,k,i)=>names(n,k).labels[i]};
-})();
 
+// Recover a branch for a specified tuple of center inputs. One Euclidean
+// computation supplies the full K, including its sign and the content of V.
+function recover(P,order,t){
+ const n=P.length,f=content(P);check(f&&C(P)===0n);
+ const [A,A2,V]=evaluate({kind:'general',n,u:t,g:1n},true);
+ check(!C(A)&&!C(A2)&&!C(V));
+ let Y=order.map(i=>P[i]/f),D=[];
+ for(const a of [A,A2]){
+  const d=B(a,Y),h=B(Y,a);
+  if(!d||(D.length&&d<0n))return null;
+  D.push(d);Y=Y.map((x,i)=>d*x-h*a[i]);
+ }
+ if(B(V,Y))return null;
+ const c=B(Y,V),e=content(V);if(!c||!e)return null;
+ const reg=[...D,c,e],M=(3n*e**6n*c)**4n*D[1]**6n*abs(D[0])**3n;
+ if(!inside(reg,M))return null;
+ let w=[],a=0n;
+ for(const x of V){
+  let i=1n,j=0n,k=0n,l=1n,r=x*x;
+  while(r){const q=a/r;[a,r]=[r,a-q*r];[i,k]=[k,i-q*k];[j,l]=[l,j-q*l]}
+  w=w.map(t=>i*t);w.push(j);
+ }
+ check(a===e*e);
+ const s=t.slice();
+ for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)s.push(Y[i]*w[j]-w[i]*Y[j]);
+ const b=s.map(v=>rr(v,M));
+ const d={kind:'atlas',n,M,reg,order,b,u:s.map((x,i)=>(x-b[i])/M),g:D[0]>0n?f:-f};
+ check(String(run(d))===String(P));return d;
+}
+function sample(n){
+ check(n===10||n===11);
+ const P=(n===10?[-7,-5,-16,15,6,8,10,2,13,-14]:[9,13,-7,11,-10,-3,-6,2,4,-14,1]).map(BigInt);
+ const z=zero(n===10?5:47);
+ const t=[...(n===10?[3,2,1,2,1]:[1,2,3,2,1]).map(BigInt),...z,n===10?-2n:-1n,-1n,-1n,...z,1n,0n,1n,0n,0n];
+ return recover(P,seq(n),t);
+}
+// A bounded fast path. Both secants are scaled transpositions. Solve the
+// remaining diagonal equation by meeting two tables of small squares.
+function search(P){
+ const n=P.length,f=content(P);
+ if(n<10||n>120||!f||C(P)!==0n)return null;
+ const y=P.map(x=>x/f);if(y.some(v=>abs(v)>low))return null;
+ const thin=n<12,r=names(n,'general'),z=zero(r.offset);
+ const a=r.groups[0][1],b=a+r.groups[1][1];
+ if(thin){z[0]=1n;z[3]=1n}
+ else{z[0]=1n;z[1]=-1n;z[4]=1n}
+ z[a]=1n;
+ const pairs=thin?[[6,1],[0,7],[2,8],[3,4],[5,9]]:[[0,1],[2,3],[4,5],[6,7]];
+ if(!thin&&n%2===0)pairs.push([8,9]);
+ const k=pairs.length;
+ let seed=9019;const next=m=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return (seed>>>4)%m};
+ const limit=y.some(v=>abs(v)>100000000000000n)?24:72;
+ const sq=seq(10).map(v=>BigInt(v*v));
+ const o=seq(n);
+ for(let trial=0;trial<limit;trial++){
+  if(trial===1)o.sort((i,j)=>Number(!!y[j])-Number(!!y[i]));
+  const cap=trial>0&&trial<=24?Math.min(n,Math.max(10,y.filter(Boolean).length)):n;
+  if(trial)for(let i=cap-1;i>0;i--){const j=next(i+1);[o[i],o[j]]=[o[j],o[i]]}
+  const x=o.map(i=>y[i]);
+  if(!(x[0]+x[1])||(thin&&(x[0]+x[1])*(x[1]+x[6])<=0n))continue;
+  const S=pairs.map(([i,j])=>x[i]+x[j]),l=pairs.map(([i,j])=>x[i]*x[i]-x[j]*x[j]);
+  if(!S.some(q=>q>0n)||!S.some(q=>q<0n)||!l.some(Boolean))continue;
+  const T=S.map(q=>sq.map(z=>z*q)),map=new Map();
+  for(let i=0;i<10;i++)for(let j=0;j<10;j++){
+   const key=T[0][i]+T[1][j];
+   if(!map.has(key)||l[0]&&i||l[1]&&j)map.set(key,[i,j]);
+  }
+  for(let e=0;e<(k===4?1:10);e++)for(let i=0;i<10;i++)for(let j=0;j<10;j++){
+   const q=map.get(-T[2][i]-T[3][j]-(k===4?0n:T[4][e]));
+   if(!q)continue;
+   const v=[...q,i,j,e].map(BigInt);
+   const u=l.map((a,i)=>a*v[i]);
+   if(!u.some(Boolean))continue;
+   if(u.reduce((a,b)=>a+b,0n)===0n){const j=u.findIndex(x=>!!x);v[j]*=-1n}
+   if(thin)z.splice(b,5,...v);
+   else{
+    for(let j=0;j<4;j++)z[b+j]=9n*v[j];
+    if(k===5){z[b+4]=1n;z[b+5]=-1n;z[r.offset-1]=v[4]}
+   }
+   return recover(P,o,z);
+  }
+ }
+ return null;
+}
+globalThis.CubeGeneral={run,preset,search,inside,recover,groups:(n,k)=>names(n,k).groups,label:(n,k,i)=>names(n,k).labels[i]};
+})();

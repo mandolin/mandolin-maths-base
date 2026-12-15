@@ -16,20 +16,21 @@ const raw12=branch[12].label;
 const defaultBlock=()=>({kind:'block',n:12,M:BigInt(raw12.M),layout:raw12.layout,b:raw12.b.map(BigInt),u:Array(102).fill(0n),g:1n});
 const small12=()=>({...defaultBlock(),M:1n,b:Array(102).fill(0n),u:[0,1,-1,-1,1,-1,-1,1,0,1,-1,1,1,-1,1,1,1,0,1,-1,1,1,0,-1,1,-1,1,0,0,1,0,0,0,-1,0,0,0,0,-1,1,0,0,0,1,0,0,-1,-1,0,0,-1,1,1,0,0,-1,-1,-1,0,1,0,1,-1,1,0,-1,-1,1,0,0,0,0,0,1,-1,0,1,-1,0,1,1,-1,0,-1,-1,-1,1,-1,1,0,0,-1,-1,1,0,1,1,0,-1,-1,-1,1].map(BigInt)});
 const theta=d=>d.kind==='fixed'?branch[d.n].label:d;
-const kind=d=>d.kind==='general'?l('完整分组','Section 8 blocks'):d.kind==='compact'?l('奇数项简化分组','Odd blocks without swaps'):d.kind==='fixed'?l('固定编号','Fixed branch')+' · '+d.n:(d.kind==='simple'?l('小整数构造','Small-input family'):d.kind==='block'?l('十二项分组公式','12-term block map'):l('目标专用余类','Target residue class')+' · '+d.kind);
-const about=only?l('可编辑全部 103 个自由参数，按组定位，逐项复算。','Edit all 103 free inputs and check every term.'):l('4–2,000 项可验算与生成简式。第 8 节分组公式支持 12–120 项。','Check sums and try simple formulas for 4–2,000 terms. Section 8 blocks support 12–120.');
+const kind=d=>d.kind==='atlas'?l('论文有限族 · 已核编号','Verified paper index'):d.kind==='general'?l('论文分组','Paper blocks'):d.kind==='compact'?l('奇数项简化分组','Odd blocks without swaps'):d.kind==='fixed'?l('固定编号','Fixed branch')+' · '+d.n:(d.kind==='simple'?l('小整数构造','Small-input family'):d.kind==='block'?l('十二项分组公式','12-term block map'):l('目标专用余类','Target residue class')+' · '+d.kind);
+const about=only?l('可编辑全部 103 个自由参数，按组定位，逐项复算。','Edit all 103 free inputs and check every term.'):l('4–2,000 项可验算与生成简式。第 8、9 节分组公式支持 10–120 项。','Check sums and try simple formulas for 4–2,000 terms. Paper blocks support 10–120.');
 const big=l('使用 BigInt 在本机计算，不上传输入。','Exact BigInt arithmetic. Your inputs stay on this device.');
 function startPreset(n){
+ if(n===10||n===11)return CubeGeneral.preset(n,'atlas');
  if(n>=12&&n<=120&&!branch[n])return CubeGeneral.preset(n,n%2?'compact':'general');
  return math.preset(n);
 }
 let d=startPreset(n),current=null,mode='make',timer;
 const settings=l('分组与编号','Branch data'),certName=l('下载证书','Save certificate');
-const termSwitch=only?'':'<div id="chooser"><label for="size">'+l('项数','Terms')+'</label><input type="number" id="size" min="4" max="2000" value="'+n+'">'+[6,8,10,12,13,16,30,100].map(k=>'<button class="chip" data-n="'+k+'">'+k+'</button>').join('')+'<button id="apply">'+l('切换','Apply')+'</button></div>';
+const termSwitch=only?'':'<div id="chooser"><label for="size">'+l('项数','Terms')+'</label><input type="number" id="size" min="4" max="2000" value="'+n+'">'+[6,8,10,11,12,13,16,30,100].map(k=>'<button class="chip" data-n="'+k+'">'+k+'</button>').join('')+'<button id="apply">'+l('切换','Apply')+'</button></div>';
 $('app').innerHTML=`
 <header><div class="wide"><a class="brand" href="${en?'../../index.html':'../../zh/index.html'}">Mandolin Maths Base</a><nav><a href="${route}">${l('论文','Paper')} ↗</a><a href="${h(alt.href)}" id="lang" lang="${en?'zh-CN':'en'}">${l('English','中文')}</a></nav></div></header>
 <main class="wide">
-<div class="intro"><div><p class="eyebrow">NUMBER THEORY &nbsp; / &nbsp; MULTICUBES &nbsp; · &nbsp; v1.1</p>
+<div class="intro"><div><p class="eyebrow">NUMBER THEORY &nbsp; / &nbsp; MULTICUBES &nbsp; · &nbsp; v1.2</p>
 <h1>${title}</h1><p>${about} ${big}</p></div><a class="other" href="${other}">${only?l('多立方统一计算器','All term counts'):l('十二项专页','Twelve-cube page')} →</a></div>
 ${termSwitch}
 <div class="tabs"><div role="group" aria-label="${l('计算模式','Mode')}">
@@ -41,7 +42,11 @@ ${termSwitch}
 </div>
 <section class="foot"><h2>${l('如何理解结果','How to read the result')}</h2>
 <p>${l('绿色校验表示当前向量的立方和精确等于零。下方提供整数运算的重放数据。有限次计算无法证明全覆盖。','A green check means the displayed vector has zero cube sum exactly. A certificate records inputs for replay. A finite test cannot prove coverage.')}</p>
-<p>${l('论文 v1.1 的定理 3 对每个固定的 n ≥ 12 给出有限套整式与反推论证。这里直接执行选定分支，未枚举全部编号。十项固定编号是专项例子，十六项固定编号采用另一种单割线分支。第 8 节的通用分组选 M = 1、b = 0。','Theorem 3 of v1.1 gives a finite family and inverse argument for each fixed n ≥ 12. This tool evaluates selected branches without enumerating the entire list. The fixed presets for 10 and 16 terms use a separate example and a one-secant variant, respectively. General Section 8 blocks use M = 1 and b = 0.')}</p>
+<p>${l('论文 v1.2 的定理 3 与 14 分别处理 n ≥ 12 和 n = 10、11。网页能核验部分统一编号，尚未实现任意目标的通用反推。十项的旧固定编号和十六项的单割线编号是补充例子。','Theorems 3 and 14 in v1.2 cover n ≥ 12 and n = 10, 11 respectively. This tool verifies individual indices. General recovery remains in progress. The older 10-term and one-secant 16-term presets are separate examples.')}</p>
+<details><summary>${l('验收标准与编号核验','Acceptance and index verification')}</summary>
+<p>${l('验收须支持所有参数编辑，从任意有序整数解自动反推出统一有限族中的编号和参数，逐项还原原值并重放。单次命中只说明当前例子成立。','Acceptance requires editing every input, recovering a uniform-family index and inputs from any ordered solution, checking the original coordinates and replaying the certificate. One match verifies only the current example.')}</p>
+<p>${l('令 B 为 997 以内的素数之积。第 8、9 节均有 L₁、L₂、c* ≥ B。本页检查 0 < |D₁| ≤ 42B²、0 < D₂ ≤ B²、0 < |c| ≤ B、e > 0、e 整除 c，进而核对 M、余类范围和 F(b) 的整除性。这是充分条件。','Let B be the product of primes through 997. Sections 8 and 9 give L₁, L₂, c* ≥ B. We check 0 < |D₁| ≤ 42B², 0 < D₂ ≤ B², 0 < |c| ≤ B and e a positive divisor of c, then verify M, the centered residue range and divisibility of F(b). These checks are sufficient.')}</p>
+<p>${l('独立反推跳过已知答案。尝试至多 72 种顺序，使用两次换位型割线，并在绝对值不超过 9 的系数中求配对和的加权平方和为零。只尝试部分中心。','Independent recovery skips stored solutions and tries up to 72 orders, two transposition secants and small weights of magnitude at most 9 for the diagonal equation. This covers only some centers.')}</p></details>
 <details><summary>${l('公式和反推范围','Formulas and inverse scope')}</summary>
 <p>${l('记 C(X) = Σxᵢ³，B(X,Y) = Σxᵢ²yᵢ。十二项取三组、四组、五组中心，依次记作 A、A′、V。用斜对称矩阵 K 取 X = K(Vᵢ²)，再算 G = 3B(X,V)X − C(X)V。','Write C(X) = Σxᵢ³ and B(X,Y) = Σxᵢ²yᵢ. In twelve variables, A, A′, V use three, four and five blocks respectively. With K skew-symmetric, set X = K(Vᵢ²), then G = 3B(X,V)X − C(X)V.')}</p>
 <p class="eq">T<sub>A</sub>(X) = B(A,X)X − B(X,A)A<br>F = T<sub>A</sub>(T<sub>A′</sub>(G)) &nbsp; · &nbsp; P = g F(b + M u) / M</p>
@@ -53,7 +58,7 @@ ${termSwitch}
 <p>${l('“全部”包含组内参数和最后的倍率 g。批量编辑和复制作用于所选组中全部匹配项，跨越分页。随机参数更改所有组。改动记录以当前分支初值为准，切换公式、项数或语言会在本页暂留编辑记录。刷新、重放或离开本页前请保存证书。','All includes the final scale g. Bulk edit and copy use the entire filtered selection across pages. Randomize affects every group. Changes refer to the initial inputs of this branch. Switching formulas, term counts or language keeps edits in this tab. Save a certificate before refreshing, replaying or leaving the page.')}</p>
 <p>${l('参数名称及矩阵下标从 1 开始。A、A′、V 分别是两组割线中心和切线中心，K[i,j] 表示斜对称矩阵的上三角元素。编号常量 M、b 及分组顺序另列，改动自由参数时保持不变。','Input numbers and matrix indices start at 1. A and A′ are the secant centers, V is the tangent center and K[i,j] is an upper entry of a skew matrix. Branch constants M, b and the layout stay fixed when the free inputs change.')}</p>
 </details>
-<a href="../multicubes-v1.1-en.pdf#page=11">${l('第 11 页 · 分层公式','Page 11 · Formula')}</a> &nbsp; · &nbsp; <a href="../multicubes-v1.1-en.pdf#page=18">${l('第 18 页 · 算例','Page 18 · Example')}</a> &nbsp; · &nbsp; <a href="${route}">${l('论文与源稿','Paper and source')} →</a></section>
+<a href="../multicubes-v1.2-en.pdf#page=11">${l('第 11 页 · 分层公式','Page 11 · Formula')}</a> &nbsp; · &nbsp; <a href="../multicubes-v1.2-en.pdf#page=18">${l('第 18 页 · 算例','Page 18 · Example')}</a> &nbsp; · &nbsp; <a href="../multicubes-v1.2-en.pdf#page=19">${l('第 19 页 · 十项与十一项','Page 19 · 10 and 11 terms')}</a> &nbsp; · &nbsp; <a href="${route}">${l('论文与源稿','Paper and source')} →</a></section>
 <div role="status" id="toast"></div>
 </main>`;
 function msg(s){$('toast').textContent=s;$('toast').classList.add('on');clearTimeout(timer);timer=setTimeout(()=>$('toast').classList.remove('on'),3000)}
@@ -77,8 +82,8 @@ function setSize(k){
  if(!only){$('size').value=n;const u=new URL(location.href);u.searchParams.set('n',k);history.replaceState({},'',u);u.searchParams.set('lang',en?'zh':'en');$('lang').href=u.href}
  panel(mode);restoreForm();
 }
-const groupedType=k=>k==='general'||k==='compact';
-const canUse=(k,size)=>size>=12&&size<=120&&(k==='general'||(k==='compact'&&size%2===1));
+const groupedType=k=>k==='general'||k==='compact'||k==='atlas';
+const canUse=(k,size)=>size>=10&&size<=120&&(k==='atlas'||k==='general'||(k==='compact'&&size%2===1));
 function groupRanges(state){
  if(groupedType(state.kind))return CubeGeneral.groups(state.n,state.kind);
  if(state.kind==='block'||state.kind==='fixed'&&state.n===12)return [['A',15],['A′',12],['V',9],['K',66]];
@@ -165,12 +170,15 @@ function make(){
  const options=[
   ...(branch[n]?[['fixed',l('固定编号 · '+n+' 项','Fixed branch · '+n+' terms')]]:[]),
   ...(n===12?[['raw',l('十二项分组 · M = 1','12-term blocks · M = 1')]]:[]),
-  ...(canUse('general',n)?[['general',l('第 8 节完整分组 · M = 1','Section 8 blocks · M = 1')]]:[]),
+  ...(form==='atlas'||drafts.has('atlas')||n===10||n===11?[['atlas',l('论文有限族 · 已核编号','Verified paper index')]]:[]),
+  ...(canUse('general',n)?[['general',l(n<12?'第 9 节分组 · M = 1':'第 8 节分组 · M = 1',n<12?'Section 9 blocks · M = 1':'Section 8 blocks · M = 1')]]:[]),
   ...(canUse('compact',n)?[['compact',l('奇数项简化分组','Odd blocks without swaps')]]:[]),
   ['simple',l('小整数模式','Small-input family')],
   ...['R','S','block'].filter(k=>k===form||drafts.has(k)).map(k=>[k,kind(k===form?d:drafts.get(k).source)])
  ];
  const note=form==='raw'?l('原式取 M = 1，b = 0。初值仅用 0 和 ±1。','Initial values are 0 or ±1. Here M = 1 and b = 0.'):
+  form==='atlas'?l('当前编号已按论文范围核验，可编辑全部 u 和倍率 g。编号常量固定。','The index passes the paper bounds. All u and g are editable. Index constants stay fixed.'):
+  form==='general'&&n<12?l('第 9 节按第 25 页顺序配对，M = 1，b = 0。十一项预设将 A2、A′4 的外乘数置零，可修改。','Section 9 in the order on page 25, M = 1 and b = 0. The 11-term preset zeroes the A2 and A′4 scales, both editable.'):
   form==='general'?(n%2?l('包含全部置换门。预设与随机输入将 A3、A′4、V5 的外乘数 t 置 0。可逐一修改，若结果过大请用简化分组。','All swaps included. Presets and random inputs set t on A3, A′4 and V5 to zero. You can edit each. For very large results try the simplified blocks.'):l('使用第 8 节默认顺序，M = 1，b = 0。自由输入为 u 和倍率 g。','Section 8 in default order with M = 1, b = 0. Edit u and the scale g.')):
   form==='compact'?l('省略奇数组的置换门，演示便于计算的子族。','A smaller family omitting the odd-block swap gates.'):
   form==='simple'?l('此模式演示一族解。也可以输入目标直接验算。','This mode shows one family. You can also check a target directly.'):
@@ -421,7 +429,7 @@ function make(){
  };
  $('random').onclick=()=>{
   const random=()=>String(Math.floor(Math.random()*7)-3);
-  const entries=range(N).map(i=>[i,(form==='general'&&n%2&&/^((A3|A′4|V5)·t)$/.test(labels[i]))?'0':random()]);
+  const entries=range(N).map(i=>[i,((form==='general'||form==='atlas')&&n%2&&(n===11?/^((A2|A′4)·t)$/:/^((A3|A′4|V5)·t)$/).test(labels[i]))?'0':random()]);
   if(invalid.has(N)||values[N]==='0')entries.push([N,'1']);
   commit(entries);
   if(!E.live)compute();
@@ -450,10 +458,10 @@ function guard(fn){
 }
 function verify(){
  const p=current?.length===n?current:math.run(d);
- $('controls').innerHTML=`<div class="row"><h2>${l('输入目标','Target vector')}</h2><button id="demo" class="text">${l('载入样例','Example')}</button></div>
+ $('controls').innerHTML=`<div class="row"><h2>${l('输入目标','Target vector')}</h2>${n>=10&&n<=120?'<button id="challenge" class="text">'+l('挑战样例','Challenge')+'</button>':''}<button id="demo" class="text">${l('载入样例','Example')}</button></div>
  <label for="target">${l(n+' 个整数，空格、逗号或换行分隔',n+' integers, separated by spaces, commas or lines')}</label>
  <textarea spellcheck="false" id="target" rows="6"></textarea>
- <div class="actions"><button class="primary" id="verify">${l('验算立方和','Check sum')}</button><button id="back">${l('反推参数','Recover')}</button></div>
+ <div class="actions"><button class="primary" id="verify">${l('验算立方和','Check sum')}</button><button id="back">${l('反推参数','Recover')}</button>${n>=10&&n<=120?'<button id="blind">'+l('独立反推 · 不用预设','Recover without presets')+'</button>':''}</div>
  <p class="hint">${l('反推后可逐坐标比较、保存证书，或把参数送回生成页。','After recovery, compare coordinates, save the certificate or send the inputs to the generator.')}</p>
  ${n===12?`<details><summary>${l('指定中心与分组','Specify centers and layout')}</summary>
  <label for="centers">A · A′ · V &nbsp; ${l('共 36 个中心参数','36 center inputs')}</label>
@@ -461,16 +469,26 @@ function verify(){
  <label for="layout">${l('三层分组，坐标从 0 开始','Three layouts, indexed from 0')}</label>
  <textarea id="layout" spellcheck="false" rows="5">${JSON.stringify(raw12.layout)}</textarea>
  <button id="strict">${l('仅用这些中心反推','Try only these centers')}</button></details>`:''}
- <p class="hint">${l('优先复用已知编号或指定中心。若未命中，再试目标专用余类。后者没有统一编号上界。','Known inputs and chosen centers take priority. The fallback uses a target-specific residue class with no uniform bound here.')}</p>
+ <p class="hint">${n>=10&&n<=120?l('独立反推跳过样例和目标专用余类，搜索论文范围内的编号。挑战样例由小整数公式生成并自动独立反推，有限搜索未命中不排除其他参数。','Independent recovery skips presets and target-specific classes. Challenge generates a test from the small-input formula and immediately runs this search. It may miss valid inputs.'):l('本项数仅提供已知分支与快捷反推。','Only existing branches and shortcuts are available at this size.')}</p>
  <p class="error" id="err" role="alert"></p>`;
  $('target').value=p.join(' ');$('controls').oninput=dirty;
+ if($('challenge'))$('challenge').onclick=()=>{
+  const u=range(n).map(i=>(BigInt(i)+1n)**5n+222n*BigInt(i)**2n-23n);
+  $('target').value=math.run({kind:'simple',n,u,g:1n}).join(' ');test(true,false,true);
+ };
  $('demo').onclick=()=>{$('target').value=math.run(startPreset(n)).join(' ');if(n===12){$('centers').value=raw12.b.slice(0,36).join(' ');$('layout').value=JSON.stringify(raw12.layout)}test()};
- function test(recover=false,strict=false){guard(()=>{
+ function test(recover=false,strict=false,blind=false){guard(()=>{
   const y=list($('target').value,n);
   if(math.C(y)!==0n||!recover){render(y,null);return}
+  if(blind){
+   if(!math.content(y)){render(y,{...CubeGeneral.preset(n),g:0n},l('零解属于论文单列的零映射，附 g = 0 的重放参数。','The zero map is explicitly included. The replay uses g = 0.'));return}
+   const d2=CubeGeneral.search(y);
+   render(y,d2,d2?l('独立反推命中，原顺序逐坐标一致。','Independent recovery matched every coordinate in order.'):l('有限搜索未命中。仅完成验算，其他编号仍有可能。','Bounded search missed. Only the sum was verified. Other indices may work.'));return
+  }
   if(n===12&&math.content(y)&&y.every(a=>String(a).length<=1000)){
    const w=math.twelveBack(y,JSON.parse($('layout').value),list($('centers').value,36,100));
-   if(w){render(y,w.d,l('指定中心命中，逐坐标相等。','Chosen centers recovered every coordinate.')+' D₁ = '+w.D[0]+', D₂ = '+w.D[1]+', e = '+w.e+', c = '+w.c);return}
+   if(w){const reg=[...w.D,w.c,w.e];if(cert12(w.d,reg))w.d.reg=reg;
+   render(y,w.d,l('指定中心命中，逐坐标相等。','Chosen centers recovered every coordinate.')+' D₁ = '+w.D[0]+', D₂ = '+w.D[1]+', e = '+w.e+', c = '+w.c);return}
   }
   if(strict){render(y,null,l('指定中心未命中或超出本页中心反推范围。此结果不排除其他中心。','The centers did not match or the target exceeds the center-search size limit. Other centers remain possible.'));return}
   for(const trial of [d,startPreset(n)]){
@@ -480,34 +498,45 @@ function verify(){
     if(v.every((x,i)=>x*g===y[i])){render(y,{...trial,g},l('已匹配该分支，所有坐标完全一致。','Known branch matched every coordinate.'));return}
    }
   }
+  if(n>=10&&n<=120&&math.content(y)){
+   const got=CubeGeneral.search(y);
+   if(got){render(y,got,l('自动搜索命中，逐坐标还原原值。','Search recovered every original coordinate.'));return}
+  }
   const w=math.inverse(y);
   if(!w){render(y,null,l('立方和为零。当前快捷反推未命中，不能由此判断没有其他原像。','The sum is zero. This shortcut found no preimage. Other preimages may exist.'));return}
   render(y,w,w.kind==='simple'?l('全零目标以 g = 0 命中。','The zero target uses g = 0.'):l('本次使用目标专用余类。所有坐标完全一致，尚未核对它是否在统一有限表内。','Target-specific class. All coordinates match. Membership in a uniform finite list has not been checked.'));
  })}
  $('verify').onclick=()=>test();$('back').onclick=()=>test(true);
+ if($('blind'))$('blind').onclick=()=>test(true,false,true);
  if($('strict'))$('strict').onclick=()=>test(true,true);test();
 }
 
 function blank(){ $('result').innerHTML='<div class="empty">'+l('选择 JSON 证书后，将在本地重算并逐项比较。','Load a JSON certificate to recompute and compare every entry locally.')+'</div>'}
 function replay(){
- $('controls').innerHTML=`<h2>${l('重放证书','Replay a certificate')}</h2><p class="hint">${l('选择本页导出的 v1.1 JSON 文件，或粘贴证书内容。只读取声明的数字字段，不执行导入代码。','Choose a v1.1 JSON export from this tool or paste its contents. No executable code is imported.')}</p>
+ $('controls').innerHTML=`<h2>${l('重放证书','Replay a certificate')}</h2><p class="hint">${l('选择本页导出的 v1.1 或 v1.2 JSON 文件，或粘贴证书内容。只读取声明的数字字段，不执行导入代码。','Choose a v1.1 or v1.2 JSON export from this tool or paste its contents. No executable code is imported.')}</p>
  <input id="upload" type="file" accept=".json,application/json"><label for="json">JSON</label><textarea spellcheck="false" id="json" rows="8"></textarea>
  <div class="actions"><button class="primary" id="runfile">${l('重放并比较','Replay & compare')}</button><button id="example">${l('载入样例','Example')}</button></div><p class="error" role="alert" id="err"></p>`;
  $('controls').oninput=dirty;blank();
  const read=()=>guard(()=>{blank();
   const body=$('json').value;if(body.length>12000000)fail(l('文件过大。','File too large.'));
   const data=JSON.parse(body),o=data.inputs,k=o.n;
-  if(data.format!=='multicubes-1.1'||!Number.isInteger(k)||k<4||k>2000||only&&k!==12||!Array.isArray(o.u)||!Array.isArray(data.vector)||data.vector.length!==k||(groupedType(o.kind)?(!canUse(o.kind,k)||o.u.length!==CubeGeneral.groups(k,o.kind).reduce((sum,v)=>sum+v[1],0)):o.u.length>2200))fail(l('证书版本或项数不符。','Wrong certificate version or term count.'));
+  if(!['multicubes-1.1','multicubes-1.2'].includes(data.format)||!Number.isInteger(k)||k<4||k>2000||only&&k!==12||!Array.isArray(o.u)||!Array.isArray(data.vector)||data.vector.length!==k||(groupedType(o.kind)?(!canUse(o.kind,k)||o.u.length!==CubeGeneral.groups(k,o.kind).reduce((sum,v)=>sum+v[1],0)):o.u.length>2200))fail(l('证书版本或项数不符。','Wrong certificate version or term count.'));
   const a=x=>{if(typeof x!=='string')fail('invalid');return number(x,600000)};
   if(groupedType(o.kind)&&(o.u.some(x=>typeof x!=='string'||x.length>256)||typeof o.g!=='string'||o.g.length>512))fail('invalid');
   const r={kind:o.kind,n:k,g:a(o.g),u:o.u.map(a)};
-  if(['R','S','block'].includes(o.kind)){
+  if(['R','S','block','atlas'].includes(o.kind)){
+   if(o.kind==='atlas'&&(typeof o.M!=='string'||o.M.length>18000||!Array.isArray(o.b)||o.b.some(x=>typeof x!=='string'||x.length>18000)))fail('invalid');
+   if(o.kind==='atlas'||o.kind==='block'&&o.reg){
+    if(!Array.isArray(o.reg)||o.reg.length!==4||o.reg.some(x=>typeof x!=='string'||x.length>1100))fail('invalid');
+    r.reg=o.reg.map(a);
+   }
    if(!Array.isArray(o.b)||o.b.length!==o.u.length)fail('invalid');
    r.b=o.b.map(a);r.M=a(o.M);
    if(o.kind==='block')r.layout=o.layout;
    else r.order=o.order;
   }
   if(['block','fixed'].includes(o.kind)&&[...r.u,...(r.b||[]),r.g,r.M||1n].some(x=>String(x).length>5000))fail(l('编号或输入过长。','Label or inputs too long.'));
+  if(r.kind==='block'&&r.reg&&!cert12(r,r.reg))fail('invalid');
   const v=math.run(r);
   if(String(v)!==String(data.vector.map(a))||math.C(v)!==0n)fail(l('重放不符。请检查参数与目标坐标。','Replay mismatch. Check parameters and coordinates.'));
   n=k;cache.delete(k);imported=true;d=r;edit=null;drafts.clear();if(!only){$('size').value=n;const path=new URL(location.href);path.searchParams.set('n',n);history.replaceState({},'',path);path.searchParams.set('lang',en?'zh':'en');$('lang').href=path.href}heading();
@@ -517,7 +546,7 @@ function replay(){
  const t=await f.text();if(!$('json'))return;$('json').value=t;read()};
  $('runfile').onclick=read;$('example').onclick=()=>{const x=startPreset(n);$('json').value=certificate(x,math.run(x));read()};
 }
-function certificate(x,v){return json({format:'multicubes-1.1',inputs:x,vector:v})}
+function certificate(x,v){return json({format:'multicubes-1.2',inputs:x,vector:v})}
 function save(filename,s){
  const link=document.createElement('a');link.download=filename;link.href=URL.createObjectURL(new Blob([s],{type:'application/json'}));link.click();setTimeout(()=>URL.revokeObjectURL(link.href),4000);
 }
@@ -527,6 +556,24 @@ async function copy(s,note){
  msg(note||l('完整坐标已复制','All coordinates copied'));
 }
 function short(x,k=24){const a=str(x);return a.length<=k?a:a.slice(0,10)+'…'+a.slice(-7)+' ('+(x<0n?a.length-1:a.length)+l(' 位)', ' digits)')}
+function cert12(x,reg){
+ if(!CubeGeneral.inside(reg,x.M)||!x.b.every(v=>v>=-(x.M/2n)&&2n*v<x.M))return false;
+ const [A,B,V]=x.layout;
+ const same=(g,k)=>[...g].sort((a,b)=>a-b).join() === [...k].sort((a,b)=>a-b).join();
+ return same(A[0],B[0].concat(B[1]))&&same(A[1],B[2])&&same(A[2],B[3])&&
+ same(V[0],B[0])&&same(V[1],B[1])&&same(V[2].concat(V[3]),B[2])&&same(V[4],B[3]);
+}
+function status(x,ok){
+ if(!ok)return '';
+ const q=x?.kind;
+ const reg=(q==='atlas'||q==='block'&&x.reg)?x.reg:null;
+ if(reg)return '<div class="proof good"><b>'+l('论文有限族 · 本编号已核验','Paper family · index verified')+'</b><div>D₁ = '+short(reg[0])+' · D₂ = '+short(reg[1])+' · e = '+short(reg[3])+' · c = '+short(reg[2])+'</div><small>'+l('仅核验本编号，通用反推待验收。','This index only. General recovery remains open in the app.')+'</small></div>';
+ const t=!x?l('仅验算立方和 · 尚无反推证书','Sum checked only · no recovered inputs'):
+ q==='R'||q==='S'?l('目标专用余类 · 未核统一编号','Target-specific class · no uniform index check'):
+ q==='block'&&x.M!==1n?l('给定分组 · 未核统一编号','Specified layout · uniform index unchecked'):
+ q==='fixed'?l('预置编号 · 仅验证当前计算','Preset · this computation only'):l('生成分支 · 仅验证当前计算','Generator · this computation only');
+ return '<div class="proof">'+t+'</div>';
+}
 function render(v,x,note='',computed=false){
  if(x&&!computed&&String(math.run(x))!==String(v))fail('invalid');
  current=v;
@@ -539,6 +586,7 @@ function render(v,x,note='',computed=false){
  <p id="old" hidden>${l('输入已改。下方仍为上次计算结果。','Inputs changed. The previous result is still shown.')}</p>
  <div class="row"><h2>${l('计算结果','Result')}</h2><span class="state ${ok?'pass':'bad'}">${ok?l('✓ 立方和为零','✓ Zero sum'):l('✕ 立方和非零','✕ Nonzero sum')}</span></div>
  <div class="eqsum ${ok?'':'bad'}" aria-live="polite">∑ xᵢ³ = ${short(sum,32)}</div>
+ ${status(x,ok)}
  <div class="stats"><div><span>${l('正 / 负 / 零','Pos / neg / zero')}</span><b>${p} / ${q} / ${n-p-q}</b></div><div><span>${l('最大绝对值','Max |xᵢ|')}</span><b>${short(m,17)}</b></div><div><span>${l('最大公因数','GCD')}</span><b>${short(G,17)}</b></div></div>
  ${note?'<p class="note">'+h(note)+'</p>':''}
  <div class="nums">${shown.map(line).join('')}</div>
@@ -557,7 +605,7 @@ function render(v,x,note='',computed=false){
  if(x){
   const data=certificate(x,v);$('data').value=data;
   if(data.length>12000000)$('save').insertAdjacentText('afterend',l('证书超过本页重放上限，可下载留存。','Certificate exceeds the replay limit. You can still save it.'));
-  $('save').onclick=()=>save('multicubes-'+n+'-v1.1.json',data);
+  $('save').onclick=()=>save('multicubes-'+n+'-v1.2.json',data);
   if($('send'))$('send').onclick=()=>{if(edit)drafts.set(formulaFor(edit.source),edit);d=x;imported=true;edit=null;panel('make')};
  }
 }
