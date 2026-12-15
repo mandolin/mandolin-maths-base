@@ -18,15 +18,22 @@
   <main class="shell">
     <article class="reading">
       <h1>Polynomial parametrizations of zero sums of cubes in six or more variables</h1>
-      <p class="meta">Wang Mite · Preprint v1.22 · <time datetime="2026-12-15">15 December 2026</time></p>
+      <p class="meta">Wang Mite · Preprint v1.23 · <time datetime="2026-12-15">15 December 2026</time></p>
       <p class="equation">x₁³ + ⋯ + xₙ³ = 0 &nbsp; (n ≥ 6)</p>
       <ul class="resources">
-        <li><a href="multicubes-v1.22-en.pdf">Paper · PDF</a></li>
-        <li><a href="multicubes-v1.22-en.tex">LaTeX source</a></li>
-        <li><a href="multicubes-v1.22.bib">BibTeX</a></li>
+        <li><a href="multicubes-v1.23-en.pdf">Paper · PDF</a></li>
+        <li><a href="multicubes-v1.23-en.tex">LaTeX source</a></li>
+        <li><a href="multicubes-v1.23.bib">BibTeX</a></li>
         <li><a href="multicubes-verify-v1.5.py">Section 12 · Python verifier</a></li>
         <li><a href="multicubes-checks-v1.5.txt">Run log</a></li>
       </ul>
+      <section>
+        <h2>v1.23 · Unavoidable row content for seven cubes</h2>
+        <p>Pair six entries, leaving one singleton, and write S₁, S₂, S₃ for the pair sums. For a nonzero integer vector v with Σ Sᵢvᵢ² = 0, can a different pairing or choice of weights always make the gcd of the three products Sᵢvᵢ equal to one?</p>
+        <p><a href="multicubes-v1.23-en.pdf#page=124">Theorem 71</a> gives one polynomial curve with infinitely many primitive points for each j ≥ 1 on which the minimum valuation at 79 of this gcd is exactly j, allowing all pairings. <a href="rows/?lang=en">Evaluate equation (82)</a> at any integer t or select an exponent j to check all 105 matchings.</p>
+        <p><a href="multicubes-v1.23-en.pdf#page=123">Lemma 69 and Proposition 70</a> split off the common factor in polynomial form and recover data given suitable weights. The new construction attains the entire curve. Generating all the required data in (81) and handling points without suitable pairings remain separate problems. Independent full coverage starts at eight.</p>
+        <p><a href="rows/section35-v1.23.zip">Section 35 and offline calculator</a> · <a href="rows/checks.txt">Test log</a> · <a href="norm/?lang=en&amp;n=6">Six cubes, 27 inputs</a> · <a href="norm/?lang=en&amp;n=7">Seven cubes, 17 inputs</a></p>
+      </section>
       <section>
         <h2>v1.22 · Prime values for six cubes and missed primitive points for seven</h2>
         <p><strong>Seven cubes.</strong> The <a href="norm/?lang=en&amp;n=7">new seventeen-input map</a> produces (32350757, −32350756, −64701522, 64701523, −32350763, 32350758, 579). Neither family of Sections 31–32 with fixed final divisor 12 reaches this point, even after arbitrary permutations. The calculator lists the exclusion test for each of the 105 matchings.</p>
@@ -225,6 +232,7 @@
         <h2>Status and checks</h2>
         <p>The five-variable case remains open here. This version is a preprint for scrutiny. It has no full formal verification. The v1.5 Python script checks Section 12 arithmetic, inverse examples and vanishing parameters using the standard library. It does not establish strong approximation or completeness. The new argument awaits independent review.</p>
         <p>This work continues the study of the <a href="../four-cubes/index.html">four-cube equation</a>. OpenAI ChatGPT and Codex were used extensively in developing arguments, especially the specialization and seven-variable norm arguments, and in literature searches, checks and drafting. This collaboration also covered the direct construction in Section 8.</p>
+        <p>Archive v1.22 · <a href="multicubes-v1.22-en.pdf">Paper</a> · <a href="multicubes-v1.22-en.tex">Source</a> · <a href="multicubes-v1.22.bib">BibTeX</a></p>
         <p>Archive v1.21 · <a href="multicubes-v1.21-en.pdf">Paper</a> · <a href="multicubes-v1.21-en.tex">Source</a> · <a href="multicubes-v1.21.bib">BibTeX</a></p>
         <p>Archive v1.20 · <a href="multicubes-v1.20-en.pdf">Paper</a> · <a href="multicubes-v1.20-en.tex">Source</a> · <a href="multicubes-v1.20.bib">BibTeX</a></p>
         <p>Archive v1.19 · <a href="multicubes-v1.19-en.pdf">Paper</a> · <a href="multicubes-v1.19-en.tex">Source</a> · <a href="multicubes-v1.19.bib">BibTeX</a></p>

@@ -1,0 +1,15 @@
+Symbolic identities for the primitive row, the scalar, the Gram determinant and the full curve passed.
+1245 inverse row splittings. 301 forward evaluations, including g = 0, and 300 numerical inverses passed.
+All 105 matchings checked twice. Counts 40 10 4 6 6 8 5 3 4 2 2 5 2 2 2 1
+Surviving matchings (one-based) [((1, 2), (3, 4), (5, 6)), ((1, 2), (3, 5), (4, 6)), ((1, 2), (3, 6), (4, 5))]
+j 1 digits in t 47 max coordinate digits 282
+j 2 digits in t 48 max coordinate digits 292
+j 3 digits in t 50 max coordinate digits 303
+j 4 digits in t 53 max coordinate digits 317
+j 7 digits in t 57 max coordinate digits 345
+j 10 digits in t 64 max coordinate digits 385
+j 20 digits in t 83 max coordinate digits 499
+j 40 digits in t 120 max coordinate digits 722
+j 75 digits in t 186 max coordinate digits 1119
+zh 52 row examples checked against Python, 105 matching entries each, presets and error handling passed.
+en 52 row examples checked against Python, 105 matching entries each, presets and error handling passed.

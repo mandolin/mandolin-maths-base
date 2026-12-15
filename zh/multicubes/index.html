@@ -18,15 +18,22 @@
   <main class="shell">
     <article class="reading">
       <h1>六项及以上立方和为零的多项式参数化</h1>
-      <p class="meta">Wang Mite · 预印本 v1.22 · <time datetime="2026-12-15">2026 年 12 月 15 日</time></p>
+      <p class="meta">Wang Mite · 预印本 v1.23 · <time datetime="2026-12-15">2026 年 12 月 15 日</time></p>
       <p class="equation">x₁³ + ⋯ + xₙ³ = 0 &nbsp; (n ≥ 6)</p>
       <ul class="resources">
-        <li><a href="../../multicubes/multicubes-v1.22-en.pdf">英文论文 · PDF</a></li>
-        <li><a href="../../multicubes/multicubes-v1.22-en.tex">LaTeX 源稿</a></li>
-        <li><a href="../../multicubes/multicubes-v1.22.bib">BibTeX</a></li>
+        <li><a href="../../multicubes/multicubes-v1.23-en.pdf">英文论文 · PDF</a></li>
+        <li><a href="../../multicubes/multicubes-v1.23-en.tex">LaTeX 源稿</a></li>
+        <li><a href="../../multicubes/multicubes-v1.23.bib">BibTeX</a></li>
         <li><a href="../../multicubes/multicubes-verify-v1.5.py">第 12 节复算与证书验证 · Python</a></li>
         <li><a href="../../multicubes/multicubes-checks-v1.5.txt">复算记录</a></li>
       </ul>
+      <section>
+        <h2>v1.23 · 七项换序后仍无法避开的公因数</h2>
+        <p>把七个坐标分成三对和一个单项，记三对的和为 S₁、S₂、S₃。给定非零整数权 v，若 Σ Sᵢvᵢ² = 0，就要处理三个乘积 Sᵢvᵢ 的最大公因数。能否总靠改变配对或权把它变成 1？</p>
+        <p><a href="../../multicubes/multicubes-v1.23-en.pdf#page=124">定理 71</a> 给出一条单参数曲线。对任意 j ≥ 1，都有无穷多个本原解，使每种可用配对的上述公因数都含有 79ʲ，且最低指数恰为 j。<a href="../../multicubes/rows/">在线验算公式 (82)</a> 可以修改 t，也可以按 j 生成例子，逐项检查 105 种配对。</p>
+        <p><a href="../../multicubes/multicubes-v1.23-en.pdf#page=123">引理 69 和命题 70</a> 把公因数写进参数，给出已知可用权时的反推。新公式精确生成整条曲线。要覆盖全部七项解，还需给出满足式 (81) 的一般自由参数构造，并处理没有可用配对的情形。独立的有限套整数全覆盖仍从八项开始。</p>
+        <p><a href="../../multicubes/rows/section35-v1.23.zip">第 35 节复算包与离线页</a> · <a href="../../multicubes/rows/checks.txt">检查记录</a> · <a href="../../multicubes/norm/?n=6">六项 27 参数</a> · <a href="../../multicubes/norm/?n=7">七项 17 参数</a></p>
+      </section>
       <section>
         <h2>v1.22 · 六项的素数归约与七项的本原漏解</h2>
         <p><strong>七项。</strong> <a href="../../multicubes/norm/?n=7">新的 17 参数公式</a>给出一个本原解 (32350757, −32350756, −64701522, 64701523, −32350763, 32350758, 579)。即使允许任意换序，第 31、32 节按固定除数 12 构造的两族仍无法生成它。验算页逐条列出 105 种配对及排除依据。</p>
@@ -225,6 +232,7 @@
         <h2>版本与核验范围</h2>
         <p>五项仍未解决。此版是供同行核查的预印本，尚无全篇形式化验证。v1.5 的 Python 脚本用标准库检查第 12 节的整系数运算、反推算例和零参数，无法代替对强逼近步骤及完整性的证明。新增论证尚待独立复核。</p>
         <p>研究延续自<a href="../four-cubes/index.html">四立方和为零的参数化</a>。OpenAI ChatGPT 与 Codex 深度参与了论证探索、文献检索、复算与写作，特别是参数特化及七项的范数论证。第 8、9 节的直接构造也延续了这一协作方式。</p>
+        <p>旧版 v1.22 · <a href="../../multicubes/multicubes-v1.22-en.pdf">论文</a> · <a href="../../multicubes/multicubes-v1.22-en.tex">源稿</a> · <a href="../../multicubes/multicubes-v1.22.bib">BibTeX</a></p>
         <p>旧版 v1.21 · <a href="../../multicubes/multicubes-v1.21-en.pdf">论文</a> · <a href="../../multicubes/multicubes-v1.21-en.tex">源稿</a> · <a href="../../multicubes/multicubes-v1.21.bib">BibTeX</a></p>
         <p>旧版 v1.20 · <a href="../../multicubes/multicubes-v1.20-en.pdf">论文</a> · <a href="../../multicubes/multicubes-v1.20-en.tex">源稿</a> · <a href="../../multicubes/multicubes-v1.20.bib">BibTeX</a></p>
         <p>旧版 v1.19 · <a href="../../multicubes/multicubes-v1.19-en.pdf">论文</a> · <a href="../../multicubes/multicubes-v1.19-en.tex">源稿</a> · <a href="../../multicubes/multicubes-v1.19.bib">BibTeX</a></p>

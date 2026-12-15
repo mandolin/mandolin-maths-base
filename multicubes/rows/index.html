@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>七立方和 · 行公因数</title><link rel="icon" href="data:,">
+<style>
+:root{--ink:#163635;--pine:#006455;--mute:#506961;--line:#ccd9d2;--mint:#e1f1e9;--white:#fffefa;background:#f5f5ef;color:var(--ink);font:16px/1.55 system-ui,"Microsoft Yahei",sans-serif}
+*{box-sizing:border-box}body{margin:0}main,header,footer{width:min(1150px,94%);margin:auto}
+header,footer,nav,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header,footer{justify-content:space-between;padding:18px 0}header{border-bottom:1px solid var(--line)}
+footer{border-top:1px solid var(--line);margin-top:30px}nav{gap:20px}a{color:var(--pine);text-underline-offset:.26em}header>a{color:var(--ink);font:bold 20px Georgia,serif;text-decoration:none}
+h1{margin:24px 0 6px;font-size:clamp(1.65rem,4vw,2.45rem);line-height:1.3}p{margin:6px 0 12px}h2{font-size:1.14rem;margin:0 0 10px}h3{font-size:1rem;margin:0 0 7px}.muted,small{color:var(--mute)}button,input,textarea{font:inherit;color:inherit;background:white;border:1px solid var(--line);border-radius:7px;min-height:40px;padding:7px 11px}button{font-weight:600;cursor:pointer}button:hover,button:focus-visible{border-color:var(--pine);color:var(--pine)}button[aria-pressed=true]{background:var(--pine);color:white;border-color:var(--pine)}button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #c28937;outline-offset:2px}
+.tabs{margin:20px 0 16px;gap:7px}.grid{display:grid;grid-template-columns:1fr 1.02fr;gap:20px;align-items:start}.panel{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:20px;min-width:0}
+.output{margin:14px 0;overflow-wrap:anywhere;max-height:380px;overflow:auto}.output div{display:grid;grid-template-columns:32px 1fr;border-bottom:1px solid #e4eae7;padding:6px 2px}.output b{color:var(--mute);font-size:.9rem}.mono,code,pre,input,textarea{font-family:ui-monospace,Consolas,monospace;font-variant-numeric:tabular-nums}pre{white-space:pre-wrap;word-break:break-word;max-height:280px;overflow:auto;font-size:14px}
+.status{padding:9px 12px;color:#005645;background:var(--mint);border-radius:7px;font-weight:600}.err{background:#ffeadd;color:#8a3220}.math{font:1.08rem/1.65 Georgia,serif;overflow-wrap:anywhere;border-left:3px solid #96b7ac;padding:4px 12px;margin:8px 0 14px}.param{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px 12px;margin-top:12px}.param input{display:block;width:100%;padding:6px 8px;font-size:15px}.param label{color:var(--mute);font-size:13px}.param input{color:var(--ink)}.param input[aria-invalid=true]{background:#fff3ea;border-color:#bf694c}
+summary{color:var(--pine);font-weight:600;cursor:pointer}details{padding:11px 0 0;margin-top:12px;border-top:1px solid var(--line)}textarea{resize:vertical;display:block;width:100%;min-height:90px;margin:10px 0}.bar{justify-content:space-between}.bar h2{margin:0}#odd{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}#odd[hidden]{display:none}#odd input{width:130px;flex:1;min-width:90px}#helper{padding-top:12px}#message{font-size:.92rem;color:var(--mute);overflow-wrap:anywhere}#caption{max-width:78ch}#claim{margin:10px 0 0;color:var(--pine);overflow-wrap:anywhere}
+@media(min-width:960px){.panel:first-child{position:sticky;top:10px}}
+@media(max-width:780px){.grid{grid-template-columns:1fr;gap:14px}.panel{padding:14px}.tabs{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}.tabs button{font-size:14px;padding:8px 4px}header{padding:12px 0}nav{gap:12px;font-size:14px}.param{gap:7px}main,header,footer{width:93%}}
+#t{width:100%;min-height:87px;overflow-wrap:anywhere}#n{width:100px}.grid{margin-top:20px}.math,.output span,pre,#result,#rule{overflow-wrap:anywhere;min-width:0}.output{max-height:480px}.note{font-size:.94rem;color:var(--mute)}.tag{font-size:13px;font-weight:700;color:var(--pine);letter-spacing:.1em;margin:20px 0 -10px}#result{margin:12px 0 0}#result span{display:inline-block;padding:4px 9px;margin:2px 6px 4px 0;border-radius:6px;background:#e4efea}#evidence{font-size:.95rem}#calc{color:white;background:var(--pine)}#n[aria-invalid=true]{border-color:#b73321}#message{margin-top:6px}#why{margin-top:14px}#curve{font-size:1rem}.row{gap:8px}#copymsg{overflow-wrap:anywhere}h2{line-height:1.4}
+@media(min-width:960px){.panel:first-child{position:static}.panel:last-child{position:sticky;top:12px}}
+</style></head><body>
+<header><a id="home" href="../../">Mandolin Maths Base</a><nav><a id="article" href="../../zh/multicubes/"></a><a id="pdf" href="../multicubes-v1.23-en.pdf#page=124"></a><a id="lang" href="?lang=en"></a></nav></header>
+<main><p class="tag">MULTICUBES &nbsp; / &nbsp; v1.23 &nbsp; · &nbsp; § 35</p>
+<h1 id="title"></h1><p id="caption"></p>
+<div class="grid">
+<section class="panel">
+<h2 id="edit"></h2><p class="muted" id="tip"></p>
+<label for="t" id="inputlabel"></label><textarea id="t" spellcheck="false" rows="2"></textarea>
+<div class="row"><button id="small"></button><button id="first"></button><button id="third"></button><button id="big"></button></div>
+<details open><summary id="generate"></summary><p class="note" id="condition"></p>
+<div class="row"><label for="n">j</label><input type="number" id="n" value="1" min="1" max="1000"><button id="calc"></button><button id="next"></button></div><p id="message" role="status"></p></details>
+<div id="result"></div><p id="evidence"></p>
+<details id="all"><summary id="view"></summary><p class="note" id="rule"></p><pre id="list"></pre></details>
+<details><summary id="whytitle"></summary><p id="why"></p><pre id="proof"></pre></details>
+</section>
+<section class="panel"><div class="row bar"><h2 id="head"></h2><a id="theorem" href="../multicubes-v1.23-en.pdf#page=124"></a></div>
+<div class="status" id="status" role="status"></div><div id="out" class="output mono"></div>
+<div class="row"><button id="copy"></button><button id="params"></button><span id="copymsg" role="status"></span></div>
+<div class="math" id="curve">a = 1296t⁵ &nbsp; b = 7776t⁶ &nbsp; c = 36t²<br>P(t) = (−c−a, −c+a, 38+b, −37−b, 36−b, −35+b, −20)</div>
+<p class="note" id="limit"></p>
+</section></div></main>
+<footer><nav><a id="prev" href="../norm/?n=7"></a><a id="calc6" href="../norm/?n=6"></a></nav><a id="zip" href="section35-v1.23.zip"></a></footer>
+<script>'use strict';
+const rows=[[5,0,40],[7,0,10],[11,5,4],[13,6,6],[17,4,6],[19,13,8],[23,13,5],[29,10,3],[31,15,4],[37,6,2],[41,32,2],[43,14,5],[47,13,2],[53,8,2],[59,36,2],[71,4,1]];
+const A=27169677515087587915298810731599238918412275n,M=517683725626524531807555815055935465278710025n;
+const mod=(x,m)=>(x%m+m)%m;
+function power(a,b,m){let r=1n;while(b){if(b&1n)r=r*a%m;a=a*a%m;b>>=1n}return mod(r,m)}
+function pick(n){
+ if(!Number.isInteger(n)||n<1||n>1000)throw Error('1 ≤ j ≤ 1000');
+ const p=79n**BigInt(n);
+ let h;
+ // Generate the inverse by the extended Euclidean algorithm.
+ let a=p,b=M,c=1n,d=0n;
+ while(b){let q=a/b;[a,b,c,d]=[b,a%b,d,c-q*d]}
+ h=mod(A*c,M);
+ if(h%79n===0n)h+=M;
+ return h*p
+}
+function evaluateRow(t){
+ const a=1296n*t**5n,b=7776n*t**6n,c=36n*t*t;
+ const P=[-c-a,-c+a,38n+b,-37n-b,36n-b,-35n+b,-20n];
+ const g=6n*t,d=146n+31104n*t**6n,H=2n*g**5n;
+ if(P.reduce((x,y)=>x+y**3n,0n)||P[2]+P[3]!==1n||-1752n-8n*g**6n!==-12n*d||3n*d-438n!==g*H)throw Error('§35');
+ let j=0;for(let x=t;x&&x%79n===0n;x/=79n)j++;
+ const counts=Array(rows.length).fill(0),lines=[],survivors=[];
+ function walk(left,pairs,k){
+   if(left.length){for(let l=1;l<left.length;l++)walk(left.filter((_,i)=>i&&i!==l),[...pairs,[left[0],left[l]]],k);return}
+   const sums=pairs.map(([i,l])=>P[i]+P[l]);
+   let tag='?';
+   for(const [index,[q]] of rows.entries()){
+    const p=BigInt(q),u=sums.filter(x=>x%p);
+    if(u.length===2&&sums.every(x=>x%(p*p))&&power(-u[0]*u[1],(p-1n)/2n,p)===p-1n){counts[index]++;tag='p = '+p;break}
+   }
+   const name=pairs.map(([i,l])=>'('+(i+1)+','+(l+1)+')').join(' ')+' | '+(k+1);
+   if(tag==='?'){
+     const special=k===6&&pairs[0][0]===0&&pairs[0][1]===1&&j>0&&sums[0]===-2n*g*g&&power(-sums[1]*sums[2],39n,79n)===78n;
+     survivors.push({name,ok:special});
+     if(special)tag='79^'+j
+   }
+   lines.push(name+' → '+tag)
+ }
+ for(let k=0;k<7;k++)walk([0,1,2,3,4,5,6].filter(i=>i!==k),[],k);
+ const hit=rows.every(([p,r])=>mod(t,BigInt(p*p))===BigInt(r));
+ const sharp=j>0&&survivors.length>0&&survivors.every(s=>s.ok);
+ if(hit&&j>0&&(!sharp||survivors.length!==3||counts.some((x,i)=>x!==rows[i][2])))throw Error('CRT');
+ return {t,P,j,lines,counts,survivors,sharp,hit,g,d,H}
+}
+</script>
+<script>'use strict';
+const url=new URL(location.href),en=url.searchParams.get('lang')==='en',l=(a,b)=>en?b:a;
+const $=id=>document.getElementById(id),put=(id,t)=>$(id).textContent=t,make=(tag,t)=>{let o=document.createElement(tag);o.textContent=t;return o};
+document.documentElement.lang=en?'en':'zh-CN';
+const root='https://mandolin.github.io/mandolin-maths-base/',base=root+'multicubes/';
+const title=l('七立方和的行公因数','Row content in seven cubes');
+document.title=title+' · Mandolin Maths Base';
+for(const [id,t] of Object.entries({title,article:l('研究文章','Article'),pdf:l('论文 PDF','Paper PDF'),lang:l('English','中文'),caption:l('一个自由整数 t 给出七个整数解坐标。选取特定 t，可以验证为什么改变配对仍无法避开任意高次的 79。','One free integer t gives seven coordinates. Special values illustrate why changing the pairing cannot avoid arbitrarily high powers of 79.'),edit:l('代入整数','Choose an integer'),tip:l('修改 t 立即重算。短例用来读公式，定理示例还会验证 105 种配对。','Edit t for instant results. Use the small example to read the formula or the theorem examples for the matching test.'),inputlabel:l('自由参数 t','Free integer t'),small:l('短例 t = 1','Small t = 1'),first:'j = 1',third:'j = 3',big:'j = 20',generate:l('按指定指数生成定理示例','Build a theorem example'),condition:l('j 只用来选例。由中国剩余定理选出 t，使 t 恰含 j 个因子 79，且满足论文表内的 16 个同余。页面选例范围为 1 至 1000。','The example selector chooses t with exact valuation j at 79 and all 16 congruences in the paper. The interface accepts j from 1 to 1000.'),calc:l('生成并代入','Generate'),next:l('下一例','Next'),view:l('逐条查看 105 种配对','Review all 105 matchings'),rule:l('括号标出坐标序号，竖线后为单项。p 表示该处无非零有理权。79 的幂表示行公因数的必要因子。问号表示未判定。','Pairs and singleton use one-based indices. A prime p excludes nonzero rational weights. Powers of 79 are necessary factors of the row content. A question mark means undecided.'),whytitle:l('查看证明和中间量','Proof and intermediate values'),why:l('设 S 为三对的和。对满足 Σ Sᵢvᵢ² = 0 的非零整数权 v，行公因数是 gcd(S₁v₁,S₂v₂,S₃v₃)。定理示例中排除 102 种配对，另三种的后二项系数在模 79 下给出非平方判别，迫使对应的权都被 79ʲ 整除。原始配对取 v = (1,6t,6t) 即达下界。','Write S for the three pair sums. For a nonzero integral v with Σ Sᵢvᵢ² = 0, row content is gcd(S₁v₁,S₂v₂,S₃v₃). In theorem examples 102 matchings are excluded. The remaining three force both final weights to be divisible by 79ʲ. The original pairing with v = (1,6t,6t) attains this valuation.'),head:l('七个坐标','Seven coordinates'),theorem:l('定理 71','Theorem 71'),copy:l('复制解','Copy result'),params:l('复制参数 t','Copy t'),limit:l('本公式生成一族本原解。它解决了这条曲线上的公因数问题。七项全覆盖还需要处理一般标量条件和无可用配对的目标。','This polynomial family resolves the content issue on one curve. The general scalar conditions and points without suitable pairings remain to be handled.'),prev:l('七项 · 17 参数','Seven · 17 inputs'),calc6:l('六项 · 27 参数','Six · 27 inputs'),zip:l('第 35 节源码与离线页 ZIP','Section 35 files · ZIP')}))put(id,t);
+$('home').href=root+(en?'':'zh/');$('article').href=root+(en?'':'zh/')+'multicubes/';$('pdf').href=$('theorem').href=base+'multicubes-v1.23-en.pdf#page=124';$('lang').href='?lang='+(en?'zh':'en');$('prev').href=base+'norm/?n=7'+(en?'&lang=en':'');$('calc6').href=base+'norm/?n=6'+(en?'&lang=en':'');$('zip').href=base+'rows/section35-v1.23.zip';
+let last=null;
+function render(){
+ last=null;put('copymsg','');$('out').replaceChildren();$('result').replaceChildren();put('list','');put('proof','');put('evidence','');$('copy').disabled=$('params').disabled=true;
+ try{
+   const s=$('t').value.trim();if(!/^[+-]?\d+$/.test(s))throw Error(l('请填写完整的整数 t。','Enter an integer t.'));
+   const d=evaluateRow(BigInt(s));last=d;
+   $('status').className='status';put('status',l('立方和 = 0 · 本原解','Cube sum = 0 · Primitive'));
+   d.P.forEach((x,i)=>{const line=make('div','');line.append(make('b','x'+(i+1)),make('span',String(x)));$('out').append(line)});
+   $('result').append(make('span',l('已排除 ','Excluded ')+(105-d.survivors.length)+'/105'),make('span',l('余下 ','Remaining ')+d.survivors.length));
+   if(d.t!==0n)$('result').append(make('span','v₇₉(t) = '+d.j));
+   put('evidence',d.sharp?l('所有可用配对的行公因数必含 79^'+d.j+'，且这一指数可以取到。第 34 节原构造的末端倍数必须含有同一因子。','Every admissible pairing requires 79^'+d.j+' in the row content. The exponent is attained. The original Section 34 output multiplier requires the same factor.'):l('这个输入只演示参数公式。当前检查无法推出定理中的正指数下界。','This input illustrates the formula. These tests do not certify a positive lower bound here.'));
+   put('proof','g = '+d.g+'\nd = '+d.d+'\nQ = −12\nH = '+d.H+'\n\n'+rows.map(([p,r],i)=>'p = '+p+'   '+d.counts[i]).join('\n'));
+   put('list',d.lines.join('\n'));$('copy').disabled=$('params').disabled=false
+ }catch(e){$('status').className='status err';put('status',e.message)}
+}
+function choose(n){
+ try{let t=pick(n);$('n').value=String(n);$('n').setAttribute('aria-invalid','false');put('message','');$('t').value=String(t);render()}
+ catch(e){$('n').setAttribute('aria-invalid','true');put('message',e.message)}
+}
+$('t').oninput=()=>{put('message','');render()};
+$('small').onclick=()=>{$('t').value='1';put('message','');render()};
+$('first').onclick=()=>choose(1);$('third').onclick=()=>choose(3);$('big').onclick=()=>choose(20);
+$('calc').onclick=()=>choose(Number($('n').value));$('next').onclick=()=>choose(Number($('n').value)+1);
+async function syncText(t){try{await navigator.clipboard.writeText(t);put('copymsg',l('已复制','Copied'))}catch{const q=make('textarea','');q.value=t;$('copymsg').replaceChildren(q);q.select()}}
+$('copy').onclick=()=>last&&syncText(last.P.join(', '));$('params').onclick=()=>last&&syncText(String(last.t));
+choose(1);
+</script>
+</body></html>
