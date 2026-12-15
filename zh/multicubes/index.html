@@ -18,15 +18,22 @@
   <main class="shell">
     <article class="reading">
       <h1>六项及以上立方和为零的多项式参数化</h1>
-      <p class="meta">Wang Mite · 预印本 v1.12 · <time datetime="2026-12-15">2026 年 12 月 15 日</time></p>
+      <p class="meta">Wang Mite · 预印本 v1.13 · <time datetime="2026-12-15">2026 年 12 月 15 日</time></p>
       <p class="equation">x₁³ + ⋯ + xₙ³ = 0 &nbsp; (n ≥ 6)</p>
       <ul class="resources">
-        <li><a href="../../multicubes/multicubes-v1.12-en.pdf">英文论文 · PDF</a></li>
-        <li><a href="../../multicubes/multicubes-v1.12-en.tex">LaTeX 源稿</a></li>
-        <li><a href="../../multicubes/multicubes-v1.12.bib">BibTeX</a></li>
+        <li><a href="../../multicubes/multicubes-v1.13-en.pdf">英文论文 · PDF</a></li>
+        <li><a href="../../multicubes/multicubes-v1.13-en.tex">LaTeX 源稿</a></li>
+        <li><a href="../../multicubes/multicubes-v1.13.bib">BibTeX</a></li>
         <li><a href="../../multicubes/multicubes-verify-v1.5.py">第 12 节复算与证书验证 · Python</a></li>
         <li><a href="../../multicubes/multicubes-checks-v1.5.txt">复算记录</a></li>
       </ul>
+      <section>
+        <h2>v1.13 · 六、七项的两类倍率消去</h2>
+        <p><strong>给定能进入已解截面的配对中心，可以消去两个随目标增长的因子。</strong> <a href="../../multicubes/multicubes-v1.13-en.pdf#page=68">第 19 节定理 38</a> 将原倍率写成 |κ| = m v³，进一步提出配对和公因数提供的 ℓ。只要剩余倍率 μ = m / ℓ 有预先固定的上界，就有有限套公式可以精确命中所有满足条件的有序解。每套至多 36 个自由整数，给定中心的反推无需质因数分解。</p>
+        <p><a href="../../multicubes/multicubes-v1.13-en.pdf#page=72">定理 39 和命题 40</a> 区分了选中心与进入截面。六项除简单情形外总能选到 μ = 1 的第一步中心。七项若把单独一项也计入公因数，存在无穷多目标令任何配对中心的 μ 都超过预设上界。<strong>六、七项的一般独立全覆盖仍待完成。</strong> 第 2 节依赖上游定理的存在性与第 12 节八项起的独立构造不变。</p>
+        <p><a href="../../multicubes/cancel/">打开六七项反推和参数编辑器</a>。第 73 页的四族样本均避开直接截面。试 <a href="../../multicubes/cancel/?case=0">六项 v³</a>、<a href="../../multicubes/cancel/?case=1">七项 v³</a>、<a href="../../multicubes/cancel/?case=2">六项 ℓ</a>、<a href="../../multicubes/cancel/?case=3">七项 ℓ</a>，或只选第一步中心作比较。四族各取前 70 个目标，在 16,800 个目标与配对组合中，程序每次都实现了预定公因数，却没有一次自动进入截面。指定论文中的中心则都能回放。</p>
+        <p><a href="../../multicubes/cancel/section19-v1.13.zip">第 19 节复算包</a> · <a href="../../multicubes/cancel/checks.txt">测试记录</a>。研究稿尚待独立核查。</p>
+      </section>
       <section>
         <h2>v1.12 · 反推需要哪些运算</h2>
         <p><a href="../../multicubes/multicubes-v1.12-en.pdf#page=66">第 18 节定理 36</a>。对每个固定 n ≥ 6，即使任意选择分支，也无法靠预先列好的有限套有理函数，从所有本原零和解反推出一套恒等零和的多项式公式所需的整数参数。证明把不同分支的分母障碍放在同一组目标上。<a href="../../multicubes/multicubes-v1.12-en.pdf#page=67">推论 37</a> 说明，在任意可提升的本原余类内仍有这样的目标。</p>
@@ -144,6 +151,7 @@
         <h2>版本与核验范围</h2>
         <p>五项仍未解决。此版是供同行核查的预印本，尚无全篇形式化验证。v1.5 的 Python 脚本用标准库检查第 12 节的整系数运算、反推算例和零参数，无法代替对强逼近步骤及完整性的证明。新增论证尚待独立复核。</p>
         <p>研究延续自<a href="../four-cubes/index.html">四立方和为零的参数化</a>。OpenAI ChatGPT 与 Codex 深度参与了论证探索、文献检索、复算与写作，特别是参数特化及七项的范数论证。第 8、9 节的直接构造也延续了这一协作方式。</p>
+        <p>旧版 v1.12 · <a href="../../multicubes/multicubes-v1.12-en.pdf">论文</a> · <a href="../../multicubes/multicubes-v1.12-en.tex">源稿</a> · <a href="../../multicubes/multicubes-v1.12.bib">BibTeX</a></p>
         <p>旧版 v1.11 · <a href="../../multicubes/multicubes-v1.11-en.pdf">论文</a> · <a href="../../multicubes/multicubes-v1.11-en.tex">源稿</a> · <a href="../../multicubes/product/section17-v1.11.zip">复算</a></p>
         <p>旧版 v1.10 · <a href="../../multicubes/multicubes-v1.10-en.pdf">论文</a> · <a href="../../multicubes/multicubes-v1.10-en.tex">源稿</a> · <a href="../../multicubes/multicubes-verify-v1.10.py">复算</a></p>
         <p>旧版 v1.9 · <a href="../../multicubes/multicubes-v1.9-en.pdf">论文</a> · <a href="../../multicubes/multicubes-v1.9-en.tex">源稿</a> · <a href="../../multicubes/multicubes-verify-v1.9.py">复算</a></p>

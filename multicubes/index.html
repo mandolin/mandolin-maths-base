@@ -18,15 +18,22 @@
   <main class="shell">
     <article class="reading">
       <h1>Polynomial parametrizations of zero sums of cubes in six or more variables</h1>
-      <p class="meta">Wang Mite · Preprint v1.12 · <time datetime="2026-12-15">15 December 2026</time></p>
+      <p class="meta">Wang Mite · Preprint v1.13 · <time datetime="2026-12-15">15 December 2026</time></p>
       <p class="equation">x₁³ + ⋯ + xₙ³ = 0 &nbsp; (n ≥ 6)</p>
       <ul class="resources">
-        <li><a href="multicubes-v1.12-en.pdf">Paper · PDF</a></li>
-        <li><a href="multicubes-v1.12-en.tex">LaTeX source</a></li>
-        <li><a href="multicubes-v1.12.bib">BibTeX</a></li>
+        <li><a href="multicubes-v1.13-en.pdf">Paper · PDF</a></li>
+        <li><a href="multicubes-v1.13-en.tex">LaTeX source</a></li>
+        <li><a href="multicubes-v1.13.bib">BibTeX</a></li>
         <li><a href="multicubes-verify-v1.5.py">Section 12 · Python verifier</a></li>
         <li><a href="multicubes-checks-v1.5.txt">Run log</a></li>
       </ul>
+      <section>
+        <h2>v1.13 · Cancelling two factors in six and seven slots</h2>
+        <p><a href="multicubes-v1.13-en.pdf#page=68">Theorem 38</a> writes the cost of a paired move as |κ| = m v³ and extracts a further factor ℓ from pair sums. For any fixed bound on μ = m / ℓ, a finite list of polynomial maps attains every ordered target admitting such a move into one of three solved sections. Each map uses at most 36 free integers. Recovery given the center requires no factorization.</p>
+        <p><a href="multicubes-v1.13-en.pdf#page=72">Theorem 39 and Proposition 40</a> distinguish the first center from the section it reaches. In six slots a first center with μ = 1 can always be chosen outside elementary cases. In seven slots including the single coordinate in the gcd can force unbounded μ for every center. <strong>Independent general constructions in six and seven variables are still missing.</strong> The conditional result of Section 2 and the independent construction from eight terms in Section 12 are unchanged.</p>
+        <p><a href="cancel/?lang=en">Open the recovery and parameter editor</a>. Try the four progressions on page 73 with growing <a href="cancel/?lang=en&amp;case=0">v³ in six slots</a>, <a href="cancel/?lang=en&amp;case=1">v³ in seven</a>, <a href="cancel/?lang=en&amp;case=2">ℓ in six</a> or <a href="cancel/?lang=en&amp;case=3">ℓ in seven</a>. Each avoids the direct sections. On the first 70 targets per progression and every matching, the deterministic first-center rule attained the required gcd in all 16,800 trials. None of the selected centers reached a section. The centers specified in the paper recover the same targets.</p>
+        <p><a href="cancel/section19-v1.13.zip">Section 19 archive</a> · <a href="cancel/checks.txt">Test records</a>. The preprint awaits independent review.</p>
+      </section>
       <section>
         <h2>v1.12 · What operations can an inverse use?</h2>
         <p><a href="multicubes-v1.12-en.pdf#page=66">Theorem 36</a> excludes any fixed finite list of rational recipes for recovering integer parameters of polynomial zero-sum maps at every primitive target when n ≥ 6. Even an arbitrary choice of branch leaves simultaneous failures. <a href="multicubes-v1.12-en.pdf#page=67">Corollary 37</a> locates such failures within every admissible primitive residue class.</p>
@@ -144,6 +151,7 @@
         <h2>Status and checks</h2>
         <p>The five-variable case remains open here. This version is a preprint for scrutiny. It has no full formal verification. The v1.5 Python script checks Section 12 arithmetic, inverse examples and vanishing parameters using the standard library. It does not establish strong approximation or completeness. The new argument awaits independent review.</p>
         <p>This work continues the study of the <a href="../four-cubes/index.html">four-cube equation</a>. OpenAI ChatGPT and Codex were used extensively in developing arguments, especially the specialization and seven-variable norm arguments, and in literature searches, checks and drafting. This collaboration also covered the direct construction in Section 8.</p>
+        <p>Archive v1.12 · <a href="multicubes-v1.12-en.pdf">Paper</a> · <a href="multicubes-v1.12-en.tex">Source</a> · <a href="multicubes-v1.12.bib">BibTeX</a></p>
         <p>Archive v1.11 · <a href="multicubes-v1.11-en.pdf">Paper</a> · <a href="multicubes-v1.11-en.tex">Source</a> · <a href="product/section17-v1.11.zip">Verification</a></p>
         <p>Archive v1.10 · <a href="multicubes-v1.10-en.pdf">Paper</a> · <a href="multicubes-v1.10-en.tex">Source</a> · <a href="multicubes-verify-v1.10.py">Verification</a></p>
         <p>Archive v1.9 · <a href="multicubes-v1.9-en.pdf">Paper</a> · <a href="multicubes-v1.9-en.tex">Source</a> · <a href="multicubes-verify-v1.9.py">Verification</a></p>

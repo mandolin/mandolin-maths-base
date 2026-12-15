@@ -1,0 +1,660 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>六、七立方和 · 两个可变因子的消去</title>
+<style>
+:root{color-scheme:light;--bg:#f6f5ef;--paper:#fffefa;--ink:#132f31;--line:#d8ded6;--teal:#00675c;--sub:#536965;--gold:#994b13;--pale:#e5f2eb}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--bg);font:16px/1.6 system-ui,"Microsoft YaHei",sans-serif}a{color:var(--teal);text-underline-offset:.24em}header,main,footer{max-width:1170px;padding:0 28px;margin:auto}header{padding-top:21px;padding-bottom:19px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);gap:12px;flex-wrap:wrap}header a{text-decoration:none}header>a{font:bold 21px Georgia,serif;letter-spacing:-.03em;color:var(--ink)}.bar,nav{display:flex;flex-wrap:wrap;align-items:center;gap:10px}nav{gap:19px;font-size:14px}h1,h2,h3,p{margin:0}h1{font:600 clamp(28px,4vw,42px)/1.25 Georgia,"Songti SC","SimSun",serif;letter-spacing:-.03em;margin:7px 0 12px}h2{font-size:20px;letter-spacing:-.02em;margin-bottom:12px}h3{font-size:16px}p,.hint{color:var(--sub)}.hint,small{font-size:14px;line-height:1.6}.k{color:var(--teal);font:bold 12px/1.6 ui-monospace,monospace;letter-spacing:.12em}.hero{display:grid;grid-template-columns:1.7fr 1fr;align-items:center;gap:24px;margin:32px 0}.equation{text-align:center;border-left:1px solid var(--line);padding:14px}.equation b{font:italic 28px/1.45 Georgia,serif;display:block;color:var(--teal)}.casebar{margin-bottom:16px}.casebar button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}button,select,input,textarea{border-radius:8px;border:1px solid #b9c9c3;background:white;color:var(--ink);font:inherit;min-width:0;max-width:100%;padding:9px 12px;line-height:1.42}input,textarea,.number,pre{font:15px/1.5 ui-monospace,Consolas,monospace}input,textarea{width:100%}textarea{display:block;resize:vertical;overflow-wrap:anywhere}button{cursor:pointer;font-size:14px;font-weight:600;min-height:40px}button:hover{border-color:var(--teal);color:var(--teal);background:var(--pale)}button.primary{background:var(--teal);border-color:var(--teal);color:white}button:disabled{opacity:.5;cursor:default}button:focus-visible,input:focus-visible,summary:focus-visible,textarea:focus-visible{outline:3px solid #69bdaa;outline-offset:2px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.13fr);gap:16px;align-items:start}.card{background:var(--paper);border-radius:15px;border:1px solid var(--line);padding:21px;min-width:0}.form label{display:block;margin:13px 0 6px;font-size:14px;font-weight:600}.form .bar{margin-top:12px}.mix{padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:13px}.mix input{width:110px;flex:1}.mix .hint{width:100%}.mix label{margin:0}.title{justify-content:space-between;align-items:baseline}.title h2{margin-bottom:5px}.badge{color:var(--teal);background:var(--pale);padding:4px 10px;border-radius:6px;font-size:14px;font-weight:650}.warn{color:#833d0c;background:#fff2de}.matrix{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px 0}.metric{padding:7px 11px;background:#f0f4ef;border-radius:7px;min-width:0}.metric b{display:block;font:600 20px/1.55 ui-monospace,monospace;overflow:hidden;text-overflow:ellipsis}.metric:last-child{background:var(--pale);color:var(--teal)}.metric span{font:italic 16px Georgia,serif}.data{background:#142f31;color:white;padding:16px 18px;border-radius:10px;margin-top:14px}.data p{color:#c7e2db;font-size:14px}.data strong{font:600 17px/1.7 ui-monospace,monospace}.number,pre{overflow-wrap:anywhere;white-space:pre-wrap;max-height:155px;overflow:auto;padding:4px 0;margin:5px 0}.note{margin:12px 0 0;font-size:14px;overflow-wrap:anywhere}.space{margin-top:16px}.tools{margin:14px 0}.tools input{flex:1;min-width:140px;max-width:245px}.fields{display:grid;grid-template-columns:repeat(auto-fill,minmax(183px,1fr));gap:11px 14px}.cell{min-width:0}.cell label{font:600 14px ui-monospace,monospace}.cell button{padding:2px 9px;min-height:27px;font-size:15px;border:1px solid transparent;background:transparent}.cell .bar{gap:2px;margin-bottom:3px;justify-content:space-between}.cell input{padding:7px 8px}.changed input{background:#fff4d8;border-color:#c29857}.cell.bad input{border-color:#b62025;background:#fff3ee}summary{cursor:pointer;color:var(--teal);font-size:14px;font-weight:600;margin:10px 0}details{min-width:0}details p{margin:8px 0}pre{max-height:240px;font-size:14px}footer{padding-top:23px;padding-bottom:48px;line-height:1.9}.wide{flex:1;min-width:110px}dialog{max-width:min(690px,94vw);width:100%;border:1px solid var(--line);border-radius:16px;padding:23px;color:var(--ink)}dialog::backdrop{background:#11292b66}dialog textarea{margin:16px 0}#msg{font-weight:600;color:var(--gold)}[hidden]{display:none!important}.details{margin:10px 0}.sep{border-top:1px solid var(--line);margin-top:15px;padding-top:9px}.smallbutton{padding:4px 8px;font-size:13px;min-height:32px}.guide p{margin:9px 0}#live{position:sticky;top:5px;z-index:2;background:var(--paper);border-bottom:1px solid var(--line);padding:8px 0}#live .number{max-height:62px;font-size:14px}#idx{max-width:190px}
+@media(max-width:830px){.layout,.hero{grid-template-columns:1fr}.hero{gap:6px;margin:21px 0}.equation{display:none}.card{padding:16px}main,header,footer{padding-left:15px;padding-right:15px}.casebar{gap:7px}.casebar button{flex:1 0 40%}.matrix{gap:6px}.metric{padding:7px}.metric b{font-size:16px}header{gap:9px}.tools{gap:7px}nav{gap:14px}.fields{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.cell input{font-size:16px}.cell button{padding:1px 6px}#live{top:0}}@media(max-width:380px){.fields{grid-template-columns:1fr}.matrix{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style></head>
+<body><header><a href="../../">Mandolin Maths Base</a><nav><a id="paper" href="../multicubes-v1.13-en.pdf#page=68" data-en="Paper §19">论文 §19</a><a id="all" href="../calculator/" data-en="All cubes">统一计算器</a><a id="lang" href="?lang=en">English</a></nav></header>
+<main>
+<div class="hero"><div><div class="k">CUBES &nbsp; / &nbsp; 06 + 07 &nbsp; · &nbsp; v1.13</div><h1 data-en="Cancelling two secant factors">六、七立方和的倍率消去</h1>
+<p data-en="Recover a zero sum with a paired center, then edit every integer in its formula. A first move alone does not guarantee recovery.">输入零和解和配对中心，反推一套能自由编辑的整数公式。只选出第一步中心时，仍可能缺少可用的截面。</p></div><div class="equation"><b>|κ| = m v³ &nbsp; → &nbsp; μ = m / ℓ</b><p data-en="Theorems 38–39 · Proposition 40">定理 38、39 与命题 40</p></div></div>
+<div class="bar casebar" id="cases"></div>
+<div class="layout">
+<section class="card form"><h2 data-en="1 · Target and center">1　目标解与配对中心</h2>
+<div class="bar mix"><label for="idx" data-en="Family index j">样本序号 j</label><input id="idx" value="0" inputmode="numeric"><button id="load" data-en="Load sample">载入样本</button><div class="hint" data-en="§19.5 · t = 11 + 8940j. These inputs only set the example.">§19.5　t = 11 + 8940j。序号只用于生成样本。</div></div>
+<label for="target" data-en="Ordered target · 6 or 7 integers">有序目标解　6 或 7 个整数</label><textarea id="target" rows="2" spellcheck="false"></textarea>
+<label for="center" data-en="Paired center A · same length">配对中心 A　与目标等长</label><textarea id="center" rows="2" spellcheck="false"></textarea>
+<div class="bar"><button class="primary" id="solve" data-en="Recover parameters">反推参数</button><button id="first" data-en="Choose a center (§19.4)">按定理 39 选中心</button><button id="find" data-en="Search small weights">试小权重</button></div>
+<p class="note" id="msg" role="status"></p>
+<details><summary data-en="Center rules and search limit">中心怎么填，试到什么范围</summary><p class="hint" data-en="A uses three opposite pairs and one extra zero for seven. Leave it empty to try a direct section and then Theorem 39. Small search tries primitive weights of height at most 3. Failure is inconclusive.">A 由三对相反数组成，七项时另加一个 0。留空时先检查直接截面，再用定理 39 选中心。小权重搜索会试绝对值至多 3 的本原权重。未命中不能推出不可反推。</p></details>
+</section>
+<section class="card"><div class="bar title"><h2 data-en="2 · Exact replay">2　逐项回放</h2><span id="badge" role="status" class="badge"></span></div>
+<div class="matrix" id="matrix"></div>
+<p id="route" class="hint"></p>
+<div class="data"><div class="bar title"><p id="outlabel"></p><button id="copy" class="smallbutton" data-en="Copy">复制</button></div><div class="number" id="output"></div><strong id="identity"></strong></div>
+<p class="note" id="result"></p>
+<details><summary data-en="First move, matching and fixed chart">查看中间解、配对与固定编号</summary><pre id="trace"></pre></details>
+</section></div>
+<section class="card space" id="editor" hidden>
+<div class="bar title"><h2 id="editTitle"></h2><div class="bar"><button id="reset" data-en="Reset">恢复反推值</button><button id="undo" data-en="Undo">撤销</button><button id="save" data-en="Export JSON">导出 JSON</button></div></div>
+<p class="hint" data-en="The chart remains fixed. Each input can be any integer. Use ↗ for long values. The comparison tracks the original ordered target.">固定公式编号，每个参数都可以取任意整数。用 ↗ 展开大数。修改后实时对照原目标，浅黄色表示已改动。</p>
+<div id="live"><div class="bar title"><strong id="diff"></strong><span class="badge" id="check"></span></div><div class="number" id="liveout"></div></div>
+<div class="bar tools"><input id="filter" type="search" placeholder="查找参数名" aria-label="Filter"><select id="show" aria-label="View"><option value="all" data-en="All">全部</option><option value="change" data-en="Edited">只看改动</option><option value="nonzero" data-en="Nonzero">非零参数</option></select><button id="bulk" data-en="Paste a list">整列编辑</button></div>
+<div class="fields" id="fields"></div><p class="note" id="editMsg" role="status"></p>
+</section>
+<section class="card space guide">
+<div class="bar title"><h3 data-en="Reading the result">如何判断是否完成反推</h3><button id="open" data-en="Import JSON">导入 JSON</button><input type="file" accept=".json,application/json" id="file" hidden></div>
+<p class="hint" data-en="With a section and a witness, Theorem 38 cancels the cube v³ and the factor ℓ up to fixed constants. The fixed modulus M belongs to the chart. Recovery uses gcds without factoring.">定理 38 在截面条件成立时消去 v³ 和 ℓ，可能留下固定小因子。M 是这张公式的固定模数。此处的反推只需最大公因数等运算。</p>
+<p class="hint" data-en="In six variables Theorem 39 can choose a first center with μ = 1 outside elementary cases. The resulting Y may miss the sections. In seven variables the extra single slot can force μ to be arbitrarily large.">除简单情形外，定理 39 在六项时能选到 μ = 1 的第一步中心。所得 Y 可能落不到已解截面。七项若对单独一项也施加整除条件，μ 可以被迫任意大。</p>
+<p class="hint" data-en="These tests do not establish an independent general cover for six or seven variables. All computation runs locally.">计算器可验证一组输入和公式的回放。六、七项独立的一般全覆盖仍待完成。计算仅在本机进行。</p></section>
+</main><footer class="hint"><a id="article" href="../../zh/multicubes/" data-en="Article and previous versions">文章与历次版本</a>　·　<a id="source" href="section19-v1.13.zip" data-en="Source and tests">源码及测试</a>　·　<a id="other" href="../sections/" data-en="Section calculator">直接截面计算器</a></footer>
+<dialog id="dlg"><h3 id="dtitle"></h3><textarea id="dt" rows="8" spellcheck="false"></textarea><p class="note" id="derr"></p><div class="bar"><button id="apply" class="primary" data-en="Apply">应用</button><button id="cancel" data-en="Cancel">取消</button></div></dialog>
+<script>
+/* v1.13, §19. Integer-only formulas. All indices internal to this module start at 0. */
+const Lift=(()=>{
+"use strict";
+const abs=x=>x<0n?-x:x,sg=x=>x<0n?-1n:1n,add=(x,y)=>x+y, mul=(x,y)=>x*y;
+const sum=x=>x.reduce(add,0n), prod=x=>x.reduce(mul,1n), dot=(x,y)=>sum(x.map((v,i)=>v*y[i]));
+const gcd=(x,y)=>{x=abs(x);y=abs(y);while(y)[x,y]=[y,x%y];return x},ct=x=>x.reduce(gcd,0n);
+function ok(x,msg='identity'){if(!x)throw Error(msg)}
+function div(x,d){ok(d&&x%d===0n,'exact division');return x/d}
+const mod=(x,d)=>(x%d+d)%d, cen=(x,d)=>mod(x+d/2n,d)-d/2n;
+function bez(xs){
+ let a=0n, w=[];
+ for(let b of xs){
+  let x=1n,y=0n,z=0n,t=1n;
+  while(b){const q=a/b;[a,b]=[b,a-q*b];[x,y,z,t]=[z,t,x-q*z,y-q*t]}
+  w=w.map(v=>v*x);w.push(y)
+ }
+ return [abs(a),w.map(v=>sg(a)*v)]
+}
+function unit(xs,d){const [g,w]=bez([...xs,d]);ok(g===1n,'unit');return w.slice(0,-1).map(v=>cen(v,d))}
+const inv=(x,d)=>unit([x],d)[0],B=(x,y)=>dot(x.map(t=>t*t),y),C=x=>B(x,x);
+const T=(a,p)=>{const D=B(a,p),h=B(p,a);return p.map((x,i)=>D*x-h*a[i])};
+const eq=(x,y)=>x.length===y.length&&x.every((v,i)=>v===y[i]),seq=n=>Array.from({length:n},(_,i)=>i);
+const slots=y=>[y[0]+y[1],y[0]+y[2],y[1]+y[2]];
+const labels=n=>seq(n+1).reverse().flatMap(i=>seq(n+1-i).reverse().map(j=>''+i+j+(n-i-j)));
+const paired=(n,L,weights)=>{let a=Array(n).fill(0n);L.forEach(([i,j],r)=>{a[i]=weights[r];a[j]=-weights[r]});return a};
+function match(x){
+ const i=x[0],left=x.slice(1);if(!x.length)return [[]];
+ return left.flatMap(j=>match(left.filter(v=>v!==j)).map(L=>[[i,j],...L]))
+}
+function lists(n){return (n===6?[-1]:seq(n)).flatMap(j=>match(seq(n).filter(i=>i!==j)).map(L=>({L,j})))}
+function pairs(x){return lists(x.length).find(({L,j})=>(j<0||x[j]===0n)&&L.every(([a,b])=>! (x[a]+x[b])))}
+function* sections(y){
+ const n=y.length;
+ for(let a=0;a<n;a++)for(let b=a+1;b<n;b++)for(let c=b+1;c<n;c++)for(let f=c+1;f<n;f++){
+  const I=[a,b,c,f];if(sum(I.map(i=>y[i])))continue;
+  const J=seq(n).filter(i=>!I.includes(i));
+  if(n===6){yield {ring:'E',I,J};continue}
+  if(!sum(J.map(i=>y[i])))yield {ring:'S',I,J};
+  for(const z of J)if(sum(J.map(i=>y[i]))===3n*y[z])yield {ring:'M',I,J:[...J.filter(i=>i!==z),z]}
+ }
+}
+function coords(r,y){
+ let [x,t,z]=y.slice(4);
+ if(r==='E'){let j=div(x+t,3n);return [x-j,j]}
+ return r==='M'?[z,x-z]:[x,t]
+}
+function algebra(r,a=add,m=mul,neg=x=>-x){
+ const sub=(x,y)=>a(x,neg(y)),tw=x=>a(x,x);
+ function mult([p,q],[i,j]){
+  if(r==='S')return [m(p,i),m(q,j)];
+  let x=m(p,i),y=a(m(p,j),m(q,i)),h=m(q,j);
+  return r==='E'?[sub(x,h),sub(y,h)]:[sub(x,tw(h)),y]
+ }
+ function norm([p,q]){return r==='E'?a(m(p,sub(p,q)),m(q,q)):r==='M'?a(m(p,p),tw(m(q,q))):m(p,q)}
+ function row([p,q]){return r==='E'?[q,sub(p,q)]:r==='M'?[p,neg(tw(q))]:[neg(p),neg(q)]}
+ function tail([p,q]){return r==='E'?[a(p,q),sub(tw(q),p)]:r==='M'?[a(p,q),sub(p,q),p]:[p,q,neg(a(p,q))]}
+ return {mult,norm,row,tail}
+}
+function extract(r,Z,n){
+ if(r==='S'){let x=gcd(Z[0],n),y=n/x;return [[x,y],[div(Z[0],x),div(Z[1],y)]]}
+ const {norm,mult}=algebra(r);
+ const quot=(a,b,op)=>{const d=norm(b),q=mult(a,[r==='E'?b[0]-b[1]:b[0],-b[1]]);return q.map(x=>op(x,d))};
+ let x=[n,0n],y=Z;
+ while(norm(y)){
+  const v=mult(y,quot(x,y,(p,d)=>(p-cen(p,d))/d));[x,y]=[y,[x[0]-v[0],x[1]-v[1]]]
+ }
+ ok(norm(x)===n,'norm');return [x,quot(Z,x,div)]
+}
+function split(H,k,b){
+ let v=[[H,[0,0,0]]];
+ for(let a=0;a<k;a++){
+  let w=[];
+  for(let [h,L] of v){
+   for(let i=0;i<3;i++){
+    const z=gcd(b[i],h);b[i]/=z;h/=z;let l=L.slice();l[i]++;if(z>1n)w.push([z,l])
+   }
+   ok(h===1n,'split')
+  }
+  v=w
+ }
+ let h=Object.fromEntries(labels(k).map(l=>[l,1n]));for(const [z,l] of v)h[l.join('')]*=z;
+ return h
+}
+function skew(row,t,d,base){
+ const w=unit(row,d),[a,b,c]=row;
+ const [p,q,h]=[[0,1],[0,2],[1,2]].map(([i,j])=>cen(t[i]*w[j]-t[j]*w[i],d));
+ const z=[p*b+q*c,-p*a+h*c,-q*a-h*b];
+ Object.assign(base,{p,q,h,r0:div(t[0]-z[0],d),s0:div(t[1]-z[1],d),l0:div(t[2]-z[2],d)})
+}
+function layout(Y,A,L,j,sec){
+ const {ring}=sec;let I=sec.I.slice(),J=sec.J.slice(),z=J[2]??-1;
+ const mate=i=>L.find(e=>e.includes(i))?.find(k=>k!==i);
+ if(ring==='S'){
+  if(J.includes(j))z=j;
+  else{
+   const cross=J.filter(i=>I.includes(mate(i)));
+   if(cross.length===3){const perm=[...J.map(mate),j,...J];return {ring,perm,mode:'three'}}
+   z=cross[0]
+  }
+  J=[...J.filter(i=>i!==z),z]
+ }
+ const swap=i=>i===z?j:i===j?z:i,other=i=>swap(mate(swap(i)));
+ const [x,y]=J;let mode;
+ if(other(x)===y){
+  if(j===z)return null;
+  let a=I.includes(j)?j:I[0],b=other(a);I=[a,b,...I.filter(k=>k!==a&&k!==b)];
+  mode=I.includes(j)?'internal':'tail'
+ }else{
+  let a=other(x),b=other(y);I=[a,b,...I.filter(k=>k!==a&&k!==b)];
+  mode=j===z?'cross':I.slice(2).includes(j)?'double':'vanish'
+ }
+ return {ring,perm:[...I,...J],mode}
+}
+function witness(X,A){
+ const n=X.length,G=ct(X);ok([6,7].includes(n)&&!C(X)&&G,'target');
+ const P=X.map(x=>x/G),f=ct(A);ok(f&&A.length===n,'center');
+ A=A.map(x=>x/f);ok(pairs(A),'center pairs');
+ const D=B(A,P),h=B(P,A);ok(D,'tangent');
+ const T0=T(A,P),e=ct(T0),Y=T0.map(t=>div(t,e));
+ let g=gcd(D,h),u=div(e,g),w=h/g,v=abs(D)/g,m=div(g,u*u),kap=sg(D)*m*v**3n;
+ ok(eq(T(A,Y),P.map(x=>x*kap))&&gcd(u,v)*gcd(w,v)*gcd(u,w)===1n,'multiplier');
+ return {n,G,P,A,D,h,e,Y,u,v,w,m,kap}
+}
+function recoverRing(cfg,y,v){
+ const {ring:r,mode}=cfg, direct=mode==='direct';
+ const {mult,norm,row}=algebra(r);
+ const dbl=r==='M'&&v%2n!==0n?2n:1n;
+ y=y.map(t=>dbl*t);
+ let b=slots(y),Z=coords(r,y),H=ct(Z),K=Z.map(x=>x/H);
+ let eps=[1n,1n,1n];if(r==='E')eps[b.findIndex(x=>!(x%3n))]=3n;
+ cfg.slot=eps.indexOf(3n);
+ b=b.map((x,i)=>div(x,eps[i]));
+ const two=r==='M'&&!(norm(K)%2n)?2n:1n;
+ b[0]=div(b[0],two);
+ const d=v/gcd(v,6n);let t={};
+ if(mode==='tail'){
+  b[0]=div(b[0],d);
+  const h=split(d,2,b);for(const i of labels(2))t['j'+i]=h[i];
+  H=div(H,d)
+ }
+ const f=split(H,3,b);
+ b[0]*=two;
+ for(const i of labels(3))t['f'+i]=f[i];
+ let P,Q;
+ [P,K]=extract(r,K,gcd(b[1],div(abs(norm(K)),two)));
+ [Q,K]=extract(r,K,gcd(b[2],div(abs(norm(K)),two)));
+ let R=div(b[0],norm(K)),a=div(b[1],norm(P)),s=div(b[2],norm(Q));
+ let J=mult(P,Q),[alpha,beta]=row(J),[one,[i,j]]=bez([alpha,beta]);
+ ok(one===1n,'primitive row');
+ let l=j*K[0]-i*K[1],tau=1n;
+ if(!direct&&mode!=='tail'){
+  let rho=gcd(d,f['300']);tau=d/rho;
+  if(mode==='vanish')ok(tau===1n,'vanish');
+  t.f300/=rho;t.rho=rho;if(mode!=='vanish')t.tau=tau
+ }
+ const r0=div(R,tau);
+ Object.assign(t,{P1:P[0],P2:P[1],Q1:Q[0],Q2:Q[1],W1:i*r0,W2:j*r0});
+ if(direct||mode==='tail')Object.assign(t,{r:a,s,l});
+ else{
+  const V=div(slots(y)[1],a),W=div(slots(y)[2],s),E=(r==='E'?1n:-1n)*H*norm(J);
+  if(mode==='double'){
+   const z=cen(l*inv(V*W,d),d);
+   Object.assign(t,{z,r0:div(a+z*E*W,d),s0:div(s-z*E*V,d),l0:div(l-z*V*W,d)})
+  }else skew([V,-W,mode==='cross'?2n*E:0n],[a,s,l],d,t)
+ }
+ return {t,d,c:2n*dbl}
+}
+function recoverThree(y,v){
+ let X=[y[6],y[5],y[4]],U=slots(y),l=U.map((a,i)=>gcd(a,X[i]));
+ let R=U.map((a,i)=>a/l[i]),S=X.map((a,i)=>a/l[i]),m=[[],[],[]],s=S.slice(),rr=R.slice();
+ for(let i=0;i<3;i++)for(let j=0;j<3;j++)if(i!==j){
+  let h=gcd(rr[i],s[j]);rr[i]/=h;s[j]/=h;m[i][j]=h
+ }
+ ok([...s,...rr].every(x=>abs(x)===1n),'cycle');
+ for(const [i,j,y] of [[0,1,rr[0]],[0,2,0n],[1,2,0n],[1,0,0n],[2,0,0n],[2,1,0n]]){
+  let k=i===0&&j===1?1n:i===0?rr[0]:i===1&&j===2?s[2]:i===1?rr[1]:j===0?s[0]:rr[2];
+  m[i][j]*=k;rr[i]*=k;s[j]*=k
+ }
+ ok(rr.concat(s).every(x=>x===1n),'cycle signs');
+ const a=m[0][1],b=m[1][0],t0=cen(m[0][2]*inv(b,v),v),u0=cen(m[1][2]*inv(a,v),v);
+ let t={a,b,t0,u0,d:v,e13:div(m[0][2]-b*t0,v),e31:div(m[2][0]-a*t0,v),e23:div(m[1][2]-a*u0,v),e32:div(m[2][1]-b*u0,v)};
+ const [one,w]=bez(S);ok(one===1n,'split gcd');
+ Object.assign(t,{p:l[0]*w[1]-l[1]*w[0],q:l[0]*w[2]-l[2]*w[0],h:l[1]*w[2]-l[2]*w[1]});
+ return {t,d:v,c:2n}
+}
+function recoverLines(Y,L){
+ const H=pairs(Y),n=Y.length,d=L.v,t={d},vectors=[];
+ let adj=seq(n).map(()=>[]);
+ for(const [i,j] of [...L.L,...H.L]){adj[i].push(j);adj[j].push(i)}
+ let seen=new Set(),R=Array(n).fill(0n);
+ for(let i of seq(n))if(!seen.has(i)){
+  const v=Array(n).fill(0),Q=[i];v[i]=1;
+  for(let a of Q){seen.add(a);for(let b of adj[a])if(!v[b]){v[b]=-v[a];Q.push(b)}}
+  if(Q.every(a=>adj[a].length===2)){
+   let x=cen(Y[i],d);t['cycle'+vectors.length]=x;vectors.push(v);
+   for(let j of Q)R[j]=BigInt(v[j])*x
+  }
+ }
+ H.L.forEach(([i],j)=>t['line'+j]=div(Y[i]-R[i],d));
+ return {t,d,c:1n,H:H.L,vectors}
+}
+/* Monomial division in the polynomial ring. Key = subset of marked variables
+   already removed once. A repeated occurrence contributes its ordinary value.
+   No reciprocal, numerical zero-test or variable denominator is needed. */
+function factors(mode){
+ return mode==='tail'?labels(2).map(i=>'j'+i):mode==='direct'?[]:mode==='three'||mode==='lines'?['d']:mode==='vanish'?['rho']:['rho','tau']
+}
+function section(cfg,t){
+ const {ring:r,mode,perm}=cfg,n=perm.length;
+ if(mode==='lines'){
+  let z=paired(n,cfg.H,seq(3).map(i=>t['line'+i]));
+  let R=z.map((x,i)=>x*t.d+sum(cfg.vectors.map((f,b)=>BigInt(f[i])*t['cycle'+b])));
+  return {R,d:t.d,V:z}
+ }
+ let names=factors(mode);
+ const full=(1<<names.length)-1,fac=[1n];
+ for(let k=1;k<=full;k++)fac[k]=prod(names.filter((x,i)=>k&(1<<i)).map(x=>t[x]));
+ let d=fac[full],w={};for(let [key,x] of Object.entries(t)){
+  let j=names.indexOf(key);w[key]=j<0?{0:x}:{[1<<j]:1n}
+ }
+ const c=x=>({0:x}),one=c(1n),zero=c(0n);
+ function plus(a,b){let h={...a};for(let i in b)h[i]=(h[i]??0n)+b[i];return h}
+ function times(a,b){let h={};for(let i in a)for(let j in b)h[i|j]=(h[i|j]??0n)+a[i]*b[j]*fac[i&j];return h}
+ const M=(...x)=>x.reduce(times,one),A=(...x)=>x.reduce(plus,zero),neg=x=>M(c(-1n),x),sub=(x,y)=>A(x,neg(y)),tw=x=>plus(x,x),D={[full]:1n};
+ function skewed([a,b,e]){
+  let {p,q,h}=w;return [A(M(p,b),M(q,e)),sub(M(h,e),M(p,a)),neg(A(M(q,a),M(h,b)))]
+ }
+ let U,V,W,tail;
+ if(mode==='three'){
+  let {a,b,t0,u0,e13,e31,e23,e32}=w;
+  let g=A(M(b,t0),M(D,e13)),h=A(M(a,t0),M(D,e31)),i=A(M(a,u0),M(D,e23)),j=A(M(b,u0),M(D,e32));
+  let row=[M(a,g),M(b,i),M(h,j)],col=[M(b,h),M(a,j),M(g,i)],ls=skewed(col);
+  [U,V,W]=row.map((x,k)=>M(x,ls[k]));tail=col.map((x,k)=>M(x,ls[k])).reverse()
+ }else{
+  const alg=algebra(r,plus,times,neg),{mult,norm,row}=alg;
+  let P=[w.P1,w.P2],Q=[w.Q1,w.Q2],W0=[w.W1,w.W2],J=mult(P,Q),[a,b]=row(J);
+  const f=seq(3).map(i=>c(cfg.slot===i?3n:1n));
+  let H=one;
+  function distribute(prefix,L){
+   for(let l of L){
+    let x=w[prefix+l];if(l==='300'&&w.rho)x=M(x,w.rho);
+    H=M(H,x);
+    for(let i=0;i<3;i++)for(let j=0;j<Number(l[i]);j++)f[i]=M(f[i],x)
+   }
+  }
+  distribute('f',labels(3));
+  if(mode==='tail'){distribute('j',labels(2));f[0]=M(f[0],D)}
+  const E=M(c(r==='E'?1n:-1n),H,norm(J)),F=M(f[1],norm(P)),G=M(f[2],norm(Q));
+  let x=w.r,s=w.s,l=w.l;
+  if(!x){
+   const v=mode==='double'?[neg(M(w.z,E,G)),M(w.z,E,F),M(w.z,F,G)]:skewed([F,neg(G),mode==='cross'?tw(E):zero]);
+   [x,s,l]=v.map((p,j)=>A(p,M(D,[w.r0,w.s0,w.l0][j])))
+  }
+  let tau=w.tau??one,K=[b,neg(a)].map((z,i)=>A(M(l,z),M(tau,x,s,W0[i])));
+  let Z=mult(J,K).map(z=>M(H,z));tail=alg.tail(Z);
+  U=M(f[0],norm(K),tau,A(M(a,W0[0]),M(b,W0[1])));V=M(F,x);W=M(G,s)
+ }
+ let S=[sub(A(U,V),W),sub(A(U,W),V),sub(A(V,W),U),neg(A(U,V,W)),...tail.map(tw)];
+ S=seq(n).map(i=>S[perm.indexOf(i)]);
+ const R=S.map(p=>sum(Object.keys(p).map(i=>p[i]*fac[i]))),vec=S.map(p=>p[full]??0n);
+ return {R,d,V:vec}
+}
+function raw(cfg,t){
+ if(cfg.mode==='pairs'){let R=paired(cfg.perm.length,cfg.H,[t.a,t.b,t.c]);return {F:R,R,d:1n}}
+ let q=1n,d=1n;const tt={...t};
+ for(const k of factors(cfg.mode)){
+  d*=t[k];if(cfg.split?.includes(k)){q*=t['q_'+k];tt[k]*=t['q_'+k]}
+ }
+ const {R,V}=section(cfg,tt),n=R.length;
+ ok(C(R)===0n,'section');
+ if(cfg.mode==='direct')return {F:R,R,d};
+ const L=cfg.L,k=t.k,X=paired(n,L,L.map(([i])=>R[i])),Z=paired(n,L,[t.a1,t.a2,t.a3]);
+ let U=V.slice();for(let [i,j] of L){U[j]+=U[i];U[i]=0n}
+ ok(R.every((x,i)=>x===X[i]+d*q*U[i]),'polynomial pairing');
+ let W=U.map((x,i)=>Z[i]-k*q*x),A=R.map((x,i)=>k*x+d*W[i]);
+ const r=3n*B(Z,U)-3n*k*q*B(U,Z)+k*k*q*q*C(U);
+ const s=6n*sum(X.map((x,i)=>x*U[i]*Z[i]))+3n*d*q*B(U,Z)-3n*k*q*B(U,X)-2n*k*d*q*q*C(U);
+ const F=R.map((x,i)=>r*x-s*W[i]);
+ return {F,R,d,A,q}
+}
+function compile(X,cenA,opt={}){
+ const z=witness(X,cenA),{n,G,P,A,Y,v,u,w,m,kap}=z;
+ const candidates=[...sections(Y)];ok(candidates.length,'section missing');
+ let {L,j}=opt.match||pairs(A);
+ ok(L.every(([i,k])=>A[i]===-A[k])&&(j<0||!A[j]),'invalid matching');
+ const G0=ct(L.map(([a,b])=>P[a]+P[b])),G1=gcd(G0,j<0?0n:P[j]);
+ const ell=gcd(m,div(G1,u)),mu=m/ell,N=v*ell;
+ let sec=opt.sec||candidates[0],cfg=layout(Y,A,L,j,sec),data;
+ if(!prod(slots(sec.I.map(i=>Y[i])))){
+  cfg={mode:'lines',ring:sec.ring,perm:seq(n)};data=recoverLines(Y,{L,v:N});cfg.H=data.H;cfg.vectors=data.vectors
+ }else if(!cfg){
+  let order=[...sec.I,...sec.J],p=order.map(i=>P[i]);
+  ok([...sections(P)].some(x=>x.ring===sec.ring&&eq(x.I,sec.I)),'direct');
+  if(!prod(slots(p))){
+   const H=pairs(P).L;cfg={mode:'pairs',ring:sec.ring,perm:seq(n),H};
+   const [a,b,c]=H.map(([i])=>P[i]);data={t:{a,b,c},d:1n,c:1n}
+  }else{
+   cfg={mode:'direct',ring:sec.ring,perm:order};data=recoverRing(cfg,p,1n)
+  }
+ }else{
+  let y=cfg.perm.map(i=>Y[i]);data=cfg.mode==='three'?recoverThree(y,N):recoverRing(cfg,y,N)
+ }
+ cfg.L=L;
+ let {t,c}=data, D=c,d=gcd(data.d,v),q=div(data.d,d);
+ if(!['pairs','direct'].includes(cfg.mode)){
+  let rem=q;cfg.split=[];
+  for(let k of factors(cfg.mode)){
+   let a=gcd(t[k],rem);
+   if(a>1n){t[k]/=a;t['q_'+k]=a;rem/=a;cfg.split.push(k)}
+  }
+  ok(rem===1n&&ell%q===0n,'split modulus');
+  t.k=cen(-u*inv(w,d),d);
+  L.forEach(([i],b)=>t['a'+(b+1)]=c*div(A[i]-t.k*Y[i],d));
+  D=3n*c**4n*div(m,q)*div(v,d)**3n
+ }
+ const raw0=raw(cfg,t),{F,R}=raw0;
+ const sign=['pairs','direct'].includes(cfg.mode)?1n:sg(kap);
+ ok(eq(F,P.map(x=>sign*D*x)),'witness replay');
+ const b={},params={};
+ for(let [key,x] of Object.entries(t)){b[key]=cen(x,D);params[key]=div(x-b[key],D)}
+ params.scale=sign*G;
+ return {cfg,b,D,params,z:{...z,d,c,q,G0,G1,ell,mu}}
+}
+function run({cfg,b,D,params}){
+ let t={};for(let key of Object.keys(b))t[key]=b[key]+D*params[key];
+ const o=raw(cfg,t);
+ const X=o.F.map(x=>params.scale*div(x,D));ok(!C(X),'fixed chart');
+ return {...o,X}
+}
+/* Find a primitive center with gcd(D,h) equal to the gcd of pair sums.
+   No factorization. A selected first move need not land on a section. */
+function choose(X,match){
+ const n=X.length,content=ct(X);ok(content&&C(X)===0n,'target');
+ const P=X.map(x=>x/content);
+ const L=match.L,s=L.map(([i,j])=>P[i]+P[j]),b=L.map(([i,j])=>P[i]**2n-P[j]**2n),B0=ct(b);
+ if(!B0)return null;
+ const G0=ct(s),c=div(B0,G0),l=b.map(x=>x/B0),[one,w]=bez(l),S=s.map(x=>x/G0);
+ const Q=a=>dot(a.map(x=>x*x),S);
+ ok(one===1n,'row');
+ let a=null,M=1n;
+ for(let k=0;k<27;k++){
+  const z=seq(3).map(i=>BigInt(Math.floor(k/3**i)%3-1)),v=z.map((x,i)=>x+w[i]*(1n-dot(l,z))),q=Q(v);
+  if(!q)continue;
+  if(c===1n){a=v;break}
+  let h=c/M,h0;
+  while((h0=gcd(h,q))>1n)h/=h0;
+  if(h===1n)continue;
+  if(!a)a=v;
+  else {const r=inv(M,h);a=a.map((x,i)=>x+M*cen((v[i]-x)*r,h))}
+  // Preserve the affine equation by correcting a multiple of M*h.
+  M*=h;const adj=1n-dot(l,a);ok(adj%M===0n,'CRT');a=a.map((x,i)=>x+adj*w[i]);
+  if(M===c)break
+ }
+ ok(a&&gcd(Q(a),c)===1n&&Q(a)!==0n&&dot(l,a)===1n,'center');
+ const A=paired(n,L,a),z=witness(X,A);
+ ok(gcd(z.D,z.h)===G0&&z.m*z.u*z.u===G0,'content');
+ const G1=gcd(G0,match.j===-1?0n:P[match.j]),ell=gcd(z.m,div(G1,z.u)),mu=z.m/ell;
+ if(n===6)ok(mu===1n,'six');
+ return {A,z:{...z,G0,G1,ell,mu},match,landed:!sections(z.Y).next().done}
+}
+function first(X){
+ let best=null;
+ const score=z=>abs(z.m*z.v**3n);
+ for(const match of lists(X.length)){
+  const r=choose(X,match);if(!r)continue;
+  if(!best||Number(r.landed)>Number(best.landed)||(r.landed===best.landed&&(r.z.mu<best.z.mu||r.z.mu===best.z.mu&&score(r.z)<score(best.z))))best=r
+ }
+ return best
+}
+function solve(X,A){
+ const z=witness(X,A),ss=[...sections(z.Y)];
+ let best=null;
+ for(const m of lists(X.length)){
+  if((m.j!==-1&&A[m.j])||!m.L.every(([i,j])=>A[i]===-A[j]))continue;
+  for(const sec of ss){
+   const r=compile(X,A,{match:m,sec});
+   if(!best||r.z.mu<best.z.mu||r.z.mu===best.z.mu&&r.D<best.D)best=r;
+   if(best.z.mu===1n&&best.D===1n)return best
+  }
+ }
+ if(best)return best;
+ return {z}
+}
+
+function direct(X){
+ const G=ct(X);ok([6,7].includes(X.length)&&C(X)===0n,'target');
+ const P=X.map(x=>G?x/G:0n),n=X.length;
+ let H=pairs(P)?.L,t,D,cfg;
+ if(H){const [a,b,c]=H.map(([i])=>P[i]);t={a,b,c};D=1n;cfg={mode:'pairs',perm:seq(n),H,ring:'–'}}
+ else {
+  const sec=sections(P).next().value;if(!sec)return null;
+  let perm=[...sec.I,...sec.J];cfg={mode:'direct',ring:sec.ring,perm};
+  let data=recoverRing(cfg,perm.map(i=>P[i]),1n);t=data.t;D=data.c
+ }
+ const b={},params={};for(let [k,x] of Object.entries(t)){b[k]=cen(x,D);params[k]=div(x-b[k],D)}
+ params.scale=G||1n;const q={cfg,b,D,params,z:{P,G,Y:P}};
+ ok(eq(run(q).X,X),'direct');return q
+}
+
+return {direct,choose,first,solve,C,B,ct,T,eq,gcd,div,seq,abs,slots,lists,pairs,paired,raw,sections,compile,witness,run,section,prod,labels};
+})();
+if(typeof module!=='undefined')module.exports=Lift;
+
+function family(n,t){
+ const tt=t*t,a=1n+t,three=n===7;
+ const Y=three?[1n+t-32n*tt,-1n+t+32n*tt,3n-t+32n*tt,-3n-t-32n*tt,-1n+8n*t,1n+8n*t,8n*t]:
+  [1n-2n*tt,-1n+2n*t+2n*tt,2n+2n*tt,-2n-2n*t-2n*tt,-1n+2n*t,1n+4n*t];
+ const A=[a,-1n,three?3n:2n,three?-3n:-2n,-a,1n,...three?[0n]:[]];
+ const m=three?1n:4n;
+ const X=Lift.T(A,Y).map(x=>Lift.div(x,m*t**3n));
+ return {Y,A,X}
+}
+function family2(n,t){
+ const {Y}=family(n,t);
+ const c=n===6?0n:2n,A=[1n,1n,c,-c,-1n,-1n,...n===6?[]:[0n]];
+ const X=Lift.T(A,Y).map(x=>Lift.div(x,(n===6?8n:2n)*t));
+ return {A,Y,X}
+}
+
+(()=>{
+"use strict";
+const $=id=>document.getElementById(id),qs=new URLSearchParams(location.search),en=qs.get('lang')==='en',L=(a,b)=>en?b:a;
+const put=(id,value)=>$(id).textContent=value, render=v=>JSON.stringify(v,(_,x)=>typeof x==='bigint'?String(x):x,2);
+if(en){
+ document.documentElement.lang='en';document.title='Six and seven cubes · Secant factors';
+ for(let a of document.querySelectorAll('[data-en]'))a.textContent=a.dataset.en;
+ $('filter').placeholder='Filter by name';$('article').href=$('paper').href.split('multicubes-v1.13')[0];put('lang','中文')
+}
+const int=x=>{let t=String(x).trim().replaceAll('−','-');if(!/^[+-]?[0-9]+$/.test(t))throw Error(L('请输入十进制整数。','Enter decimal integers.'));return BigInt(t)};
+const parse=s=>s.trim().replace(/[\[\]（）()]/g,' ').trim().split(/[\s,，;；、]+/).filter(Boolean).map(int);
+let chart=null,X=[],origin={},a0=[],history=[],latest=[],version=0,kind=Math.max(0,Math.min(3,Number(qs.get('case'))||0))|0;
+const names=['6　·　v³','7　·　v³','6　·　ℓ','7　·　ℓ'], el=tag=>document.createElement(tag);
+for(let i=0;i<4;i++){
+ const b=el('button');b.textContent=names[i]+(i<2?L(' 增长',' grows'):L(' 增长',' grows'));b.onclick=()=>load(i);$('cases').append(b)
+}
+const badge=(s,w=false)=>{put('badge',s);$('badge').className='badge'+(w?' warn':'')};
+function stale(){
+ version++;chart=null;X=[];latest=[];a0=[];history=[];$('editor').hidden=true;$('matrix').replaceChildren();
+ for(let id of ['msg','output','identity','route','trace','result','editMsg'])put(id,'');
+ put('outlabel',L('等待计算','Pending'));badge(L('待反推','Pending'),true);$('copy').disabled=true
+}
+function checkX(){
+ const x=parse($('target').value);if(![6,7].includes(x.length))throw Error(L('目标须有六项或七项。','Enter six or seven coordinates.'));
+ let c=Lift.C(x);if(c!==0n)throw Error(L('目标的立方和为 ','The target cube sum is ')+c+L('，请检查输入。','. Check the input.'));return x
+}
+function showExplain(o){
+ const z=o.z;let r=[];
+ if(z.kap!==undefined)r=[['|κ|',Lift.abs(z.kap)],['v',z.v],['m',z.m],['μ',z.mu??z.m]];
+ else r=[['n',X.length],['M',o.D]];
+ $('matrix').replaceChildren();
+ for(let [key,x] of r){
+  let a=el('div'),b=el('b'),c=el('span');a.className='metric';b.textContent=String(x);c.textContent=key;b.title=String(x);a.append(c,b);$('matrix').append(a)
+ }
+ const L0=o.cfg?.L||o.match?.L||[];
+ const row=L0.map(([i,j])=>'('+(i+1)+','+(j+1)+')').join(' ');
+ put('trace',[row?'L = '+row:'','Y = ('+z.Y.join(', ')+')',...['D','h','e','u','v','w','kap','G0','G1','m','ell','mu','c','d','q'].filter(k=>z[k]!==undefined).map(k=>({ell:'ℓ',kap:'κ',mu:'μ',G1:'G'}[k]||k)+' = '+z[k]),o.cfg?'M = '+o.D+'\n'+render({chart:o.cfg,b:o.b}):''].filter(Boolean).join('\n'));
+ if(!o.cfg){
+  put('route',L('中心可以使用。所得 Y 未命中 E、M、S 截面。','Valid center. Y misses the E, M and S sections.'));
+  put('outlabel',L('仅显示第一步的 Y','First move Y only'));put('output',z.Y.join(', '));put('identity','Σ Yᵢ³ = '+Lift.C(z.Y));latest=z.Y;
+  put('result',L('本次没有得到自由参数。可更换中心或试小权重。','No free parameters recovered. Try another center or small weights.'));badge(L('仅选到中心','Center only'),true);$('copy').disabled=false
+ }
+}
+function withCenter(x,a){
+ if(x.length!==a.length||!Lift.ct(a)||!Lift.pairs(a))throw Error(L('中心须与目标等长，且由三对相反数及可能的单独零组成，不能全零。','Use a nonzero center of the same length with three opposite pairs and an extra zero for seven.'));
+ if(!Lift.B(a,x))throw Error(L('D = 0，换一个配对中心。','D = 0. Choose another center.'));
+ let o=Lift.solve(x,a);
+ if(!o.cfg){
+  const {L:m,j}=Lift.pairs(a),z=o.z,g=Lift.ct(m.map(([i,k])=>z.P[i]+z.P[k]));
+  z.G0=g;z.G1=Lift.gcd(g,j<0?0n:z.P[j]);z.ell=Lift.gcd(z.m,z.G1/z.u);z.mu=z.m/z.ell;o.match={L:m,j}
+ }
+ return o
+}
+function attach(o,a=[]){
+ showExplain(o);a0=a;history=[];if(!o.cfg)return;
+ chart=o;origin={...o.params};$('editor').hidden=false;
+ put('route',[o.cfg.ring+' / '+o.cfg.mode,'M = '+o.D,o.z.ell?'ℓ = '+o.z.ell:'',o.z.kap!==undefined?L('给定中心','Given center'):L('直接截面','Direct section')].filter(Boolean).join('　·　'));
+ put('editTitle',L('3　自由整数参数 · ','3 · Free integer parameters · ')+Object.keys(origin).length);
+ $('filter').value='';$('show').value='all';fields();update()
+}
+function auto(x){
+ const a=Lift.first(x);if(!a){let q=Lift.direct(x);if(q)return attach(q);throw Error(L('未找到可用中心。','No center found.'))}
+ $('center').value=a.A.join(', ');attach(a.landed?withCenter(x,a.A):a,a.A)
+}
+function action(f){try{f()}catch(e){put('msg',e.message);badge(L('检查输入','Check input'),true)}}
+function solve(force=false){
+ stale();action(()=>{
+  X=checkX();let a=parse($('center').value);
+  if(!Lift.ct(X)){ $('center').value='';return attach(Lift.direct(X)) }
+  if(force)return auto(X);
+  if(a.length)return attach(withCenter(X,a),a);
+  const q=Lift.direct(X);if(q)return attach(q);
+  auto(X)
+ })
+}
+function load(i){
+ action(()=>{
+  let h=int($('idx').value);if(h<0n)throw Error(L('样本序号须非负。','Use a nonnegative index.'));
+  kind=i;let n=i%2?7:6,t=11n+8940n*h;
+  const {X:x,A:a}=(i<2?family:family2)(n,t);
+  $('target').value=x.join(', ');$('center').value=a.join(', ');
+  [...$('cases').children].forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
+  $('lang').setAttribute('href','?case='+i+'&lang='+(en?'zh':'en'));
+  solve();if(chart)put('msg','t = '+t)
+ })
+}
+function find(){
+ stale();action(()=>{
+  X=checkX();$('center').value='';let direct=Lift.direct(X);if(direct)return attach(direct);
+  let jobs=Lift.lists(X.length),id=version,weights=[];
+  for(let r=1;r<=3;r++)for(let a=0;a<=r;a++)for(let b=-r;b<=r;b++)for(let c=-r;c<=r;c++){
+   if(Math.max(a,Math.abs(b),Math.abs(c))!==r||(!a&&(b<0||!b&&c<0)))continue;
+   let w=[a,b,c].map(BigInt);if(Lift.ct(w)===1n)weights.push(w)
+  }
+  let total=weights.length*jobs.length,g=0;
+  function next(){
+   if(version!==id)return;
+   action(()=>{
+    let start=Date.now();
+    while(g<total&&Date.now()-start<35){
+     let a=Lift.paired(X.length,jobs[g%jobs.length].L,weights[Math.floor(g/jobs.length)]);g++;
+     if(!Lift.B(a,X))continue;
+     let t=Lift.T(a,X);if(!Lift.sections(t).next().done){
+      $('center').value=a.join(', ');put('msg',L('命中，已试 ','Found after ')+g+L(' 组。',' trials.'));return attach(withCenter(X,a),a)
+     }
+    }
+    if(g===total){badge(L('未命中','No hit'),true);put('msg',L('已试完小权重。这不能排除其他中心。','Small search exhausted. Other centers may work.'));return}
+    put('msg',L('已试 ','Tried ')+g+' / '+total+L('　修改输入即可停止。',' · Edit an input to stop.'));setTimeout(next,1)
+   })
+  }
+  next()
+ })
+}
+function update(){
+ if(!chart)return;
+ let o=Lift.run(chart),x=o.X,eq=Lift.eq(X,x),c=Lift.C(x),s=Object.keys(origin).filter(k=>origin[k]!==chart.params[k]).length;
+ latest=x;put('output',x.join(', '));put('liveout',x.join(', '));put('identity','Σ xᵢ³ = '+c);
+ put('outlabel',L('当前公式的输出','Current output'));put('result',eq?L('与原始有序目标逐项相等，含符号和公因数。','All coordinates, signs and scale match.'):L('这是修改参数后生成的解，恢复反推值可回到原目标。','Edited solution. Reset to return to the target.'));
+ badge(eq?L('逐项一致','Exact match'):L('已生成新解','New solution'));put('diff',L('改动 ','Edited ')+s+' / '+Object.keys(origin).length);put('check','Σ xᵢ³ = '+c);$('undo').disabled=!history.length;$('copy').disabled=false;$('save').disabled=false;put('editMsg','');
+ for(let f of $('fields').children)f.classList.toggle('changed',origin[f.dataset.key]!==chart.params[f.dataset.key]);
+}
+function hideRows(){
+ let query=$('filter').value.toLowerCase().trim(),mode=$('show').value;
+ for(let f of $('fields').children){let k=f.dataset.key,x=chart.params[k];f.hidden=!k.toLowerCase().includes(query)||(mode==='change'&&x===origin[k])||(mode==='nonzero'&&!x)}
+}
+function push(){history.push({...chart.params});if(history.length>100)history.shift()}
+function fields(){
+ $('fields').replaceChildren();
+ for(let [k,x] of Object.entries(chart.params)){
+  let f=el('div'),l=el('label'),bar=el('div'),b=el('div'),e=el('input');
+  f.className='cell';f.dataset.key=k;e.value=String(x);e.id='var_'+k;l.htmlFor=e.id;l.textContent=k;bar.className='bar';
+  e.spellcheck=false;e.autocomplete='off';
+  let started=false;
+  e.onfocus=()=>started=false;
+  e.oninput=()=>{
+   try{
+    let x=int(e.value);
+    if(chart.params[k]!==x){if(!started)push();started=true;chart.params[k]=x}
+    f.classList.toggle('bad',false);update()
+   }catch(err){
+    f.classList.toggle('bad',true);put('editMsg',err.message);$('save').disabled=true;put('check',L('请补全整数','Incomplete integer'))
+   }
+  };
+  e.onblur=()=>{f.classList.toggle('bad',false);e.value=String(chart.params[k]);update()};
+  e.onchange=()=>{try{set(k,int(e.value))}catch(err){e.value=String(chart.params[k]);put('editMsg',err.message)}};
+  e.onkeydown=ev=>{if(ev.key==='Enter')e.blur()};
+  for(let [caption,fact,desc] of [['−',-1n,L('减一','Decrease')],['+',1n,L('加一','Increase')],['↗',0n,L('展开','Expand')]]){
+   let z=el('button');z.textContent=caption;z.title=k+' '+desc;z.setAttribute('aria-label',z.title);z.onclick=()=>fact?set(k,chart.params[k]+fact):dialog(k);b.append(z)
+  }
+  bar.append(l,b);f.append(bar,e);$('fields').append(f)
+ }
+ hideRows()
+}
+function set(k,x){
+ if(chart.params[k]!==x){push();chart.params[k]=x}
+ for(let f of $('fields').children)if(f.dataset.key===k)f.lastElementChild.value=String(x);
+ update();hideRows()
+}
+function replace(p){chart.params={...p};fields();update()}
+function dialog(key){
+ let names=Object.keys(origin);
+ put('dtitle',key||L('按显示前的完整顺序粘贴 ','Full ordered list · ')+names.length+L(' 个整数',' integers'));put('derr','');
+ $('dt').value=key?String(chart.params[key]):Object.values(chart.params).join('\n');$('dlg').showModal();
+ $('apply').onclick=()=>{
+  try{
+   if(key)set(key,int($('dt').value));
+   else{let p=parse($('dt').value);if(names.length!==p.length)throw Error(L('需要 ','Expected ')+names.length+L(' 个整数。',' integers.'));push();replace(Object.fromEntries(names.map((k,i)=>[k,p[i]])))}
+   $('dlg').close()
+  }catch(e){put('derr',e.message)}
+ }
+}
+$('save').onclick=()=>{
+ const data=render({format:'secant-1.13',target:X,center:a0,params:chart.params,output:latest,chart:chart.cfg,b:chart.b,M:chart.D});
+ let link=el('a');link.href=URL.createObjectURL(new Blob([data],{type:'application/json'}));link.download='cube-replay-'+X.length+'.json';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),3000)
+};
+$('open').onclick=()=>$('file').click();
+$('file').onchange=async()=>{
+ let f=$('file').files[0];if(!f)return;$('file').value='';
+ try{
+  let r=JSON.parse(await f.text());if(r.format!=='secant-1.13')throw Error('format');
+  let x=r.target.map(int),a=r.center.map(int);if(![6,7].includes(x.length)||Lift.C(x))throw Error('target');
+  let o=a.length?withCenter(x,a):Lift.direct(x);
+  if(!o?.cfg||render(o.cfg)!==render(r.chart)||render(o.b)!==render(r.b)||o.D!==int(r.M))throw Error('chart');
+  let p=Object.fromEntries(Object.keys(o.params).map(k=>[k,int(r.params[k])]));
+  if(!Lift.eq(Lift.run({...o,params:p}).X,r.output.map(int)))throw Error('output');
+  stale();X=x;$('target').value=x.join(', ');$('center').value=a.join(', ');attach(o,a);replace(p)
+ }catch(e){put('msg',L('导入失败。','Import failed. ')+e.message)}
+};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(latest.join(', '));put('msg',L('已复制结果。','Result copied.'))}catch{put('msg',L('请选中结果后复制。','Select the output to copy.'))}};
+$('target').oninput=()=>{stale();$('center').value=''};$('center').oninput=stale;
+$('solve').onclick=()=>solve();$('first').onclick=()=>solve(true);$('find').onclick=find;$('load').onclick=()=>load(kind);
+$('undo').onclick=()=>{if(history.length)replace(history.pop())};$('reset').onclick=()=>{push();replace(origin)};$('filter').oninput=hideRows;$('show').onchange=hideRows;
+$('bulk').onclick=()=>dialog('');$('cancel').onclick=()=>$('dlg').close();load(kind)
+})();
+
+</script></body></html>
