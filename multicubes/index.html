@@ -18,15 +18,21 @@
   <main class="shell">
     <article class="reading">
       <h1>Polynomial parametrizations of zero sums of cubes in six or more variables</h1>
-      <p class="meta">Wang Mite · Preprint v1.11 · <time datetime="2026-12-15">15 December 2026</time></p>
+      <p class="meta">Wang Mite · Preprint v1.12 · <time datetime="2026-12-15">15 December 2026</time></p>
       <p class="equation">x₁³ + ⋯ + xₙ³ = 0 &nbsp; (n ≥ 6)</p>
       <ul class="resources">
-        <li><a href="multicubes-v1.11-en.pdf">Paper · PDF</a></li>
-        <li><a href="multicubes-v1.11-en.tex">LaTeX source</a></li>
-        <li><a href="multicubes-v1.11.bib">BibTeX</a></li>
+        <li><a href="multicubes-v1.12-en.pdf">Paper · PDF</a></li>
+        <li><a href="multicubes-v1.12-en.tex">LaTeX source</a></li>
+        <li><a href="multicubes-v1.12.bib">BibTeX</a></li>
         <li><a href="multicubes-verify-v1.5.py">Section 12 · Python verifier</a></li>
         <li><a href="multicubes-checks-v1.5.txt">Run log</a></li>
       </ul>
+      <section>
+        <h2>v1.12 · What operations can an inverse use?</h2>
+        <p><a href="multicubes-v1.12-en.pdf#page=66">Theorem 36</a> excludes any fixed finite list of rational recipes for recovering integer parameters of polynomial zero-sum maps at every primitive target when n ≥ 6. Even an arbitrary choice of branch leaves simultaneous failures. <a href="multicubes-v1.12-en.pdf#page=67">Corollary 37</a> locates such failures within every admissible primitive residue class.</p>
+        <p><strong>Termination is compatible with this obstruction.</strong> The result allows extended gcd algorithms, iterative construction and search. It implies neither a factoring requirement nor a lower bound on time. <a href="multicubes-v1.12-en.pdf#page=35">Theorem 20</a> gives an independent construction from eight terms. Independent general zero-sum formulas in six and seven variables remain open here.</p>
+        <p><a href="multicubes-v1.12-en.pdf#page=65">Proposition 35</a> incorporates the zero-factor algorithm. <a href="product/?lang=en&amp;case=1">Six terms, 13 inputs</a> · <a href="product/?lang=en&amp;case=2">Seven terms, 15 inputs</a>. Select the general method to compare the product formulas. Both hit zero-sum targets, but edits can change the cube sum.</p>
+      </section>
       <section>
         <h2>v1.11 · Both factors prescribed</h2>
         <p><strong>For n ≥ 6 the product equation x₁³ + ⋯ + xₙ³ = MN has an executable polynomial cover.</strong> Each chart in <a href="multicubes-v1.11-en.pdf#page=61">Theorem 33</a> uses 3n + 12 unrestricted integers. The coverage assertion is included in <a href="https://hexagonmath.org/pdf/2610.00569v3#page=3">Grechuk’s Corollary 1.2</a>. Here we give an independent short construction, count and inverse.</p>
@@ -138,6 +144,7 @@
         <h2>Status and checks</h2>
         <p>The five-variable case remains open here. This version is a preprint for scrutiny. It has no full formal verification. The v1.5 Python script checks Section 12 arithmetic, inverse examples and vanishing parameters using the standard library. It does not establish strong approximation or completeness. The new argument awaits independent review.</p>
         <p>This work continues the study of the <a href="../four-cubes/index.html">four-cube equation</a>. OpenAI ChatGPT and Codex were used extensively in developing arguments, especially the specialization and seven-variable norm arguments, and in literature searches, checks and drafting. This collaboration also covered the direct construction in Section 8.</p>
+        <p>Archive v1.11 · <a href="multicubes-v1.11-en.pdf">Paper</a> · <a href="multicubes-v1.11-en.tex">Source</a> · <a href="product/section17-v1.11.zip">Verification</a></p>
         <p>Archive v1.10 · <a href="multicubes-v1.10-en.pdf">Paper</a> · <a href="multicubes-v1.10-en.tex">Source</a> · <a href="multicubes-verify-v1.10.py">Verification</a></p>
         <p>Archive v1.9 · <a href="multicubes-v1.9-en.pdf">Paper</a> · <a href="multicubes-v1.9-en.tex">Source</a> · <a href="multicubes-verify-v1.9.py">Verification</a></p>
         <p>Archive v1.8 · <a href="multicubes-v1.8-en.pdf">Paper</a> · <a href="multicubes-v1.8-en.tex">Source</a> · <a href="multicubes-verify-v1.8.py">Verification</a></p>

@@ -18,15 +18,21 @@
   <main class="shell">
     <article class="reading">
       <h1>六项及以上立方和为零的多项式参数化</h1>
-      <p class="meta">Wang Mite · 预印本 v1.11 · <time datetime="2026-12-15">2026 年 12 月 15 日</time></p>
+      <p class="meta">Wang Mite · 预印本 v1.12 · <time datetime="2026-12-15">2026 年 12 月 15 日</time></p>
       <p class="equation">x₁³ + ⋯ + xₙ³ = 0 &nbsp; (n ≥ 6)</p>
       <ul class="resources">
-        <li><a href="../../multicubes/multicubes-v1.11-en.pdf">英文论文 · PDF</a></li>
-        <li><a href="../../multicubes/multicubes-v1.11-en.tex">LaTeX 源稿</a></li>
-        <li><a href="../../multicubes/multicubes-v1.11.bib">BibTeX</a></li>
+        <li><a href="../../multicubes/multicubes-v1.12-en.pdf">英文论文 · PDF</a></li>
+        <li><a href="../../multicubes/multicubes-v1.12-en.tex">LaTeX 源稿</a></li>
+        <li><a href="../../multicubes/multicubes-v1.12.bib">BibTeX</a></li>
         <li><a href="../../multicubes/multicubes-verify-v1.5.py">第 12 节复算与证书验证 · Python</a></li>
         <li><a href="../../multicubes/multicubes-checks-v1.5.txt">复算记录</a></li>
       </ul>
+      <section>
+        <h2>v1.12 · 反推需要哪些运算</h2>
+        <p><a href="../../multicubes/multicubes-v1.12-en.pdf#page=66">第 18 节定理 36</a>。对每个固定 n ≥ 6，即使任意选择分支，也无法靠预先列好的有限套有理函数，从所有本原零和解反推出一套恒等零和的多项式公式所需的整数参数。证明把不同分支的分母障碍放在同一组目标上。<a href="../../multicubes/multicubes-v1.12-en.pdf#page=67">推论 37</a> 说明，在任意可提升的本原余类内仍有这样的目标。</p>
+        <p><strong>算法仍可以有限步完成。</strong> 定理只限制固定的有理函数表。扩展欧几里得算法、逐步构造和搜索均可继续使用。定理没有证明必须做质因数分解，也没有给出耗时下界。<a href="../../multicubes/multicubes-v1.12-en.pdf#page=35">定理 20</a> 给出八项及以上的独立构造。六、七项零和的一般独立公式仍待完成。</p>
+        <p><a href="../../multicubes/multicubes-v1.12-en.pdf#page=65">第 17.3 节命题 35</a> 收入了零因子算法。<a href="../../multicubes/product/?case=1">六项双零 · 13 个输入</a> · <a href="../../multicubes/product/?case=2">七项双零 · 15 个输入</a>。选择「对照通用反推」可以比较两套乘积公式。两套都能命中零和目标，但改动参数后立方和可能改变。</p>
+      </section>
       <section>
         <h2>v1.11 · 指定两个因子的完整公式</h2>
         <p><strong>从六项起，乘积方程有了可直接计算的正反推。</strong> 对 x₁³ + ⋯ + xₙ³ = MN，<a href="../../multicubes/multicubes-v1.11-en.pdf#page=61">第 17.1 节定理 33</a> 用有限套整系数多项式，每套 3n + 12 个自由整数，精确覆盖全部有序解。Grechuk 的<a href="https://hexagonmath.org/pdf/2610.00569v3#page=3">推论 1.2</a> 已包含该覆盖结论。这里给出独立的短公式、参数数目和反推。</p>
@@ -138,6 +144,7 @@
         <h2>版本与核验范围</h2>
         <p>五项仍未解决。此版是供同行核查的预印本，尚无全篇形式化验证。v1.5 的 Python 脚本用标准库检查第 12 节的整系数运算、反推算例和零参数，无法代替对强逼近步骤及完整性的证明。新增论证尚待独立复核。</p>
         <p>研究延续自<a href="../four-cubes/index.html">四立方和为零的参数化</a>。OpenAI ChatGPT 与 Codex 深度参与了论证探索、文献检索、复算与写作，特别是参数特化及七项的范数论证。第 8、9 节的直接构造也延续了这一协作方式。</p>
+        <p>旧版 v1.11 · <a href="../../multicubes/multicubes-v1.11-en.pdf">论文</a> · <a href="../../multicubes/multicubes-v1.11-en.tex">源稿</a> · <a href="../../multicubes/product/section17-v1.11.zip">复算</a></p>
         <p>旧版 v1.10 · <a href="../../multicubes/multicubes-v1.10-en.pdf">论文</a> · <a href="../../multicubes/multicubes-v1.10-en.tex">源稿</a> · <a href="../../multicubes/multicubes-verify-v1.10.py">复算</a></p>
         <p>旧版 v1.9 · <a href="../../multicubes/multicubes-v1.9-en.pdf">论文</a> · <a href="../../multicubes/multicubes-v1.9-en.tex">源稿</a> · <a href="../../multicubes/multicubes-verify-v1.9.py">复算</a></p>
         <p>旧版 v1.8 · <a href="../../multicubes/multicubes-v1.8-en.pdf">论文</a> · <a href="../../multicubes/multicubes-v1.8-en.tex">源稿</a> · <a href="../../multicubes/multicubes-verify-v1.8.py">复算</a></p>
