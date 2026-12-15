@@ -302,12 +302,12 @@ function factors(x,heavy,fuel){
  function push(p){fs.set(p,(fs.get(p)||0)+1)}
  for(const p of smallPrimes){if(p*p>q)break;while(q%p===0n){push(p);q/=p}}
  function tail(r){
-  if(r===1n)return true;
+  if(r===1n)return true; if(r===2n||r===3n){push(r);return true}
   if(powmod(2n,r-1n,r)===1n&&powmod(3n,r-1n,r)===1n){push(r);return true}
   if(!heavy||fuel.left<=0)return false;
   for(const a of [1n,3n,5n]){
    let x=2n,y=2n,z=1n;
-   for(let k=0;k<12500&&fuel.left>0;k++){
+   for(let k=0;k<(fuel.burst||12500)&&fuel.left>0;k++){
     fuel.left--;x=(x*x+a)%r;y=(y*y+a)%r;y=(y*y+a)%r;z=z*(x-y)%r;
     if(k%32===31){let g=gcd(r,z);if(g===r)break;if(g!==1n)return tail(g)&&tail(r/g);z=1n}
    }
@@ -423,6 +423,310 @@ function conic(P,y,thin,baseZ,offset,ids){
  }
  return null;
 }
+
+// Section 10. Small paired tangent with m<=5, optionally reversed by one secant.
+// Both layouts use positions in the original tuple. The label bounds below
+// are fixed independently of the target. This is a partial exact family.
+function isPair(k){return ['paired','shifted','opposites'].includes(k)}
+function pairGroups(n,k){
+ check(Number.isInteger(n)&&n>=6&&n<=120&&isPair(k));
+ const m=Math.min(5,n>>1);
+ if(k==='opposites')return [['t',n>>1]];
+ return [...(k==='shifted'?[['A',m]]:[]),['v',m],['x',m],...(n>2*m?[['z',n-2*m]]:[]),['K',m*(m-1)/2]];
+}
+function pairRun(d){
+ const {n,kind,order,other,u,b,g,M,reg}=d,m=Math.min(5,n>>1),stepped=kind==='shifted';
+ const perm=p=>Array.isArray(p)&&p.length===n&&new Set(p).size===n&&p.every(i=>Number.isInteger(i)&&i>=0&&i<n);
+ const k=pairGroups(n,kind).reduce((v,z)=>v+z[1],0);
+ check(perm(order)&&typeof g==='bigint'&&u.length===k&&u.every(x=>typeof x==='bigint'));
+ const out=zero(n);
+ if(kind==='opposites'){
+  u.forEach((x,i)=>{out[order[2*i]]=g*x;out[order[2*i+1]]=-g*x});return out;
+ }
+ check(reg.length===2&&reg.every(v=>typeof v==='bigint'&&abs(v)<=low&&v!==0n));
+ const [D,c]=reg;
+ check(stepped?perm(other)&&M===(3n*c)**2n*abs(D)**3n:D===1n&&M===3n*abs(c));
+ check(Array.isArray(b)&&b.length===k&&b.every(v=>typeof v==='bigint'&&v===rr(v,M)));
+ const Z=[0n,0n],sum=([a,x],[b,y])=>[a+b,x+y],sub=([a,x],[b,y])=>[a-b,x-y];
+ const mul=([a,x],[b,y])=>[a*b,a*y+b*x+M*x*y],neg=x=>sub(Z,x);
+ const dot=(X,Y)=>X.reduce((v,x,i)=>sum(v,mul(mul(x,x),Y[i])),Z);
+ const w=u.map((x,i)=>[b[i],x]);
+ const A=Array(n).fill(Z),V=A.slice(),X=A.slice(),S=Array(m).fill(Z);
+ let p=0;
+ function pairs(P,o){for(let i=0;i<m;i++){const t=w[p++];P[o[2*i]]=t;P[o[2*i+1]]=neg(t)}}
+ if(stepped)pairs(A,other);
+ pairs(V,order);const start=p;p+=n-m;
+ const r=seq(m).map(i=>{const t=V[order[2*i]];return mul(t,t)});
+ for(let i=0;i<m;i++)for(let j=i+1;j<m;j++){
+  const a=w[p++];S[i]=sum(S[i],mul(a,r[j]));S[j]=sub(S[j],mul(a,r[i]));
+ }
+ check(p===k);
+ for(let i=0;i<m;i++){X[order[2*i]]=w[start+i];X[order[2*i+1]]=sub(S[i],w[start+i])}
+ for(let j=2*m;j<n;j++)X[order[j]]=w[start+j-m];
+ const h=mul([3n,0n],dot(X,V)),f=dot(X,X);
+ let Y=X.map((x,i)=>sub(mul(h,x),mul(f,V[i])));
+ if(stepped){
+  const a=dot(A,Y),b=dot(Y,A);
+  Y=Y.map((x,i)=>sub(mul(a,x),mul(b,A[i])));
+ }
+ return Y.map(([x,v])=>{check(x%M===0n);return g*(x/M+v)});
+}
+function pairedInverse(P,P0,Y,order,v,secant=null){
+ const n=P.length,m=Math.min(5,n>>1);
+ const h=content(v);if(!h)return null;
+ v=v.map(x=>x/h);
+ const X=order.map(i=>Y[i]),s=seq(m).map(i=>X[2*i]+X[2*i+1]);
+ if(v.reduce((r,x,i)=>r+s[i]*x*x,0n))return null;
+ const terms=v.map((x,i)=>s[i]*(X[2*i]-X[2*i+1])*x);
+ let c=terms.reduce((a,b)=>a+b,0n);
+ if(!c||abs(c)>low){
+  const i=terms.findIndex(x=>x&&abs(c-2n*x)<=low&&c!==2n*x);
+  if(i<0)return null;
+  v[i]=-v[i];c-=2n*terms[i];
+ }
+ const D=secant?secant.D:1n;if(!D||abs(D)>low||!c||abs(c)>low)return null;
+ let w=[],a=0n;
+ for(const x of v){
+  let r=x*x,i=1n,j=0n,k=0n,l=1n;
+  while(r){const z=a/r;[a,r]=[r,a-r*z];[i,k]=[k,i-z*k];[j,l]=[l,j-z*l]}
+  w=w.map(b=>b*i);w.push(j);
+ }
+ check(a===1n);
+ const t=[...(secant?secant.coords:[]),...v,...seq(m).map(j=>X[2*j]),...X.slice(2*m)];
+ for(let i=0;i<m;i++)for(let j=i+1;j<m;j++)t.push(s[i]*w[j]-w[i]*s[j]);
+ const M=secant?(3n*c)**2n*abs(D)**3n:3n*abs(c),b=t.map(x=>rr(x,M));
+ const d={n,kind:secant?'shifted':'paired',order,reg:[D,c],M,b,u:t.map((x,i)=>(x-b[i])/M),g:content(P)*((secant?D:c)<0n?-1n:1n)};
+ if(secant)d.other=secant.order;
+ check(String(pairRun(d))===String(P));
+ return d;
+}
+function* matchAll(I){
+ if(!I.length){yield [];return}
+ if(I.length%2){
+  for(let i=I.length-1;i>=0;i--)for(const a of matchAll(I.filter(x=>x!==I[i])))yield a.concat(I[i]);
+ }else for(let i=1;i<I.length;i++)for(const a of matchAll(I.filter(x=>x!==I[0]&&x!==I[i])))yield [I[0],I[i],...a];
+}
+function sqrtFloor(x){
+ if(x<2n)return x;
+ let n=1n<<BigInt((x.toString(2).length+1)>>1);
+ for(;;){let m=(n+x/n)>>1n;if(m>=n)return n;n=m}
+}
+function binaryZero(a,b){
+ if(!a||!b||(a<0n)===(b<0n))return null;
+ const x=sqrtFloor(-a*b);return x*x===-a*b?[x,a]:null;
+}
+function cancelPairs(P){
+ const n=P.length,ids=seq(n),o=[],u=[];
+ if(n%2){const i=P.indexOf(0n);if(i<0)return null;ids.splice(i,1);o.push(i)}
+ while(ids.length){
+  const i=ids.pop(),k=ids.findIndex(j=>P[j]===-P[i]);
+  if(k<0)return null;
+  u.unshift(P[i]);o.unshift(i,ids.splice(k,1)[0]);
+ }
+ return {n,kind:'opposites',order:o,u,g:1n};
+}
+// Search on the rational diagonal cone. Folding replaces two coordinates by
+// (r t,s t). Every expanded vector and the full polynomial image are rechecked.
+function pairSearch(P,depth=1){
+ const n=P.length,m=Math.min(5,n>>1),f=content(P);
+ if(n<6||n>120||C(P)!==0n)return null;
+ const plain=cancelPairs(P);if(plain)return plain;
+ const Q=P.map(x=>x/f);
+ if(Q.some(x=>abs(x)>1n<<440n))return null;
+ const inds=seq(n);
+ if(n>10){
+  const neg=inds.filter(i=>Q[i]<0n),pos=inds.filter(i=>Q[i]>0n);
+  const t=neg.slice(0,5).concat(pos.slice(0,5));
+  inds.splice(0,n,...t,...inds.filter(i=>!t.includes(i)));
+ }
+ const orders=[...matchAll(inds.slice(0,10))].map(a=>a.concat(inds.slice(10)));
+ let fuel={left:120000},memo=new Map(),checks=0,spent=0;
+ function factor(x,deep){
+  const key=abs(x); if(deep&&fuel.tried){if(fuel.tried.has(key))return memo.get(key);fuel.tried.add(key)}
+  if(!memo.has(key)||deep&&!memo.get(key)&&fuel.left>0){
+   if(memo.size>940)return null;
+   memo.set(key,factors(key,deep,fuel));
+  }
+  return memo.get(key);
+ }
+ function solve(Y,A,stage,cap){
+  let best=null;
+  const rows=orders.slice(0,cap).map(order=>{
+   const s=[],l=[];
+   for(let i=0;i<m;i++){const x=Y[order[2*i]],y=Y[order[2*i+1]];s.push(x+y);l.push((x-y)*(x+y))}
+   return {s,l,order};
+  }).filter(t=>t.s.some(x=>x<0n)&&t.s.some(x=>x>0n)&&t.l.some(Boolean));
+  for(const {s,l,order} of rows){
+   for(let j=1;j<m;j++)for(let i=0;i<j;i++){
+    if(!l[i]&&!l[j])continue;
+    const a=binaryZero(s[i],s[j]);if(!a)continue;
+    const b=zero(m);b[i]=a[0];b[j]=a[1];
+    for(let flip=0;flip<2;flip++){
+     const d=pairedInverse(P,Q,Y,order,b,A);
+     if(d&&(!best||d.M<best.M))best=d;
+     if(!A||n!==6)break;
+     b[j]=-b[j];
+    }
+    if(best&&(!A||n!==6))return best;
+   }
+  }
+  if(best||!stage)return best;
+  function triple(order,groups,deep){
+   if(++checks>29000)return null;
+   const a=groups.map(t=>t.s);
+   if(a.some(x=>!x)||a.every(v=>v>0n)||a.every(v=>v<0n))return null;
+   if(n===6&&A)for(const p of smallPrimes){
+    if(p>997n)break;
+    if(p>2n&&a.some(x=>x%p===0n)&&localObstruction(a,p))return null;
+   }
+   const g=content(a);
+   const terms=a.map(s=>({s:s/g,factor:factor(s/g,deep)}));
+   if(terms.some(v=>!v.factor)||++spent>6400)return null;
+   const x=diagonal3(terms);if(!x)return null;
+   const v=zero(m);
+   groups.forEach((t,i)=>{for(const [k,b] of t.loc)v[k]=x[i]*b});
+   return pairedInverse(P,Q,Y,order,v,A);
+  }
+  const unit=(s,i)=>({s:s[i],loc:[[i,1n]]});
+  for(let pass=0;pass<(stage>1?2:1);pass++)for(const {s,order} of rows){
+   for(let i=0;i<m;i++)for(let j=i+1;j<m;j++)for(let k=j+1;k<m;k++){
+    const d=triple(order,[i,j,k].map(x=>unit(s,x)),pass);if(d)return d;
+    if(checks>29000||spent>6400)return null;
+   }
+  }
+  if(m>=4&&stage>=2){
+   const ratios=[[1n,1n],[1n,2n],[2n,1n],[1n,3n],[3n,1n],[2n,3n],[3n,2n]];
+   for(const [r,t] of ratios)for(const {s,order} of rows.slice(0,160)){
+    for(let i=0;i<m;i++)for(let j=i+1;j<m;j++){
+     const g={s:s[i]*r*r+s[j]*t*t,loc:[[i,r],[j,t]]},rest=seq(m).filter(k=>k!==i&&k!==j);
+     if(!g.s){
+      const v=zero(m);v[i]=r;v[j]=t;const d=pairedInverse(P,Q,Y,order,v,A);if(d)return d;
+      continue;
+     }
+     for(let k=1;k<rest.length;k++)for(let b=0;b<k;b++){
+      let d=triple(order,[g,unit(s,rest[b]),unit(s,rest[k])],false);if(d)return d;
+      if(rest.length===3){
+       const h=rest[3-k-b];
+       d=triple(order,[g,{s:s[rest[b]]+s[rest[k]],loc:[[rest[b],1n],[rest[k],1n]]},unit(s,h)],false);
+       if(d)return d;
+      }
+      if(checks>29000||spent>6400)return null;
+     }
+    }
+   }
+  }
+  return null;
+ }
+ const direct=solve(Q,null,2,orders.length);if(direct||!depth||n>9)return direct;
+ const candidates=[];
+ for(const order of orders.slice(0,n<=7?105:16)){
+  for(const pat of [[1,1,0],[1,-1,0],[2,1,1],[2,-1,1],[2,1,-1],[2,-1,-1],[1,2,1],[1,1,2],[1,1,1],[1,-1,1],[1,1,-1],[1,-1,-1],[1,2,0],[1,-2,0]]){
+   const coords=zero(m);coords.splice(0,3,...pat.map(BigInt));
+   const A=zero(n);coords.forEach((x,i)=>{A[order[2*i]]=x;A[order[2*i+1]]=-x});
+   const D=B(A,Q),h=B(Q,A);
+   if(!D||!h||abs(D)>low)continue;
+   candidates.push({D,coords,order,Y:Q.map((x,i)=>D*x-h*A[i])});
+  }
+ }
+ candidates.sort((a,b)=>abs(a.D)<abs(b.D)?-1:abs(a.D)>abs(b.D)?1:0);
+ let best=null;
+ for(let i=0;i<Math.min(n===6?candidates.length:42,candidates.length);i++){
+  const a=candidates[i],d=solve(a.Y,a,0,n<8?105:55);
+  if(d&&(!best||d.M<best.M))best=d;
+  if(best&&n!==6)break;
+ }
+ if(best)return best;
+ memo.clear();checks=spent=0;fuel.left=1100000;fuel.burst=2080;fuel.tried=new Set();
+ for(let i=0;i<Math.min(candidates.length,n===6?210:30);i++){
+  const a=candidates[i],d=solve(a.Y,a,n===6?2:1,n<8?105:60);if(d)return d;
+ }
+ return null;
+}
+// A proof of failure of the direct paired tangent, never an insolubility
+// verdict for the original cubic. Only odd primes p<=997 and R are used.
+ const localObstruction=(s,p)=>{
+  const a=[[],[]];
+  for(let x of s){
+   let k=0;while(x%p===0n){x/=p;k^=1}
+   a[k].push(x);
+  }
+  return a.every(t=>t.length<=2&&(t.length!==2||powmod(-t[0]*t[1],(p-1n)/2n,p)===p-1n));
+ };
+function auditPairs(P){
+ const n=P.length;check(n>=6&&n<=9&&C(P)===0n);
+ const f=content(P)||1n,Q=P.map(x=>x/f);
+ const result=[];
+ for(const order of matchAll(seq(n))){
+  const s=seq(n>>1).map(i=>Q[order[2*i]]+Q[order[2*i+1]]);
+  let why=null;
+  if(s.every(x=>x!==0n)){
+   if(s.every(t=>t>0n)||s.every(t=>t<0n))why='R';
+   else for(const p of smallPrimes){
+    if(p===2n)continue;if(p>997n)break;
+    if(s.some(x=>x%p===0n)&&localObstruction(s,p)){why=String(p);break}
+   }
+  }
+  result.push({order,s,why});
+ }
+ return result;
+}
+// Theorem 15, Lemma 17 and Corollary 18. This is a finite exhaustive
+// fallback, separate from the fast heuristic. Enumerate absolute values,
+// solving the last coordinate by an exact square root. No time promise.
+function* sweep(P){
+ const n=P.length,m=Math.min(5,n>>1),f=content(P);
+ check(n>=6&&n<=120&&f&&C(P)===0n);
+ const Q=P.map(x=>x/f);
+ if(!Q.every(x=>x&&abs(x)<=10n**80n)||new Set(Q.map(abs)).size!==n)throw Error('position');
+ let candidates;
+ if(n<10)candidates=auditPairs(Q).filter(r=>!r.why);
+ else{
+  const ids=seq(n),plus=ids.filter(i=>Q[i]>0n),minus=ids.filter(i=>Q[i]<0n);
+  const a=plus.length>=2&&minus.length>=2?[plus[0],plus[1],minus[0],minus[1]]:
+    plus.length===1?[plus[0],minus[0],minus[1],minus[2]]:[minus[0],plus[0],plus[1],plus[2]];
+  const order=a.concat(ids.filter(i=>!a.includes(i)));
+  candidates=[{order,s:seq(m).map(j=>Q[order[2*j]]+Q[order[2*j+1]])}];
+ }
+ for(const r of candidates){
+  const S=r.s.reduce((a,x)=>a+abs(x),0n);
+  r.bound=(sqrtFloor(3n*S)+1n)**BigInt(m-1);
+ }
+ const largest=candidates.reduce((b,r)=>r.bound>b?r.bound:b,0n);
+ let count=0n,ticks=0;
+ for(let h=1n;h<=largest;h++){
+  for(const {order,s,bound} of candidates){
+   if(h>bound)continue;
+   for(let j=0;j<m-1;j++){
+    // j is the first maximum of the first m-1 nonnegative coordinates.
+    const v=zero(m);v[j]=h;
+    for(;;){
+     let total=0n;for(let i=0;i<m-1;i++)total+=s[i]*v[i]*v[i];count++;
+     if(total%s[m-1]===0n){
+      const z=-total/s[m-1];
+      if(z>=0n&&z<=bound*bound){
+       const u=sqrtFloor(z);
+       if(u*u===z){
+        v[m-1]=u;const d=pairedInverse(P,Q,Q,order,v);check(d);return d;
+       }
+      }
+     }
+     if(++ticks>=2048){ticks=0;yield {count,h,largest}}
+     let k=0;
+     for(;k<m-1;k++){
+      if(k===j)continue;
+      if(++v[k]<(k<j?h:h+1n))break;
+      v[k]=0n;
+     }
+     if(k===m-1)break;
+    }
+   }
+  }
+ }
+ check(n<=9);return null;
+}
+
+
+globalThis.CubePair={sweep,run:pairRun,search:pairSearch,audit:auditPairs,groups:pairGroups,accepts:isPair,limit:low};
 
 globalThis.CubeGeneral={run,preset,search,inside,recover,groups:(n,k)=>names(n,k).groups,label:(n,k,i)=>names(n,k).labels[i]};
 })();

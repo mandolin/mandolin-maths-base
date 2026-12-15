@@ -180,3 +180,12 @@ button:disabled:hover{background:inherit;color:inherit}
 .proof{background:#f2f5f7;color:#465565;padding:10px 13px;border-radius:8px;line-height:1.6;font-size:13px;margin:10px 0;overflow-wrap:anywhere}
 .proof.good{color:#105a54;background:#e7f6f1;border-left:3px solid #188475}
 .proof div{font-variant-numeric:tabular-nums;font-size:12px}.proof small{font-size:12px}
+
+.ledger{margin:10px 0 3px;overflow:auto;max-height:295px;border-radius:7px}
+.ledger table{min-width:0;width:100%;font-size:12px;font-variant-numeric:tabular-nums}
+.ledger td,.ledger th{white-space:nowrap;text-align:left;padding:5px 7px}
+.ledger thead{position:sticky;top:0;background:#f1f5f4;color:#234544}
+.ledger tbody tr:nth-child(2n){background:#f4f7f7}
+#pairReport .proof{overflow-wrap:anywhere;margin:12px 0}#pairReport p,.proof.good p{margin:6px 0}
+#pairReport details,.proof.good details{margin-top:8px}
+.proof.good details div{overflow-wrap:anywhere}
