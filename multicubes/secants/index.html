@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>割线消因子 · 多立方和计算器</title><link rel="icon" href="data:,">
+<style>
+:root{font-family:system-ui,"Microsoft Yahei",sans-serif;color:#173549;background:#f5f7f6;--t:#00695f;--line:#d6e2e1}*{box-sizing:border-box}
+body{margin:0}main,nav{width:min(1180px,94%);margin:auto}nav,.row{display:flex;flex-wrap:wrap;align-items:center;gap:10px}nav{justify-content:space-between;padding:16px 0;border-bottom:1px solid var(--line)}nav a:first-child{font:700 18px Georgia,serif;color:#173549}a{color:var(--t);text-underline-offset:3px}header{padding:24px 0 17px}h1,h2,p{margin:0}h1{font-size:clamp(24px,3vw,34px);letter-spacing:-.025em;margin:4px 0 7px}h2{font-size:18px}p{line-height:1.7;font-size:14px;color:#4a6371}.cap{font-size:12px;color:var(--t);font-weight:750;letter-spacing:1.7px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+section{background:white;border:1px solid var(--line);padding:20px;border-radius:12px;min-width:0;margin-bottom:16px}section>*+*{margin-top:13px}.spread{justify-content:space-between}
+button,select,input,textarea,.upload{font:inherit;font-size:14px;line-height:1.5;border:1px solid #b8cecf;border-radius:7px;padding:8px 11px;background:white;color:#183f50;min-width:0;max-width:100%}textarea,input{font-family:Consolas,monospace;color:#132f3f}textarea{width:100%;display:block;resize:vertical;overflow-wrap:anywhere;line-height:1.65}button,.upload,select,summary{cursor:pointer}button:hover,.upload:hover{background:#e6f5f3}button:disabled{opacity:.45;cursor:default}.main{background:var(--t);border-color:var(--t);color:white;font-weight:600}.main:hover{background:#00544c}button:focus-visible,input:focus,select:focus,textarea:focus{outline:2px solid #149689;outline-offset:2px}.tag{font-weight:600;color:var(--t);font-size:14px;padding:5px 10px;border-radius:6px;background:#ebf7f3}#msg{margin:0 0 14px;color:#205962;font-size:14px}#msg.error{color:#a43022}#status.bad{background:#ffeedf;color:#9d501c}
+#terms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px;max-height:249px;overflow:auto}#terms div{min-width:0;border-bottom:1px solid #e3ebea;display:flex;align-items:baseline;gap:10px;padding:6px 0}#terms span{font-size:12px;color:#607683}code{font:15px/1.5 Consolas,monospace;overflow-wrap:anywhere}#terms code{overflow-x:auto;white-space:nowrap;flex:1;text-align:right}
+#params{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(165px,100%),1fr));gap:10px 13px;max-height:410px;overflow:auto;padding:4px}#params input{width:100%;display:block;margin-top:4px}label,summary{font-size:14px}#params label{font-size:13px;color:#315064}#params input.changed{background:#fff8da;border-color:#bc9543}#meta{word-break:break-word}#count{margin-left:auto}summary{color:var(--t);font-weight:600}details>*+*{margin-top:10px}pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:200px;overflow:auto;font:13px/1.6 Consolas,monospace;background:#f5f8f9;padding:10px}footer{margin:18px 0 40px}small{color:#4a6371}#readout{max-height:90px;overflow:auto}#busy{display:none}body.working #busy{display:inline}body.working #go{opacity:.55}
+@media(max-width:770px){.grid{grid-template-columns:1fr;gap:0}section{padding:15px}header{padding-top:14px}#terms{max-height:230px}nav{padding:12px 0}button,select,.upload{font-size:14px}}
+</style>
+</head>
+<body><nav><a href="../../">Mandolin Maths Base</a><div class="row"><a id="back" href="../calculator/"></a><a id="lang"></a></div></nav>
+<main><header><div class="cap">MULTICUBES　 /　 v1.5　 /　 §12</div><h1 id="title"></h1><p id="desc"></p></header>
+<div id="msg" role="status" aria-live="polite"></div>
+<div class="grid">
+<section><div class="row spread"><h2 id="targetHeading"></h2><div class="row"><button id="s8"></button><button id="s9"></button></div></div>
+<div class="row"><button id="a8"></button><button id="a9"></button></div>
+<textarea id="target" rows="3" spellcheck="false"></textarea>
+<div class="row"><select id="mode"></select><button id="go" class="main"></button><button id="busy"></button></div><p id="hint"></p>
+<div class="row"><label class="upload" id="upload" for="file"></label><input type="file" id="file" accept=".json" hidden><button id="use"></button></div></section>
+<section><div class="row spread"><h2 id="output"></h2><span id="status" class="tag" aria-live="polite"></span></div>
+<div id="terms"></div><p id="readout"></p><div class="row"><button id="save"></button><button id="copy"></button><button id="raw"></button></div></section>
+</div>
+<section><div class="row spread"><h2 id="editHeading"></h2><span class="tag" id="count"></span></div>
+<p id="meta"></p><div class="row"><select id="group"></select><input id="filter" type="search"><button id="run" class="main"></button><button id="reset"></button><button id="undo"></button></div>
+<div id="params"></div>
+<details><summary id="bulkHead"></summary><textarea id="bulk" rows="4" spellcheck="false"></textarea><div class="row"><button id="fill"></button><button id="paste"></button></div></details>
+<details><summary id="labelHead"></summary><pre id="label"></pre></details></section>
+<section><details id="fresh"><summary id="freshHead"></summary><p id="freshInfo"></p><div class="row"><label>n <input type="number" id="n" value="8" min="8" max="120"></label><label>k <input type="number" id="k" value="1" min="0"></label><button id="blank"></button></div></details>
+<p id="scope"></p></section>
+<footer class="row"><a id="paper" href="../multicubes-v1.5-en.pdf#page=35"></a><a id="py" href="../multicubes-verify-v1.5.py" download></a><a id="article"></a></footer></main>
+<script src="ui.js?v=15s1"></script>
+</body></html>
