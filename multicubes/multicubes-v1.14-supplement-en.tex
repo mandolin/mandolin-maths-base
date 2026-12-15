@@ -1,0 +1,158 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=25mm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{xcolor,booktabs,fancyhdr}
+\definecolor{ink}{HTML}{153652}
+\definecolor{teal}{HTML}{00695F}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,pdfauthor={Wang Mite},pdftitle={Paired moves in six and seven slots},pdfsubject={Supplement to Multicubes v1.14}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Wang Mite}
+\fancyhead[R]{\small\color{ink}Supplement to Multicubes v1.14}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\La}{\Lambda}
+\newcommand{\Lp}{L_{\mathcal M}}
+\newtheorem*{thm}{Proposition A}
+\setlength{\emergencystretch}{1.2em}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\small\sffamily\color{teal}\textbf{NUMBER THEORY}\qquad SUPPLEMENT TO v1.14\quad $\cdot$\quad 15 DECEMBER 2026}\\[10pt]
+{\LARGE\bfseries\color{ink}Paired moves in six and seven slots\par}
+\medskip
+Wang Mite
+\end{center}
+
+Let $n=6$ or $7$. Write $C(X)=\sum X_i^3$, $B(X,Y)=\sum X_i^2Y_i$ and let $\cX$ be the projective hypersurface $C=0$ over $\Q$. For a matching $\mathcal M$ into three pairs, let $\Lp$ consist of vectors with opposite entries on each pair, zero in the unused position if present. A move at $X$ takes the direction of
+\[
+ T_A(X)=B(A,X)X-B(X,A)A,\qquad A\in\Lp,\quad B(A,X)\ne0 .
+\]
+The weights of $A$ may depend on $X$. A fixed $A$ defines a birational involution, since $T_A(T_A(X))=B(A,X)^3 X$ on the cone.
+
+\begin{thm}
+For any finite list of birational self-maps of $\cX$ over $\Q$, there are infinitely many primitive integral zeros $P$ in general position with the following property. Start at $[P]$, apply any one map in the list, choose any matching, and use it for any finite number of moves, including zero. No resulting point has four coordinates summing to zero. The maps can all be taken to be defined at these $[P]$. The identity may be included in the list.
+\end{thm}
+
+This covers any finite menu of initial sequences with fixed centers and permutations. The matching may depend on the target and the selected initial sequence. The proposition imposes no bound on the number or heights of the subsequent centers in that matching. It leaves open sequences that change matching with unrestricted, target-dependent centers.
+
+\paragraph{The invariant.}
+Fix a representative $X$ after the initial map. Divide each move by $B(A,X_{\rm current})$ when taking the new representative. It adds a vector of $\Lp$. Thus the entire sequence ends at a representative $X+H$ with $H\in\Lp$. All three pair sums and the unused coordinate stay fixed. For a sum $\La$ of four specified coordinates define
+\[
+ q_{X,\La}(H)=\La(X) B(H,X)-B(X,H)\La(H).
+\]
+As $C(H)=C(X)=C(X+H)=0$, we have $B(X,H)=-B(H,X)$. Consequently
+\[
+                   q_{X,\La}(H)=B(H,X)\La(X+H).
+\]
+If $\La(X)\ne0$ and the ternary quadratic form $q_{X,\La}$ on $\Lp$ is anisotropic at even one prime, no such endpoint can satisfy $\La(X+H)=0$. This also treats $B(H,X)=0$, where compression to a single admissible secant need not work. If $\La$ contains only complete pairs, $\La(H)=0$ already suffices.
+
+\paragraph{Consequence for bounded searches.}
+In a two-move construction it cannot suffice to choose the first rational center from a fixed finite set, even if the second has unrestricted height and an arbitrary matching. Indeed, include all first moves as initial maps. In particular a universal two-move procedure, if one exists, must allow unbounded primitive height in the first center. Parts B and C give a different test for seven slots and a target on which a change of matching succeeds.
+
+\newpage
+\paragraph{Local conditions.}
+We detail the use of Theorem 26 of the main paper. For each triple consisting of an initial map, a matching and a four-set with at least one crossing pair, choose a different prime $p>1000$ congruent to $335$ modulo $444$. Orient crossing pairs from inside to outside the four-set. Impose the following values modulo $p^2$ on a representative of the point $X$ \emph{after} the initial map. Put $(p,0)$ on the third pair. When there are one or two crossings, put $(3,5),(4,-6)$ on the first two pairs. For one crossing these are the crossing and the inside pair, respectively. For two crossings they are the crossing pairs. Set any unused entry to zero. For three crossings use $(1,1),(1,1)$ on the first two pairs and put $u^3\equiv-4\pmod {p^2}$ in the unused position. Such a unit exists as $p\equiv2\bmod 3$.
+
+These are smooth residues on $C=0$. For center weights $x,y,z$ the reduction of $q_{X,\La}$ is binary, with the following coefficients and discriminants.
+\[
+\begin{array}{c|c|c|c}
+\text{crossings}&\La(X)\bmod p&q_{X,\La}\bmod p&\text{discriminant}\\ \hline
+1&1&24x^2+20xy-2y^2&592\\
+2&7&72x^2+36xy+6y^2&-432\\
+3&2+u&2(2+u)(x^2+y^2)&-16(2+u)^2
+\end{array}
+\]
+Each discriminant is a nonsquare by quadratic reciprocity, using $p\equiv2\bmod37$, $p\equiv2\bmod3$, $p\equiv3\bmod4$ respectively. In the last line $2+u$ is a unit. Thus a primitive local zero requires $p\mid x,y$. The mixed coefficients involving $z$ are divisible by $p$ and the $z^2$ coefficient is $p\La(X)$ modulo $p^2$. This forces $p\mid z$, a contradiction.
+
+\paragraph{Pulling each condition back.}
+The residues lift by Hensel's lemma to a nonempty open subset of $\cX(\Q_p)$. Anisotropy is independent of representative. The open subset meets the isomorphism locus of the inverse initial map. Indeed the smooth cubic is geometrically irreducible, and on a sufficiently small smooth chart the projection onto $n-2$ local coordinates contains a $p$-adic open box. No proper algebraic subset of dimension at most $n-3$ can project onto such a box.
+
+Pull back through that isomorphism. Choose a primitive local representative in the resulting open set and retain a sufficiently high power of $p$ to stay in it. Combine these input residues at all the separate primes by the Chinese remainder theorem. Theorem 30 of the main paper gives infinitely many primitive integral zeros in these classes, outside any prescribed proper algebraic subset. Exclude the exceptional sets of the initial maps, all their inverse images of four-sum hyperplanes, and the coordinate zeros and coincidences up to sign. The invariant now proves Proposition A. \hfill$\square$
+
+\paragraph{Simultaneous costs.}
+For any fixed $K$, the same points may also be required to satisfy $|\kappa|>K$ on every admissible first integral paired move, and in seven slots $\mu>K$ on every such move with primitive center. Simply add the input prescriptions of Theorem 31 and Proposition 40 at fresh primes before applying Theorem 30. Yet a first move with $\nu=1$ exists by Theorem 39 and Lemma 41. Thus controlling $\nu$ and reaching a section are distinct even on the same infinite set.
+
+\smallskip
+{\small\noindent\textcolor{teal}{Reference.} Wang Mite, \href{https://mandolin.github.io/mandolin-maths-base/multicubes/multicubes-v1.14-en.pdf}{\emph{Polynomial parametrizations of zero sums of cubes in six or more variables}}, v1.14, pp.~50, 55, 57, 72, 75. Research draft prepared with ChatGPT and Codex, pending independent verification.\par}
+\newpage
+\section*{B. An exhaustive one-move test in seven slots}
+Use an integral zero $P$, put $S=\sum P_i$ and $m_0=S/3\in\Z$, using $x^3\equiv x\bmod3$. In this part use the affine normalization of page 1. The only sections under consideration are the seven-slot sections of Theorem 24 of the main paper. Both require a four-set $I$ of sum zero. Section $\mathrm S$ requires $S=0$. Section $\mathrm M$ requires a position $z$ outside $I$ with entry $m_0$.
+
+\paragraph{Proposition B.}
+Suppose $S\ne0$, no two or four entries of $P$ sum to zero, no entry equals $m_0$, and no two entries sum to $2m_0$. Then all rational paired center directions reaching either section in one admissible move can be determined by $7560$ integral univariate quadratic tests. No bound on center height or integer factorization is needed.
+
+\paragraph{Proof.}
+For a matching orient its three pairs $(i_r,j_r)$. Write $E$ for the seven-by-three matrix with columns $e_{i_r}-e_{j_r}$, and put
+\[
+ s_r=P_{i_r}+P_{j_r},\quad b_r=P_{i_r}^2-P_{j_r}^2,\quad
+ \ell_r=[i_r\in I]-[j_r\in I],\qquad \La(P)=\sum_{i\in I}P_i .
+\]
+Every move ends, after normalization, at $P+Eh$ with
+\begin{equation}\label{quad}
+       \sum_{r=1}^3 (s_r h_r^2+b_r h_r)=0 .
+\end{equation}
+Conversely, if $D=\sum s_r h_r^2\ne0$, then $T_{Eh}(P)=D(P+Eh)$ by \eqref{quad}. Clearing rational denominators and taking primitive content recovers a center. Since the starting point is off the sections, a successful move has $Eh\ne0$ proportional to its center, so this recovers every successful direction.
+
+Only $\mathrm M$ can occur. Its two linear conditions are
+\[
+                \ell^t h=-\La(P),\qquad (Eh)_z=m_0-P_z.
+\]
+If $z$ is unused the second condition is impossible. Otherwise it fixes one variable. If the first equation does not involve either remaining variable, then either $\ell=0$, impossible, or the pair containing $z$ is the only crossing. In that case $\La(P+Eh)=\La(P)-(Eh)_z$, forcing $\La(P)+P_z=m_0$. The other two entries outside $I$ would sum to $2m_0$, also excluded.
+
+In every remaining placement we obtain $h=h_0+t v$ by solving for one further variable with coefficient $\pm1$. The free coordinate of $v$ is one and at most one other coordinate is nonzero, equal to $\pm1$. The leading coefficient in \eqref{quad} is a sum of two or four coordinates of $P$, hence nonzero. Test the discriminant for a nonnegative integer square. For every rational root keep the center precisely when $D\ne0$, identifying proportional vectors.
+
+There are $105$ matchings, six choices of a paired $z$, and $\binom64=15$ choices of $I$ avoiding $z$. Exactly three have no crossing of either remaining pair: use both complete pairs, or one complete pair together with the unused slot and the mate of $z$. This gives $105\cdot6\cdot12=7560$ quadratics. \hfill$\square$
+
+The implementation also tests isolated intersections outside these hypotheses. It flags consistent constraints of rank below two, possible $\mathrm S$ sections and whole lines of solutions separately. A witness proves existence even when other directions have not been enumerated.
+
+\newpage
+\section*{C. An exact two-move example}
+Consider
+\[
+                    P=(13,-1,-1,-2,-9,-9,-9).
+\]
+Here $13^3=1+1+8+3\cdot9^3$ and $m_0=-6$. The conditions of Proposition B hold. In particular no pair sums to $-12$ and no four entries sum to zero. Of the $11025$ placements of matching, four-set and distinguished tail entry, $3465$ have inconsistent linear equations. The other $7560$ give $204$ distinct discriminants. Counting with multiplicity, $2268$ discriminants are negative and $5292$ are positive nonsquares. Thus no single paired move works, including moves with arbitrarily large rational weights.
+
+\paragraph{Reproducible finite check.}
+The script \texttt{checkseven.py} independently solves the two linear equations with one free coordinate by Cramer's rule. Take the direction $v$ to be the cross product of the two rows. Its nonzero entries are $\pm1$. Define $f(t)=C(P+E(h_0+tv))/3$. For each consistent placement compute
+\[
+ c=f(0),\qquad b=(f(1)-f(-1))/2,\qquad a=f(1)-b-c .
+\]
+The script checks $a\ne0$ and, for each $\Delta=b^2-4ac\ge0$, that $\lfloor\sqrt{\Delta}\rfloor^2\ne\Delta$. The browser instead substitutes directly into \eqref{quad}. The same check excludes all endpoints in a single unchanged matching, even after repeated moves, by the invariant on page 1.
+
+\paragraph{A change of matching suffices here.}
+Use
+\[
+\begin{aligned}
+ A&=(1,-1,-1,1,0,0,0),&Y&=(-2,6,6,-7,-3,-3,-3),\\
+ B_*&=(0,1,1,-1,-1,0,0),&Z&=(-2,-1,-1,0,4,-3,-3).
+\end{aligned}
+\]
+Exact evaluation gives
+\[
+ T_A(P)=27Y,\qquad T_{B_*}(Y)=2Z,\qquad
+ T_{B_*}(Z)=2Y,\qquad T_A(Y)=P.
+\]
+In $Z$ the entries in positions $2,4,5,6$ sum to zero, and entries $3,7$ have average $Z_1$. The minimum number of moves into the stated sections is therefore two. For an editable formula the calculator recovers the nineteen-input section numerator at $4Z$. Append the two sets of three paired weights in reverse order. The composition gives $4^4\cdot2^2 P=1024P$. The fixed residue substitution of Section 19.2 and a free scale give $26$ unrestricted inputs, including the six weights.
+
+\paragraph{Finite height comparison.}
+At height at most $15$, take primitive seven-tuples without zeros or opposite pairs, up to permutations and simultaneous negation, allowing repeated signed entries. The scripts \texttt{frontier.py} and \texttt{frontier.cjs} reproduce the following minimum counts:
+\[
+\begin{array}{c|rrr|r}
+ \text{paired moves}&0&1&2&\text{total}\\\hline
+ \text{classes}&76&183&1&260
+\end{array}
+\]
+Generate both sides of an equality of positive cube sums as nondecreasing tuples, with one to three terms on the shorter side. Check the direct sections first. All $183$ one-move cases have exact witnesses. The remaining class is $P$ above. The earlier counts $76,175,9$ in Section 14 were first hits of a bounded search. A uniform two-move theorem for arbitrary targets does not follow from this computation.
+
+\smallskip
+{\small\noindent\href{https://mandolin.github.io/mandolin-maths-base/multicubes/paired7/?case=5\&lang=en}{Interactive example}
+\quad$\cdot$\quad \href{https://mandolin.github.io/mandolin-maths-base/multicubes/paired7/section20-v1.14.zip}{Source, checks and data}\par}
+\end{document}
+

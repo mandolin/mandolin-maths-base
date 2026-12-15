@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>六、七立方和 · 七项单独项与配对公因数</title>
+<title>六、七立方和 · 配对和与七项判定</title>
 <style>
 :root{color-scheme:light;--bg:#f6f5ef;--paper:#fffefa;--ink:#132f31;--line:#d8ded6;--teal:#00675c;--sub:#536965;--gold:#994b13;--pale:#e5f2eb}
 *{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--bg);font:16px/1.6 system-ui,"Microsoft YaHei",sans-serif}a{color:var(--teal);text-underline-offset:.24em}header,main,footer{max-width:1170px;padding:0 28px;margin:auto}header{padding-top:21px;padding-bottom:19px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);gap:12px;flex-wrap:wrap}header a{text-decoration:none}header>a{font:bold 21px Georgia,serif;letter-spacing:-.03em;color:var(--ink)}.bar,nav{display:flex;flex-wrap:wrap;align-items:center;gap:10px}nav{gap:19px;font-size:14px}h1,h2,h3,p{margin:0}h1{font:600 clamp(28px,4vw,42px)/1.25 Georgia,"Songti SC","SimSun",serif;letter-spacing:-.03em;margin:7px 0 12px}h2{font-size:20px;letter-spacing:-.02em;margin-bottom:12px}h3{font-size:16px}p,.hint{color:var(--sub)}.hint,small{font-size:14px;line-height:1.6}.k{color:var(--teal);font:bold 12px/1.6 ui-monospace,monospace;letter-spacing:.12em}.hero{display:grid;grid-template-columns:1.7fr 1fr;align-items:center;gap:24px;margin:32px 0}.equation{text-align:center;border-left:1px solid var(--line);padding:14px}.equation b{font:italic 28px/1.45 Georgia,serif;display:block;color:var(--teal)}.casebar{margin-bottom:16px}.casebar button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}button,select,input,textarea{border-radius:8px;border:1px solid #b9c9c3;background:white;color:var(--ink);font:inherit;min-width:0;max-width:100%;padding:9px 12px;line-height:1.42}input,textarea,.number,pre{font:15px/1.5 ui-monospace,Consolas,monospace}input,textarea{width:100%}textarea{display:block;resize:vertical;overflow-wrap:anywhere}button{cursor:pointer;font-size:14px;font-weight:600;min-height:40px}button:hover{border-color:var(--teal);color:var(--teal);background:var(--pale)}button.primary{background:var(--teal);border-color:var(--teal);color:white}button:disabled{opacity:.5;cursor:default}button:focus-visible,input:focus-visible,summary:focus-visible,textarea:focus-visible{outline:3px solid #69bdaa;outline-offset:2px}
@@ -20,9 +20,9 @@
 <div class="bar mix"><label for="idx" data-en="Family index j">样本序号 j</label><input id="idx" value="0" inputmode="numeric"><button id="load" data-en="Load sample">载入样本</button><div id="sampleRule" class="hint" aria-live="polite"></div></div>
 <label for="target" data-en="Ordered target · 6 or 7 integers">有序目标解　6 或 7 个整数</label><textarea id="target" rows="2" spellcheck="false"></textarea>
 <label for="center" data-en="Paired center A · same length">配对中心 A　与目标等长</label><textarea id="center" rows="2" spellcheck="false"></textarea>
-<div class="bar"><button class="primary" id="solve" data-en="Recover parameters">反推参数</button><button id="first" data-en="Choose a center (§19.4)">按定理 39 选中心</button><button id="find" data-en="Search small weights">试小权重</button></div>
+<div class="bar"><button class="primary" id="solve" data-en="Recover parameters">反推参数</button><button id="judge" data-en="Test seven · one or two moves">七项判一步、试两步</button><button id="first" data-en="Choose a center (§19.4)">按定理 39 选中心</button><button id="find" data-en="Search small weights">试小权重</button></div>
 <p class="note" id="msg" role="status"></p>
-<details><summary data-en="Center rules and search limit">中心怎么填，试到什么范围</summary><p class="hint" data-en="A uses three opposite pairs and one extra zero for seven. Leave it empty to try a direct section and then Theorem 39. Small search tries primitive weights of height at most 3. Failure is inconclusive.">A 由三对相反数组成，七项时另加一个 0。留空时先检查直接截面，再用定理 39 选中心。小权重搜索会试绝对值至多 3 的本原权重。未命中不能推出不可反推。</p></details>
+<details><summary data-en="Center rules and search limit">中心怎么填，试到什么范围</summary><p class="hint" data-en="A uses three opposite pairs and one extra zero for seven. Leave the center blank for direct testing, followed by Theorem 39 in six slots or the seven-term decision test. Small search tries primitive weights of height at most 3. Failure is inconclusive.">A 由三对相反数组成，七项时另加一个 0。留空时先检查直接截面。六项再按定理 39 选中心，七项则执行一步判定和两步试算。小权重搜索会试绝对值至多 3 的本原权重。未命中不能推出不可反推。</p></details>
 </section>
 <section class="card"><div class="bar title"><h2 data-en="2 · Exact replay">2　逐项回放</h2><span id="badge" role="status" class="badge"></span></div>
 <div class="matrix" id="matrix"></div>
@@ -43,8 +43,9 @@
 <div class="bar title"><h3 data-en="Reading the result">如何判断是否完成反推</h3><button id="open" data-en="Import JSON">导入 JSON</button><input type="file" accept=".json,application/json" id="file" hidden></div>
 <p class="hint" data-en="Lemma 41 uses the gcd G₀ of the three pair sums. G also counts the singleton. In the first example t = 20 + 2j. For j = 0 the old multiplier μ is 200 and the new ν is 1. The fixed chart modulus M can still exceed 1.">引理 41 中，G₀ 只计三个配对和，G 还计入单独一项。首个样例取 t = 20 + 2j。序号为 0 时，同一中心的旧倍率 μ 为 200，新倍率 ν 为 1。公式的固定模数 M 仍可大于 1。</p>
 <p class="hint" data-en="Theorem 42 applies when Y lies in section E, M or S and ν stays within a fixed bound. Theorem 39 can select ν = 1 outside elementary cases but may miss all three sections. The witness inverse uses gcds without factoring.">定理 42 需要中间解 Y 进入 E、M 或 S 截面，且 ν 有统一上界。除简单配对情形外，定理 39 总能选到 ν = 1 的第一步中心，但 Y 可能错过全部截面。给定合适中心，反推无需分解大整数。</p>
+<p class="hint" data-en="The seven-term test searches all isolated intersections with section M. It reports exceptions separately. If no witness appears, both moves are tried with weights from −1 to 1. The second sample rules out every single move and reaches a section in two.">七项判定检查与 M 截面的孤立交点，另列出未覆盖的例外。未找到一步见证时，两步搜索仅试 −1、0、1 三种权重。第二个样本可以排除所有一步配对中心，再用两步命中截面。</p>
 <p class="hint" data-en="These tests do not establish an independent general cover for six or seven variables. All computation runs locally.">计算器可验证一组输入和公式的回放。六、七项独立的一般全覆盖仍待完成。计算仅在本机进行。</p></section>
-</main><footer class="hint"><a id="article" href="../../zh/multicubes/" data-en="Article and previous versions">文章与历次版本</a>　·　<a id="source" href="section20-v1.14.zip" data-en="Source and tests">源码及测试</a>　·　<a id="other" href="../sections/" data-en="Section calculator">直接截面计算器</a></footer>
+</main><footer class="hint"><a id="article" href="../../zh/multicubes/" data-en="Article and previous versions">文章与历次版本</a>　·　<a href="../multicubes-v1.14-supplement-en.pdf" data-en="One and two moves">一步与两步的证明</a>　·　<a id="source" href="section20-v1.14.zip" data-en="Source and tests">源码及测试</a>　·　<a id="other" href="../sections/" data-en="Section calculator">直接截面计算器</a></footer>
 <dialog id="dlg"><h3 id="dtitle"></h3><textarea id="dt" rows="8" spellcheck="false"></textarea><p class="note" id="derr"></p><div class="bar"><button id="apply" class="primary" data-en="Apply">应用</button><button id="cancel" data-en="Cancel">取消</button></div></dialog>
 <script>
 /* v1.14, §§19–20. Integer-only formulas. All indices internal to this module start at 0. */
@@ -446,6 +447,10 @@ function weakRaw(cfg,t){
 }
 
 function raw(cfg,t){
+ if(cfg.mode==='two'){
+  let A=paired(7,cfg.L,[t.A_1,t.A_2,t.A_3]),A2=paired(7,cfg.L2,[t.B_1,t.B_2,t.B_3]);
+  let R=raw(cfg.inner,t).F;return {R,F:T(A,T(A2,R)),A,A2}
+ }
  if(cfg.special)return weakRaw(cfg,t);
  if(cfg.mode==='pairs'){let R=paired(cfg.perm.length,cfg.H,[t.a,t.b,t.c]);return {F:R,R,d:1n}}
  let q=1n,d=1n;const tt={...t};
@@ -591,7 +596,107 @@ function direct(X){
  ok(eq(run(q).X,X),'direct');return q
 }
 
-return {weakOrder,weakRaw,direct,choose,first,solve,C,B,ct,T,eq,gcd,div,seq,abs,slots,lists,pairs,paired,raw,sections,compile,witness,run,section,prod,labels};
+/* Supplement B. All isolated M-section intersections of a paired affine space.
+   A negative result is certified only when complete is true. */
+function oneSeven(X){
+ const f=ct(X);ok(X.length===7&&f&&!C(X),'seven');
+ const Y=X.map(x=>x/f),total=sum(Y),mean=div(total,3n);
+ const unresolved={S:total===0n,rank:0,lines:0};
+ let best=null,seen=new Set(),rows=0,tests=0,linear=0,constant=0,square=0;
+ if(!sections(Y).next().done)return {direct:true};
+ const ix=seq(7),part=[];
+ for(const a of ix)for(let b=a+1;b<7;b++)for(let c=b+1;c<7;c++){
+  const J=[a,b,c],I=ix.filter(x=>!J.includes(x));
+  part.push({I,J,lambda:sum(I.map(i=>Y[i]))})
+ }
+ function root(n){
+  if(n<0n)return null;
+  if(n<2n)return n;
+  const l=Number(n&15n);if(l!==0&&l!==1&&l!==4&&l!==9)return null;
+  let x=1n<<BigInt(Math.ceil(n.toString(2).length/2));
+  for(;;){const t=(x+n/x)>>1n;if(t>=x)break;x=t}
+  return x*x===n?x:null
+ }
+ for(const match of lists(7)){
+  const {j,L}=match,s=L.map(([i,k])=>Y[i]+Y[k]),b=L.map(([i,k])=>Y[i]**2n-Y[k]**2n),G0=ct(s);
+  if(!G0)continue;
+  for(const {I,J,lambda} of part){
+   const l=L.map(([i,k])=>BigInt(+I.includes(i)-I.includes(k)));
+   for(let z of J){
+    const q=L.findIndex(p=>p.includes(z));
+    if(q<0){
+     if(Y[z]===mean&&(lambda===0n||l.some(x=>x!==0n)))unresolved.rank++;
+     continue
+    }
+    let h=[0n,0n,0n],v=h.slice();
+    h[q]=(L[q][0]===z?1n:-1n)*(mean-Y[z]);
+    const rhs=-lambda-l[q]*h[q],p=l.findIndex((x,i)=>i!==q&&x!==0n);
+    if(p<0){if(!rhs)unresolved.rank++;continue}
+    rows++;
+    const r=3-p-q;h[p]=rhs*l[p];v[r]=1n;v[p]=-l[r]*l[p];
+    const A=dot(s,v.map(x=>x*x)),B0=dot(v,h.map((x,i)=>2n*s[i]*x+b[i])),C0=dot(h,h.map((x,i)=>s[i]*x+b[i]));
+    function candidate(a,c){
+     let w=h.map((x,i)=>c*x+a*v[i]),content=ct(w);
+     if(!content)return false;
+     w=w.map(x=>x/content);
+     let center=paired(7,L,w),D=B(center,Y);if(!D)return false;
+     const key=center.map(x=>sg(center.find(v=>v!==0n))*x).join(',');
+     const R=T(center,Y),e=ct(R),g=gcd(D,B(Y,center)),nu=div(g*g,e*G0),kap=div(abs(D)**3n,e*e);
+     ok(sum(I.map(i=>R[i]))===0n&&sum(R)===3n*R[z]&&C(R)===0n,'section intersection');
+     seen.add(key);
+     if(!best||nu<best.nu||nu===best.nu&&kap<best.kap)best={A:center,match,nu,kap,I,z};
+     return true
+    }
+    if(!A){
+     if(B0){linear++;candidate(-C0,B0)}
+     else{constant++;if(!C0&&(candidate(0n,1n)||candidate(1n,1n)))unresolved.lines++}
+     continue
+    }
+    tests++;const a=root(B0*B0-4n*A*C0);if(a===null)continue;square++;
+    candidate(a-B0,2n*A);if(a)candidate(-a-B0,2n*A)
+   }
+  }
+ }
+ return {best,count:seen.size,complete:!unresolved.S&&!unresolved.rank&&!unresolved.lines,unresolved,rows,tests,linear,constant,square}
+}
+
+function twoCompile(X,A,B0){
+ const z=witness(X,A),w=witness(z.Y,B0),end=direct(w.Y);
+ ok(end,'third point missing a section');
+ const m=pairs(z.A),l=pairs(w.A),cfg={mode:'two',ring:end.cfg.ring,perm:seq(7),L:m.L,L2:l.L,inner:end.cfg};
+ const t=Object.fromEntries(Object.entries(end.b).map(([k,x])=>[k,x+end.D*end.params[k]]));
+ for(let i=0;i<3;i++){t['A_'+(i+1)]=z.A[m.L[i][0]];t['B_'+(i+1)]=w.A[l.L[i][0]]}
+ const D=end.D**4n*abs(z.kap)*w.kap**2n,params={scale:sg(z.kap)*z.G},b={};
+ for(let [k,x] of Object.entries(t)){b[k]=cen(x,D);params[k]=div(x-b[k],D)}
+ const out={cfg,b,params,D,z:{...z,second:w}};
+ ok(eq(run(out).X,X),'two moves');return out
+}
+function twoShort(X){
+ const n=X.length,weights=[],choices=[],seen=new Set();
+ for(let a=0;a<=1;a++)for(let b=-1;b<=1;b++)for(let c=-1;c<=1;c++){
+  if(!a&&(b<0||!b&&c<=0))continue;
+  weights.push([a,b,c].map(BigInt))
+ }
+ for(let {L} of lists(n))for(let w of weights){
+  let A=paired(n,L,w),key=A.map(t=>t*sg(A.find(v=>v!==0n))).join();
+  if(!seen.has(key)){seen.add(key);choices.push(A)}
+ }
+ const starts=[];
+ for(let A of choices)if(B(A,X))starts.push(witness(X,A));
+ starts.sort((l,r)=>Number(abs(l.kap)-abs(r.kap))||Number(abs(l.D)-abs(r.D)));
+ let best=null;
+ for(let z of starts){
+  if(best&&abs(z.kap)>=best.cost)break;
+  for(let a of choices){
+   if(!B(a,z.Y)||sections(T(a,z.Y)).next().done)continue;
+   const w=witness(z.Y,a),cost=abs(z.kap)*w.kap*w.kap;
+   if(!best||cost<best.cost)best={cost,a:z.A,b:a}
+  }
+ }
+ return best?twoCompile(X,best.a,best.b):null
+}
+
+return {twoCompile,twoShort,oneSeven,weakOrder,weakRaw,direct,choose,first,solve,C,B,ct,T,eq,gcd,div,seq,abs,slots,lists,pairs,paired,raw,sections,compile,witness,run,section,prod,labels};
 })();
 if(typeof module!=='undefined')module.exports=Lift;
 
@@ -630,10 +735,10 @@ if(en){
 }
 const int=x=>{let t=String(x).trim().replaceAll('−','-');if(!/^[+-]?[0-9]+$/.test(t))throw Error(L('请输入十进制整数。','Enter decimal integers.'));return BigInt(t)};
 const parse=s=>s.trim().replace(/[\[\]（）()]/g,' ').trim().split(/[\s,，;；、]+/).filter(Boolean).map(int);
-let chart=null,X=[],origin={},a0=[],history=[],latest=[],version=0,kind=Math.max(0,Math.min(4,Number(qs.get('case')??4)||0))|0;
-const names=['6　·　v³','7　·　v³','6　·　ℓ','7　·　ℓ',L('七项 · μ 降至 ν','Seven · μ to ν')], el=tag=>document.createElement(tag);
-for(let i of [4,0,1,2,3]){
- const b=el('button');b.dataset.sample=String(i);b.textContent=names[i]+(i===4?'':L(' 增长',' grows'));b.onclick=()=>load(i);$('cases').append(b)
+let chart=null,X=[],origin={},a0=[],history=[],latest=[],version=0,kind=Math.max(0,Math.min(5,Number(qs.get('case')??4)||0))|0;
+const names=['6　·　v³','7　·　v³','6　·　ℓ','7　·　ℓ',L('七项 · μ 降至 ν','Seven · μ to ν'),L('七项 · 恰好两步','Seven · Exactly two moves')], el=tag=>document.createElement(tag);
+for(let i of [4,5,0,1,2,3]){
+ const b=el('button');b.dataset.sample=String(i);b.textContent=names[i]+(i>=4?'':L(' 增长',' grows'));b.onclick=()=>load(i);$('cases').append(b)
 }
 const badge=(s,w=false)=>{put('badge',s);$('badge').className='badge'+(w?' warn':'')};
 function stale(){
@@ -647,7 +752,8 @@ function checkX(){
 }
 function showExplain(o){
  const z=o.z;let r=[];
- if(z.kap!==undefined)r=[['|κ|',Lift.abs(z.kap)],['Q',z.Q],[L('旧 μ','Old μ'),z.mu],[L('新 ν','New ν'),z.nu]];
+ if(z.second)r=[['κ₁',z.kap],['κ₂',z.second.kap],['M',o.D],[L('步数','Moves'),2]];
+ else if(z.kap!==undefined)r=[['|κ|',Lift.abs(z.kap)],['Q',z.Q],[L('旧 μ','Old μ'),z.mu],[L('新 ν','New ν'),z.nu]];
  else r=[['n',X.length],['M',o.D]];
  $('matrix').replaceChildren();
  for(let [key,x] of r){
@@ -656,6 +762,10 @@ function showExplain(o){
  const L0=o.cfg?.L||o.match?.L||[];
  const row=L0.map(([i,j])=>'('+(i+1)+','+(j+1)+')').join(' ');
  put('trace',[row?'L = '+row:'','Y = ('+z.Y.join(', ')+')',...['D','h','e','u','v','w','kap','G0','G1','m','ell','mu','Q','nu','ratio','c','d','q'].filter(k=>z[k]!==undefined).map(k=>({ell:'ℓ',kap:'κ',mu:'μ',nu:'ν',ratio:'G₀/G',G1:'G'}[k]||k)+' = '+z[k]),o.cfg?'M = '+o.D+'\n'+render({chart:o.cfg,b:o.b}):''].filter(Boolean).join('\n'));
+ if(z.second){
+  put('gain',L('第一个中心 A = ','First center A = ')+z.A.join(', ')+L('。第二个中心 B = ',' · Second center B = ')+z.second.A.join(', '));
+  put('trace','Z = ('+z.second.Y.join(', ')+')\n'+$('trace').textContent)
+ }
  if(z.nu!==undefined)put('gain',o.cfg?
    (z.mu>z.nu?L('相同配对下，剩余倍率从 ','Same matching. The multiplier falls from ')+z.mu+L(' 降到 ',' to ')+z.nu+L('，两者相差 ',' by a factor of ')+z.ratio+L(' 倍。','.') : L('此配对的两种倍率相同。','The two multipliers agree for this matching.')):
    L('已算出 ν，但仍缺少能反推的截面。','ν computed. The section condition is still missing.'));
@@ -678,7 +788,7 @@ function withCenter(x,a){
 function attach(o,a=[]){
  showExplain(o);a0=a;history=[];if(!o.cfg)return;
  chart=o;origin={...o.params};$('editor').hidden=false;
- put('route',[o.cfg.ring+' / '+o.cfg.mode,'M = '+o.D,o.z.q?'q = '+o.z.q:'',o.z.kap!==undefined?L('给定中心','Given center'):L('直接截面','Direct section')].filter(Boolean).join('　·　'));
+ put('route',[o.cfg.ring+' / '+o.cfg.mode,'M = '+o.D,o.z.q?'q = '+o.z.q:'',o.z.second?L('两步反推','Two moves'):o.z.kap!==undefined?L('给定中心','Given center'):L('直接截面','Direct section')].filter(Boolean).join('　·　'));
  put('editTitle',L('3　自由整数参数 · ','3 · Free integer parameters · ')+Object.keys(origin).length);
  $('filter').value='';$('show').value='all';fields();update()
 }
@@ -701,6 +811,12 @@ function load(i){
  action(()=>{
   let h=int($('idx').value);if(h<0n)throw Error(L('样本序号须非负。','Use a nonnegative index.'));
   kind=i;let n=i%2?7:6,t=i===4?20n+2n*h:11n+8940n*h;
+  if(i===5){
+   $('target').value=[13n,-1n,-1n,-2n,-9n,-9n,-9n].map(x=>x*(1n+h)).join(', ');$('center').value='';
+   put('sampleRule',L('补充命题 B · 将目标整体乘以 j + 1。','Proposition B · Scale the target by j + 1.'));
+   [...$('cases').children].forEach(b=>b.setAttribute('aria-pressed',String(i===Number(b.dataset.sample))));
+   $('lang').setAttribute('href','?case=5&lang='+(en?'zh':'en'));judge();return
+  }
   const {X:x,A:a}=i===4?((v)=>({X:v.P,A:v.A}))(extra(t)):(i<2?family:family2)(n,t);
   put('sampleRule',(i===4?'§20.6 · t = 20 + 2j':'§19.5 · t = 11 + 8940j')+L('。序号只用于生成样本。','. The index only changes the example.'));
   $('target').value=x.join(', ');$('center').value=a.join(', ');
@@ -709,6 +825,34 @@ function load(i){
   solve();if(chart)put('msg','t = '+t)
  })
 }
+function judge(){
+ stale();action(()=>{
+  X=checkX();
+  if(X.length!==7)throw Error(L('这项判定仅用于七项。六项可使用反推参数或试小权重。','This decision test is for seven entries. Use center recovery or small weights in six.'));
+  $('center').value='';
+  let direct=Lift.direct(X);if(direct){attach(direct);put('msg',L('直接截面，零步即可。','Direct section. No moves needed.'));return}
+  const o=Lift.oneSeven(X);
+  let status=o.complete?L('已穷尽一步。','One move exhausted. '):L('未穷尽所有中心。','Partial list of centers. ');
+  if(o.best){
+   $('center').value=o.best.A.join(', ');attach(withCenter(X,o.best.A),o.best.A);
+   status+=L('找到 ','Found ')+o.count+L(' 个不同的有理中心方向。',' rational center directions.');
+   if(o.complete)status+=L('最小 ν = ',' Minimum ν = ')+o.best.nu;
+  }else{
+   status+=o.complete?L('任何配对中心都无法一步进入 E、M、S。','No paired center can reach a section in one move. '):L('尚无一步见证。','No one-move witness yet. ');
+   let q=Lift.twoShort(X);
+   if(q){
+    attach(q);status+=o.complete?L('最少两步，已还原。','Minimum two moves. Exact recovery.'):L('已找到两步回放。','Two-move replay available.');
+   }else{
+    badge(o.complete?L('已排除一步','One move excluded'):L('未判定','Undecided'),true);
+    status+=L('两步只试了绝对值不超过 1 的权重。','The two-move search only used weights of height at most one.')
+   }
+  }
+  if(!o.complete)status+=L(' 未穷尽的情形包括',' Untested cases include ')+[o.unresolved.S?'S':'',o.unresolved.rank?L('线性条件相关','dependent constraints'):'',o.unresolved.lines?L('整条直线','whole lines'):''].filter(Boolean).join(' / ')+L('。','.');
+  put('msg',status);
+  put('trace',L('二次方程数 ','Quadratics ')+o.tests+L('，判别式为平方的个数 ',' · square discriminants ')+o.square+'\n'+$('trace').textContent)
+ })
+}
+
 function find(){
  stale();action(()=>{
   X=checkX();$('center').value='';let direct=Lift.direct(X);if(direct)return attach(direct);
@@ -795,7 +939,7 @@ function dialog(key){
  }
 }
 $('save').onclick=()=>{
- const data=render({format:'secant-1.14',target:X,center:a0,params:chart.params,output:latest,chart:chart.cfg,b:chart.b,M:chart.D});
+ const data=render({format:'secant-1.14',target:X,center:a0,two:chart.z.second?[chart.z.A,chart.z.second.A]:undefined,params:chart.params,output:latest,chart:chart.cfg,b:chart.b,M:chart.D});
  let link=el('a');link.href=URL.createObjectURL(new Blob([data],{type:'application/json'}));link.download='cube-replay-'+X.length+'.json';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),3000)
 };
 $('open').onclick=()=>$('file').click();
@@ -804,7 +948,7 @@ $('file').onchange=async()=>{
  try{
   let r=JSON.parse(await f.text());if(r.format!=='secant-1.14')throw Error('format');
   let x=r.target.map(int),a=r.center.map(int);if(![6,7].includes(x.length)||Lift.C(x))throw Error('target');
-  let o=a.length?withCenter(x,a):Lift.direct(x);
+  let o=r.two?Lift.twoCompile(x,r.two[0].map(int),r.two[1].map(int)):a.length?withCenter(x,a):Lift.direct(x);
   if(!o?.cfg||render(o.cfg)!==render(r.chart)||render(o.b)!==render(r.b)||o.D!==int(r.M))throw Error('chart');
   let p=Object.fromEntries(Object.keys(o.params).map(k=>[k,int(r.params[k])]));
   if(!Lift.eq(Lift.run({...o,params:p}).X,r.output.map(int)))throw Error('output');
@@ -813,7 +957,7 @@ $('file').onchange=async()=>{
 };
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(latest.join(', '));put('msg',L('已复制结果。','Result copied.'))}catch{put('msg',L('请选中结果后复制。','Select the output to copy.'))}};
 $('target').oninput=()=>{stale();$('center').value=''};$('center').oninput=stale;
-$('solve').onclick=()=>solve();$('first').onclick=()=>solve(true);$('find').onclick=find;$('load').onclick=()=>load(kind);
+$('judge').onclick=judge;$('solve').onclick=()=>{if(!$('center').value.trim()){try{if(parse($('target').value).length===7)return judge()}catch{}}solve()};$('first').onclick=()=>solve(true);$('find').onclick=find;$('load').onclick=()=>load(kind);
 $('undo').onclick=()=>{if(history.length)replace(history.pop())};$('reset').onclick=()=>{push();replace(origin)};$('filter').oninput=hideRows;$('show').onchange=hideRows;
 $('bulk').onclick=()=>dialog('');$('cancel').onclick=()=>$('dlg').close();load(kind)
 })();

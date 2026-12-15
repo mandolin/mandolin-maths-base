@@ -1,3 +1,18 @@
+260 primitive height <= 15 up to permutations and overall sign, excluding zeros and opposite pairs
+{
+  "counts": {
+    "direct": 76,
+    "completeHit": 20,
+    "completeMiss": 1,
+    "openHit": 163,
+    "openMiss": 0
+  },
+n = 6 local table at p = 1223 counts by crossing number {0: 45, 2: 180}
+n = 7 local table at p = 1223 counts by crossing number {0: 315, 1: 1260, 2: 1260, 3: 840}
+This checks the table and a sample involution at one prime. Simultaneous choices at distinct primes use the proof.
+Inconsistent linear constraints 3465 quadratics 7560 distinct discriminants 204
+Negative 2268 nonnegative squares 0
+Two-move witness and exact return verified
 Section 20. Exact symbolic identities for both cubic sums and both polars verified.
 All 35 four-entry sums have a nonzero constant term and no change of coefficient sign at t = 2+2j.
 {
