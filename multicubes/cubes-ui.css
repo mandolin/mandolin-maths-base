@@ -189,3 +189,8 @@ button:disabled:hover{background:inherit;color:inherit}
 #pairReport .proof{overflow-wrap:anywhere;margin:12px 0}#pairReport p,.proof.good p{margin:6px 0}
 #pairReport details,.proof.good details{margin-top:8px}
 .proof.good details div{overflow-wrap:anywhere}
+
+.deepbox{border:1px solid var(--line,#cbdad5);border-radius:10px;padding:10px 12px;margin:14px 0;background:rgba(12,110,98,.045)}
+.deepbox .actions{margin:0 0 6px;display:flex;gap:7px;flex-wrap:wrap}
+.deepbox small{line-height:1.5;color:#52655f}.deepbox small a{color:#106457}.deepbox p:empty{display:none}
+#deep{background:#e4f5ef;color:#115c50;border-color:#95cabb}#deepInfo{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}

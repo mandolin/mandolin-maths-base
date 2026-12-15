@@ -1,0 +1,14 @@
+Multicubes optional factorization worker
+
+Includes the unmodified rusqsieve 0.5.0 scalar binary and the unmodified abi.js
+and numtheory.js from https://github.com/metastable-void/rusqsieve/tree/4b150834b57636f6ebc350a81321a15c1cd901d2/docs
+Copyright the rusqsieve contributors. Redistributed under the Apache License,
+Version 2.0. The upstream project offers Apache-2.0 OR MPL-2.0.
+See LICENSE-APACHE here for the complete Apache license.
+Source and build instructions are in the upstream repository at the revision above.
+
+rusqsieve.wasm  SHA256 6d1e0cc21c32036353f7f5b33ac53e620a8cef00ab713f7c8aa4074344527d23
+engine.mjs and worker.js are local integration code. They implement a single-worker
+host with size and time limits. No requests containing target integers are made.
+The offline single-file wrapper combines the cited scripts, strips module exports
+and imports, and embeds the unchanged binary. Originals are also included.

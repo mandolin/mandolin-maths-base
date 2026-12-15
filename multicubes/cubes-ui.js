@@ -460,8 +460,58 @@ function make(){
 }
 
 
+let running=null,killTimer;
+function haltDeep(){
+ if(running){running.terminate();running=null}
+ clearTimeout(killTimer);
+ if($('deep'))$('deep').disabled=false;
+ if($('halt'))$('halt').disabled=true;
+ if($('deepInfo'))$('deepInfo').textContent='';
+}
+function deepSearch(){guard(()=>{
+ cancelScan();
+ const y=list($('target').value,n,520);
+ if(math.C(y)!==0n){render(y,null);return}
+ const g=math.content(y)||1n;
+ if(y.some(x=>math.abs(x/g)>1n<<440n))fail(l('深度搜索限本原坐标绝对值不超过 2⁴⁴⁰。','The primitive magnitude limit is 2⁴⁴⁰.'));
+ if(typeof Worker!=='function'||typeof WebAssembly!=='object')fail(l('当前环境不支持后台 WebAssembly。仍可使用独立反推。','WebAssembly workers are unavailable. Independent recovery remains available.'));
+ const info=$('deepInfo'),start=Date.now();
+ render(y,null,l('立方和已核对。搜索进度见输入区。','Sum verified. See the input panel for progress.'));
+ const worker=new Worker('../solver/worker.js?v=20261215-w1');
+ running=worker;
+ $('deep').disabled=true;$('halt').disabled=false;
+ info.textContent=l('正在载入本地计算模块…','Loading the computation module…');
+ const done=t=>{if(running!==worker)return;haltDeep();info.textContent=t};
+ const stopmsg=l('后台搜索已结束，未取得证书。','Background search ended without a certificate.');
+ function abort(t){if(running!==worker)return;done(t);render(y,null,stopmsg)}
+ killTimer=setTimeout(()=>abort(l('已达 60 秒限时，未命中不能排除其他参数。','60-second budget reached. Other preimages may exist.')),60000);
+ const failed=()=>abort(l('后台模块未完成。请尝试独立反推或离线包。','The worker could not finish. Try the regular search or offline bundle.'));
+ worker.onerror=failed;
+ worker.onmessage=event=>{
+  if(worker!==running)return;
+  const {type,d,phase,stage,stats,bits}=event.data;
+  if(type==='error'){failed();return}
+  const elapsed=((Date.now()-start)/1000).toFixed(1);
+  const line=l('已拆分 ','Splits ')+stats.splits+l(' 次 · 尝试 ',' · attempts ')+stats.candidates+' · '+elapsed+' s';
+  if(type==='progress'){
+   const alg={rho:'Pollard–Brent',ecm:'ECM',siqs:'SIQS'}[phase];
+   info.textContent=(stage+1)+'/3 · '+alg+' · '+bits+' bit · '+line;return
+  }
+  if(type!=='answer'){failed();return}
+  done(line+' · '+l('调用次数 ','Calls ')+'ρ '+stats.rho+' / ECM '+stats.ecm+' / SIQS '+stats.siqs);
+  guard(()=>{
+   if(!d){render(y,null,l('深度搜索未命中。有限的分解和分组尝试无法排除所有原像。','Deep search missed. The factorization and grouping budgets are finite.'));return}
+   if(d.n!==n||!(d.kind==='atlas'||CubePair.accepts(d.kind))||String(math.run(d))!==String(y))fail('invalid');
+   render(y,d,l('后台独立反推命中。主页面复算了编号和全部原始坐标。','Background recovery succeeded. The page rechecked the index and all original coordinates.'));
+   if(n===6)pairChecks(y);
+  });
+ };
+ worker.postMessage(y);
+})}
+
 let scanEpoch=0;
 function cancelScan(){
+ haltDeep();
  scanEpoch++;
  if($('sweep'))$('sweep').disabled=false;
  if($('stopSweep'))$('stopSweep').disabled=true;
@@ -518,6 +568,7 @@ function verify(){
  <textarea spellcheck="false" id="target" rows="6"></textarea>
  <div class="actions"><button class="primary" id="verify">${l('验算立方和','Check sum')}</button><button id="back">${l('反推参数','Recover')}</button>${n>=6&&n<=120?'<button id="blind">'+l('独立反推 · 不用预设','Recover without presets')+'</button>':''}</div>
  ${n>=6&&n<=9?'<div class="actions"><button id="audit">'+l('检查全部直接配对','Audit direct pairings')+'</button>'+(n===6?'<button id="case6">'+l('六项障碍实例','Six-term obstruction')+'</button>':'')+'</div><div id="pairReport" aria-live="polite"></div>':''}
+ ${n>=6&&n<=120?'<div class="deepbox"><div class="actions"><button id="deep">'+l('深度反推 · Wasm','Deep recovery · Wasm')+'</button><button id="halt" disabled>'+l('停止深度反推','Stop deep search')+'</button>'+(n===6?'<button id="hard6">'+l('载入分解难例','Load factoring challenge')+'</button>':'')+'</div><p class="hint" id="deepInfo" role="status"></p><small>'+l('本机单线程后台运行，限时 60 秒。仅在需要时分解系数。可随时停止。','One local worker, 60 seconds. Factors coefficients as needed. Stop at any time.')+' <a href="../solver/NOTICE.txt" target="_blank" rel="noopener">rusqsieve 0.5.0</a></small></div>':''}
  ${n>=6&&n<=120?'<details><summary>'+l('直接配对的有界检验 · 推论 18','Bounded direct-pair test · Corollary 18')+'</summary><p class="hint">'+l('限无零项、绝对值互异、本原高度 ≤ 10⁸⁰ 的解。六至九项检查全部配对，十项起选五对。按证明给出的有限界搜索，可能耗时极长，建议先试独立反推。可中止。','Requires nonzero distinct magnitudes and primitive height ≤ 10⁸⁰. Tests every pairing for 6–9 terms or selects five pairs from 10 on. The finite bound can be enormous. Try independent recovery first. You can stop this check.')+'</p><div class="actions"><button id="sweep">'+l('开始有界检验','Start bounded test')+'</button><button id="stopSweep" disabled>'+l('停止','Stop')+'</button></div><p id="scanProgress" class="hint" aria-live="polite"></p></details>':''}
  <p class="hint">${l('反推后可逐坐标比较、保存证书，或把参数送回生成页。','After recovery, compare coordinates, save the certificate or send the inputs to the generator.')}</p>
  ${n===12?`<details><summary>${l('指定中心与分组','Specify centers and layout')}</summary>
@@ -528,6 +579,11 @@ function verify(){
  <button id="strict">${l('仅用这些中心反推','Try only these centers')}</button></details>`:''}
  <p class="hint">${n>=6&&n<=9?l('先尝试直接配对，再试一次割线。仅覆盖第 10 节的部分编号。配对检查与参数搜索分别进行。','Try pairings and then one secant. Only a subset of Section 10 is searched. The pairing audit runs separately.'):n>=10&&n<=120?l('独立反推跳过样例和目标专用余类，搜索论文范围内的编号。挑战样例由小整数公式生成并自动独立反推，有限搜索未命中不排除其他参数。','Independent recovery skips presets and target-specific classes. Challenge generates a test from the small-input formula and immediately runs this search. It may miss valid inputs.'):l('本项数仅提供已知分支与快捷反推。','Only existing branches and shortcuts are available at this size.')}</p>
  <p class="error" id="err" role="alert"></p>`;
+ if($('deep')){
+  $('deep').onclick=deepSearch;
+  $('halt').onclick=()=>{haltDeep();$('deepInfo').textContent=l('已停止。','Stopped.');render(list($('target').value,n,520),null,l('已停止后台搜索，未作判定。','Search stopped without a conclusion.'))};
+  if($('hard6'))$('hard6').onclick=()=>{$('target').value='684244818657773 55697919205297 5102866216201347 -3009140063594811 17908962068645201 -18018402676481327';test()};
+ }
  if($('sweep')){$('sweep').onclick=runScan;$('stopSweep').onclick=()=>{cancelScan();$('scanProgress').textContent=l('已停止，尚无判定。','Stopped without a conclusion.')}};
  $('target').value=p.join(' ');$('controls').oninput=dirty;
  if($('audit'))$('audit').onclick=()=>guard(()=>pairChecks(list($('target').value,n)));
@@ -731,6 +787,9 @@ $('lang').onclick=event=>{
 };
 if(cache.has(n))restore();
 mode=initialMode;panel(initialMode);restoreForm();
+if(n===6&&url.searchParams.get('example')==='factor'&&initialMode==='make'&&!cache.size){
+ panel('check');$('hard6').click();
+}
 if(n===6&&url.searchParams.get('example')==='obstruction'&&initialMode==='make'&&!cache.size){
  panel('check');$('case6').click();
 }

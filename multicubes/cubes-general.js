@@ -303,7 +303,13 @@ function factors(x,heavy,fuel){
  for(const p of smallPrimes){if(p*p>q)break;while(q%p===0n){push(p);q/=p}}
  function tail(r){
   if(r===1n)return true; if(r===2n||r===3n){push(r);return true}
-  if(powmod(2n,r-1n,r)===1n&&powmod(3n,r-1n,r)===1n){push(r);return true}
+  const engine=globalThis.CubeSplitter;
+  if(engine?engine.prime(r):powmod(2n,r-1n,r)===1n&&powmod(3n,r-1n,r)===1n){push(r);return true}
+  if(engine&&heavy){
+   const a=sqrtFloor(r);if(a*a===r)return tail(a)&&tail(a);
+   const t=engine.split(r);
+   return !!t&&t>1n&&t<r&&r%t===0n&&tail(t)&&tail(r/t);
+  }
   if(!heavy||fuel.left<=0)return false;
   for(const a of [1n,3n,5n]){
    let x=2n,y=2n,z=1n;
