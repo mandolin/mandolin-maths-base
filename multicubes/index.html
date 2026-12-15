@@ -18,15 +18,22 @@
   <main class="shell">
     <article class="reading">
       <h1>Polynomial parametrizations of zero sums of cubes in six or more variables</h1>
-      <p class="meta">Wang Mite · Preprint v1.13 · <time datetime="2026-12-15">15 December 2026</time></p>
+      <p class="meta">Wang Mite · Preprint v1.14 · <time datetime="2026-12-15">15 December 2026</time></p>
       <p class="equation">x₁³ + ⋯ + xₙ³ = 0 &nbsp; (n ≥ 6)</p>
       <ul class="resources">
-        <li><a href="multicubes-v1.13-en.pdf">Paper · PDF</a></li>
-        <li><a href="multicubes-v1.13-en.tex">LaTeX source</a></li>
-        <li><a href="multicubes-v1.13.bib">BibTeX</a></li>
+        <li><a href="multicubes-v1.14-en.pdf">Paper · PDF</a></li>
+        <li><a href="multicubes-v1.14-en.tex">LaTeX source</a></li>
+        <li><a href="multicubes-v1.14.bib">BibTeX</a></li>
         <li><a href="multicubes-verify-v1.5.py">Section 12 · Python verifier</a></li>
         <li><a href="multicubes-checks-v1.5.txt">Run log</a></li>
       </ul>
+      <section>
+        <h2>v1.14 · What the cube of the single entry tells us</h2>
+        <p>Group seven entries into three pairs and a single entry. If Q divides all three pair sums, it divides the cube of the remaining entry. <a href="multicubes-v1.14-en.pdf#page=75">Lemma 41 in Section 20</a> applies this observation in both directions of a secant. The old and new multipliers satisfy μ = ν × G₀/G. Outside the directly paired cases, a first center with ν = 1 can be chosen in both six and seven slots.</p>
+        <p><strong>Theorem 42 also requires the intermediate point to lie in E, M or S.</strong> For any fixed bound on ν, a finite family of integer polynomials covers all integral multiples of the resulting targets with at most 42 free integers per map. Recovery with a witnessing center needs no integer factorization. <a href="multicubes-v1.14-en.pdf#page=50">Theorem 26</a> excludes a single paired move into those sections for some targets. An independent general construction in six and seven variables remains open here.</p>
+        <p><a href="paired7/?lang=en">Try the new calculator</a>. On the same center the default example changes μ = 200 to ν = 1 and recovers 31 editable parameters. Choose a center by Theorem 39 to see a different move with ν = 1 that misses the sections. Load the sample again to restore the witness.</p>
+        <p><a href="multicubes-v1.14-en.pdf#page=78">Infinite family in Section 20.6</a> · <a href="paired7/section20-v1.14.zip">Source and reproduction files</a> · <a href="paired7/checks.txt">Test records</a>. This preprint awaits independent review.</p>
+      </section>
       <section>
         <h2>v1.13 · Cancelling two factors in six and seven slots</h2>
         <p><a href="multicubes-v1.13-en.pdf#page=68">Theorem 38</a> writes the cost of a paired move as |κ| = m v³ and extracts a further factor ℓ from pair sums. For any fixed bound on μ = m / ℓ, a finite list of polynomial maps attains every ordered target admitting such a move into one of three solved sections. Each map uses at most 36 free integers. Recovery given the center requires no factorization.</p>
@@ -151,6 +158,7 @@
         <h2>Status and checks</h2>
         <p>The five-variable case remains open here. This version is a preprint for scrutiny. It has no full formal verification. The v1.5 Python script checks Section 12 arithmetic, inverse examples and vanishing parameters using the standard library. It does not establish strong approximation or completeness. The new argument awaits independent review.</p>
         <p>This work continues the study of the <a href="../four-cubes/index.html">four-cube equation</a>. OpenAI ChatGPT and Codex were used extensively in developing arguments, especially the specialization and seven-variable norm arguments, and in literature searches, checks and drafting. This collaboration also covered the direct construction in Section 8.</p>
+        <p>Archive v1.13 · <a href="multicubes-v1.13-en.pdf">Paper</a> · <a href="multicubes-v1.13-en.tex">Source</a> · <a href="multicubes-v1.13.bib">BibTeX</a></p>
         <p>Archive v1.12 · <a href="multicubes-v1.12-en.pdf">Paper</a> · <a href="multicubes-v1.12-en.tex">Source</a> · <a href="multicubes-v1.12.bib">BibTeX</a></p>
         <p>Archive v1.11 · <a href="multicubes-v1.11-en.pdf">Paper</a> · <a href="multicubes-v1.11-en.tex">Source</a> · <a href="product/section17-v1.11.zip">Verification</a></p>
         <p>Archive v1.10 · <a href="multicubes-v1.10-en.pdf">Paper</a> · <a href="multicubes-v1.10-en.tex">Source</a> · <a href="multicubes-verify-v1.10.py">Verification</a></p>

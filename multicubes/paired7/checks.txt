@@ -1,0 +1,186 @@
+Section 20. Exact symbolic identities for both cubic sums and both polars verified.
+All 35 four-entry sums have a nonzero constant term and no change of coefficient sign at t = 2+2j.
+{
+  "count": 64,
+  "stats": {
+    "T": {
+      "valid": 16,
+      "inverse": 16,
+      "extra": 14,
+      "both": 2,
+      "shared": 1
+    },
+    "V": {
+      "valid": 16,
+      "inverse": 16,
+      "extra": 5,
+      "both": 1,
+      "shared": 0
+    },
+    "I": {
+      "valid": 16,
+      "inverse": 16,
+      "extra": 6,
+      "both": 0,
+      "shared": 0
+    },
+    "D": {
+      "valid": 16,
+      "inverse": 16,
+      "extra": 13,
+      "both": 6,
+      "shared": 2
+    }
+  },
+  "edits": 133,
+  "zeros": 84,
+  "permutes": 32,
+  "signed": 24,
+  "progressions": 14
+}
+{
+  tried: 240,
+  counts: { T: 60, V: 60, I: 60, D: 60 },
+  replays: 240,
+  strict: 1
+}
+zh 149 coefficient changes, JSON, first step, zero, invalid OK
+en 149 coefficient changes, JSON, first step, zero, invalid OK
+{
+  cnt: 142,
+  n6: 2100,
+  n7: 14700,
+  ed: 240,
+  crt: 3532,
+  landed: 0,
+  huge: [
+    { n: 6, max: 3012, q: 1004, chart: '384', k: 30 },
+    { n: 7, max: 3016, q: 1004, chart: '1536', k: 30 }
+  ]
+}
+6 -2*t**2*(t - 1)*(t + 2) 4*t**2*(t**3 - 8*t + 1)
+bad 0
+7 -t**2*(t + 2)*(32*t - 9) t**2*(1024*t**3 - 64*t**2 - 639*t + 18)
+bad 0
+6 8*t 8*t*(t**3 + t**2 - 3*t - 1)
+bad 0
+7 10*t 2*t*(1024*t**3 - 128*t**2 - 127*t - 12)
+bad 0
+[-10368, 2484]
+{2: 23, 3: 3, 149: 1}
+{ total: 28, nonzero: 28, order: 42 }
+{
+ "count": 4801,
+ "replay": 4801,
+ "large": 1387,
+ "change": 754,
+ "signed": 1604,
+ "stats": {
+  "E/cross": {
+   "used": 521,
+sections E 880
+sections M 928
+sections S 6536
+{
+ "count": 38650,
+ "ed": 2077,
+ "zeros": 110,
+ "stats": {
+
+{
+ "stats": {
+  "6": {
+   "N": 106,
+   "ed": 232
+  },
+  "7": {
+   "N": 106,
+   "ed": 232
+  }
+ },
+ "log": [
+  {
+   "n": 6,
+   "ndigits": 2,
+   "max": 4,
+   "coef": "192",
+   "params": 29,
+   "X": [
+    "67",
+    "-1441",
+    "-1668",
+    "1798",
+    "1233",
+    "-379"
+   ],
+   "A": [
+    "12",
+    "-1",
+    "2",
+    "-2",
+    "-12",
+    "1"
+   ],
+   "Y": [
+    "-241",
+    "263",
+    "244",
+    "-266",
+    "21",
+    "45"
+   ],
+   "D": "185900",
+   "kappa": "5324"
+  },
+  {
+   "n": 6,
+   "ndigits": 1004,
+   "max": 3012,
+   "coef": "192",
+   "params": 29
+  },
+  {
+   "n": 7,
+   "ndigits": 2,
+   "max": 7,
+   "coef": "768",
+   "params": 29,
+   "X": [
+    "93952",
+    "-1451059",
+    "-1934013",
+    "1942931",
+    "1435485",
+    "-158640",
+    "-35672"
+   ],
+   "A": [
+    "12",
+    "-1",
+    "3",
+    "-3",
+    "-12",
+    "1",
+    "0"
+   ],
+   "Y": [
+    "-3860",
+    "3882",
+    "3864",
+    "-3886",
+    "87",
+    "89",
+    "88"
+   ],
+   "D": "218709491",
+   "kappa": "1331"
+  },
+  {
+   "n": 7,
+   "ndigits": 1004,
+   "max": 3015,
+   "coef": "768",
+   "params": 29
+  }
+ ]
+}
