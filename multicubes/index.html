@@ -18,15 +18,23 @@
   <main class="shell">
     <article class="reading">
       <h1>Polynomial parametrizations of zero sums of cubes in six or more variables</h1>
-      <p class="meta">Wang Mite · Preprint v1.18 · <time datetime="2026-12-15">15 December 2026</time></p>
+      <p class="meta">Wang Mite · Preprint v1.19 · <time datetime="2026-12-15">15 December 2026</time></p>
       <p class="equation">x₁³ + ⋯ + xₙ³ = 0 &nbsp; (n ≥ 6)</p>
       <ul class="resources">
-        <li><a href="multicubes-v1.18-en.pdf">Paper · PDF</a></li>
-        <li><a href="multicubes-v1.18-en.tex">LaTeX source</a></li>
-        <li><a href="multicubes-v1.18.bib">BibTeX</a></li>
+        <li><a href="multicubes-v1.19-en.pdf">Paper · PDF</a></li>
+        <li><a href="multicubes-v1.19-en.tex">LaTeX source</a></li>
+        <li><a href="multicubes-v1.19.bib">BibTeX</a></li>
         <li><a href="multicubes-verify-v1.5.py">Section 12 · Python verifier</a></li>
         <li><a href="multicubes-checks-v1.5.txt">Run log</a></li>
       </ul>
+      <section>
+        <h2>v1.19 · How many maps are needed?</h2>
+        <p>For each fixed n ≥ 8 the integer polynomials in Section 12 cover every ordered solution together. <a href="multicubes-v1.19-en.pdf#page=98">Theorem 51</a> requires at least 4 original positive-length maps for eight entries, 5 for nine and 6 for ten, even with permutations free. <a href="weights/?lang=en">Check all 105 matchings for four witnesses</a>.</p>
+        <p><a href="secants/?demo=merge&amp;lang=en">One merged map, four primitive examples</a>. In eight entries, with one secant and original modulus 6, cancelling common powers of three merges 3<sup>37</sup> original labels of the same parity. <a href="multicubes-v1.19-en.pdf#page=100">Proposition 53</a> still requires at least two maps of (60) in eight entries. The minimum is unknown. The bound leaves other constructions open.</p>
+        <p><a href="multicubes-v1.19-en.pdf#page=99">Proposition 52</a> gives one integer-valued polynomial tuple up to permutations. It allows a fixed denominator. The question of one integer-coefficient map remains open here.</p>
+        <p><a href="weights/?tab=weights&amp;lang=en">Recover large weights</a>. Section 28 proves polynomial bit-time recovery on a Zariski dense set of primitive points and their multiples for n ≥ 6. Section 29 proves the existence of certificates of linear bit length for all targets for fixed n ≥ 8. Finding a certificate may still be slow. <a href="secants/?lang=en">Auto recovery</a> groups compatible labels and keeps the old label available. Exhaustive recovery is under advanced options.</p>
+        <p>Independent full constructions for six and seven entries remain open here. The preprint awaits independent verification. <a href="weights/section27-29-v1.19.zip">Reproduction package and offline pages</a> · <a href="weights/checks.txt">Checks</a> · <a href="weights/verify-119.py">Verifier</a></p>
+      </section>
       <section>
         <h2>v1.18 · A missed point that passes every congruence test</h2>
         <p>The cubes of <strong>(7, −3, −15, 20, −13, −14)</strong> sum to zero. For every positive integer M, some inputs of the fifteen-parameter formula in Section 23 give this tuple modulo M in one fixed order. Over the integers the point is missed even after all 720 permutations.</p>
@@ -193,6 +201,7 @@
         <h2>Status and checks</h2>
         <p>The five-variable case remains open here. This version is a preprint for scrutiny. It has no full formal verification. The v1.5 Python script checks Section 12 arithmetic, inverse examples and vanishing parameters using the standard library. It does not establish strong approximation or completeness. The new argument awaits independent review.</p>
         <p>This work continues the study of the <a href="../four-cubes/index.html">four-cube equation</a>. OpenAI ChatGPT and Codex were used extensively in developing arguments, especially the specialization and seven-variable norm arguments, and in literature searches, checks and drafting. This collaboration also covered the direct construction in Section 8.</p>
+        <p>Archive v1.18 · <a href="multicubes-v1.18-en.pdf">Paper</a> · <a href="multicubes-v1.18-en.tex">Source</a> · <a href="multicubes-v1.18.bib">BibTeX</a></p>
         <p>Archive v1.17 · <a href="multicubes-v1.17-en.pdf">Paper</a> · <a href="multicubes-v1.17-en.tex">Source</a> · <a href="multicubes-v1.17.bib">BibTeX</a></p>
         <p>Archive v1.16 · <a href="multicubes-v1.16-en.pdf">Paper</a> · <a href="multicubes-v1.16-en.tex">Source</a> · <a href="multicubes-v1.16.bib">BibTeX</a></p>
         <p>Archive v1.15 · <a href="multicubes-v1.15-en.pdf">Paper</a> · <a href="multicubes-v1.15-en.tex">Source</a> · <a href="multicubes-v1.15.bib">BibTeX</a></p>

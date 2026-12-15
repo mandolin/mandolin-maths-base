@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>多立方和 · 分支与权重</title><link rel="icon" href="data:,">
+<style>
+:root{--ink:#133636;--pine:#006355;--muted:#516762;--line:#d4dfda;--mint:#e5f2ea;--brown:#874617;--white:#fffefa;color:var(--ink);background:#f6f6f0;font:16px/1.62 system-ui,"Microsoft YaHei",sans-serif}
+*{box-sizing:border-box}html{scroll-padding:24px}main,header,footer{width:min(1100px,93%);margin:auto}header,footer{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding:18px 0;gap:16px;flex-wrap:wrap}
+a{color:var(--pine);text-underline-offset:.25em}header a{text-decoration:none}header>a{font:bold 20px Georgia,serif;color:var(--ink)}nav,.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}nav{gap:20px;font-size:14px}p,h1,h2,h3{margin:0}h1{font:600 clamp(27px,4vw,43px)/1.27 Georgia,"Songti SC","SimSun",serif;letter-spacing:-.025em;margin:6px 0 12px}h2{font-size:19px}p,small{color:var(--muted)}.top{padding:30px 0 22px;max-width:850px}.key,.chip{color:var(--pine);font:700 12px/1.4 ui-monospace,Consolas,monospace;letter-spacing:.09em}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}.paper{background:var(--white);border:1px solid var(--line);padding:22px;min-width:0;border-radius:12px}.paper>*+*{margin-top:14px}button,input,textarea,select,.upload{font:inherit;font-size:14px;color:var(--ink);border:1px solid #b5c8be;background:white;border-radius:7px;line-height:1.45;padding:9px 13px;max-width:100%;min-width:0}
+input,textarea,code,pre,.num{font-family:ui-monospace,Consolas,monospace;font-variant-numeric:tabular-nums}textarea{width:100%;overflow-wrap:anywhere;display:block;resize:vertical}input{width:100%}input[type=number]{width:96px}button,summary,.upload{cursor:pointer}button:hover,.upload:hover{border-color:var(--pine);background:#f3faf5}button[aria-pressed=true],.primary,.primary:hover{background:var(--pine);color:white;border-color:var(--pine)}button:disabled{opacity:.5;cursor:auto}button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid #c28739;outline-offset:2px}.tabs{display:flex;gap:8px;margin-bottom:16px}.tabs button{font-weight:650;padding:10px 17px}.score{display:flex;gap:13px;align-items:center}.num{font-size:39px;letter-spacing:-.05em;line-height:1.2;color:var(--pine)}.note,#message,#proof{padding:12px 14px;background:var(--mint);border-radius:7px;color:var(--pine);font-size:14px;overflow-wrap:anywhere}#message{margin-bottom:16px}.warn{background:#fbefdf!important;color:var(--brown)!important}.split{justify-content:space-between}.res{display:grid;grid-template-columns:repeat(8,1fr);gap:5px;text-align:center}.res div{background:#edf0ee;color:var(--muted);padding:11px 0;border-radius:6px;font-weight:600}.res .a{background:#e1f0e7;color:var(--pine)}.res .b{background:#f5e6d6;color:var(--brown)}table{border-collapse:collapse;width:100%;font-size:14px;text-align:left}td,th{border-bottom:1px solid var(--line);padding:8px 5px}td:last-child,th:last-child{text-align:right}#table{max-height:245px;overflow:auto}#table th{position:sticky;top:0;background:var(--white)}#fields{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;max-height:420px;overflow:auto;padding:5px}#fields label{font:14px/1.8 ui-monospace,monospace;color:var(--muted)}#fields input{margin-top:3px}.changed{background:#fff4d9}pre{font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere;max-height:260px;overflow:auto}footer{margin:23px auto 32px;border:0;border-top:1px solid var(--line);font-size:14px}summary{color:var(--pine)}details>*+*{margin-top:10px}[hidden]{display:none!important}.gap{margin-top:16px}#terms{white-space:pre;overflow-x:auto}#filter{width:160px}#seed{width:220px}#typing{font-size:14px}
+@media(max-width:750px){.grid{grid-template-columns:1fr;gap:12px}.paper{padding:16px}nav{gap:13px}.top{padding:23px 0 18px}.tabs button{padding:10px}.res div{padding:8px 0}.num{font-size:32px}}
+</style></head>
+<body>
+<header><a href="../../">Mandolin Maths Base</a><nav><a id="home" href="../calculator/"></a><a id="article" href="../../zh/multicubes/"></a><a id="lang" href="?lang=en"></a></nav></header>
+<main>
+<div class="top"><div class="key">MULTICUBES　 /　 v1.19　 /　 §§27–29</div><h1 id="heading"></h1><p id="lead"></p></div>
+<div class="tabs"><button id="btab"></button><button id="wtab"></button></div>
+<div id="branch">
+ <div class="grid">
+  <section class="paper">
+   <div class="row split"><h2 id="bh"></h2><label><span id="nl"></span> <input id="n" type="number" min="8" max="2000" value="8"></label></div>
+   <div class="score"><strong id="amount" class="num"></strong><span id="desc"></span></div>
+   <p id="limit"></p><p id="typing" class="note"></p><div id="table"></div>
+   <details><summary id="why"></summary><p id="reason"></p><p class="gap" id="formula"></p></details>
+  </section>
+  <section class="paper">
+   <h2 id="wh"></h2><p id="ex"></p>
+   <div class="row" id="pick"></div>
+   <div class="res" id="res"></div>
+   <div id="proof" role="status"></div>
+   <details><summary id="coords"></summary><textarea id="example" rows="6" readonly></textarea><pre id="trail"></pre></details>
+   <div class="row"><button id="send"></button><a href="branch-check.py" id="verify" download></a></div>
+  </section>
+ </div>
+ <section class="paper"><h2 id="dist"></h2><p id="source"></p><div class="row"><a id="math" href="../multicubes-v1.19-en.pdf#page=98"></a><a id="iv" href="../multicubes-v1.19-en.pdf#page=99"></a></div></section>
+</div>
+<div id="weight" hidden>
+ <div id="message" role="status" aria-live="polite"></div>
+ <div class="grid">
+  <section class="paper">
+   <h2 id="th"></h2>
+   <div class="row"><label>j　<input id="seed" value="137" inputmode="numeric"></label><div id="demos" class="row"></div></div>
+   <textarea id="p" rows="6" spellcheck="false"></textarea>
+   <div class="row"><button id="solve" class="primary"></button><button id="clear"></button><label class="upload" for="load" id="open"></label><input type="file" id="load" accept=".json" hidden></div>
+   <p id="inputHelp"></p>
+  </section>
+  <section class="paper">
+   <h2 id="rh"></h2>
+   <div class="note" id="metric"></div>
+   <textarea id="terms" rows="6" readonly></textarea>
+   <div class="row"><button id="use"></button><button id="save"></button><button id="copy"></button></div>
+   <details><summary id="audit"></summary><pre id="trace"></pre></details>
+  </section>
+ </div>
+ <section class="paper">
+  <div class="row split"><h2 id="params"></h2><span id="count" class="chip"></span></div>
+  <div class="row"><button id="run" class="primary"></button><button id="reset"></button><input type="search" id="filter"></div>
+  <div id="fields"></div>
+  <details><summary id="bulkLabel"></summary><textarea rows="4" id="bulk"></textarea><div class="row"><button id="read"></button><button id="apply"></button></div></details>
+ </section>
+ <section class="paper gap"><h2 id="rule"></h2><p id="about"></p><div class="note" id="eq"></div><p id="scope"></p><div class="row"><a id="wt" href="../multicubes-v1.19-en.pdf#page=102"></a><a id="ht" href="../multicubes-v1.19-en.pdf#page=104"></a><a id="full" href="../secants/"></a></div></section>
+</div>
+</main><footer><a id="kit" href="section27-29-v1.19.zip" download></a><span id="privacy"></span></footer>
+<script>// §28. No factorization, floating point coordinate arithmetic or parameter-height scan.
+(function(root){
+'use strict';
+const N=n=>Array.from({length:n},(_,j)=>j),zero=n=>Array(n).fill(0n),abs=x=>x<0n?-x:x;
+const dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0n),sq=x=>x*x,add=(a,k,b)=>a.map((x,i)=>x+k*b[i]);
+const B=(a,b)=>dot(a.map(sq),b),C=a=>B(a,a);
+function check(b,e='inputs'){if(!b)throw Error(e)}
+function gcd(a,b){while(b)[a,b]=[b,a%b];return abs(a)}
+const gcds=a=>a.reduce(gcd,0n);
+function eg(a,b){
+ let x=1n,y=0n,u=0n,v=1n;
+ while(b){const q=a/b;[a,b]=[b,a-b*q];[x,u]=[u,x-q*u];[y,v]=[v,y-q*v]}
+ return a>=0n?[a,x,y]:[-a,-x,-y]
+}
+function row(s){
+ const m=s.length,mat=N(m).map(i=>N(m).map(j=>+(i===j)?1n:0n));
+ let d=s[0];
+ for(let j=1;j<m;j++){
+  const h=s[j];if(!h)continue;
+  const [a,x,y]=eg(d,h),b=mat[0],c=mat[j];
+  mat[0]=b.map((u,i)=>x*u+y*c[i]);mat[j]=b.map((u,i)=>(d/a)*c[i]-(h/a)*u);d=a
+ }
+ if(d<0n){mat[0]=mat[0].map(x=>-x);d=-d}
+ return {d,w:mat[0],basis:mat.slice(1)}
+}
+// Squared orthogonal lengths and projection coefficients in exact fractions.
+// d[j] = Gram determinant of the first j basis vectors.
+function gram(b){
+ const d=[1n],p=b.map(x=>b.map(y=>dot(x,y)));
+ for(let i=0;i<b.length;i++){
+  d.push(p[i][i]);check(d.at(-1)>0n,'rank');
+  for(let j=i+1;j<b.length;j++)for(let k=i+1;k<b.length;k++)
+   p[j][k]=(p[j][k]*p[i][i]-p[j][i]*p[i][k])/d[i]
+ }
+ return {d,p}
+}
+function nearest(x,y){return x<0n?-((-2n*x+y)/(2n*y)):(2n*x+y)/(2n*y)}
+function reduce(b){
+ let k=1,{d,p}=gram(b);
+ while(k<b.length){
+  for(let j=k-1;j>=0;j--){
+   let q=nearest(p[k][j],d[j+1]);if(q){b[k]=add(b[k],-q,b[j]);({d,p}=gram(b))}
+  }
+  if(4n*(d[k+1]*d[k-1]+sq(p[k][k-1]))>=3n*sq(d[k]))k++;
+  else{[b[k],b[k-1]]=[b[k-1],b[k]];({d,p}=gram(b));k=Math.max(1,k-1)}
+ }
+ return {basis:b,det:d,isolated:b.slice(1).every((x,i)=>d[i+2]>d[1]*d[i+1])}
+}
+function exact(x,k){
+ if(x<0n){if(!(k&1n))return null;const y=exact(-x,k);return y===null?null:-y}
+ if(x<=1n)return x;
+ let u=1n<<((BigInt(x.toString(2).length)+k-1n)/k);
+ for(;;){const v=((k-1n)*u+x/(u**(k-1n)))/k;if(v>=u)return u**k===x?u:null;u=v}
+}
+const pairs=n=>n<8?3:4, V=(v,n)=>v.flatMap(x=>[x,-x]).concat(zero(n-2*v.length));
+const width=n=>n+pairs(n)*(pairs(n)-1)/2;
+function layout(n){
+ const m=pairs(n),a=N(m).map(i=>'v'+(i+1));
+ for(let i=0;i<m;i++)for(let j=i+1;j<m;j++)a.push('K'+(i+1)+(j+1));
+ return [...a,...N(m).map(i=>'X'+(2*i+1)),...N(n-2*m).map(i=>'X'+(2*m+i+1)),'g']
+}
+function evaluate(n,t){
+ check(Number.isSafeInteger(n)&&n>=6&&t.length===width(n)+1&&t.every(x=>typeof x==='bigint'));
+ const m=pairs(n),v=t.slice(0,m),s=zero(m);let k=m;
+ for(let i=0;i<m;i++)for(let j=i+1;j<m;j++){
+  const z=t[k++];s[i]+=z*sq(v[j]);s[j]-=z*sq(v[i])
+ }
+ const X=s.flatMap((h,i)=>[t[k+i],h-t[k+i]]).concat(t.slice(k+m,-1)),U=V(v,n),beta=B(X,U);
+ const out=add(X.map(x=>3n*beta*x),-C(X),U).map(x=>x*t.at(-1));
+ check(C(out)===0n,'cube');return {out,X,beta,v,s}
+}
+function squared(p){
+ const s=N(pairs(p.length)).map(i=>p[2*i]+p[2*i+1]);
+ if(!gcds(s))return null;
+ const info=reduce(row(s).basis),a=info.basis[0],r=a.map(abs);
+ check(dot(a,s)===0n,'rank');
+ const w=r.map(x=>exact(x,2n));
+ const valid=(a.every(x=>x>=0n)||a.every(x=>x<=0n))&&!w.includes(null);
+ return {...info,s,r:valid?r:a,w:valid?w:null}
+}
+function signs(w){
+ const out=[];
+ for(let h=0;h<1<<w.length;h++)out.push(w.map((x,i)=>h>>i&1?-x:x));
+ return out
+}
+// Reconstruct Psi, in the specified order and on the first reduced line.
+function invert(P){
+ const n=P.length,m=pairs(n);check(n>=6&&C(P)===0n,'cube');
+ const g=gcds(P);if(!g)return {t:zero(width(n)+1),info:null};
+ const p=P.map(x=>x/g),info=squared(p);
+ if(!info?.w)return {info};
+ for(const v of signs(info.w)){
+  const U=V(v,n),ell=B(p,U);
+  if(!ell||ell%9n)continue;
+  const b=exact(ell/9n,3n);if(!b)continue;
+  const f=3n*b,{d,w}=row(v);check(d===1n);
+  const t0=-dot(w,v.map((x,i)=>p[2*i]))%abs(f),a=add(p,t0,U);
+  if(a.some(x=>x%f))continue;
+  const X=a.map(x=>x/f);check(B(X,U)===b&&C(X)===t0,'identity');
+  const s=N(m).map(i=>X[2*i]+X[2*i+1]),z=row(info.r).w,t=v.slice();
+  for(let i=0;i<m;i++)for(let j=i+1;j<m;j++)t.push(s[i]*z[j]-s[j]*z[i]);
+  t.push(...N(m).map(i=>X[2*i]),...X.slice(2*m),g);
+  check(evaluate(n,t).out.every((x,i)=>x===P[i]),'replay');
+  return {info,t,ell,b,t0}
+ }
+ return {info}
+}
+// Coordinates used in the worked examples. Recovery never sees the generator inputs.
+function demo(n,j=137n){
+ const m=pairs(n),v=[6n*j,1n,6n*j+1n,12n*j+1n].slice(0,m),r=v.map(sq);
+ const T=600n*v[0]*(1n+r.at(-1))**2n,s=[1n,0n,-T-1n,T*T].slice(0,m);
+ s[1]=-dot(s,r);
+ const h=(2n+dot(v,s.map(sq)))/2n, x=row(v.map((a,i)=>a*s[i])).w.map(a=>a*h);
+ const X=s.flatMap((u,i)=>[x[i],u-x[i]]).concat(N(n-2*m).map(i=>6n*BigInt(i+1)));
+ const U=V(v,n);check(B(X,U)===2n&&!B(U,X),'demo');
+ const out=add(X.map(x=>6n*x),-C(X),U);check(!C(out)&&gcds(out)===1n,'demo');return out
+}
+root.WeightLab={evaluate,invert,squared,signs,demo,layout,pairs,V,C,B,gram,row,reduce,gcds,exact};
+if(typeof module!=='undefined')module.exports=root.WeightLab;
+})(globalThis);
+</script><script>(()=>{
+'use strict';
+const W=WeightLab,U=new URL(location.href),en=U.searchParams.get('lang')==='en',L=(a,b)=>en?b:a,$=id=>document.getElementById(id);
+const four=[{"nonzero_mod3": 2, "checked": 105, "vector": ["168593218489890446527396737013091507507417604568203521527852293991661753189893443051982868685448987947416178847602487665951684057082286609227507992906566064712297188411366770704486060652304032140098661934153422985470764907370948271338844898867016466836671675243874054195321847816468085968677306905507271334067526295790070128290083455222943454743185421503670803651658967402147905603635057934919699795382", "46247678672877878369812545032702623556553627527653976668684137219896194346650675955782135550301043778284789946954087902402458745304516716308853519838570031177001768571559610090127337135140095947276493562551491265705855343844421465621405499313361567606279518316059450592052125245807298459708985594502341905480540240318957574624752824928984404778210151303828876958351903344252366400263753183270985992987", "45912335288525762057994759407162866258283331389413707108610922944212157228591029108977180832196917338639257199520171342236747103355634106261720183569956918880696669921234537342373980757953953620514032012418052040261800215812729308886884578588721801847305578035213708049597656203052502287662551818026951378687227269720375658791208026214175038501272091832873917951133557824277511324648581723341959956479", "-645998187878488115836823854666494511909306269704885375305723304145694486383251914654498144690872541846633389902144603721703504578514740077450339217615410357263791651812536427074646373446908062200421332203296256131954024041860323041416979986189736090818838747156857078829251200439679742036114771975027779537532510417673784967573356846842926065190887444499000042309398848817007301962924862190962252894752", "783436685336091349626073675729821616531885237740155776499901206123747287492266969034176245603301667075548523307724221015113463951809482375311123392399381992529737856944626860716109839126147136879424596363135374949798518624522722400836225382564493281566500114140028995224596398039472395750152249863805819861851790829323854746656849120833740258903944625227549760997578187564635664855049715826554299788530", "295375913294271100123953415259180982361324946042337387165640502178507277714683845674334039976778680949830679498399508096588581660477990645405403536987028079964780448675671232105209902474096827531269414447794792218851973329372127378573396063991443572284313637803357807292599267051454575985303509994167991871888437857455122322871878970894074745381280698194506669912230828541237102553039445750571403391329", "61081757330338461118813889948195901755982820053889782243934763601827730409682300594529276575918970110445830158472756177063891497049691305133092591990611071280675416559394302099333565277890643289765484084682332793535216073598195762726790426753012648292274521471631293024246614763007098389485659631430667495572582734376648408431805493111535180919175907922739092956765410889064345212792286798716656467068", "-623386533651201347719233024647157694432702304378093757088325003819730746107199341588909345363619630382803976944450913564446791773733567823361042368165151383416983864825367258606514086916314156896862924965199386205877792411704573151079049910739076307385162830526415590515270415434858387498993091363360488592606010400117106874310829412405190437440515461065860608069730643681224296797369089078251650486747"]}, {"nonzero_mod3": 4, "checked": 105, "vector": ["179348985343355466700304491492494573625455964636077846520660630420090623448576787750340662614568450747950459598042696804515111372871344852560133698931440204597775319765397514711438970042212796788986939646486681927649765712863368507735148315340467990670341704924928575751339262191935473124009923602833843455372376683145548257373695449825364168067559068980808304569536088545927193102281252959766910380285", "58793582509165257349193593824193522350527374285899460656421900078991660975639942584612611148911315594376481654696620495581653760953508079826596827313727773083722991006230046930267699113398302104529790004242249093478075995704961312738052062018572332017067368565091954590067436106038458369326211637047067402841065788664249912079944975669072549447214821524822557949335331793790682242818002410758411979386", "41786734311912950133367117866799109847400123581108356232886467720038607018033423253577207482796063388900271787967737510851243982927349285783773780076927947319867639599486924687558110009959989536066251357273727123934680409278237257639509461045136348771504383946066692529185169828569203897158975444261196586031435019078547106851838834932566724853677291515903324902837650001654723705580437323686982938230", "-719806314089606481245269186223169889181770194468591246952865501876762989338181343587326180303166445753451732341465337856777882647142079689882267692929871552934396975019129748781569337366363931793323931988283611976157116370423777764682093466553380006635902178170072699237266709907876256992130413843959635720171643589626819460616612464484032100524287700701391422490633849013865526197114690042723221270973", "827699667424419603102068625552920999917333696656828027148395838475204176291386066673604650644710520592812907321120827491277609578906099359319389740441682218388018462035250274884778715830258173774505687908653102776914352541542622992499111389901122103394398701035104600114133988684928246780442553727259215437591137345880125830383444651635801978710484096520889794127794832934520066612274127719974335808823", "354659625703788861865859736721650264725430036835955658661002774079528981131520213578875341495759388524709407414244473073652916380833675787758410396400184151671495665707482569372402117541673424885172358294967765414055911804734056268349069805923292828422234395690677258724816639900305876173171327467810379655000786522896955173428573144931997334303587509602159531024530026735253862705121481374266564738590", "110467393487934611554073151739247385424248635991726073514612725697939328846497677076029204054788085955766895097663215878867695806218219360311913947327352709855955634574498310692058131878858740662226792602987317877731520080411621579765008297921168095525888577272864899056729321064194546049234797446669371138938086643313632210054115990737445634833951454122673728206828129315724470228628340720946953024545", "-626669840019154371920893167173048370656762614832195719474620868426757444184078129657077483072920676880550619300146577544393665786502458395836039518987673635156655215325567249419736347957913932654771231234605820904139825677611588816350652641264638698752941068538188349388610720439236979892711882904982301665618380384732369272639029427326616101407823602458650577989837734637092068480506410564249369019036"]}, {"nonzero_mod3": 6, "checked": 105, "vector": ["9677216327068536107741594359941960433291985144370724433359248244642984404958474746031626728106971397149187200693311859132719787909900298276098334156483800420208446999445545245512601109027758705650427796719316932023056268179159905214265804918429404689769251057983451361963337346910788979334749336192776467887242423275937799080499956702593108694017826799639226782089013953494784855240924808226175265973155", "-5433608102320438017144718562838979816227127529734140106396953761113443831550396246163666377608532392131141010075617378385566363495404027814590232932237739032374950750864934955260259930631921745114196431562261112124299882781131718139044146973156813216609381812180778316535894176422883101844804108937935169650860964496186070244019641306232743320582633082234967860220480548223499978458524035128139047536784", "-5958846067318606396407924564947006039340706346314512939970988664278974282114700341417209357524287710688962919917053779905995324403870851735452834094871745654384612562395448510714867107864609527905177054534101472036109647687814565272654835034144468033470381093127895384699383862889365977234014247217217140541200919096760565139084989721849236929170486650762795349105406622857047419223403233574783573281096", "-19092078304655886053211253252990335222259219705376423719762066909270331127072427612879283652248092902836501835011765125936188171694362301941735226558432219825192799449521617808040756429616813813978808999459302293783815296468672908566030759165677862255186995177099513572397213362077938641487266978766488622133643760642870611503019312438927954833695322064036141250352597159856899134883186309987403004209721", "19077133036356669238433163468157287508112588600208597210579515152554061855504396927245500918113985754383578735739353145638019442742120963915590446639845805302249474591634059895458367019405254701626994590581101117616835528909431674495483036697406530781372484238883471667537705761603754801469065135466190174281213927436659078181605693454300412730255922080482779448725908516046188826473005018761775173399818", "9922344591633033674589309066697085363211235737720392384484651612178771174911613189203197585506323692855962102808462914069594310478639686065091229870071227650677620242720435644311789375823092971960297412683457830009953415433223962339740802498215386136749885252265005288588128201375345080406931258898381249141429758128531841213607555652859380801822102239950232383633022962073060781116894282035180477852818", "-2634612841899716801291696205484177730380470998895888390156563717926804930203660752911890991173856905865199197437073119770602437838116268100626000586640535813083723325182974937594029922882835633142401749528114969812193574743173571539952035615228952788999134277733658611921604088768262487098066371256779208192340840184012058463843587841889925969387831002244512174572636172057650326650011058913660510639417", "-11387086724190009783797945147997637169192974755462758599779296848208475696194929732811554321465916359043420969872927882271114885415373108213825349922462672736272162137137257671546162861480289445835591173244452696945879942666350912575715126878093995667365217738379268127743467555639976760518870882958370764598964899245464593079085348764913806341315803991331502101057462285147155158152907175871418019872265"]}, {"nonzero_mod3": 8, "checked": 105, "vector": ["188426562511935679073125968909514006086483009059527796709477286158347182799590364233436554594072971347983231812352511611592897237400634801545061469834234266368156156253783148253723116044241162020764934733605942159591544761647878549490086793193166523607329665517911000636720511990669174609491987588594311761983388406047226931866863790192363411989194110649973533172803043850446683229581610774607945229431", "81674747495684924817052833220693518267116090886468903613901009328620555249678052809949163458879290394834562931277763015557582259769272186734562914053137429467688036654051470299504916692466989716288753095597734482671992984946267642118971085267069888273286731687715387536595839250685514022297994556921448190395039971026213369506465865126153797899330180807166625553314500707402594422957150901592419127006", "148319993626641641476505036785406597350554288859769126782299674206374972670660771381130807559850160591869063221494119696958361475044660840714527953477797673844251453876248339639368866682608971125526332001717110426920409957391955436095559409941463325468091379314386103958570019623411130686112312438057437898401476214983488149377480316471702409403898762778775320060198053313531151454880319082435656787442", "-681412623303659823195251052529401648262835922439669336507867231264313001802959270764276973678411814413135565095210784704734214912463914319258124207060778724208126695487067385749686520650533458156689091030529502357064291238408993351727222374832018677421179601837490411792259778803200649977325655859585767027725533345298134102161343896922799226165565920975103781729827212084711517802658104394309146107943", "808484208806816091084070347865999413605995483987893910175270416270912142107556505300708847016976503895190769961610088034036748699320527949062425961802680079243224119820695982056532470597698124522961185831067195481743518923623460526498786567277397266151798673751150395567582394317025837446374499539785572942533977655900215732627648368032427584857660309118073932413708218463748383971257537995075115811900", "382781843215403065173459912859957288167907448986467123296335274798342215650133824257969412892584410438722868842459723015245114988130732176638412823693976590383942349576365610426491305044742942375615476425175197017538823875276990733060970312241683781850623996206335040804674652417837326970083086725794659162593269288198673062351602354175062119904530786685751619698469905696494347001610618116694735685560", "161176667708987438625740418464407880150482029911022139175132797435738457905832573193110060745967965132569299236679712669706476913884965683405300996259319814472247349374949856576280490019120782353243382254540525404689467588238340192292224336621459366982236259384025328908045908600102123978310867335748505910178782291298937919362584887626674073154337738896481266572583977226881880721767786585818328608474", "-656416186841692683874464714392893736726395214080527064965758834168905256440351797391031033877181616942222652135077374207697518687153814104506445771833290570116432885669529696733806139867509617794682354544084393147515163521214938010547701108841046796108460818332658548516944567889644193035531433926141494283275502718790599576404455071093049673059363084773604416349317509846615868034365174703299756362358"]}],ps={"0123": 79, "0124": 751, "0125": 919, "0126": 1087, "0127": 1423, "0134": 1759, "0135": 2767, "0136": 3271, "0137": 3607, "0145": 3943, "0146": 4111, "0147": 4447, "0156": 4783, "0157": 4951, "0167": 5119};
+const labels={
+home:['统一计算器','Main calculator'],article:['论文导读','Article'],lang:['English','中文'],btab:['为什么有多套？','Why multiple maps?'],wtab:['从坐标恢复权重','Recover weights'],
+bh:['至少需要几套','Lower bounds'],nl:['项数','Terms'],desc:['套原编号公式，忽略坐标换序','original maps, with all orders free'],
+limit:['仅针对第 12 节原始编号。下界不等于实际套数。合并和更换构造都可能改变下界。','Section 12 only. This is a lower bound, not an exact count. Rewriting or merging maps can change the bound.'],
+why:['怎么计算下界','How to count'],reason:['先去掉公因数。h 是不被 3 整除的坐标数，d 是余数 1 和 −1 的个数差的绝对值。立方和模 9 为零，故 d 是 9 的倍数。原来的正步数固定编号只产生一种类型，零步遗漏每种类型中的某些解。','Remove the content. Let h count nonzero residues modulo three and d measure the absolute imbalance of residues 1 and −1. The cube sum forces d to be a multiple of nine. Each old positive-length label produces one primitive type. The zero-step maps miss some solutions in each type.'],
+formula:['每个 d 从 h = d 开始，按 2 递增至 n。删去 (0, 0)。','For each d start at h = d and add 2 up to n. Omit (0, 0).'],
+wh:['八项下界的四个见证','Four witnesses for eight terms'],
+ex:['选择一个已知解，复算全部配对。色块按原顺序显示各项除以 3 的余数，用 −1 表示余数 2。','Select a known solution to check all pairings. Tiles show residues modulo 3 in their original order, with −1 for residue 2.'],
+coords:['展开完整坐标和逐配对证据','Full coordinates and pairing checks'],send:['试验直接反推','Try the shortcut'],verify:['Python 核验','Python verifier'],dist:['哪些编号可以合并','Which labels can merge?'],
+source:['同一步数和模数下，先消去整式系数的公共 3 次幂。八项、一步、模数 6 时，固定奇偶性的 3³⁷ 个旧编号可以合为一套。这套能产生上面四种类型的其他解。再用奇偶性检验，合并后仍至少需要两套。最小套数尚未确定。','Cancel common powers of three in the coefficients. For eight terms, one secant and modulus 6, the 3³⁷ labels of one parity class merge into one map. It produces other examples of all four types. A separate parity argument still requires at least two maps in this construction. The minimum is unknown.'],
+math:['定理 51 · 原下界','Theorem 51 · original bound'],iv:['命题 53 · 合并后','Proposition 53 · after merging'],th:['输入有序整数解','Ordered solution'],rh:['按坐标重放','Coordinate replay'],
+solve:['从坐标反推','Recover from coordinates'],clear:['清空','Clear'],open:['导入证书','Load JSON'],inputHelp:['直接粘贴 6 个以上的整数。样例由 j 生成，反推只读取坐标。','Paste at least six integers. The examples use j. Recovery reads only the coordinates.'],
+use:['用结果作目标','Use as target'],save:['导出证书','Save JSON'],copy:['复制结果','Copy output'],audit:['格基、平方关系与检查记录','Basis, square relation and checks'],params:['自由参数','Free inputs'],run:['按参数计算','Evaluate'],reset:['恢复初值','Reset'],bulkLabel:['批量编辑全部参数','Bulk edit all inputs'],read:['读取当前值','Read current values'],apply:['应用并计算','Apply and run'],
+rule:['适用范围','Scope'],about:['六、七项取前三对，八项起取前四对。用 LLL 格约化在配对和的整数关系中寻找平方数组，再由极式恢复尺度。若给出最短性证书，它只适用于当前配对。','Use three pairs for six and seven terms, four pairs thereafter. LLL finds a candidate relation between pair sums. Test squares and recover the scale. A shortest-vector certificate concerns only the chosen pairing.'],
+eq:['s = K(vᵢ²)　·　β = B(X,V)　·　P = g (3βX − C(X)V)','s = K(vᵢ²)　·　β = B(X,V)　·　P = g (3βX − C(X)V)'],
+scope:['这条捷径只检查第一条约化基向量。它在一类 Zariski 稠密的本原解上有保证，未命中不能排除其他原像。第 29 节的一般高度证明没有在这里实现。','This shortcut tries the first reduced basis vector only. It is guaranteed on a Zariski dense set of primitive targets. A miss leaves other preimages open. The general height argument in Section 29 is separate.'],
+wt:['定理 54 · 权重恢复','Theorem 54 · weights'],ht:['定理 55 · 一般高度界','Theorem 55 · general bound'],full:['进入八项起的通用反推','General recovery for 8+'],kit:['复算包与源码','Tests and sources'],privacy:['本机整数计算 · 预印本待独立复核','Local exact arithmetic · preprint awaiting independent verification']
+};
+for(const [id,x] of Object.entries(labels))$(id).textContent=L(...x);
+document.documentElement.lang=en?'en':'zh-CN';
+const suffix='?lang='+(en?'en':'zh');
+$('home').href='../calculator/'+suffix;$('article').href=en?'../':'../../zh/multicubes/';$('full').href='../secants/'+suffix;
+$('filter').placeholder=L('名称或 #编号','Name or #index');
+for(const [id,b] of Object.entries({p:'th',terms:'rh',filter:'params',bulk:'bulkLabel',example:'coords'}))$(id).ariaLabel=$(b).textContent;
+const btn=(id,t,run)=>{const e=document.createElement('button');e.textContent=t;e.onclick=run;$(id).append(e);return e};
+const link=document.createElement('a');link.href='../secants/'+suffix+'&demo=merge';link.textContent=L('打开合并实验','Open merged example');$('math').parentElement.prepend(link);$('iv').href='../multicubes-v1.19-en.pdf#page=102';
+function tab(w){
+ $('weight').hidden=!w;$('branch').hidden=w;$('btab').setAttribute('aria-pressed',String(!w));$('wtab').setAttribute('aria-pressed',String(w));
+ $('heading').textContent=w?L('不枚举权重的反推','Recover weights without a height scan'):L('一条模板，几套公式？','One template, how many maps?');
+ document.title=$('heading').textContent+' · Mandolin Maths Base';
+ $('lead').textContent=w?L('先找平方关系，再检验能否精确还原。参数可以自由修改，支持零项与整体倍数。','Find a square relation and test exact recovery. Edit the integer inputs, including zeros and the global scale.'):L('每个固定项数都可以用同一流程操作。这里检验第 12 节哪些分支必须区分，哪些可以合并。','Use the same workflow for each term count. Explore which Section 12 labels are distinct and which can be combined.');
+ const a=new URL(location.href);a.searchParams.set('lang',en?'zh':'en');a.searchParams.set('tab',w?'weights':'branches');$('lang').href=a.href
+}
+function count(){
+ const n=Number($('n').value);if(!Number.isInteger(n)||n<8||n>2000){$('typing').textContent='';$('amount').textContent='—';$('table').textContent=L('请输入 8 到 2000 之间的整数。','Choose an integer from 8 to 2000.');return}
+ let sum=0,rows='';
+ for(let d=0;d<=n;d+=9){
+  const lo=d||2,k=1+Math.floor((n-lo)/2);sum+=k;
+  rows+='<tr><td>'+d+'</td><td>'+(k<9?Array.from({length:k},(_,i)=>lo+2*i).join(', '):lo+', '+(lo+2)+', …, '+(lo+2*k-2))+'</td><td>'+k+'</td></tr>'
+ }
+ $('amount').textContent=sum;
+ $('table').innerHTML='<table><tr><th>d</th><th>'+L('可取的 h','Possible h')+'</th><th>'+L('类型数','Types')+'</th></tr>'+rows+'</table>';
+ $('typing').textContent=L('按公共 3 次幂合并后，至少 ','After cancellation of common powers of 3, at least ')+Math.ceil(Math.floor(n/2)/3)+L(' 套。若所有正步数均 ≥ 2，则至少 ',' maps. If every positive length is ≥ 2, at least ')+Math.floor(n/2)+L(' 套。',' maps.')
+}
+const mod=(a,m)=>(a%m+m)%m;
+function leg(x,p){let a=1n;for(let k=(p-1n)/2n;k;k>>=1n,x=x*x%p)if(k&1n)a=a*x%p;return mod(a,p)===p-1n}
+function* pair(s){if(!s.length){yield [];return}for(const j of s.slice(1))for(const rest of pair(s.slice(1).filter(x=>x!==j)))yield [[s[0],j],...rest]}
+let current=[];
+function witness(k){
+ for(let i=0;i<4;i++)$('pick').children[i].setAttribute('aria-pressed',String(i===k));
+ const P=current=four[k].vector.map(BigInt),rows=[];
+ if(W.C(P)!==0n||W.gcds(P)!==1n)throw Error('invalid point');
+ for(const pairs of pair([0,1,2,3,4,5,6,7])){
+  const hit=pairs.filter(t=>t.includes(0)||t.includes(1));if(hit.length===1)hit.push(pairs[1]);
+  const key=hit.flat().sort((a,b)=>a-b).join(''),p=BigInt(ps[key]),[a,b,c,d]=[...hit,...pairs.filter(t=>!hit.includes(t))].map(([i,j])=>P[i]+P[j]);
+  if(!p||!leg(-a*b,p)||c%p||d%p||!leg(-(c/p)*(d/p),p))throw Error('local check failed');
+  rows.push(pairs.map(t=>'('+t.map(i=>i+1).join(',')+')').join(' ')+'  p = '+p)
+ }
+ const res=P.map(x=>Number(mod(x+1n,3n))-1);
+ $('res').replaceChildren(...res.map(x=>{const e=document.createElement('div');e.textContent=x;e.className=x===1?'a':x?'b':'';return e}));
+ $('proof').textContent=L('本原解 · 立方和 0 · 零步失败 ','Primitive · cube sum 0 · direct failures ')+rows.length+' / 105';
+ $('example').value=P.join(' ');$('trail').textContent=rows.join('\n')
+}
+$('n').oninput=count;const size=Number(U.searchParams.get('n'));if(size>=8&&size<=2000)$('n').value=size;
+count();four.forEach((r,i)=>btn('pick','h = '+r.nonzero_mod3,()=>witness(i)));witness(0);
+const msg=(s,w=false)=>{$('message').textContent=s;$('message').classList.toggle('warn',w)};
+const parse=s=>{const a=s.trim().split(/[,，;；\s]+/).filter(Boolean);if(!a.every(x=>/^[+-]?\d+$/.test(x)))throw Error();return a.map(BigInt)};
+let n=0,t=[],base=[],output=null;
+const show=x=>JSON.stringify(x,(_,v)=>typeof v==='bigint'?v.toString():v,2);
+function invalid(){
+ output=null;$('terms').value='';$('metric').textContent=L('待复算','Pending');$('trace').textContent='';
+ for(const i of ['save','use','copy'])$(i).disabled=true
+}
+function draw(){
+ const f=$('filter').value.trim().toLowerCase(),names=n?W.layout(n):[],frag=document.createDocumentFragment();let count=0;
+ names.forEach((key,i)=>{
+  if(f&&key.toLowerCase().indexOf(f)<0&&String(i+1)!==f.replace('#',''))return;count++;
+  const row=document.createElement('label'),box=document.createElement('input');row.textContent='#'+(i+1)+'  '+key;box.value=t[i];
+  box.classList.toggle('changed',t[i]!==base[i]);box.oninput=()=>{t[i]=box.value;box.classList.toggle('changed',t[i]!==base[i]);invalid();msg(L('参数已更改，请复算。','Inputs changed. Evaluate to refresh.'))};
+  box.onkeydown=e=>{if(e.key==='Enter')$('run').click()};row.append(box);frag.append(row)
+ });
+ $('fields').replaceChildren(frag);$('count').textContent=count+' / '+names.length;
+ for(const i of ['run','read','apply','reset'])$(i).disabled=!n
+}
+function clear(){n=0;t=[];base=[];invalid();draw();$('bulk').value=''}
+function run(hit){
+ invalid();const a=parse(t.join(' '));if(a.length!==t.length||!t.every(x=>/^[+-]?\d+$/.test(x.trim())))throw Error();
+ const {out,beta,v}=W.evaluate(n,a);
+ let equal=false;try{const p=parse($('p').value);equal=p.length===n&&out.every((x,i)=>x===p[i])}catch{}
+ output={format:'weights-119',n,inputs:a.map(String),vector:out.map(String)};
+ $('terms').value=out.join('\n');$('metric').textContent='n = '+n+'　β = '+beta+'　v = ('+v.join(', ')+')';
+ $('trace').textContent=show(hit?.info||{v,beta});for(const i of ['use','save','copy'])$(i).disabled=false;
+ msg((equal?L('逐项相等 · 立方和 0','Exact match · cube sum 0'):L('当前输出立方和为 0，与目标不同。','Cube sum 0 · different from target'))+(hit?.info?.isolated?L(' · 已核验最短关系唯一（相差符号）。',' · Unique shortest relation up to sign.'):''));return equal
+}
+function guard(fn){return ()=>{try{fn()}catch(e){invalid();msg(e.message==='cube'?L('目标立方和不为零。','Nonzero cube sum.'):L('请检查整数格式、项数和证书。','Check integers, size and certificate.'),true)}}}
+const solve=guard(()=>{
+ clear();const p=parse($('p').value);if(p.length<6)throw Error();
+ const hit=W.invert(p);
+ if(!hit.t){$('trace').textContent=show(hit.info);$('metric').textContent=L('这一条关系未能恢复参数。','First relation unsuccessful.');msg(L('未命中这条捷径。其他分支仍可能成功。','Shortcut missed. Other maps may still succeed.'),true);return}
+ n=p.length;t=hit.t.map(String);base=t.slice();$('filter').value='';draw();if(!run(hit))throw Error()
+});
+function demo(k){
+ const j=BigInt($('seed').value);if(j<1n)throw Error();$('p').value=W.demo(k,j).join(' ');solve()
+}
+for(const k of [6,7,8,9,12])btn('demos',String(k)+L(' 项',''),guard(()=>demo(k)));
+$('wtab').onclick=()=>{tab(true);if(!$('p').value)demo(8)};$('btab').onclick=()=>tab(false);
+$('send').onclick=()=>{tab(true);$('p').value=current.join(' ');solve()};
+$('solve').onclick=solve;$('p').oninput=()=>{clear();msg(L('目标已修改。','Target changed.'))};
+$('clear').onclick=()=>{$('p').value='';$('p').oninput()};$('run').onclick=guard(()=>run());
+$('use').onclick=()=>{$('p').value=output.vector.join(' ');run()};
+$('filter').oninput=draw;$('reset').onclick=guard(()=>{t=base.slice();draw();run()});
+$('read').onclick=()=>{$('bulk').value=t.join(' ')};
+$('apply').onclick=guard(()=>{const a=parse($('bulk').value);if(a.length!==t.length)throw Error();t=a.map(String);draw();run()});
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(output.vector.join(' '));msg(L('已复制坐标。','Copied coordinates.'))}catch{$('terms').select()}};
+$('save').onclick=()=>{const a=document.createElement('a');a.download='weights-'+n+'.json';a.href=URL.createObjectURL(new Blob([show(output)],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500)};
+$('load').onchange=async()=>{
+ try{
+  const f=$('load').files[0];if(!f)return;const d=JSON.parse(await f.text());clear();
+  if(d.format!=='weights-119'||!Number.isSafeInteger(d.n)||d.n<6||!Array.isArray(d.inputs)||!Array.isArray(d.vector)||d.vector.length!==d.n||![...d.inputs,...d.vector].every(x=>typeof x==='string'&&/^-?\d+$/.test(x)))throw Error();
+  const q=W.evaluate(d.n,d.inputs.map(BigInt));if(!q.out.every((x,i)=>x===BigInt(d.vector[i])))throw Error();
+  n=d.n;t=d.inputs.slice();base=t.slice();$('p').value=d.vector.join(' ');$('filter').value='';draw();run()
+ }catch{clear();msg(L('证书未通过。','Invalid certificate.'),true)}finally{$('load').value=''}
+};
+$('full').onclick=()=>{try{if(parse($('p').value).length>=8&&parse($('p').value).length<=120){sessionStorage.setItem('cubeCoords119',$('p').value);$('full').hash='coordinates'}else $('full').hash=''}catch{$('full').hash=''}};
+if(U.searchParams.get('tab')==='weights'){tab(true);if(U.hash==='#coordinates'&&sessionStorage.getItem('cubeCoords119')){$('p').value=sessionStorage.getItem('cubeCoords119');solve()}else demo(size>=6&&size<=2000?size:8)}else tab(false);
+})();
+</script></body></html>

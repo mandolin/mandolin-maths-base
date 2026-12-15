@@ -1,0 +1,12 @@
+n=8, support mod 3 = 2 matchings = 105 max digits = 402
+n=8, support mod 3 = 4 matchings = 105 max digits = 402
+n=8, support mod 3 = 6 matchings = 105 max digits = 404
+n=8, support mod 3 = 8 matchings = 105 max digits = 402
+n, lower bound: [(8, 4), (9, 5), (10, 6), (11, 7), (12, 8), (16, 12), (18, 15), (20, 18), (30, 35), (100, 311)]
+one merged map, primitive supports 2 4 6 8, edited-input replays 152 invalid certificates rejected 24
+lattice successes including signed scales 36 expected misses 4
+divided polars = original / 3^(2^k-1), 141 vector checks, even d present 114 derivative parity checks 124
+verified 50 replay.json
+DOM simulation ok Multicubes-Secants-v1.19.html
+Weight editor and 420 local checks OK zh
+Weight editor and 420 local checks OK en

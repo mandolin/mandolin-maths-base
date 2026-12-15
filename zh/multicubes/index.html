@@ -18,15 +18,23 @@
   <main class="shell">
     <article class="reading">
       <h1>六项及以上立方和为零的多项式参数化</h1>
-      <p class="meta">Wang Mite · 预印本 v1.18 · <time datetime="2026-12-15">2026 年 12 月 15 日</time></p>
+      <p class="meta">Wang Mite · 预印本 v1.19 · <time datetime="2026-12-15">2026 年 12 月 15 日</time></p>
       <p class="equation">x₁³ + ⋯ + xₙ³ = 0 &nbsp; (n ≥ 6)</p>
       <ul class="resources">
-        <li><a href="../../multicubes/multicubes-v1.18-en.pdf">英文论文 · PDF</a></li>
-        <li><a href="../../multicubes/multicubes-v1.18-en.tex">LaTeX 源稿</a></li>
-        <li><a href="../../multicubes/multicubes-v1.18.bib">BibTeX</a></li>
+        <li><a href="../../multicubes/multicubes-v1.19-en.pdf">英文论文 · PDF</a></li>
+        <li><a href="../../multicubes/multicubes-v1.19-en.tex">LaTeX 源稿</a></li>
+        <li><a href="../../multicubes/multicubes-v1.19.bib">BibTeX</a></li>
         <li><a href="../../multicubes/multicubes-verify-v1.5.py">第 12 节复算与证书验证 · Python</a></li>
         <li><a href="../../multicubes/multicubes-checks-v1.5.txt">复算记录</a></li>
       </ul>
+      <section>
+        <h2>v1.19 · 哪些公式可以合并？</h2>
+        <p>八项及以上，每个固定项数已有有限套整系数多项式，合起来精确覆盖所有有序整数解。<a href="../../multicubes/multicubes-v1.19-en.pdf#page=98">定理 51</a> 证明，即使坐标可以任意换序，第 12 节原始编号中，八项至少需要 4 套正步数公式，九项至少 5 套，十项至少 6 套。<a href="../../multicubes/weights/">查看下界及四个八项见证</a>，每个见证都排除了全部 105 种零步配对。</p>
+        <p><a href="../../multicubes/secants/?demo=merge">打开合并实验</a>。把公共 3 次幂从系数中消去后，八项、一步、原模数 6 时，同一奇偶类的 3<sup>37</sup> 个旧编号可严格合为一套。四个示例共用新编号，改变的只有自由参数。<a href="../../multicubes/multicubes-v1.19-en.pdf#page=100">命题 53</a> 利用奇偶性证明，按式 (60) 合并后，八项仍至少需要两套。这是下界，尚未确定最小值。它也不排除全新的单套构造。</p>
+        <p><a href="../../multicubes/multicubes-v1.19-en.pdf#page=99">命题 52</a> 另给出一套允许固定分母的整值多项式，覆盖到坐标换序为止。它没有满足单套整系数多项式的更强要求。</p>
+        <p><a href="../../multicubes/weights/?tab=weights">恢复大权重</a>。第 28 节的快捷算法适用于六项起一类 Zariski 稠密的本原解及其整数倍。第 29 节证明，固定 n ≥ 8 后，任意目标都有总位数至多随输入位数线性增长的反推证书。找到证书仍可能很慢。<a href="../../multicubes/secants/">自动反推</a>只需坐标，能合并的编号会自动合并，可查看旧编号。逐层枚举在高级选项中。</p>
+        <p>一般六、七项的独立完整构造仍未完成。以上为待独立复核的预印本结果。<a href="../../multicubes/weights/section27-29-v1.19.zip">复算包和离线页</a> · <a href="../../multicubes/weights/checks.txt">检查结果</a> · <a href="../../multicubes/weights/verify-119.py">证书验证器</a></p>
+      </section>
       <section>
         <h2>v1.18 · 能通过所有同余检验的漏解</h2>
         <p>六个整数 <strong>(7, −3, −15, 20, −13, −14)</strong> 的立方和为零。对第 23 节的 15 参数公式，固定一个输出顺序，给出任何正整数 M，都能找到一组参数，使输出逐项等于目标模 M。要求整数逐项相等时，即使换遍 720 种顺序也找不到参数。</p>
@@ -193,6 +201,7 @@
         <h2>版本与核验范围</h2>
         <p>五项仍未解决。此版是供同行核查的预印本，尚无全篇形式化验证。v1.5 的 Python 脚本用标准库检查第 12 节的整系数运算、反推算例和零参数，无法代替对强逼近步骤及完整性的证明。新增论证尚待独立复核。</p>
         <p>研究延续自<a href="../four-cubes/index.html">四立方和为零的参数化</a>。OpenAI ChatGPT 与 Codex 深度参与了论证探索、文献检索、复算与写作，特别是参数特化及七项的范数论证。第 8、9 节的直接构造也延续了这一协作方式。</p>
+        <p>旧版 v1.18 · <a href="../../multicubes/multicubes-v1.18-en.pdf">论文</a> · <a href="../../multicubes/multicubes-v1.18-en.tex">源稿</a> · <a href="../../multicubes/multicubes-v1.18.bib">BibTeX</a></p>
         <p>旧版 v1.17 · <a href="../../multicubes/multicubes-v1.17-en.pdf">论文</a> · <a href="../../multicubes/multicubes-v1.17-en.tex">源稿</a> · <a href="../../multicubes/multicubes-v1.17.bib">BibTeX</a></p>
         <p>旧版 v1.16 · <a href="../../multicubes/multicubes-v1.16-en.pdf">论文</a> · <a href="../../multicubes/multicubes-v1.16-en.tex">源稿</a> · <a href="../../multicubes/multicubes-v1.16.bib">BibTeX</a></p>
         <p>旧版 v1.15 · <a href="../../multicubes/multicubes-v1.15-en.pdf">论文</a> · <a href="../../multicubes/multicubes-v1.15-en.tex">源稿</a> · <a href="../../multicubes/multicubes-v1.15.bib">BibTeX</a></p>

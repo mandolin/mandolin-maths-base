@@ -34,13 +34,15 @@ const termSwitch=only?'':'<div id="chooser"><label for="size">'+l('项数','Term
 $('app').innerHTML=`
 <header><div class="wide"><a class="brand" href="${en?'../../index.html':'../../zh/index.html'}">Mandolin Maths Base</a><nav><a href="${route}">${l('论文','Paper')} ↗</a><a href="${h(alt.href)}" id="lang" lang="${en?'zh-CN':'en'}">${l('English','中文')}</a></nav></div></header>
 <main class="wide">
-<div class="intro"><div><p class="eyebrow">NUMBER THEORY &nbsp; / &nbsp; MULTICUBES &nbsp; · &nbsp; v1.18</p>
+<div class="intro"><div><p class="eyebrow">NUMBER THEORY &nbsp; / &nbsp; MULTICUBES &nbsp; · &nbsp; v1.19</p>
 <h1>${title}</h1><p>${about} ${big}</p></div><a class="other" href="${other}">${only?l('多立方统一计算器','All term counts'):l('十二项专页','Twelve-cube page')} →</a></div>
-<p style="margin:0 0 16px"><a class="other" href="../secants/?lang=${en?'en':'zh'}">${l('n ≥ 8 割线消因子计算器','Secant cancellation for n ≥ 8')} →</a> &nbsp; ${l('第 12 节 · 定理 20 · 独立证书格式','Section 12 · Theorem 20 · Separate certificate format')}</p>
+<div class="actions" style="margin:0 0 12px"><a class="other" href="../secants/?lang=${en?'en':'zh'}">${l('八项起 · 自动反推与重放','Auto recovery · 8+')} →</a><a class="other" href="../weights/?tab=weights&amp;lang=${en?'en':'zh'}&amp;n=${n}">${l('六项起 · 大权重反推','Large weights · 6+')}</a><a href="../weights/?lang=${en?'en':'zh'}&amp;n=${n}">${l('为什么有多套公式？','Why several maps?')}</a></div>
+<details style="margin:0 0 16px"><summary>${l('其他专题计算器','More calculators')}</summary>
 <p style="margin:0 0 12px"><a class="other" href="../product/?lang=${en?'en':'zh'}">${l('指定乘积计算器','Prescribed products')} →</a> &nbsp; ${l('第 17 节 · MN 等于多立方和，六项起完整正反推。参数改变时因子可变。','Section 17 · Products from six terms. Editing inputs can change both factors.')}</p>
 <p style="margin:0 0 16px"><a class="other" href="../slice/?lang=${en?'en':'zh'}">${l('八项置零与七项公式','From eight cubes to seven')} →</a> &nbsp; ${l('第 16 节 · 旋转倍率、本原余类和配对限制','Section 16 · Rotation, primitive lifts and limits on paired recovery')}</p>
 <p style="margin:0 0 16px"><a class="other" href="../sections/?lang=${en?'en':'zh'}">${l('六、七项 19 参数公式','19 inputs for six and seven cubes')} →</a> &nbsp; ${l('第 14–15 节 · 三个子族、一步判定与两步反推','Sections 14–15 · One-move decision and two-move search')}</p>
 <p style="margin:0 0 16px"><a class="other" href="../paired/?lang=${en?'en':'zh'}">${l('六、七项配对割线计算器','Six and seven cubes')} →</a> &nbsp; ${l('第 13 节 · 定理 21 · 已有见证的转换','Section 13 · Theorem 21 · Paired witnesses')}</p>
+</details>
 ${termSwitch}
 <div class="tabs"><div role="group" aria-label="${l('计算模式','Mode')}">
 <button id="make">${l('生成整数解','Generate')}</button><button id="check">${l('验算与反推','Check & recover')}</button><button id="lift">${l('同余提升','Residues')}</button><button id="replay">${l('重放证书','Replay')}</button></div>
@@ -51,8 +53,8 @@ ${termSwitch}
 </div>
 <section class="foot"><h2>${l('如何理解结果','How to read the result')}</h2>
 <p>${l('生成、验算和重放页的绿色校验表示立方和精确等于零。同余提升页只判断余数。下方提供整数运算的重放数据。有限次计算无法证明全覆盖。','On the generation, verification and replay tabs a green check means the displayed vector has zero cube sum exactly. A certificate records inputs for replay. A finite test cannot prove coverage.')}</p>
-<p>${l('论文 v1.18 的定理 3 与 14 分别处理 n ≥ 12 和 n = 10、11。网页能核验部分统一编号，尚未实现任意目标的通用反推。十项的旧固定编号和十六项的单割线编号是补充例子。','Theorems 3 and 14 in v1.18 cover n ≥ 12 and n = 10, 11 respectively. This tool verifies individual indices. General recovery remains in progress. The older 10-term and one-secant 16-term presets are separate examples.')}</p>
-<p>${l('八项起，定理 20 证明逐层枚举必能找到参数，可完全不用分解。网页的快速搜索可能只尝试其中一部分，用时超限不能判为无解。','From eight terms, Theorem 20 guarantees recovery by exhaustive search without factoring. A timeout in a shorter web search is inconclusive.')} <a href="../multicubes-v1.18-en.pdf#page=66">${l('定理 36 · 有理反推的限制','Theorem 36 · Limits on rational inverses')}</a></p>
+<p>${l('论文 v1.19 的定理 3 与 14 分别处理 n ≥ 12 和 n = 10、11。网页能核验部分统一编号，尚未实现任意目标的通用反推。十项的旧固定编号和十六项的单割线编号是补充例子。','Theorems 3 and 14 in v1.19 cover n ≥ 12 and n = 10, 11 respectively. This tool verifies individual indices. General recovery remains in progress. The older 10-term and one-secant 16-term presets are separate examples.')}</p>
+<p>${l('八项起，定理 20 证明逐层枚举必能找到参数，可完全不用分解。网页的快速搜索可能只尝试其中一部分，用时超限不能判为无解。','From eight terms, Theorem 20 guarantees recovery by exhaustive search without factoring. A timeout in a shorter web search is inconclusive.')} <a href="../multicubes-v1.19-en.pdf#page=66">${l('定理 36 · 有理反推的限制','Theorem 36 · Limits on rational inverses')}</a></p>
 <p><a href="../bridge/?lang=${l('zh','en')}">${l('从四项到六项 · 15 参数','From four cubes to six · 15 inputs')}</a> ${l('新增定理 50 的同余和整数对照，另附三对检验。','Compare congruences and exact recovery in Theorem 50, or test three pairs.')}</p>
 <p><a href="../tower/?lang=${l('zh','en')}">${l('六项起 · 可逆参数族','From six terms · Injective families')}</a> ${l('每套用 n − 1 个自由整数。六、七项可以用不同公式反推同一目标，判定只限所选公式。','Only n − 1 free integers. Compare membership in two images on the same six- or seven-term target.')}</p>
 <p><a href="../paired7/?lang=${l('zh','en')}">${l('六七项 · 配对和反推计算器','Six and seven terms · Pair sums and recovery')}</a> ${l('给定中心进入已解截面时可以反推并编辑整组参数。只选出中心还不够。','Recover and edit all inputs when a supplied center reaches a solved section. Selecting a center alone is insufficient.')}</p>
@@ -74,7 +76,7 @@ ${termSwitch}
 <p>${l('“全部”包含组内参数和最后的倍率 g。批量编辑和复制作用于所选组中全部匹配项，跨越分页。随机参数更改所有组。改动记录以当前分支初值为准，切换公式、项数或语言会在本页暂留编辑记录。刷新、重放或离开本页前请保存证书。','All includes the final scale g. Bulk edit and copy use the entire filtered selection across pages. Randomize affects every group. Changes refer to the initial inputs of this branch. Switching formulas, term counts or language keeps edits in this tab. Save a certificate before refreshing, replaying or leaving the page.')}</p>
 <p>${l('参数名称及矩阵下标从 1 开始。A、A′、V 分别是两组割线中心和切线中心，K[i,j] 表示斜对称矩阵的上三角元素。编号常量 M、b 及分组顺序另列，改动自由参数时保持不变。','Input numbers and matrix indices start at 1. A and A′ are the secant centers, V is the tangent center and K[i,j] is an upper entry of a skew matrix. Branch constants M, b and the layout stay fixed when the free inputs change.')}</p>
 </details>
-<a href="../multicubes-v1.18-en.pdf#page=11">${l('第 11 页 · 分层公式','Page 11 · Formula')}</a> &nbsp; · &nbsp; <a href="../multicubes-v1.18-en.pdf#page=18">${l('第 18 页 · 算例','Page 18 · Example')}</a> &nbsp; · &nbsp; <a href="../multicubes-v1.18-en.pdf#page=19">${l('第 19 页 · 十项与十一项','Page 19 · 10 and 11 terms')}</a> &nbsp; · &nbsp; <a href="${route}">${l('论文与源稿','Paper and source')} →</a></section>
+<a href="../multicubes-v1.19-en.pdf#page=11">${l('第 11 页 · 分层公式','Page 11 · Formula')}</a> &nbsp; · &nbsp; <a href="../multicubes-v1.19-en.pdf#page=18">${l('第 18 页 · 算例','Page 18 · Example')}</a> &nbsp; · &nbsp; <a href="../multicubes-v1.19-en.pdf#page=19">${l('第 19 页 · 十项与十一项','Page 19 · 10 and 11 terms')}</a> &nbsp; · &nbsp; <a href="${route}">${l('论文与源稿','Paper and source')} →</a></section>
 <div role="status" id="toast"></div>
 </main>`;
 function msg(s){$('toast').textContent=s;$('toast').classList.add('on');clearTimeout(timer);timer=setTimeout(()=>$('toast').classList.remove('on'),3000)}
@@ -653,7 +655,7 @@ function liftPanel(){
    (shown?'<div class="proof good"><b>'+l('一组已核验的整数解','One checked integral lift')+'</b><p><code>'+witness.join(', ')+'</code></p><p>'+formula+'</p><span>'+l('立方和为零，所有位置的余数逐项相符。','Exact zero sum. Every coordinate has the prescribed residue.')+'</span><div class="actions"><button id="liftUse">'+l('带入验算与反推','Use in recovery')+'</button></div></div>':'')+
    (n===6?'<p class="hint">'+l('模 2 至 10 的六项示例由独立搜索预先生成，按输入顺序还原。判定本身不使用查表。','For six terms and moduli 2 to 10, examples come from an independent search and are restored to input order. The test is independent of this table.')+'</p>':'')+
    '<p class="hint">'+l('C 表示立方和。最后一行余数为零时恰好可以提升。这里只判定存在性，不对指定整数向量反推参数。','C denotes the cube sum. A lift exists exactly when the last remainder is zero. This test does not recover parameters for a specified integer tuple.')+'</p>'+
-   '<a target="_blank" rel="noopener" href="../multicubes-v1.18-en.pdf#page=30">'+l('论文第 30 页 · 定理 19','Page 30 · Theorem 19')+'</a>';
+   '<a target="_blank" rel="noopener" href="../multicubes-v1.19-en.pdf#page=30">'+l('论文第 30 页 · 定理 19','Page 30 · Theorem 19')+'</a>';
   if(shown)$('liftUse').onclick=()=>{current=witness;panel('check')};
  })};
  function loadExample(mod,z){$('modN').value=String(mod);$('modZ').value=z.join(' ');run()}
@@ -670,6 +672,7 @@ function verify(){
  $('controls').innerHTML=`<div class="row"><h2>${l('输入目标','Target vector')}</h2>${n>=6&&n<=120?'<button id="challenge" class="text">'+l('挑战样例','Challenge')+'</button>':''}<button id="demo" class="text">${l('载入样例','Example')}</button></div>
  <label for="target">${l(n+' 个整数，空格、逗号或换行分隔',n+' integers, separated by spaces, commas or lines')}</label>
  <textarea spellcheck="false" id="target" rows="6"></textarea>
+ ${n>=6&&n<=120?'<div class="actions"><button id="route119">'+(n>=8?l('自动选式与合并 · 第 12 节','Auto-select and merge · §12'):l('大权重反推 · 第 28 节','Large weights · §28'))+'</button></div>':''}
  <div class="actions"><button class="primary" id="verify">${l('验算立方和','Check sum')}</button><button id="back">${l('反推参数','Recover')}</button>${n>=6&&n<=120?'<button id="blind">'+l('独立反推 · 不用预设','Recover without presets')+'</button>':''}</div>
  ${n>=6&&n<=9?'<div class="actions"><button id="audit">'+l('检查全部直接配对','Audit direct pairings')+'</button>'+(n===6?'<button id="case6">'+l('六项障碍实例','Six-term obstruction')+'</button>':'')+'</div><div id="pairReport" aria-live="polite"></div>':''}
  ${n>=6&&n<=120?'<div class="deepbox"><div class="actions"><button id="deep">'+l('深度反推 · Wasm','Deep recovery · Wasm')+'</button><button id="halt" disabled>'+l('停止深度反推','Stop deep search')+'</button>'+(n===6?'<button id="hard6">'+l('载入分解难例','Load factoring challenge')+'</button>':'')+'</div><p class="hint" id="deepInfo" role="status"></p><div id="matchFactors"></div><small>'+l('本机单线程后台运行，限时 60 秒。仅在需要时分解系数。可随时停止。','One local worker, 60 seconds. Factors coefficients as needed. Stop at any time.')+' <a href="../solver/NOTICE.txt" target="_blank" rel="noopener">rusqsieve 0.5.0</a></small></div>':''}
@@ -690,6 +693,12 @@ function verify(){
  }
  if($('sweep')){$('sweep').onclick=runScan;$('stopSweep').onclick=()=>{cancelScan();$('scanProgress').textContent=l('已停止，尚无判定。','Stopped without a conclusion.')}};
  $('target').value=p.join(' ');$('controls').oninput=dirty;
+ if($('route119'))$('route119').onclick=()=>guard(()=>{
+ const a=$('target').value.trim().split(/[\s,，;；、]+/);if(a.length!==n||a.some(x=>!/^[+-]?\d+$/.test(x)))fail(l('请核对项数和整数格式','Check the integer count and format'));
+ if(math.C(a.map(BigInt)))fail(l('目标的立方和不为零','Nonzero cube sum'));
+ sessionStorage.setItem('cubeCoords119',a.join(' '));
+ location.href=(n>=8?'../secants/?':'../weights/?tab=weights&')+'lang='+(en?'en':'zh')+'#coordinates'
+ });
  if($('audit'))$('audit').onclick=()=>guard(()=>pairChecks(list($('target').value,n)));
  if($('case6'))$('case6').onclick=()=>{$('target').value='2 7 55 -1 -21 -54';test(true,false,true)};
  if($('challenge'))$('challenge').onclick=()=>{
@@ -827,6 +836,8 @@ function render(v,x,note='',computed=false){
  current=v;
  const sum=math.C(v),ok=sum===0n,G=math.content(v),m=v.reduce((z,x)=>z>math.abs(x)?z:math.abs(x),0n);
  const p=v.filter(x=>x>0n).length,q=v.filter(x=>x<0n).length;
+ const vp=ok&&G&&n>=8?v.map(y=>y/G):[];
+ const info=vp.length?'<details><summary>'+l('本原类型','Primitive type')+' ('+vp.filter(y=>y%3n).length+', '+Math.abs(vp.reduce((a,y)=>a+Number(((y+1n)%3n+3n)%3n)-1,0))+') · '+l('奇数 ','Odd ')+vp.filter(y=>y%2n).length+'</summary><p>'+l('前两数分别为非 3 倍数的个数和两种非零余数的个数差的绝对值。类型不能唯一决定分支。','Nonzero count and absolute imbalance mod 3. Type does not determine a unique label.')+'</p></details>':'';
  const line=(a,i)=>'<div class="num"><small>x<sub>'+(i+1)+'</sub></small><code class="'+(a<0n?'negative':'')+'">'+short(a,18)+'</code></div>';
  const extra=x&&mode!=='make'?'<details class="witness" open><summary>'+l('反推 / 重放参数','Recovered or replayed inputs')+'</summary><p>'+kind(x)+' · g = '+x.g+(x.M?' · M = '+short(x.M):'')+'</p><p class="small">u = ('+x.u.slice(0,20).map(a=>short(a)).join(', ')+(x.u.length>20?' … '+l('共 '+pretty(x.u.length)+' 项，可带入生成页逐项编辑。',pretty(x.u.length)+' entries. Use in generator to edit.'):'')+')</p><button id="send">'+l('带入生成页','Use in generator')+' →</button></details>':'';
  const shown=v.slice(0,60);
@@ -835,6 +846,7 @@ function render(v,x,note='',computed=false){
  <div class="row"><h2>${l('计算结果','Result')}</h2><span class="state ${ok?'pass':'bad'}">${ok?l('✓ 立方和为零','✓ Zero sum'):l('✕ 立方和非零','✕ Nonzero sum')}</span></div>
  <div class="eqsum ${ok?'':'bad'}" aria-live="polite">∑ xᵢ³ = ${short(sum,32)}</div>
  ${status(x,ok)}
+ ${info}
  <div class="stats"><div><span>${l('正 / 负 / 零','Pos / neg / zero')}</span><b>${p} / ${q} / ${n-p-q}</b></div><div><span>${l('最大绝对值','Max |xᵢ|')}</span><b>${short(m,17)}</b></div><div><span>${l('最大公因数','GCD')}</span><b>${short(G,17)}</b></div></div>
  ${note?'<p class="note">'+h(note)+'</p>':''}
  <div class="nums">${shown.map(line).join('')}</div>

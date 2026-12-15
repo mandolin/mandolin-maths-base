@@ -1,4 +1,4 @@
-// Wang Mite, multicubes v1.5 §12. Local exact arithmetic. Node / Web Worker.
+// Wang Mite, multicubes v1.19 §§12, 27–28. Local exact arithmetic. Node / Web Worker.
 (function(root){
 "use strict";
 const seq=n=>Array.from({length:n},(_,i)=>i),zero=n=>Array(n).fill(0n);
@@ -23,10 +23,30 @@ function rings(M){
  const mul=([a,s],[b,t])=>[a*b,a*t+b*s+M*s*t];
  function trim(a){while(a.length>1&&!a.at(-1)[0]&&!a.at(-1)[1])a.pop();return a}
  const plus=(a,b)=>trim(seq(Math.max(a.length,b.length)).map(i=>add(a[i]||[0n,0n],b[i]||[0n,0n])));
+ // Reduce intermediates modulo T*product_{j<=i}(T+d_j)^3.
+ // The current remainder is divisible by (T+d_i)^3. After three
+ // synthetic divisions it represents the quotient at the next precision.
+ let modulus=null;
+ function prepare(d){
+  let f=[[0n,0n],[1n,0n]];
+  for(const u of d)for(let j=0;j<3;j++)f=times(f,u);
+  modulus=f
+ }
+ function shrink(d){for(let j=0;j<3;j++)modulus=drop(modulus,d)}
+ function rem(t){
+  if(!modulus)return trim(t);
+  const n=modulus.length-1;
+  for(let i=t.length-1;i>=n;i--){
+   const c=t[i];
+   if(c[0]||c[1])for(let j=0;j<n;j++)t[i-n+j]=add(t[i-n+j],neg(mul(c,modulus[j])));
+   t.pop()
+  }
+  return trim(t)
+ }
  function times(a,b){
   const z=Array.from({length:a.length+b.length-1},()=>[0n,0n]);
   for(let i=0;i<a.length;i++)if(a[i][0]||a[i][1])for(let j=0;j<b.length;j++)if(b[j][0]||b[j][1])z[i+j]=add(z[i+j],mul(a[i],b[j]));
-  return trim(z);
+  return rem(z);
  }
  // Exact synthetic division by T + d. Only multiplication and subtraction.
  function drop(a,d){
@@ -35,7 +55,7 @@ function rings(M){
   for(let i=q.length-2;i>=0;i--)q[i]=add(q[i],neg(mul(q[i+1],d)));
   check(add(a[0],neg(mul(q[0],d))).every(x=>x===0n),'remainder');return trim(q)
  }
- return {zero:jet(0n),one:jet(1n),three:jet(3n),add:plus,neg:x=>x.map(neg),mul:times,drop}
+ return {prepare,shrink,zero:jet(0n),one:jet(1n),three:jet(3n),add:plus,neg:x=>x.map(neg),mul:times,drop}
 }
 const integer={zero:0n,one:1n,three:3n,add:(a,b)=>a+b,neg:a=>-a,mul:(a,b)=>a*b};
 function formulas(r){
@@ -44,7 +64,22 @@ function formulas(r){
  const V=(w,n)=>w.flatMap(x=>[x,neg(x)]).concat(Array(n-8).fill(z));
  const comb=(a,x,b,y)=>x.map((s,i)=>add(mul(a,s),mul(b,y[i])));
  const T=(a,x)=>comb(B(a,x),x,neg(B(x,a)),a);
- function G(x,v){const U=V(v,x.length);return comb(mul(three,B(x,U)),x,neg(B(x,x)),U)}
+ // Thirds of pair sums and singletons for the coefficientwise factor in §27.
+ const thirds=new WeakMap();
+ function G(x,v){
+  const U=V(v,x.length),beta=B(x,U),a=comb(mul(three,beta),x,neg(B(x,x)),U);
+  thirds.set(a,seq(4).map(j=>mul(beta,add(x[2*j],x[2*j+1]))).concat(x.slice(8).map(t=>mul(beta,t))));
+  return a
+ }
+ function polar(a,b){
+  const s=thirds.get(a),t=thirds.get(b);let sum=z;
+  for(let j=0;j<4;j++){
+   const x=a[2*j],y=b[2*j],h=s[j];
+   sum=add(sum,add(mul(mul(h,sub(add(x,x),mul(three,h))),y),mul(sq(a[2*j+1]),t[j])))
+  }
+  for(let j=4;j<s.length;j++)sum=add(sum,mul(sq(three),mul(sq(s[j]),t[j])));
+  return sum
+ }
  function psi(t){
   let w=t.slice(0,4),s=[z,z,z,z],p=4;
   for(let i=0;i<4;i++)for(let j=i+1;j<4;j++){
@@ -56,11 +91,12 @@ function formulas(r){
   const a=sub(sq(A[1]),sq(A[3])),b=sub(sq(A[2]),sq(A[0]));
   return [o,o,z,z,add(a,b),z,z,z,z,z,a,neg(a),z,z].concat(Array(A.length-8).fill(z))
  }
- function F(n,k,t){
+ function F(n,k,t,normalized=false){
   let p=0;
   const take=len=>{p+=len;return t.slice(p-len,p)};
   const d=take(k).map(x=>x.concat([[1n,0n]])),A=[],W=[];
   const without=(j,i)=>d.slice(0,j).reduce((x,y,h)=>i===h?x:mul(x,y),o);
+  if(k)r.prepare(d);
   let E=o;
   for(let j=0;j<k;j++){
    let data=take(n+6).map(a=>mul(a,E));
@@ -79,7 +115,14 @@ function formulas(r){
   let Z=G(X,v);
   for(let i=k-1;i>=0;i--){
    // Each quotient identity remains valid under the common shift d_i -> d_i+T.
-   Z=T(A[i],Z).map(x=>r.drop(r.drop(r.drop(x,d[i][0]),d[i][0]),d[i][0]));
+   const drop=x=>r.drop(r.drop(r.drop(x,d[i][0]),d[i][0]),d[i][0]);
+   if(!normalized)Z=T(A[i],Z).map(drop);
+   else{
+    const a=A[i],D=polar(a,Z),h=neg(polar(Z,a));
+    const out=comb(D,Z,h,a).map(drop);
+    thirds.set(out,comb(D,thirds.get(Z),h,thirds.get(a)).map(drop));Z=out
+   }
+   r.shrink(d[i][0]);
   }
   return Z.map(x=>x[0])
  }
@@ -94,15 +137,38 @@ function upper(n){
 }
 function read(x){check(typeof x==='string'&&/^-?\d+$/.test(x));return BigInt(x)}
 function evaluate(d,verify=true){
- const {format,n,k,order}=d;check(format==='multicubes-1.5'&&Number.isSafeInteger(n)&&n>=8&&n<=120&&Number.isInteger(k)&&k>=0&&k<=maxK(n));
+ const {format,n,k,order}=d,merged=format==='multicubes-1.19';check((merged||format==='multicubes-1.5')&&Number.isSafeInteger(n)&&n>=8&&n<=120&&Number.isInteger(k)&&k>=0&&k<=maxK(n));
  check(Array.isArray(order)&&order.length===n&&new Set(order).size===n&&order.every(i=>Number.isInteger(i)&&i>=0&&i<n));
  const M=read(d.M),b=d.b.map(read),u=d.u.map(read),g=read(d.g);
  check(M>0n&&BigInt(M.toString(2).length)<=upper(n)&&b.length===size(n,k)&&u.length===b.length&&b.every(x=>mid(x,M)===x));
- const F=formulas(rings(M)).F(n,k,b.map((x,i)=>jet(x,u[i]))),P=zero(n);
- F.forEach(([x,s],i)=>{check(x%M===0n,'residue');P[order[i]]=g*(x/M+s)});
+ const original=merged?read(d.originalM):M;
+ if(merged)check(k&&original>0n&&BigInt(original.toString(2).length)<=upper(n)&&original!==M&&reduced(original,k)===M);
+ const F=formulas(rings(M)).F(n,k,b.map((x,i)=>jet(x,u[i])),merged),P=zero(n);
+ let factor=1n;
+ if(merged&&F.some(([x,y])=>x||y)){
+  let e=(1n<<BigInt(k))-1n;for(let a=original/M;a>1n;a/=3n)e--;
+  factor=3n**e
+ }
+ F.forEach(([x,s],i)=>{check(x%M===0n,'residue');P[order[i]]=g*factor*(x/M+s)});
  check(C(P)===0n,'cube');
  if(verify)check(Array.isArray(d.vector)&&d.vector.length===n&&d.vector.every((x,i)=>read(x)===P[i]),'mismatch');
  return P.map(String)
+}
+function reduced(M,k){
+ let t=M,e=(1n<<BigInt(k))-1n;while(e&&t%3n===0n){t/=3n;e--}return t
+}
+function rebase(d,m){
+ const t=d.u.map((x,i)=>read(x)*read(d.M)+read(d.b[i])),b=t.map(x=>mid(x,m));
+ return {...d,M:String(m),b:b.map(String),u:t.map((x,i)=>String((x-b[i])/m))}
+}
+function merge(d){
+ if(!d||d.format!=='multicubes-1.5'||!d.k)return d;
+ const m=reduced(read(d.M),d.k);if(m===read(d.M))return d;
+ const q={...rebase(d,m),format:'multicubes-1.19',originalM:d.M};evaluate(q);return q
+}
+function expand(d){
+ if(d.format!=='multicubes-1.19')return d;
+ const q=rebase(d,read(d.originalM));delete q.originalM;q.format='multicubes-1.5';evaluate(q);return q
 }
 function record(P,k,t,order,M,g){
  const n=P.length,b=t.map(x=>mid(x,M));
@@ -199,6 +265,15 @@ function canonical(P){
 function quick(P,mode='any'){
  const n=P.length;check(n>=8&&n<=120&&C(P)===0n,'cube');
  if(!content(P)&&mode==='any')return record(P,0,zero(size(n,0)),seq(n),1n,1n);
+ if(root.WeightLab&&(mode==='any'||mode==='zero'||mode==='lll')){
+  const hit=root.WeightLab.invert(P);
+  if(hit.t){
+   const y=root.WeightLab.evaluate(n,hit.t),v=y.v,l=bez(V(v,n).map(sq))[1];
+   const r=record(P,0,[...v,...y.X,...l],seq(n),1n,hit.t.at(-1));
+   return r
+  }
+  if(mode==='lll')return
+ }
  if(mode==='locked'){
   const t=[1n,1n,0n,0n,3n,0n,0n,0n,0n,0n,1n,-1n,0n,0n,...zero(n-8)];
   const p=path(P,seq(n),[t]);
@@ -252,6 +327,6 @@ function brute(P,emit){
   }
  }
 }
-root.Secants={size,upper,maxK,evaluate,path,recover,quick,brute,C,read,psi,identity,first};
+root.Secants={merge,expand,rebase,reduced,size,upper,maxK,evaluate,path,recover,quick,brute,C,read,psi,identity,first};
 if(typeof module!=='undefined')module.exports=root.Secants;
 })(globalThis);
