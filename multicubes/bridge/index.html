@@ -1,0 +1,724 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>从四项到六项 · Multicubes v1.17</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f6f2;color:#162d39;font:16px/1.6 system-ui,"Microsoft YaHei",sans-serif}main,header{width:min(1100px,94%);margin:auto}header,.bar{display:flex;align-items:center;gap:9px;flex-wrap:wrap}header{padding:18px 0;border-bottom:1px solid #d2ded9}header b{margin-right:auto;letter-spacing:.06em;font-size:13px}a{color:#00685f;text-decoration-thickness:1px;text-underline-offset:4px}h1{font-size:clamp(26px,4vw,40px);line-height:1.25;letter-spacing:-.025em;margin:17px 0 10px}h2{font-size:20px;line-height:1.4;margin:0 0 12px}h3{font-size:16px;margin:13px 0 6px}p{margin:7px 0 14px}small,.muted,label{color:#48616b;font-size:14px}label{display:block;min-width:0}main{padding-bottom:60px}.cap{display:block;letter-spacing:.12em;font-weight:700;font-size:12px;color:#00685f;margin:22px 0 -8px}section{border:1px solid #d4dfda;background:white;border-radius:14px;padding:clamp(15px,2vw,24px);margin:15px 0}input,textarea,select{display:block;color:#122c39;border:1px solid #b4c8c6;border-radius:7px;background:#fcfdfc;padding:9px;width:100%;font:16px/1.5 ui-monospace,Consolas,monospace;min-width:0;margin:4px 0 8px}select{width:auto;max-width:100%;font-family:inherit}textarea{resize:vertical;min-height:80px;overflow-wrap:anywhere}button{font:inherit;font-size:15px;line-height:1.45;padding:9px 14px;background:#eef5f2;color:#085c55;border:1px solid #bfd7d1;border-radius:8px;cursor:pointer;font-weight:600}button:hover{background:#dfefea}button.pri{background:#00685f;border-color:#00685f;color:white}button.pri:hover{background:#004d46}button:disabled{opacity:.48;cursor:default}input:focus,textarea:focus,button:focus-visible,select:focus{outline:3px solid #29a292;outline-offset:2px}.fields{display:grid;gap:4px 12px;grid-template-columns:repeat(5,minmax(0,1fr))}.two{display:grid;grid-template-columns:1.1fr 1fr;gap:20px}.output{background:#112f3f;color:#fff;padding:17px;border-radius:10px;margin-top:12px}.output b{color:#a0ebd6;font-size:14px}pre,.math{white-space:pre-wrap;font:15px/1.6 ui-monospace,Consolas,monospace;overflow-wrap:anywhere;margin:9px 0;word-break:break-word}.math{background:#f3f6f5;border-radius:8px;padding:12px}.status{padding:12px;border-left:4px solid #08796b;background:#edf7f2;border-radius:6px;margin:12px 0;overflow-wrap:anywhere}.status[data-state="wait"]{background:#f9f2df;border-color:#b26a13}.status[data-state="err"]{background:#fff0eb;border-color:#b63424}summary{cursor:pointer;color:#00685f;margin:12px 0;font-weight:650}#vlist{max-height:290px;overflow:auto}.inrow{display:flex;gap:12px;align-items:end;flex-wrap:wrap}.inrow label{flex:1;min-width:138px}.inrow label:first-child{flex:2}hr{border:0;border-bottom:1px solid #d7e1dc;margin:18px 0}input[type=checkbox]{display:inline;width:auto;vertical-align:middle;accent-color:#00685f;transform:scale(1.25);margin:4px 6px}.badge{border-radius:20px;padding:3px 10px;color:#085c55;font-size:13px;background:#e5f2ef}.links{font-size:14px}.links a{margin-right:12px}#seq{font-size:17px}footer{margin:24px 0;color:#46606e}#log{max-height:440px;overflow:auto}
+@media(max-width:720px){.fields{grid-template-columns:repeat(3,minmax(0,1fr))}.two{display:block}section{padding:14px}header{gap:8px}.bar{gap:6px}button{padding:9px 12px}.two h3{margin-top:16px}#seq{font-size:15px}}
+</style></head><body>
+<header><b>MANDOLIN MATHS BASE</b><a id="paper" href="https://mandolin.github.io/mandolin-maths-base/multicubes/multicubes-v1.17-en.pdf#page=88"></a><a href="#terminal" id="toterm"></a><button id="lang"></button></header>
+<main>
+<span class="cap">MULTICUBES &nbsp; / &nbsp; V1.17 &nbsp; · &nbsp; §§23–25</span>
+<h1 id="title"></h1><p id="intro"></p>
+<div class="bar"><button id="demo"></button><button id="zero"></button><button id="miss"></button></div>
+<section>
+<div class="two">
+<div><h2 id="hh"></h2><label for="goal" id="gl"></label><textarea id="goal" spellcheck="false" rows="3"></textarea>
+<div class="bar"><button class="pri" id="back"></button><button id="stop" disabled></button><label><input type="checkbox" id="all" checked><span id="permlab"></span></label></div>
+<div id="stat" class="status" role="status"></div>
+<div class="muted" id="warning"></div></div>
+<div><h2 id="h2"></h2>
+<div class="output"><b id="rr"></b><pre id="seq"></pre><b id="valid"></b></div>
+<pre class="math" id="log"></pre><div class="bar"><button id="send"></button><button id="replay"></button></div></div>
+</div>
+</section>
+<section>
+<h2 id="h3"></h2>
+<p class="muted" id="hint"></p>
+<div id="inputs" class="fields"></div>
+<div class="inrow"><label><span id="tl"></span><select id="turn"><option value="0">0 · xyzw</option><option value="1">1 · xzwy</option><option value="2">2 · xwyz</option></select></label><label><span id="ol"></span><input id="order" spellcheck="false"></label></div>
+<div class="bar"><button id="forward" class="pri"></button><button id="reset"></button></div><div id="edited" role="status" class="muted"></div>
+<details><summary id="bulk"></summary><label for="raw" id="bulklabel"></label><textarea id="raw"></textarea><button id="apply"></button></details>
+<details><summary id="fromq"></summary><label for="qinput" id="ql"></label><input id="qinput" value="3, 4, 5, -6"><button id="useq"></button></details>
+<details><summary id="form"></summary><pre class="math" id="eq"></pre><a href="https://mandolin.github.io/mandolin-maths-base/four-cubes/calculator.html#formula-view" id="four"></a></details>
+</section>
+<section id="terminal">
+<h2 id="h4"></h2><p id="why"></p><div class="inrow"><label><span id="cl"></span><select id="slots"><option>6</option><option>7</option></select></label><label><span id="bl"></span><input id="limit" value="12" inputmode="numeric"></label><label><span id="dl"></span><input id="direction" value="1, -1, 1"></label></div>
+<div class="bar"><button id="check" class="pri"></button><button id="up"></button><button id="restart"></button></div>
+<div id="summary" class="status" role="status"></div><pre class="math" id="local"></pre>
+<details open><summary id="allv"></summary><pre id="vlist"></pre></details>
+<small id="limitnote"></small>
+</section>
+<footer><div class="links"><a id="main" href="https://mandolin.github.io/mandolin-maths-base/multicubes/calculator/"></a><a id="article"></a><a id="source" href="https://mandolin.github.io/mandolin-maths-base/multicubes/bridge/section23-25-v1.17.zip"></a></div></footer>
+</main>
+<script>// BigInt port of four-cubes/supplement/four_cubes.py. The six linear forms
+// evaluate the division-free formulas, including when a norm is zero.
+const FourCubes = (() => {
+  class Eisenstein {
+    constructor(a, b = 0n) {
+      this.a = a;
+      this.b = b;
+    }
+
+    add(other) {
+      return new Eisenstein(this.a + other.a, this.b + other.b);
+    }
+
+    subtract(other) {
+      return this.add(other.scale(-1n));
+    }
+
+    multiply(other) {
+      const { a, b } = this;
+      const { a: c, b: d } = other;
+      return new Eisenstein(a * c - b * d, a * d + b * c - b * d);
+    }
+
+    scale(integer) {
+      return new Eisenstein(this.a * integer, this.b * integer);
+    }
+
+    conjugate() {
+      return new Eisenstein(this.a - this.b, -this.b);
+    }
+
+    norm() {
+      return this.a * this.a - this.a * this.b + this.b * this.b;
+    }
+  }
+
+  const zero = new Eisenstein(0n);
+  const one = new Eisenstein(1n);
+  const omega = new Eisenstein(0n, 1n);
+  const conjugateOmega = omega.conjugate();
+  const negativeOmega = omega.scale(-1n);
+  const pivots = [[1n, 0n, 0n], [1n, 0n, 1n], [1n, 1n, 0n]];
+  // Starting at zero, each row gives i, j, the remaining index, τ and ℓ.
+  const rows = [
+    [0, 1, 2, omega, [one, negativeOmega, zero]],
+    [0, 1, 2, conjugateOmega, [one, negativeOmega, omega.subtract(one)]],
+    [0, 2, 1, omega, [one, negativeOmega, omega.subtract(conjugateOmega)]],
+    [0, 2, 1, conjugateOmega, [one, negativeOmega, conjugateOmega.subtract(one)]],
+    [1, 2, 0, omega, [zero, one, omega]],
+    [1, 2, 0, conjugateOmega, [one, zero, conjugateOmega]],
+  ];
+
+  function directions([[r1, s1], [r2, s2], [r3, s3]]) {
+    return [[r1, s1, 0n], [r2, s2, r2 + s2], [r3, r3, -s3]];
+  }
+
+  function weightedDirections(pairs, norms, product) {
+    const lines = directions(pairs);
+    return [0, 1, 2].map(coordinate => lines.reduce(
+      (sum, line, index) => sum + product / norms[index] * line[coordinate], 0n,
+    ));
+  }
+
+  function dot(form, point) {
+    return form.reduce((sum, coefficient, index) => sum.add(coefficient.scale(point[index])), zero);
+  }
+
+  function evaluate([u, v, n, r1, s1, r2, s2, r3, s3, t, k]) {
+    const center = [u, v, n];
+    const pairs = [[r1, s1], [r2, s2], [r3, s3]];
+    const lines = directions(pairs);
+    const roots = pairs.map(([r, s]) => new Eisenstein(r, -s));
+    const norms = roots.map(root => root.norm());
+    const [h1, h2, h3, h4, h5, h6] = rows.map(([i, j, remaining, tau, form]) => {
+      const [r, s] = pairs[j];
+      const left = roots[i].conjugate();
+      const right = new Eisenstein(r).subtract(tau.conjugate().scale(s));
+      const atCenter = dot(form, center).scale(norms[remaining]).add(dot(form, lines[remaining]).scale(t));
+      const atPivots = right.multiply(dot(form, pivots[i])).add(left.multiply(dot(form, pivots[j])));
+      return left.multiply(right).multiply(atCenter).add(atPivots.scale(t * norms[remaining]));
+    });
+    const products = [
+      h1.conjugate().multiply(h3).multiply(h6),
+      h2.conjugate().multiply(h4).multiply(h6.conjugate()).scale(-1n),
+      h1.multiply(h4.conjugate()).multiply(h5.conjugate()).scale(-1n),
+      h2.multiply(h3.conjugate()).multiply(h5),
+    ];
+    return products.map(({ a, b }) => k * (a - 2n * b));
+  }
+
+  function sumOfCubes(point) {
+    return point.reduce((sum, value) => sum + value ** 3n, 0n);
+  }
+
+  function rotate([first, ...rest], turns) {
+    return [first, ...rest.slice(turns), ...rest.slice(0, turns)];
+  }
+
+  function matches(point, { parameters, turns }) {
+    return rotate(evaluate(parameters), turns).every((value, index) => value === point[index]);
+  }
+
+  function gcd(left, right) {
+    while (right !== 0n) {
+      [left, right] = [right, left % right];
+    }
+    return left < 0n ? -left : left;
+  }
+
+  function modulo(value, modulus) {
+    const remainder = value % modulus;
+    return remainder < 0n ? remainder + modulus : remainder;
+  }
+
+  function inverseModulo(value, modulus) {
+    let [a, b] = [modulus, modulo(value, modulus)];
+    let [x, y] = [0n, 1n];
+    while (b !== 0n) {
+      const quotient = a / b;
+      [a, b] = [b, a - quotient * b];
+      [x, y] = [y, x - quotient * y];
+    }
+    if (a !== 1n) throw new Error("No modular inverse");
+    return modulo(x, modulus);
+  }
+
+  function floorDivide(value, divisor) {
+    // BigInt truncates toward zero. The norm algorithm rounds the same way as Python.
+    const quotient = value / divisor;
+    return value % divisor < 0n ? quotient - 1n : quotient;
+  }
+
+  function normDirection(modulus, m, n) {
+    if (modulus === 1n) return [1n, 0n];
+    const root = modulo(m * inverseModulo(n, modulus), modulus);
+    let [left, right] = [new Eisenstein(modulus), new Eisenstein(root, -1n)];
+    let norm = right.norm();
+    while (norm !== 0n) {
+      const numerator = left.multiply(right.conjugate());
+      const quotient = new Eisenstein(
+        floorDivide(2n * numerator.a + norm, 2n * norm),
+        floorDivide(2n * numerator.b + norm, 2n * norm),
+      );
+      [left, right] = [right, left.subtract(quotient.multiply(right))];
+      norm = right.norm();
+    }
+    if (left.norm() !== modulus || gcd(modulus, left.b) !== 1n) {
+      throw new Error("The recovered direction has the wrong norm");
+    }
+    return [left.a, -left.b];
+  }
+
+  function recoverTriple([x, y, z, w]) {
+    const u = x + z;
+    const v = -y - w;
+    const h = u * u + u * v + v * v;
+    // If both pair sums vanish, the cubic forces a = b. In that slice
+    // F(a,a,c) = 3(a² − ac + c²)(a,c−a,−a,a−c).
+    if (h === 0n) return [x, x, x + y];
+    const a = (u + v) * x - v * y;
+    const c = v * x + u * y;
+    const common = gcd(h, gcd(a, c));
+    return [a / common, (a - h) / common, c / common];
+  }
+
+  function recover(point) {
+    if (point.length !== 4 || sumOfCubes(point) !== 0n) {
+      throw new Error("Expected an ordered solution of the four-cube equation");
+    }
+    const scale = point.reduce(gcd, 0n);
+    if (scale === 0n) {
+      return { parameters: [0n, 0n, 0n, 1n, 0n, 1n, 0n, 1n, 0n, 0n, 0n], turns: 0 };
+    }
+    const primitive = point.map(value => value / scale);
+    const orders = [primitive, rotate(primitive, 1), rotate(primitive, 2)];
+    const turn = orders.findIndex(([x, y, z]) => (x + y) % 3n === 0n && (x + z) % 3n !== 0n);
+    const v = -orders[turn][1] - orders[turn][3];
+    const [a, b, c] = recoverTriple(orders[turn]);
+    const p = a * a + a * b + b * b;
+    const moduli = [gcd(c, p), gcd(a + b - c, p), gcd(a - b, a * a - a * c + c * c)];
+    const product = moduli.reduce((result, value) => result * value, 1n);
+    const second = [b, b, -c];
+    const pairs = moduli.map((modulus, index) => normDirection(modulus, a, second[index]));
+
+    // Chinese remainder theorem with the same residue projectors as the reference.
+    let t = 0n;
+    for (const [index, modulus] of moduli.entries()) {
+      if (modulus === 1n) continue;
+      const cofactor = product / modulus;
+      const [, s] = pairs[index];
+      const residue = modulo(second[index] * inverseModulo(s * cofactor, modulus), modulus);
+      t += residue * cofactor * inverseModulo(cofactor, modulus);
+    }
+    t = halfCentered(modulo(t, product), product);
+
+    const translation = [a, b, c];
+    for (const [index, direction] of directions(pairs).entries()) {
+      const weight = t * (product / moduli[index]);
+      direction.forEach((entry, coordinate) => { translation[coordinate] -= weight * entry; });
+    }
+    if (translation.some(entry => entry % product !== 0n)) {
+      throw new Error("The recovered translation is not integral");
+    }
+    const k = v > 0n ? scale : -scale;
+    const parameters = [...translation.map(entry => entry / product), ...pairs.flat(), t, k];
+    return { parameters, turns: (3 - turn) % 3 };
+  }
+
+  function cubic([a, b, c]) {
+    const p = a * a + a * b + b * b;
+    const q = p - 3n * c * (a + b - c);
+    return [a * q + c * p, c * q + (c - a) * p, -b * q - c * p, -c * q + (b - c) * p];
+  }
+
+  function signedCubeRoot(value) {
+    const magnitude = value < 0n ? -value : value;
+    let low = 0n;
+    let high = 1n << BigInt(Math.ceil(magnitude.toString(2).length / 3));
+    while (high - low > 1n) {
+      const mid = (low + high) / 2n;
+      if (mid ** 3n <= magnitude) low = mid;
+      else high = mid;
+    }
+    if (low ** 3n !== magnitude) return null;
+    return value < 0n ? -low : low;
+  }
+
+  function congruentTranslation(point, weights, divisor) {
+    // Merge the three linear congruences, allowing their moduli to overlap.
+    let residue = 0n;
+    let period = 1n;
+    for (const [index, weight] of weights.entries()) {
+      const factor = gcd(weight, divisor);
+      if (point[index] % factor !== 0n) return null;
+      const modulus = divisor / factor;
+      if (modulus === 1n) continue;
+      const required = modulo(point[index] / factor * inverseModulo(weight / factor, modulus), modulus);
+      const overlap = gcd(period, modulus);
+      if ((required - residue) % overlap !== 0n) return null;
+      const reduced = modulus / overlap;
+      const adjustment = modulo((required - residue) / overlap * inverseModulo(period / overlap, reduced), reduced);
+      residue += period * adjustment;
+      period *= reduced;
+    }
+    return { residue, period };
+  }
+
+  function withinLine([low, high], [minimum, maximum], offset, slope) {
+    if (slope === 0n) return minimum <= offset && offset <= maximum ? [low, high] : null;
+    const ascending = slope > 0n;
+    const denominator = ascending ? slope : -slope;
+    const first = ascending ? minimum - offset : offset - maximum;
+    const last = ascending ? maximum - offset : offset - minimum;
+    const lower = -floorDivide(-first, denominator);
+    const upper = floorDivide(last, denominator);
+    if (lower > low) low = lower;
+    if (upper < high) high = upper;
+    return low <= high ? [low, high] : null;
+  }
+
+  function halfCentered(residue, period) {
+    return 2n * residue > period ? residue - period : residue;
+  }
+
+  function randomRecovery(point, previous, pick) {
+    const base = recover(point);
+    const [u, v, n, r1, s1, r2, s2, r3, s3, t, k] = base.parameters;
+    const pairs = [[r1, s1], [r2, s2], [r3, s3]];
+    const norms = pairs.map(([r, s]) => r * r + r * s + s * s);
+    const divisor = norms.reduce((product, norm) => product * norm, 1n);
+    function makeResult(selected, weights, triple, newT) {
+      const center = triple.map((entry, index) => (entry - newT * weights[index]) / divisor);
+      return { parameters: [...center, ...selected.flat(), newT, k], turns: base.turns };
+    }
+    const weights = weightedDirections(pairs, norms, divisor);
+    const triple = [u, v, n].map((entry, index) => divisor * entry + t * weights[index]);
+    const selected = pairs.map(([r, s]) => {
+      const associates = [[r, s], [s, -r - s], [-r - s, r], [-r, -s], [-s, r + s], [r + s, -r]];
+      return associates[Number(pick(6n))];
+    });
+    const nextWeights = weightedDirections(selected, norms, divisor);
+    const shift = pick(17n) - 8n;
+    const progression = congruentTranslation(triple, nextWeights, divisor);
+    const chosenPairs = progression ? selected : pairs;
+    const chosenWeights = progression ? nextWeights : weights;
+    const start = progression ? halfCentered(progression.residue, progression.period) : t;
+    const newT = start + shift * divisor;
+    const candidate = makeResult(chosenPairs, chosenWeights, triple, newT);
+    const compare = previous ?? base;
+    if (candidate.parameters.every((value, index) => value === compare.parameters[index])) {
+      return makeResult(chosenPairs, chosenWeights, triple, newT + (shift === 8n ? -divisor : divisor));
+    }
+    return candidate;
+  }
+
+  function* box(ranges, prefix = []) {
+    if (!ranges.length) {
+      yield prefix;
+      return;
+    }
+    const [[low, high], ...remaining] = ranges;
+    for (let value = low; value <= high; value++) yield* box(remaining, [...prefix, value]);
+  }
+
+  function* searchZero(ranges) {
+    const [low, high] = ranges[10];
+    const other = ranges.slice(0, 10);
+    function* atScale(k) {
+      for (const values of box(other)) {
+        const parameters = [...values, k];
+        if (k !== 0n && evaluate(parameters).some(value => value !== 0n)) {
+          yield null;
+          continue;
+        }
+        for (let turns = 0; turns < 3; turns++) yield { parameters, turns };
+      }
+    }
+    if (low <= 0n && high >= 0n) yield* atScale(0n);
+    for (let k = low; k <= high; k++) if (k !== 0n) yield* atScale(k);
+  }
+
+  function* search(point, ranges) {
+    const scale = point.reduce(gcd, 0n);
+    if (scale === 0n) {
+      yield* searchZero(ranges);
+      return;
+    }
+
+    const [kLow, kHigh] = ranges[10];
+    const low = kLow > -scale ? kLow : -scale;
+    const high = kHigh < scale ? kHigh : scale;
+    const scales = [];
+    for (let k = low; k <= high; k++) {
+      if (k !== 0n && scale % k === 0n) scales.push(k);
+      yield null;
+    }
+    if (!scales.length) return;
+    const groups = [new Map(), new Map(), new Map()];
+    for (const [index, group] of groups.entries()) {
+      for (const [r, s] of box(ranges.slice(3 + 2 * index, 5 + 2 * index))) {
+        const norm = r * r + r * s + s * s;
+        if (norm !== 0n) {
+          if (!group.has(norm)) group.set(norm, []);
+          group.get(norm).push([r, s]);
+        }
+        yield null;
+      }
+      if (!group.size) return;
+    }
+    const primitive = point.map(value => value / scale);
+
+    for (let turns = 0; turns < 3; turns++) {
+      const ordered = rotate(primitive, (3 - turns) % 3);
+      const primitiveTriple = recoverTriple(ordered);
+      const output = cubic(primitiveTriple);
+      const pivot = ordered.findIndex(value => value !== 0n);
+      if (output[pivot] % ordered[pivot] !== 0n) continue;
+      const coefficient = output[pivot] / ordered[pivot];
+      if (coefficient === 0n || !output.every((value, index) => value === coefficient * ordered[index])) continue;
+
+      for (const [d1, first] of groups[0]) for (const [d2, second] of groups[1]) for (const [d3, third] of groups[2]) {
+        const norms = [d1, d2, d3];
+        const divisor = d1 * d2 * d3;
+        const numerator = scale * divisor;
+        for (const k of scales) {
+          yield null;
+          const denominator = k * coefficient;
+          if (numerator % denominator !== 0n) continue;
+          const multiplier = signedCubeRoot(numerator / denominator);
+          if (multiplier === null) continue;
+          const triple = primitiveTriple.map(entry => multiplier * entry);
+          const [a, b, c] = triple;
+          if (c % d1 !== 0n || (a + b - c) % d2 !== 0n || (a - b) % d3 !== 0n) continue;
+
+          for (const p1 of first) for (const p2 of second) for (const p3 of third) {
+            yield null;
+            const pairs = [p1, p2, p3];
+            const weights = weightedDirections(pairs, norms, divisor);
+            const progression = congruentTranslation(triple, weights, divisor);
+            if (!progression) continue;
+            let limits = ranges[9];
+            for (const [index, weight] of weights.entries()) {
+              limits = withinLine(limits, ranges[index].map(endpoint => endpoint * divisor), triple[index], -weight);
+              if (!limits) break;
+            }
+            if (!limits) continue;
+            const [start, end] = limits;
+            const { residue, period } = progression;
+            for (let t = start + modulo(residue - start, period); t <= end; t += period) {
+              const center = triple.map((entry, index) => (entry - t * weights[index]) / divisor);
+              yield { parameters: [...center, ...pairs.flat(), t, k], turns };
+            }
+          }
+        }
+      }
+    }
+  }
+
+  return { evaluate, recover, rotate, sumOfCubes, matches, randomRecovery, search };
+})();
+
+// §23 · exact arithmetic on ordered six-tuples. All divisions are confined to recovery.
+const Bridge=(()=>{
+ const F4=FourCubes,abs=a=>a<0n?-a:a,mod=(x,n)=>(x%n+n)%n;
+ const same=(a,b)=>a.length===b.length&&a.every((x,i)=>x===b[i]);
+ const plus=(x,y)=>x.map((v,i)=>v+y[i]),mul=(a,x)=>x.map(v=>a*v);
+ const norm=([x,y])=>x*x-x*y+y*y,prod=([a,b],[x,y])=>[a*x-b*y,a*y+b*x-b*y],bar=([a,b])=>[a-b,-b];
+ const pairs=p=>Array.from({length:p.length/2},(_,i)=>p.slice(2*i,2*i+2));
+ const A=p=>pairs(p).reduce((s,e)=>s+e[0]*norm(e),0n),cube=F4.sumOfCubes;
+ const H=p=>3n*A(p)-2n*cube(p);
+ function coef(f,r,z){ // cubic coefficients of f(r+Tz), by integral polarization
+   let a=0n;
+   for(let i=0;i<r.length;i+=2){
+    const [x,y]=r.slice(i,i+2),[u,v]=z.slice(i,i+2);
+    if(f===cube)a+=3n*(x*x*u+y*y*v);
+    else a+=(u-2n*v)*norm([x,y])+(x-2n*y)*((2n*x-y)*u+(2n*y-x)*v);
+   }
+   return a;
+ }
+ const perm0=[0,1,2,3,4,5],permute=(x,s)=>s.map(i=>x[i]);
+ function forward(p,turns=0,order=perm0){
+   const Q=F4.rotate(F4.evaluate(p.slice(0,11)),turns),t=p[11],R=[...Q,t,-t],Z=[0n,0n,0n,...p.slice(12)];
+   const d=A(R),l=3n*d,X=plus(R,mul(l,Z)),D=f=>coef(f,R,Z)+l*coef(f,Z,R)+l*l*f(Z);
+   const U=1n+D(H),V=D(cube),N=norm([U,-V]);
+   const raw=pairs(X).flatMap(pair=>prod([U,-V],pair)),P=permute(raw,order);
+   if(cube(P)||H(X)!==l*U||cube(X)!==l*V||A(raw)!==d*N*N)throw Error('Identity check');
+   return {Q,d,N,U,V,X,R,raw,P};
+ }
+ function root(c){
+   let l=0n,r=1n<<BigInt(Math.ceil(abs(c).toString(2).length/3));
+   while(l+1n<r){let m=(l+r)>>1n;if(m**3n<=abs(c))l=m;else r=m}
+   return l**3n===abs(c)?(c<0n?-l:l):null;
+ }
+ function eg(a,b){
+   let x=1n,y=0n;while(b){let q=a/b;[a,b]=[b,a%b];[x,y]=[y,x-q*y]}return a<0n?[-a,-x]:[a,x];
+ }
+ function congr(a,b,n){let [d,u]=eg(a,n);return b%d?null:[mod(u*(b/d),n/d),n/d]}
+ function linear(R,U,V){
+  const [x,y,t]=R.slice(2,5),a=-2n*norm([x,y])-(x-2n*y)**2n,b=3n*y*y,r=U-1n;
+  if(!t){let z=a?r/a:b?V/b:0n;return z*a===r&&z*b===V?[z,0n,0n]:null}
+  const n=27n*t*t,h=a+5n*b,j=4n*b-a,c=r+5n*V,f=4n*V-r;
+  const g=congr(h,c,n);if(!g)return null;
+  const u=congr(j*g[1],f-j*g[0],n);if(!u)return null;
+  const z=g[0]+g[1]*u[0];
+  return [z,(c-h*z)/n,(f-j*z)/n];
+ }
+ function div(x,d){const n=norm(d),r=prod(x,bar(d));return r.some(y=>y%n)?null:r.map(y=>y/n)}
+ function gcd(x,y){
+   while(norm(y)){
+     let n=norm(y),q=prod(x,bar(y)).map(v=>(v+((v<0n?-1n:1n)*n)/2n)/n);
+     [x,y]=[y,plus(x,mul(-1n,prod(q,y)))];
+   }
+   return x;
+ }
+ function* divisors(delta){
+  const T=norm(delta);
+  // One representative of each orbit of units has 0 <= b < a.
+  for(let a=1n;9n*a**4n<=16n*T;a++)for(let b=0n;b<a;b++){
+    let w=[a,b],n=norm(w);
+    if(n*n>T||T%n){yield null;continue}
+    let e=div(delta,w);if(!e){yield null;continue}
+    for(let v of n*n===T?[w]:[e,w])for(let i=0;i<6;i++){
+     yield v;v=prod(v,[1n,1n]);
+    }
+  }
+ }
+ function pack(Q,t,Z,order){
+   const {parameters,turns}=F4.recover(Q),p=[...parameters,t,...Z];
+   return {p,turns,order,out:forward(p,turns,order)};
+ }
+ function* perm(a){if(!a.length){yield [];return}for(let i=0;i<a.length;i++)for(const b of perm(a.filter((_,j)=>i!==j)))yield [a[i],...b]}
+ // Optional probes. N(P3)^2 d = A(P) N((t,-t)+3d(z5,z6))^2.
+ function* probes(W,AP,delta){
+   const n=norm(W[2]);if(!AP||!n)return;
+   const a=abs(AP),s=AP<0n?-1n:1n;
+   for(let k=1n;k<=4n;k++)for(let j=-k;j<=k;j++)for(let l=-k;l<=k;l++){
+    if(abs(j)<k&&abs(l)<k)continue;
+    const h=81n*norm([j,l])**2n*AP;
+    if(n*n%h)continue;
+    const d=root(n*n/h);if(!d)continue;
+    const v=div(W[2],[3n*d*j,3n*d*l]);if(v&&div(delta,v))yield v;
+   }
+   if(n*n%a)return;
+   const c=n*n/a;
+   for(let k=1n;k<=4n;k++)for(let j=-4n;j<=4n;j++)for(let l=-4n;l<=4n;l++){
+    if(!j&&!l)continue;
+    yield null;
+    const v=[k,-k],u=mul(3n*s,[j,l]),h=norm(u),f=norm(v),b=norm(plus(u,v))-h-f;
+    // Exclude most guesses using small prime tests on the quartic.
+    let ok=true;
+    for(const p of [7n,11n,13n,17n,19n]){
+      let any=false;
+      for(let z=0n;z<p;z++)if(((h*z*z+b*z+f)**2n-c*z)%p===0n){any=true;break}
+      if(!any){ok=false;break}
+    }
+    if(!ok)continue;
+    const G=z=>(h*z*z+b*z+f)**2n-c*z;
+    let lo=2n+2n*f/h,hi=lo;const roots=[];
+    for(let z=1n;z<=lo;z++)if(!G(z))roots.push(z);
+    if(G(lo)<0n){
+     while(G(hi)<0n)hi*=2n;
+     while(hi>lo+1n){const mid=(lo+hi)>>1n;if(G(mid)<0n)lo=mid;else hi=mid}
+     if(!G(hi))roots.push(hi)
+    }
+    for(const r of roots){
+      const b=div(W[2],plus(v,mul(r,u)));
+      if(b&&div(delta,b)){yield b;yield mul(-1n,b)}
+    }
+   }
+ }
+ function* candidates(W,AP,delta){
+  let i=0;
+  for(const e of divisors(delta)){yield e;if(++i===16&&norm(delta)>10000n)yield*probes(W,AP,delta)}
+ }
+ function* attempt(raw,o){
+   const W=pairs(raw),delta=W.reduce(gcd),AP=A(raw);
+   for(const alpha of candidates(W,AP,delta)){
+    yield null;if(!alpha)continue;
+    let N=norm(alpha);if(AP%(N*N))continue;
+    const d=AP/(N*N),X=W.flatMap(e=>div(e,alpha)),Q=X.slice(0,3),q4=root(-cube(Q));if(q4===null)continue;Q.push(q4);
+    let rem=d-A(Q);if(rem%3n)continue;let t=root(rem/3n);if(t===null)continue;
+    const R=[...Q,t,-t];let Z;
+    if(d){
+      const v=plus(X,mul(-1n,R)).slice(3);
+      if(v.some(n=>n%(3n*d)))continue;Z=v.map(n=>n/(3n*d));
+    }else{
+      if(!same(X,R))continue;Z=linear(R,alpha[0],-alpha[1]);if(!Z)continue;
+    }
+    const r=pack(Q,t,Z,o);
+    if(!same(r.out.raw,raw))throw Error('Replay');
+    return r;
+   }
+ }
+ function* inverse(P,all=false,order=perm0){
+  if(P.length!==6||cube(P))throw Error('C₆ ≠ 0');
+  if(P.every(x=>!x))return pack(P.slice(0,4),0n,P.slice(0,3),order);
+  let list=[],seen=new Set();
+  function* orders(){yield order;if(all)yield*perm(perm0)}
+  for(const o of orders()){
+   let raw=permute(P,perm0.map(x=>o.indexOf(x))),key=String(raw);if(seen.has(key))continue;seen.add(key);
+   let it=attempt(raw,o);
+   for(let i=0;i<15;i++){
+    let v=it.next();if(v.done){if(v.value)return v.value;it=null;break}yield null;
+   }
+   if(it)list.push(it);
+  }
+  while(list.length){const next=[];for(const it of list){
+   for(let i=0;i<80;i++){let v=it.next();if(v.done){if(v.value)return v.value;break}yield null;if(i===79)next.push(it)}
+  }list=next}
+  return null;
+ }
+ // §25. Positive costs suffice for projective directions.
+ const dot=(r,s)=>r.reduce((v,x,i)=>v+x*s[i],0n),cross=([a,b,c],[x,y,z])=>[b*z-c*y,c*x-a*z,a*y-b*x];
+ const rows={
+  6:[[11n,-10n,5n,-2n,4n,-8n],[21n,21n,-48n],[-13n,-9n,28n],[-11n,-15n,28n],3n],
+  7:[[13n,-12n,4n,-1n,3n,-7n,-6n],[25n,15n,-40n],[-13n,9n,28n],[1n,3n,-4n],-25n]
+ };
+ function terminal(n,B,w=[1n,-1n,1n],p=211n){
+   let [Y,L,A,B2,k]=rows[n],D=dot(L,cross(A,B2)),C=dot(L,w),v0=n===6?6n:10n;
+   if((w[0]**2n+3n*w[1]**2n-4n*w[2]**2n)%p||C%p===0n)throw Error('q ≠ 0 / ℓ = 0 (mod p)');
+   let scaled=mul(mod(eg(C,p)[1]*v0,p),w).map(x=>mod(x,p)),vs=[];
+   function add(c,x,y){
+    let z=plus(plus(mul(c,cross(A,B2)),mul(x,cross(B2,L))),mul(y,cross(L,A)));
+    if(z.some(a=>a%D))return;z=z.map(a=>a/D);
+    vs.push({c,z,hit:!!(c%p)&&cross(z,w).every(a=>a%p===0n)});
+   }
+   for(let c=1n;c<=B;c++){
+    if(c*c%k)continue;let h=c*c/k;
+    for(let i=1n;i*i<=abs(h);i++)if(h%i===0n)for(let a of [i,-i]){
+     add(c,a,h/a);if(i*i!==abs(h))add(c,h/a,a)
+    }
+   }
+   return {Y,vs,first:vs.find(x=>x.hit),scaled,C,v0};
+ }
+ return {forward,inverse,pack,cube,same,terminal,A,H,mod,gcd,prod,norm,pairs,rows,perm0,divisors,root,linear};
+})();
+if(typeof module!=='undefined'&&module.exports)module.exports=Bridge;
+
+(()=>{
+ const $=id=>document.getElementById(id),url=new URL(location.href),C=Bridge,txt=(id,x)=>$(id).textContent=x;
+ let en=url.searchParams.get('lang')==='en',l=(z,e)=>en?e:z,seq=a=>a.join(', '),ver=0,last=null;
+ function display(){
+  document.documentElement.lang=en?'en':'zh-CN';
+  document.title=l('从四项到六项','From four cubes to six')+' · v1.17';
+  const words={
+   paper:['论文','Paper'],toterm:['三对检验','Three pairs'],lang:['English','中文'],title:['从四立方到六立方','From four cubes to six'],
+   intro:['把四项零和解放在前四个位置，再给末三项加上偏移量，最后同时变换三对数。15 个整数都可以改。定理 46 给出这一族的完整反推。这一族只覆盖六项解的一部分。','Start with a four-cube solution, shift the last three entries, then transform all three pairs together. Edit any of 15 integers. Theorem 46 decides membership in this family, which covers only part of the six-cube cone.'],
+   demo:['新例 · 旧式均遗漏','Example · missed by both earlier maps'],zero:['试算 d = 0','Try d = 0'],miss:['试算换序仍遗漏的解','Try an excluded solution'],
+   hh:['反推六项解','Recover from a solution'],gl:['目标数列，按原顺序输入 6 个整数','Enter 6 integers in the desired order'],back:['反推并重放','Recover & replay'],stop:['停止','Stop'],permlab:['允许全部 720 种顺序','Allow all 720 orders'],
+   warning:['反推会先试较快的方法，再枚举必要的公因子。大数可能耗时很长。停止只表示尚未判定。','Recovery tries shortcuts before enumerating divisors. Large inputs can take a long time. Stopping leaves the test undecided.'],
+   h2:['当前参数的正向结果','Output from the current inputs'],rr:['有序六元组','Ordered six-tuple'],send:['用作反推目标','Use as target'],replay:['逐项比对目标','Compare with target'],
+   h3:['编辑 15 个自由整数','Edit all 15 integer inputs'],hint:['前 11 项是四立方公式的参数。后 4 项决定新增的一对数及三个偏移量。下方的两种顺序也会随反推自动填入。','The first 11 inputs generate the four-cube seed. The last four specify a pair and three shifts. Recovery fills in both orders as well.'],
+   tl:['四项循环次序','Four-entry order'],ol:['输出次序，填 1 至 6 的排列','Output order, a permutation of 1 to 6'],forward:['代入并验算','Evaluate & verify'],reset:['还原上次代入','Undo edits'],
+   bulk:['整组复制或粘贴','Copy or paste a full list'],bulklabel:['15 个整数，依照上方顺序','15 integers in the order above'],apply:['载入整组并验算','Load & verify'],fromq:['从指定的四项解开始','Start with a four-cube solution'],ql:['输入四项解，保留 t 和偏移量','Enter a four-tuple and keep t and the shifts'],useq:['反推前 11 项并验算','Recover the first 11 inputs'],form:['查看分层公式','View the formula'],four:['展开四项公式','Expand the four-cube formula'],
+   h4:['三对反推 · 模 211 检验','Three pairs · Test a direction modulo 211'],why:['两个样本的对和都是 (1, 3, −4)。要求 q(v) = 0，且 v 模 211 与指定方向成非零比例。先试上界 12，再扩大范围。','Both examples have pair sums (1, 3, −4). Require q(v) = 0 and v proportional to the given direction by a nonzero scalar modulo 211. Start at 12, then raise the bound.'],
+   cl:['样本项数','Entries'],bl:['|ℓ| 上界 1–500','Bound on |ℓ|, 1–500'],dl:['指定方向 · 模 211','Direction mod 211'],check:['检验','Test'],up:['将上界调至 60','Set bound to 60'],restart:['恢复原例','Reset example'],allv:['所有正倍率候选 · ✓ 表示方向命中','All candidates with positive cost · ✓ marks a match'],
+   limitnote:['用两个线性式的乘积枚举有符号因数，没有给 v 的坐标设上界。负倍率由整体取反得到。这里只检查指定末端、配对和方向。','The product of two linear forms permits enumeration by signed divisors without any coordinate bound on v. Negating v gives negative costs. This checks only the specified terminal point, matching and direction.'],
+   main:['统一计算器','Unified calculator'],article:['文章与版本','Article & versions'],source:['复算包','Reproduction package']
+  };
+  for(const [id,pair] of Object.entries(words))txt(id,l(...pair));
+  $('article').href='https://mandolin.github.io/mandolin-maths-base/'+(en?'':'zh/')+'multicubes/';
+  txt('eq','Q = rotʲ G₄(u,v,n,r₁,s₁,r₂,s₂,r₃,s₃,τ,k)\nR = (Q,t,−t)     Z = (0,0,0,z₄,z₅,z₆)\nA = Σ xᵢ (xᵢ² − xᵢyᵢ + yᵢ²)     F = Σ Xⱼ³     H = 3A − 2F\nd = A(R)     X = R + 3dZ\nf(R + TZ) = f₀ + f₁T + f₂T² + f₃T³\nD(f) = f₁ + 3df₂ + 9d²f₃\nU = 1 + D(H)     V = D(F)\n(x,y) ↦ (Ux + Vy, (U+V)y − Vx)');
+ }
+ const labels=['u','v','n','r₁','s₁','r₂','s₂','r₃','s₃','τ','k','t','z₄','z₅','z₆'];
+ function stat(id,msg,state='ok'){txt(id,msg);$(id).dataset.state=state}
+ const set=(msg,s)=>stat('stat',msg,s);
+ function stop(){ver++;$('stop').disabled=true}
+ function dirty(){stop();txt('edited',l('有改动。点击“代入并验算”更新结果。','Edited. Evaluate to refresh the output.'));set(l('下方参数已修改，结果为上次验算值。','Inputs changed. Showing the last verified result.'),'wait')}
+ const inputs=labels.map(name=>{let t=document.createElement('label'),a=document.createElement('input');t.textContent=name;t.append(a);$('inputs').append(t);a.oninput=dirty;a.spellcheck=false;return a});
+ function parse(s,n){let a=s.trim().split(/[\s,，;；]+/);if(a.length!==n||a.some(x=>!/^[-+]?\d+$/.test(x)))throw Error(l('请输入 '+n+' 个整数。','Enter '+n+' integers.'));return a.map(BigInt)}
+ function read(){
+   const order=parse($('order').value,6).map(x=>Number(x-1n));
+   if(!C.same([...order].sort(),C.perm0))throw Error(l('输出次序必须是 1 至 6 的排列。','The order must permute 1 through 6.'));
+   return {p:inputs.map(i=>parse(i.value,1)[0]),turns:Number($('turn').value),order};
+ }
+ function draw(){
+  const {Q,X,d,U,V,N,P}=last.out;
+  txt('seq',seq(P));txt('valid','Σ xᵢ³ = '+C.cube(P)+'  ✓');
+  txt('log','Q = ('+seq(Q)+')\nd = '+d+'     U = '+U+'     V = '+V+'\nX = ('+seq(X)+')\nN = '+N+'\nP mod 17 = ('+seq(P.map(x=>C.mod(x,17n)))+')');
+ }
+ function load(a){
+   stop();last={p:a.p,order:a.order,turns:a.turns,out:C.forward(a.p,a.turns,a.order)};
+   inputs.forEach((t,i)=>t.value=String(a.p[i]));$('turn').value=String(a.turns);$('order').value=seq(a.order.map(x=>x+1));$('raw').value=seq(a.p);txt('edited','');draw();
+ }
+ function compare(){
+   let goal=parse($('goal').value,6);
+   if(C.same(goal,last.out.P))set(l('6 项逐一相等，顺序和尺度一致。','All six entries match in order and scale.'));
+   else set(l('与当前目标不同。可把正向结果设为新目标。','Output differs from the target. You can use it as the new target.'),'wait')
+ }
+ function guard(f){return ()=>{try{f()}catch(e){set(e.message,'err');txt('edited',e.message)}}}
+ function ex(z){
+  const a=z?C.pack([1n,-1n,0n,0n],-1n,[0n,1n,0n],C.perm0):C.pack([3n,4n,5n,-6n],-5n,[1n,0n,-1n],C.perm0);
+  load(a);$('goal').value=seq(a.out.P);$('qinput').value=seq(a.out.Q);
+  set(z?l('d = 0 时仍可直接代入。反推要求解两个整数线性方程。','At d = 0 evaluation is unchanged. Recovery solves two integral linear equations.'):l('这是论文公式 (54) 的本原解。首项被 17 整除，旧式 F₆、H₆ 的六项都不被 17 整除。','Primitive example (54). Its first coordinate vanishes modulo 17. Neither F₆ nor H₆ has any such coordinate.'));
+ }
+ function recover(){
+   stop();const P=parse($('goal').value,6),o=readOrder(),task=C.inverse(P,$('all').checked,o),token=ver;let i=0;
+   $('stop').disabled=false;
+   function tick(){
+    if(ver!==token)return;
+    try{
+     const until=performance.now()+16;
+     do{
+      let v=task.next();i++;
+      if(v.done){
+       stop();if(v.value){load(v.value);compare()}else set(l('已完整枚举所选顺序范围。该解不在第 23 节的这组公式中。','All selected orders exhausted. This solution lies outside the selected Section 23 image.'),'wait');
+       return
+      }
+     }while(performance.now()<until);
+     set(l('正在枚举，已检查步骤数 ','Checking candidates, steps ')+i.toLocaleString(),'wait');setTimeout(tick,1);
+    }catch(e){stop();set(C.cube(P)?l('目标立方和不为零。','The input cubes do not sum to zero.'):e.message,'err')}
+   }tick()
+ }
+ function readOrder(){if($('all').checked)return C.perm0;const a=parse($('order').value,6).map(x=>Number(x-1n));if(!C.same([...a].sort(),C.perm0))throw Error(l('请检查输出次序。','Check output order.'));return a}
+ function terminal(){
+  try{
+   const n=Number($('slots').value),b=parse($('limit').value,1)[0],w=parse($('direction').value,3);
+   if(b<1n||b>500n)throw Error(l('上界须为 1 至 500。','Use a bound between 1 and 500.'));
+   let {Y,vs,first,scaled,v0}=C.terminal(n,b,w);
+   let msg=l('共 '+vs.length+' 个正倍率候选。',vs.length+' positive-cost candidates. ');
+   stat('summary',msg+(first?l('首次命中 |ℓ| = ','First match at |ℓ| = ')+first.c:l('界内没有一个符合指定方向。','None matches the direction within the bound.')),first?'ok':'wait');
+   txt('local','Y = ('+seq(Y)+')\nq = r² + 3s² − 4t²\nℓ = '+(n===6?'21r + 21s − 48t':'25r + 15s − 40t')+'\n'+(n===6?'ℓ² − 12q = 3(−13r−9s+28t)(−11r−15s+28t)':'ℓ² − 300q = −25(−13r+9s+28t)(r+3s−4t)')+'\n'+l('局部解','Local solution')+'  v ≡ ('+seq(scaled)+')   q ≡ 0, ℓ ≡ '+v0+'   (mod 211)');
+   txt('vlist',vs.map(v=>(v.hit?'✓ ':'  ')+v.c+'    ('+seq(v.z)+')').join('\n')||'∅')
+  }catch(e){stat('summary',e.message,'err');txt('vlist','');txt('local','')}
+ }
+ $('goal').oninput=$('all').onchange=()=>{stop();set(l('等待反推。','Ready to recover.'),'wait')};
+ $('order').oninput=$('turn').onchange=dirty;
+ $('forward').onclick=$('replay').onclick=guard(()=>{load(read());compare()});
+ $('demo').onclick=()=>ex(false);$('zero').onclick=()=>ex(true);
+ $('stop').onclick=()=>{stop();set(l('已停止，尚未判定。','Stopped. Undecided.'),'wait')};
+ $('back').onclick=guard(recover);$('miss').onclick=()=>{$('all').checked=true;$('goal').value=seq(C.rows[6][0]);recover()};
+ $('send').onclick=guard(()=>{load(read());$('goal').value=seq(last.out.P);compare()});
+ $('reset').onclick=()=>{load(last);set(l('已还原。','Restored.'))};
+ $('apply').onclick=guard(()=>{let a={p:parse($('raw').value,15),turns:Number($('turn').value),order:readOrderFixed()};load(a);compare()});
+ function readOrderFixed(){const a=parse($('order').value,6).map(x=>Number(x-1n));if(!C.same([...a].sort(),C.perm0))throw Error(l('请检查输出次序。','Check output order.'));return a}
+ $('useq').onclick=guard(()=>{const Q=parse($('qinput').value,4);if(C.cube(Q))throw Error('C₄ ≠ 0');let r=read();load(C.pack(Q,r.p[11],r.p.slice(12),r.order));compare()});
+ $('slots').onchange=$('check').onclick=terminal;$('up').onclick=()=>{$('limit').value='60';terminal()};
+ $('restart').onclick=()=>{$('direction').value='1, -1, 1';$('limit').value='12';terminal()};
+ $('lang').onclick=()=>{stop();en=!en;display();draw();terminal();set(l('可重新验算。','Ready to verify.'),'wait')};
+ display();$('slots').value=url.searchParams.get('n')==='7'?'7':'6';ex(false);terminal();
+})();
+</script></body></html>

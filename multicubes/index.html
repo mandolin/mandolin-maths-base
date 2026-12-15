@@ -18,15 +18,22 @@
   <main class="shell">
     <article class="reading">
       <h1>Polynomial parametrizations of zero sums of cubes in six or more variables</h1>
-      <p class="meta">Wang Mite · Preprint v1.16 · <time datetime="2026-12-15">15 December 2026</time></p>
+      <p class="meta">Wang Mite · Preprint v1.17 · <time datetime="2026-12-15">15 December 2026</time></p>
       <p class="equation">x₁³ + ⋯ + xₙ³ = 0 &nbsp; (n ≥ 6)</p>
       <ul class="resources">
-        <li><a href="multicubes-v1.16-en.pdf">Paper · PDF</a></li>
-        <li><a href="multicubes-v1.16-en.tex">LaTeX source</a></li>
-        <li><a href="multicubes-v1.16.bib">BibTeX</a></li>
+        <li><a href="multicubes-v1.17-en.pdf">Paper · PDF</a></li>
+        <li><a href="multicubes-v1.17-en.tex">LaTeX source</a></li>
+        <li><a href="multicubes-v1.17.bib">BibTeX</a></li>
         <li><a href="multicubes-verify-v1.5.py">Section 12 · Python verifier</a></li>
         <li><a href="multicubes-checks-v1.5.txt">Run log</a></li>
       </ul>
+      <section>
+        <h2>v1.17 · From four cubes to six</h2>
+        <p>Start with a value of the <a href="../four-cubes/index.html">four-cube formula</a> and append an opposite pair. Shift the last three entries, then apply the same transformation to all three pairs. The <a href="bridge/?lang=en">15-input calculator</a> allows editing, recovery and replay, including at d = 0.</p>
+        <p><a href="multicubes-v1.17-en.pdf#page=88">Theorem 46</a> proves coverage up to permutation for every prime power p<sup>e</sup> with p &gt; 3 and at least one coordinate a unit. Different primes can require different orders. Combining such conditions gives primitive integral points missed by all 720 permutations. The new formula also gives (1989, 7150, −354103, 359349, 355141, −360358), missed by both six-entry formulas of Sections 21 and 22 even after permutation and rescaling.</p>
+        <p><a href="multicubes-v1.17-en.pdf#page=91">Section 24</a> gives a necessary geometric condition on cancellation in a common rotation. Try the <a href="bridge/?lang=en&amp;n=7#terminal">three-pair test</a>. For the same prescribed direction modulo 211 the first costs |ℓ| are 48 and 30. <a href="multicubes-v1.17-en.pdf#page=93">Theorem 49</a> explains the obstruction to prescribing arbitrary local directions after fixing the terminal data.</p>
+        <p><strong>An independent construction covering all integral solutions in six and seven entries remains open here.</strong> This preprint awaits independent review. <a href="bridge/section23-25-v1.17.zip">Sections 23–25 sources and offline calculator</a> · <a href="bridge/checks.txt">Reproduction results</a></p>
+      </section>
       <section>
         <h2>v1.16 · Solutions missed even after reordering and rescaling</h2>
         <p>Try the <a href="tower/?mode=h6&amp;lang=en">six-term formula H₆</a> or the <a href="tower/?mode=h7&amp;lang=en">seven-term formula H₇</a>. Each opens on a primitive solution. Choose “Try same target in F₆” or “Try same target in F₇*”. The earlier formula rejects the unchanged tuple. Switching back to H recovers every input.</p>
@@ -180,6 +187,7 @@
         <h2>Status and checks</h2>
         <p>The five-variable case remains open here. This version is a preprint for scrutiny. It has no full formal verification. The v1.5 Python script checks Section 12 arithmetic, inverse examples and vanishing parameters using the standard library. It does not establish strong approximation or completeness. The new argument awaits independent review.</p>
         <p>This work continues the study of the <a href="../four-cubes/index.html">four-cube equation</a>. OpenAI ChatGPT and Codex were used extensively in developing arguments, especially the specialization and seven-variable norm arguments, and in literature searches, checks and drafting. This collaboration also covered the direct construction in Section 8.</p>
+        <p>Archive v1.16 · <a href="multicubes-v1.16-en.pdf">Paper</a> · <a href="multicubes-v1.16-en.tex">Source</a> · <a href="multicubes-v1.16.bib">BibTeX</a></p>
         <p>Archive v1.15 · <a href="multicubes-v1.15-en.pdf">Paper</a> · <a href="multicubes-v1.15-en.tex">Source</a> · <a href="multicubes-v1.15.bib">BibTeX</a></p>
         <p>Archive v1.14 · <a href="multicubes-v1.14-en.pdf">Paper</a> · <a href="multicubes-v1.14-en.tex">Source</a> · <a href="multicubes-v1.14.bib">BibTeX</a></p>
         <p>Archive v1.13 · <a href="multicubes-v1.13-en.pdf">Paper</a> · <a href="multicubes-v1.13-en.tex">Source</a> · <a href="multicubes-v1.13.bib">BibTeX</a></p>

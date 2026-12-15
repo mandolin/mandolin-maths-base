@@ -1,0 +1,15 @@
+Primitive §23 example and rejection of Y6 across 720 orders passed
+500 arbitrary and edited cases including a 121-digit input, plus 320 d=0 recoveries passed
+440 Eisenstein divisor sets matched direct lattice enumeration
+6 slots: 0<c<=12, count 8 marked 0, first at 48
+7 slots: 0<c<=12, count 1 marked 0, first at 30
+zh DOM simulation: individual & bulk edits, order, seed, rejection, replay, d=0 and two terminal examples passed
+en DOM simulation: individual & bulk edits, order, seed, rejection, replay, d=0 and two terminal examples passed
+Cubic rotation, scale, double cover, both split binary identities and primitive example passed
+p = 5 e = 3 multisets 41 unit 41 all A zero 0
+p = 7 e = 3 multisets 145 unit 139 all A zero 6
+p = 11 e = 3 multisets 727 unit 727 all A zero 0
+p = 13 e = 3 multisets 1511 unit 1499 all A zero 12
+p = 17 e = 3 multisets 4388 unit 4388 all A zero 0
+p = 19 e = 3 multisets 7059 unit 7041 all A zero 18
+720 distinct split-prime obstructions checked, primes 1009 to 13681
