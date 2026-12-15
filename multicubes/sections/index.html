@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,"><title>六、七立方 · 19 参数公式</title>
+<style>
+:root{--ink:#142f41;--teal:#00675f;--mint:#def3ec;--hint:#496477;--line:#d3dfdf;--warm:#904014;background:#f2f6f5;color:var(--ink);font:15px/1.6 system-ui,"Microsoft YaHei",sans-serif}*{box-sizing:border-box}body{margin:0}main,nav,footer{width:min(1160px,94%);margin:auto}nav,footer,.row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}nav,footer{padding:17px 0;font-size:14px}nav{border-bottom:1px solid var(--line)}nav a:first-child{font:bold 18px Georgia,serif;text-decoration:none;color:var(--ink);margin-right:auto}a{color:var(--teal);text-underline-offset:3px}header{padding:26px 0 18px}header p{max-width:87ch}h1,h2,h3,p{margin:0}h1{font-size:clamp(25px,3.6vw,39px);line-height:1.28;letter-spacing:-.035em;margin:5px 0 9px}h2{font-size:19px;line-height:1.4}h3{font-size:15px;margin-top:18px}p,.help,footer{color:var(--hint);font-size:14px}.cap{color:var(--teal);font-size:12px;font-weight:750;letter-spacing:1.5px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}section,details{background:white;border:1px solid var(--line);border-radius:13px;min-width:0;padding:20px}section>*+*,details>*+*{margin-top:13px}details{margin-top:16px}summary{font-weight:650;cursor:pointer}button,textarea,select,input,.button{font:inherit;max-width:100%;min-width:0;border:1px solid #afc6c9;border-radius:7px;background:white;padding:8px 11px;color:inherit;font-size:14px}button,.button,select{cursor:pointer}button:hover,.button:hover,select:hover{background:#e6f6f1}button:disabled{opacity:.55;cursor:default}button.main{background:var(--teal);color:white;border-color:var(--teal);font-weight:700}button.main:hover{background:#00544d}:focus-visible{outline:3px solid #238675;outline-offset:2px}
+textarea,input,pre,.num,.cell{font-family:Consolas,"SFMono-Regular",monospace;font-variant-numeric:tabular-nums}textarea{width:100%;display:block;resize:vertical;overflow-wrap:anywhere;line-height:1.55;font-size:16px}input{width:100%}pre{white-space:pre-wrap;overflow-wrap:anywhere;color:#15394a;background:#f2f7f7;padding:12px;max-height:325px;overflow:auto;border-radius:6px;font-size:13px}#idx{width:120px}.spread{justify-content:space-between}.chip{font-size:13px;border-radius:6px;background:var(--mint);color:#005348;display:inline-block;font-weight:650;padding:5px 9px;overflow-wrap:anywhere}.warn,.chip.warn{background:#fff0df;color:var(--warm)}#msg{font-weight:600;font-size:14px;color:var(--teal);overflow-wrap:anywhere}#msg.error{color:#a33316}#result{background:#f9fdfb;border-color:#bfdcd4}.cells{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.cell{border-radius:7px;background:white;border:1px solid var(--line);padding:8px 11px;font-size:19px;line-height:1.45;overflow-wrap:anywhere;max-height:130px;overflow:auto}.cell small{display:block;color:var(--hint);font-size:12px}.cell.long{font-size:14px}.neg{color:#874126}#eq{overflow-wrap:anywhere;font:15px/1.7 Cambria,Georgia,serif;color:var(--ink)}.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}.fields label{color:var(--hint);font-size:13px;font-weight:600}.fields input{margin-top:3px;color:var(--ink);font-size:15px}#lang{font-weight:600}label.button{display:inline-block}#fullvalues{font-size:14px}.actions{margin-left:auto}#stop{color:var(--warm)}[hidden]{display:none!important}#stats{font-size:14px}footer{margin-bottom:28px}.faint{opacity:.68}
+@media(max-width:780px){.grid{grid-template-columns:100%}section,details{padding:14px}.fields{grid-template-columns:repeat(2,minmax(0,1fr))}.cells{grid-template-columns:repeat(2,minmax(0,1fr))}header{padding-top:19px}nav{gap:6px 12px}nav a:first-child{width:100%}.actions{margin-left:0}input,select,textarea,.fields input{font-size:16px}}
+</style></head>
+<body><nav><a href="../../">mandolin maths base</a><a id="paper" href="../multicubes-v1.8-en.pdf#page=47">PDF · §14</a><a id="old" href="../paired/"></a><a id="general" href="../calculator/?n=6"></a><a id="lang"></a></nav>
+<main><header><div class="cap">MULTICUBES　/　v1.8　·　§14</div><h1 id="title"></h1><p id="intro"></p></header>
+<div class="grid"><section>
+<div class="row spread"><h2 id="inhead"></h2><select id="demo" aria-label="Examples"></select></div>
+<div class="row" id="family"><label id="ilab" for="idx"></label><input id="idx" value="0"><button id="make"></button></div>
+<textarea id="target" rows="3" spellcheck="false" aria-label="Ordered integer coordinates"></textarea>
+<div class="row"><button id="run" class="main"></button><select id="depth" aria-label="Depth"></select><button id="stop" hidden></button></div>
+<div id="msg" role="status" aria-live="polite"></div><p id="limit"></p>
+</section>
+<section id="result">
+<div class="row spread"><h2 id="outhead"></h2><span id="match" class="chip"></span></div>
+<div class="cells" id="cells"></div><div id="eq"></div><div id="stats"></div>
+<div class="row"><button id="use"></button><button id="copy"></button><button id="save"></button><label class="button" id="imp" for="file" tabindex="0"></label><input id="file" type="file" accept=".json,application/json" hidden></div>
+</section></div>
+<section id="editor" hidden>
+<div class="row spread"><h2 id="edithead"></h2><div class="row"><button id="zero"></button><button id="reset"></button></div></div>
+<p id="editnote"></p><div id="groups"></div>
+<div class="row"><button id="eval" class="main"></button><span class="help" id="tip"></span></div></section>
+<details id="trace"><summary id="steps"></summary><p id="explain"></p><pre id="stepsText"></pre></details>
+<details id="batch"><summary id="rawtitle"></summary><p id="rawhint"></p><textarea rows="4" id="fullvalues" aria-label="All free parameters" spellcheck="false"></textarea><button id="apply"></button><pre id="fixed"></pre></details>
+<details id="about"><summary id="scope"></summary><p id="meaning"></p><p id="bound"></p>
+<div class="row"><a id="article"></a><a href="../multicubes-v1.8-en.pdf#page=50" id="theorem"></a><a href="../multicubes-verify-v1.8.py" download>Python</a><a href="../multicubes-checks-v1.8.txt" id="checks"></a></div></details>
+</main><footer><span id="privacy"></span><a href="../multicubes-v1.8-en.tex" download>LaTeX</a><a href="examples.json" download>JSON</a></footer>
+<script id="math">/* §14. Exact integer arithmetic. Index data are fixed before changing free inputs. */
+const Sections=(()=>{
+const abs=x=>x<0n?-x:x, gcd=(a,b)=>{while(b)[a,b]=[b,a%b];return abs(a)};
+const content=a=>a.reduce(gcd,0n)||1n,sum=a=>a.reduce((a,b)=>a+b,0n),prod=a=>a.reduce((a,b)=>a*b,1n);
+function exact(x,y){if(!y||x%y)throw Error('division');return x/y}
+const mod=(a,m)=>(a%m+m)%m;
+const B=(a,b)=>sum(a.map((x,i)=>x*x*b[i])),C=a=>B(a,a);
+const T=(a,y)=>{const d=B(a,y),h=B(y,a);return y.map((v,i)=>d*v-h*a[i])};
+const H=[];for(let i=0;i<=3;++i)for(let j=0;j<=3-i;++j)H.push([i,j,3-i-j]);
+function verify(t){if(!t)throw Error('invalid')}
+function xgcd(a,b){
+ let p=1n,q=0n,m=0n,n=1n;
+ while(b){let t=a/b;[a,b,p,m,q,n]=[b,a%b,m,p-t*m,n,q-t*n]}
+ verify(abs(a)===1n);return [p*a,q*a];
+}
+function algebra(k){
+ const E=k==='E', F=k==='M';
+ const one=k==='S'?[1n,1n]:[1n,0n];
+ const mul=([a,b],[x,y])=>E?[a*x-b*y,a*y+b*x-b*y]:F?[a*x-2n*b*y,a*y+b*x]:[a*x,b*y];
+ const norm=([a,b])=>E?a*a-a*b+b*b:F?a*a+2n*b*b:a*b;
+ const conj=([a,b])=>E?[a-b,-b]:F?[a,-b]:[b,a];
+ const L=([a,b])=>E?b:F?a:-a-b;
+ const row=p=>[L(mul(p,[1n,0n])),L(mul(p,[0n,1n]))];
+ const tail=([a,b])=>E?[a+b,2n*b-a]:F?[a+b,a-b,a]:[a,b,-a-b];
+ const back=([x,y,z])=>E?[x-exact(x+y,3n),exact(x+y,3n)]:F?[z,x-z]:[x,y];
+ function extract(z,m){
+  if(k==='S'){const d=gcd(z[0],m),w=m/d;return [[d,w],[exact(z[0],d),exact(z[1],w)]]}
+  let p=z,q=[m,0n];
+  while(q[0]||q[1]){
+   let n=norm(q);
+   const near=x=>{let j=x/n;return j+(2n*abs(x%n)>=n?(x>0n?1n:-1n):0n)};
+   let c=mul(mul(p,conj(q)).map(near),q);
+   [p,q]=[q,[p[0]-c[0],p[1]-c[1]]];
+  }
+  verify(norm(p)===m);return [p,mul(z,conj(p)).map(v=>exact(v,m))];
+ }
+ return {one,mul,norm,L,row,tail,back,extract};
+}
+function raw(k,tag,t){
+ const R=algebra(k),h=t.slice(0,10),p=t.slice(10,12),q=t.slice(12,14),[r,s,l,x,y]=t.slice(14);
+ const J=R.mul(p,q),[a,b]=R.row(J),w=[l*b+r*s*x,-l*a+r*s*y],scale=prod(h);
+ const Z=R.mul(J,w).map(x=>scale*x),r3=R.L(R.mul(J,[x,y]));
+ const [U,V,W]=[p,q,w].map((j,i)=>prod(h.map((f,l)=>f**BigInt(H[l][i])))*(i===tag?3n:1n)*R.norm(j)*[r,s,r3][i]);
+ return {double:[U+V-W,U+W-V,V+W-U,-U-V-W,...R.tail(Z).map(t=>2n*t)],UVW:[U,V,W],Z,w,r3};
+}
+const seq=n=>Array.from({length:n},(_,i)=>i);
+function actual(o,w){const a=o.map(()=>0n);for(let i=0;i<3;i++){a[o[2*i]]=w[i];a[o[2*i+1]]=-w[i]}return a}
+function integer(x){verify(typeof x==='string'&&/^[+-]?\d{1,5000}$/.test(x));return BigInt(x)}
+function evaluate(c){
+ let {order:O,center:Q,ring:k,tag,r}=c;
+ verify(c.format==='multicubes-sections-1.8'&&['E','M','S'].includes(k));
+ let L=c.outer||[],R=c.outerR||1,n=k==='E'?6:7,m=L.length?25:Q.length?22:19;
+ const perm=a=>Array.isArray(a)&&a.length===n&&seq(n).every(i=>a.includes(i));
+ verify(perm(O)&&Array.isArray(Q)&&(!Q.length||perm(Q))&&(k==='E'?[0,1,2]:[-1]).includes(tag));
+ verify(Number.isInteger(r)&&r>=1&&r<=64&&(Q.length||r===1));
+ verify(Array.isArray(L)&&(L.length?(Q.length&&perm(L)&&Number.isInteger(R)&&R>=1&&R<=64):R===1));
+ verify(c.b.length===m&&c.u.length===m);let M=L.length?16n*BigInt(R*r*r):Q.length?4n*BigInt(r):2n;
+ let b=c.b.map(integer),u=c.u.map(integer),g=integer(c.scale);verify(b.every(v=>0n<=v&&v<M));
+ function run(t){
+  const j=raw(k,tag,t),d=seq(n).map(i=>j.double[O.indexOf(i)]),A=Q.length?actual(Q,t.slice(19)):[];
+  let A2=L.length?actual(L,t.slice(22)):[],mid=A.length?T(A,d):d;return {...j,Y:d.map(x=>exact(x,2n)),A,A2,val:L.length?T(A2,mid):mid};
+ }
+ // Only the index is checked. Division is by a fixed integer, with no test on free inputs.
+ const fixed=run(b);verify(fixed.val.every(x=>x%M===0n));
+ let t=b.map((x,i)=>x+M*u[i]),f=run(t);
+ const out=f.val.map(x=>g*(x/M));verify(C(out)===0n&&C(f.Y)===0n);
+ return {...f,out,t,M,g};
+}
+function allocate(d,v){
+ let parts=[[d,[0,0,0]]];
+ for(let k=0;k<3;k++){
+  let w=[];
+  for(let [x,e] of parts)for(let i=0;i<3;++i){
+   let t=gcd(x,v[i]);x/=t;v[i]/=t;
+   if(t>1n){let z=e.slice();z[i]++;w.push([t,z])}
+  }
+  parts=w;
+ }
+ return H.map(s=>prod(parts.filter(([t,e])=>s.join()===e.join()).map(x=>x[0])));
+}
+function decompose(k,t){
+ const R=algebra(k),Z=R.back(t.slice(4)),[a,b,c]=t;let v=[a+b,a+c,b+c],tag=k==='E'?v.findIndex(x=>x%3n===0n):-1;
+ if(v.includes(0n)){
+  if(v[2]||R.L(Z))return;
+  let [x,w]=xgcd(...R.row(R.one));
+  return [k==='E'?2:-1,[...Array(10).fill(1n),...R.one,...R.one,v[0],v[1],Z[0]*w-Z[1]*x,0n,0n]];
+ }
+ if(tag>=0)v[tag]/=3n;
+ const scale=content(Z),h=allocate(scale,v),f=[],r=[];let z=Z.map(x=>x/scale);
+ if(k==='M'&&R.norm(z)%2n===0n&&v[2]%2n)return;
+ for(let i=0;i<2;i++){
+  let m=gcd(v[i],R.norm(z));if(k==='M'&&m%2n===0n)m/=2n;
+  let [p,t]=R.extract(z,m);z=t;f.push(p);r.push(exact(v[i],R.norm(p)));
+ }
+ let [u,w]=R.row(R.mul(...f)),[l,j]=xgcd(u,w),L=mod(j*z[0]-l*z[1],abs(prod(r)));
+ return [tag,[...h,...f.flat(),...r,L,exact(z[0]-L*w,prod(r)),exact(z[1]+L*u,prod(r))]];
+}
+function* choices(a,k){
+ if(!k){yield [];return}
+ for(let i=0;i<=a.length-k;i++)for(let r of choices(a.slice(i+1),k-1))yield [a[i],...r];
+}
+const layouts={};
+for(let n of [6,7]){
+ let a=seq(n);layouts[n]=[];
+ for(let I of choices(a,n-4)){
+  let J=a.filter(i=>!I.includes(i));
+  if(n===6)layouts[n].push(['E',J.concat(I)]);
+  else{
+   for(let i of I)for(let k of ['M','S'])layouts[n].push([k,J.concat(I.filter(j=>j!==i),[i])]);
+  }
+ }
+}
+function section(y){
+ const n=y.length,s=sum(y);
+ for(let [k,O] of layouts[n]){
+  if(n===6){if(s!==y[O[4]]+y[O[5]])continue}
+  else if(k==='M'){
+   if(s!==3n*y[O[6]]||y[O[4]]+y[O[5]]!==2n*y[O[6]])continue
+  }else if(s||y[O[4]]+y[O[5]]!==-y[O[6]]||((!y[O[4]]||!y[O[5]])&&y[O[6]]))continue;
+  let [a,b,c]=O;
+  for(let j of [[a,b,c],[b,c,a],[c,a,b],[c,b,a],[a,c,b],[b,a,c]]){
+   let I=j.concat(O.slice(3)),t=I.map(i=>y[i]),ans=decompose(k,t);
+   if(ans){let [tag,x]=ans;verify(raw(k,tag,x).double.every((v,i)=>v===2n*t[i]));return {ring:k,tag,order:I,x}}
+  }
+  throw Error('layout');
+ }
+}
+function* pairs(a){
+ if(!a.length){yield [];return}
+ for(let j=1;j<a.length;j++)for(let b of pairs(a.filter((v,i)=>i!==0&&i!==j)))yield [a[0],a[j],...b];
+}
+function* centers(n,H){
+ let a=seq(n);
+ if(n===6)yield [[0,1,2,5,3,4],[0n,-1n,2n]];
+ if(n===6)yield [[0,3,1,4,2,5],[1n,0n,-2n]];
+ for(let h=1;h<=H;h++){
+  let seen=new Set;
+  for(let l of (n===6?[-1]:a))for(let q of pairs(a.filter(i=>i!==l))){
+   let O=n===6?q:[...q,l];
+   for(let x=0;x<=h;x++)for(let y=-h;y<=h;y++)for(let z=-h;z<=h;z++){
+    if(!x&&(y<0||!y&&z<0)||Math.max(x,Math.abs(y),Math.abs(z))!==h)continue;
+    let w=[x,y,z].map(BigInt);if(content(w)!==1n)continue;
+    let key=actual(O,w).join();if(seen.has(key))continue;seen.add(key);yield [O,w];
+   }
+  }
+ }
+}
+function pack(P,hit,Q,w,r,g){
+ let M=Q.length?4n*r:2n,x=hit.x.concat(w),b=x.map(i=>mod(i,M));
+ let c={format:'multicubes-sections-1.8',ring:hit.ring,tag:hit.tag,order:hit.order,center:Q,r:Number(r),
+  b:b.map(String),u:x.map((v,i)=>String((v-b[i])/M)),scale:String(g),vector:P.map(String)};
+ verify(evaluate(c).out.every((x,i)=>x===P[i]));return c;
+}
+function recover(P,H=2,userOnly=null,budget=0){
+ verify([6,7].includes(P.length));
+ if(C(P))throw Error('cubic');
+ let g=content(P),p=P.map(i=>i/g),z=section(p);
+ if(z&&!userOnly)return pack(P,z,[],[],1n,g);
+ if(!userOnly&&H===0)return null;
+ for(let [Q,w] of userOnly||centers(P.length,H)){
+  let A=actual(Q,w),d=B(A,p);if(!d)continue;
+  let y=T(A,p),e=content(y),r=exact(d**3n,e*e);
+  if(abs(r)>64n)continue;
+  let hit=section(y.map(v=>v/e));
+  if(hit)return pack(P,hit,Q,w,abs(r),r<0n?-g:g);
+ }
+ if(budget>0&&!userOnly) {
+  const seen=new Set;
+  for(let [Q,w] of centers(P.length,1)){
+   let A=actual(Q,w),d=B(A,p);if(!d)continue;
+   let y=T(A,p),e=content(y),r=exact(d**3n,e*e);if(abs(r)>64n)continue;
+   const z=y.map(v=>v/e),hash=z.join();if(seen.has(hash))continue;seen.add(hash);
+   if(seen.size>budget)break;
+   const c=recover(z,1);if(!c||!c.center.length)continue;
+   const x=evaluate(c).t.concat(w),M=16n*abs(r)*BigInt(c.r*c.r),b=x.map(i=>mod(i,M));
+   Object.assign(c,{outer:Q,outerR:Number(abs(r)),scale:String(r<0n?-g:g),b:b.map(String),u:x.map((t,i)=>String((t-b[i])/M)),vector:P.map(String)});
+   verify(evaluate(c).out.every((x,i)=>x===P[i]));return c;
+  }
+ }
+ return null;
+}
+const step=82579396204313968079470350n;
+function family(j){
+ let t=1n+step*j,V=t,W=3n*t*(1n+2n*t*t+4n*t**4n);
+ let y=[(2n+V-W)/2n,(2n+W-V)/2n,(-2n+V+W)/2n,-(2n+V+W)/2n,2n*t*t-1n,4n*t*t+1n];
+ return T([0n,0n,-1n,2n,-2n,1n],y);
+}
+function odd(t){
+ verify(t>0n&&t%2n===1n);let b=-4n*(3n*t+2n),h=t*(3n*t**4n-9n*t**3n+6n*t*t-24n*t-19n);
+ let y=[1n+t,1n+2n*t,-1n+4n*t,-1n-7n*t,1n+3n*t,-1n-3n*t+3n*t*t].map((x,i)=>b*x-h*[1n,-1n,1n,-1n,0n,0n][i]);
+ return y.map(x=>x/content(y));
+}
+return {evaluate,raw,section,recover,family,odd,H,B,C,step,centers,actual,T,content};
+})();
+if(typeof module!=='undefined')module.exports=Sections;
+</script><script>const $=id=>document.getElementById(id),S=Sections,url=new URL(location.href),en=url.searchParams.get('lang')==='en',L=(a,b)=>en?b:a;
+const txt=(id,a,b)=>$(id).textContent=L(a,b),el=k=>document.createElement(k);
+document.documentElement.lang=en?'en':'zh-CN';
+const link=new URL(url);link.searchParams.set('lang',en?'zh':'en');$('lang').href=link.href;
+txt('lang','English','简体中文');txt('old','配对割线','Paired secants');txt('general','统一计算器','Main calculator');
+txt('title','六、七立方和的 19 参数公式','A 19-parameter formula for six and seven cubes');
+document.title=$('title').textContent;
+txt('intro','输入一组立方和为零的有序整数，反推出自由参数，再逐项核对。公式覆盖三类满足附加条件的解。还可用一至两次配对割线尝试更多目标。','Recover parameters from an ordered zero sum of cubes and check every coordinate. The formulas cover three specified sections. One or two paired secants can reach additional targets.');
+txt('inhead','目标坐标','Target');txt('outhead','公式输出','Formula output');
+txt('make','生成并反推','Generate and recover');txt('run','反推并重放','Recover and replay');txt('stop','停止','Stop');
+txt('limit','用空格或逗号分隔 6 或 7 个整数，每项最多 1,500 位。默认最多走两步。搜索未命中时，不能据此排除其他公式或见证。','Enter 6 or 7 integers of up to 1,500 digits each, separated by spaces or commas. A search miss is inconclusive.');
+txt('use','设为目标','Use as target');txt('copy','复制','Copy');txt('save','导出 JSON','Export JSON');txt('imp','导入 JSON','Import JSON');txt('zero','全设为 0','Zero all');txt('reset','还原参数','Restore inputs');
+txt('eval','按参数重算','Evaluate');txt('tip','编辑任一项会自动重算，支持负数和零。','Edits recalculate automatically. Negative values and zeros are allowed.');
+txt('steps','查看恢复的四项、尾部及割线中心','Inspect the quartet, tail and centers');txt('rawtitle','整列编辑与固定编号','Edit all inputs and inspect the index');
+txt('rawhint','按上方顺序粘贴全部自由整数，最后一个是整体倍数 g。下方的余数和位置顺序由公式编号决定。','Paste all free integers in the displayed order, ending in the overall scale g. Residues and positions belong to the fixed map.');
+txt('apply','应用整列','Apply list');txt('scope','覆盖条件和验证范围','Coverage and verification');
+txt('meaning','第 14.2 节要求四项的一次和为 0。六项的其余两项无需额外条件。七项的末三项须满足 x + y = 2z 或 x + y + z = 0，位置可以重排。选择“仅直接公式”即可单独检验这些条件。','In §14.2 four entries must sum to zero. The last two entries in six variables are unrestricted apart from the cubic equation. For seven entries the last three satisfy x + y = 2z or x + y + z = 0. All orders are allowed.');
+txt('bound','额外搜索只尝试部分配对中心。一步时权重绝对值至多 2，两步时每步至多 1，外层至多搜索 160 个不同的本原中间点。另优先测试两个六项中心。每步 |κ| ≤ 64。定理 26 证明，即使放开权重，一步也无法全覆盖。两步能否全覆盖尚待证明。','One move uses weights of height at most 2. For two moves the height is 1, with at most 160 distinct primitive intermediate vectors. Two six-entry centers are tried first. Each |κ| is at most 64. Theorem 26 excludes universal one-move recovery even with unrestricted weights. Universal two-move coverage is unproved.');
+txt('article','中英文导读','Article');$('article').href=en?'../index.html':'../../zh/multicubes/';txt('theorem','定理 26','Theorem 26');txt('checks','检验记录','Checks');
+txt('privacy','在此页面本地计算。无法完成的大输入可随时停止。','Arithmetic runs locally. Long searches can be stopped.');
+const demos=[
+ ['family','六项 · 15 种配对均受阻','Six · all 15 pairings obstructed'],
+ ['odd','六项 · 命题 22','Six · Proposition 22'],
+ ['old','六项 · 原来的 55 难例','Six · the 55 example',[2,7,55,-1,-21,-54]],
+ ['six','六项 · 直接公式','Six · direct',[2,3,11,-5,-8,-9]],
+ ['mid','七项 · 等差三数','Seven · arithmetic progression',[1,3,8,-2,-4,-5,-7]],
+ ['sum','七项 · 三数和为零','Seven · zero-sum triple',[3,4,7,-1,-1,-6,-6]],
+ ['two','七项 · 两次割线','Seven · two moves',[13,-1,-1,-2,-9,-9,-9]],
+ ['zero','七项 · 零乘积','Seven · zero product',[0,0,0,0,0,0,0]],
+ ['own','自定义','Custom']];
+for(let [v,a,b] of demos)$('demo').add(new Option(L(a,b),v));
+for(let [v,a,b] of [[2,'最多两步','Up to 2 moves'],[1,'最多一步','Up to 1 move'],[0,'仅直接公式','Direct only']])$('depth').add(new Option(L(a,b),String(v)));
+let cert=null,initial=null,worker=null,timer=null,runId=0,last=[],fields=[];
+const clean=s=>s.replaceAll('−','-').trim().split(/[\s,，;；]+/);
+function parse(s,digits=1500){return clean(s).map(x=>{if(!/^[+-]?\d+$/.test(x)||x.replace(/^[+-]/,'').length>digits)throw Error();return BigInt(x)})}
+function msg(s,w=false){$('msg').textContent=s;$('msg').className=w?'error':''}
+function busy(flag){$('stop').hidden=!flag;$('run').disabled=flag}
+function stop(){runId++;if(worker)worker.terminate();worker=null;clearTimeout(timer);busy(false)}
+function clearAll(){
+ stop();cert=null;initial=null;last=[];fields=[];
+ for(let x of ['editor','trace','batch'])$(x).hidden=true;
+ for(let x of ['save','copy','use'])$(x).disabled=true;
+ for(let x of ['stats','cells','eq','stepsText','fixed','groups'])$(x).replaceChildren();
+ $('match').textContent=L('尚未核对','Pending');$('match').className='chip warn';
+}
+function positions(a){return a.map(i=>i+1).join(' ')}
+const info={E:L('E · 两项尾部','E · two entries'),M:'M · x + y = 2z',S:'S · x + y + z = 0'};
+function compare(){
+ let ok=false;
+ try{let p=parse($('target').value,60000);ok=last.length===p.length&&last.every((x,i)=>x===p[i])}catch{}
+ $('match').textContent=ok?L('✓ 逐项一致','✓ Exact match'):L('与目标不同','Target differs');
+ $('match').className=ok?'chip':'chip warn';return ok;
+}
+function render(c){
+ const f=S.evaluate(c);cert=c;last=f.out;
+ for(let x of ['save','copy','use'])$(x).disabled=false;
+ const moves=c.outer?2:c.center.length?1:0;
+ $('cells').replaceChildren();
+ last.forEach((v,i)=>{const a=el('div'),b=el('small');b.textContent='x'+(i+1);a.className='cell'+(v<0n?' neg':'')+(String(v).length>10?' long':'');a.append(b,String(v));$('cells').append(a)});
+ $('eq').textContent=last.some(v=>String(v).length>12)?'Σ xᵢ³ = '+S.C(last):last.map(v=>v<0n?'('+v+')³':v+'³').join(' + ')+' = 0';
+ $('stats').textContent=[info[c.ring],moves+L(' 次割线',' move(s)'),'M = '+f.M].join('　·　');
+ let y=c.order.map(i=>f.Y[i]);
+ txt('explain','以下按公式生成的先后顺序列出。原始参数为 b + M u，下一行中的 Y 已按位置还原。','In forward order. The raw inputs are b + M u. The vector Y uses the original coordinate order.');
+ $('stepsText').textContent=[L('四项位置　','Quartet slots  ')+positions(c.order.slice(0,4)),y.slice(0,4).map(v=>v<0n?'('+v+')':String(v)).join(' + ')+' = 0',L('尾部　','Tail  ')+y.slice(4).join(' '),'U = ('+f.UVW.join(', ')+')','Z = ('+f.Z.join(', ')+')','Y = ('+f.Y.join(', ')+')',f.A.length?'A = ('+f.A.join(', ')+')    |κ| = '+c.r:'',f.A2.length?'A₂ = ('+f.A2.join(', ')+')    |κ₂| = '+c.outerR:'','g = '+c.scale,'Σ xᵢ³ = '+S.C(last)].filter(Boolean).join('\n');
+ $('fixed').textContent=[info[c.ring],c.tag>=0?L('系数 3 所在槽位 ','Slot with coefficient 3 ')+(c.tag+1):'',L('位置顺序　','Order  ')+positions(c.order),c.center.length?'A  ·  '+positions(c.center):'',c.outer?'A₂ ·  '+positions(c.outer):'','M = '+f.M,'b = '+c.b.join('  '),'b + M u = '+f.t.join('  ')].filter(Boolean).join('\n');
+ $('fullvalues').value=c.u.concat(c.scale).join(' ');c.vector=last.map(String);return compare();
+}
+function fieldsFor(c){
+ for(let x of ['editor','trace','batch'])$(x).hidden=false;
+ $('groups').replaceChildren();fields=[];
+ const n=c.u.length;
+ txt('edithead','自由整数 · 共 '+(n+1)+' 个','Free integers · '+(n+1)+' inputs');
+ txt('editnote','前 19 项决定原始解，每次割线另加 3 项。这里编辑 u，公式实际代入 b + M u。整体倍数 g 独立。','The first 19 inputs specify the section. Each move adds 3 weights. Edit u to vary b + M u. The final scale g is independent.');
+ function group(name,names){
+  const a=el('h3'),b=el('div');a.textContent=name;b.className='fields';$('groups').append(a,b);
+  for(let label of names){
+   const i=fields.length,x=el('input'),l=el('label');x.type='text';x.spellcheck=false;
+   x.value=i<n?c.u[i]:c.scale;l.textContent=(i+1)+'   '+label;l.append(x);b.append(l);fields.push(x);
+   x.oninput=()=>{clearTimeout(timer);$('save').disabled=true;timer=setTimeout(edit,140)};
+   x.onkeydown=e=>{if(e.key==='Enter')edit()};
+  }
+ }
+ group(L('公因子分配','Content distribution'),S.H.map(v=>'h '+v.join('')));
+ group(L('两个因子与线性方程','Two factors and a linear equation'),['P₁','P₂','Q₁','Q₂','r','s','ℓ','W₁','W₂']);
+ if(c.center.length)group(L('第一组中心','First center'),['a₁','a₂','a₃']);
+ if(c.outer)group(L('第二组中心','Second center'),['a₁′','a₂′','a₃′']);
+ group(L('整体倍数','Overall scale'),['g']);
+}
+function edit(){
+ clearTimeout(timer);if(!cert)return;
+ try{
+  let x=fields.map(f=>{let s=f.value.trim();if(!/^[+-]?\d{1,5000}$/.test(s))throw Error();return String(BigInt(s))});
+  let c={...cert,scale:x.pop(),u:x};const ok=render(c);
+  msg(ok?L('参数已重放，逐项一致。','Parameters replayed. Exact match.'):L('已按新参数生成另一组解，立方和为 0。','The edited parameters give a new zero sum of cubes.'));
+  $('result').classList.remove('faint');
+ }catch{msg(L('请填入有效的整数。当前仍显示上一次的结果。','Enter integers in all fields. The previous output is still shown.'),true);$('result').classList.add('faint');$('save').disabled=true}
+}
+function load(c){
+ clearAll();render(c);fieldsFor(c);initial=structuredClone(c);$('result').classList.remove('faint');
+ msg(L('已从参数重算，立方和为零。','Recomputed from the inputs. The cube sum is zero.'));
+}
+function search(){
+ clearAll();let p;
+ try{p=parse($('target').value);if(![6,7].includes(p.length))throw Error()}catch{msg(L('请输入 6 或 7 个整数，每个最多 1,500 位。','Enter 6 or 7 integers, up to 1,500 digits each.'),true);return}
+ let c=S.C(p);if(c){msg(L('目标立方和为 ','The target cube sum is ')+c+L('，请核对输入。','. Check the input.'),true);return}
+ const d=Number($('depth').value),id=runId;
+ function finish(v){if(id!==runId)return;stop();if(v)load(v);else msg(L('当前范围没有找到参数。可调整搜索深度或使用配对割线页。','No witness within this search. Try another depth or the paired secant page.'),true)}
+ function fail(){if(id!==runId)return;stop();msg(L('计算未完成，请缩小输入或搜索范围。','Computation stopped. Try a smaller input or search.'),true)}
+ busy(true);msg(L('正在寻找参数并核对有序坐标…','Recovering parameters and checking all coordinates…'));
+ let workerURL;
+ try{
+  let code=$('math').textContent+'\nonmessage=e=>{const [p,d]=e.data;postMessage(Sections.recover(p,d?2:0,null,d===2?160:0))}';
+  workerURL=URL.createObjectURL(new Blob([code],{type:'text/javascript'}));worker=new Worker(workerURL);
+  worker.onmessage=e=>{if(id===runId)finish(e.data)};worker.onerror=fail;worker.postMessage([p,d]);
+ }catch{try{finish(S.recover(p,d?2:0,null,d===2?160:0))}catch{fail()}}finally{if(workerURL)URL.revokeObjectURL(workerURL)}
+}
+function demo(reset){
+ const v=$('demo').value,odd=v==='odd';$('family').hidden=!(v==='family'||odd);
+ if(v==='own'){clearAll();$('target').value='';msg('');$('target').focus();return}
+ if(reset){$('idx').value=odd?'1009':'0';$('depth').value='2'}
+ $('ilab').textContent=odd?L('正奇数 t','Positive odd t'):L('数列下标 j','Progression index j');
+ let a;
+ try{if(!$('family').hidden){let j=$('idx').value.trim();if(!/^\d{1,100}$/.test(j))throw Error();a=odd?S.odd(BigInt(j)):S.family(BigInt(j))}
+ else a=demos.find(x=>x[0]===v)[3]}catch{msg(L('检查下标或正奇数，最多 100 位。','Check the index or odd number, up to 100 digits.'),true);return}
+ $('target').value=a.join(' ');search();
+}
+$('demo').onchange=()=>demo(true);$('make').onclick=()=>demo(false);$('idx').onkeydown=e=>{if(e.key==='Enter')demo(false)};
+$('target').oninput=()=>{clearAll();$('demo').value='own';$('family').hidden=true;msg(L('输入更改后请重新反推。','Recover again after changing the target.'))};
+$('run').onclick=search;$('stop').onclick=()=>{stop();msg(L('已停止搜索。','Search stopped.'))};
+$('eval').onclick=edit;$('apply').onclick=()=>{try{let v=parse($('fullvalues').value,5000);if(v.length!==fields.length)throw Error();fields.forEach((x,i)=>x.value=String(v[i]));edit()}catch{msg(L('请输入恰好 ','Enter exactly ')+fields.length+L(' 个整数。',' integers.'),true)}};
+$('zero').onclick=()=>{fields.forEach(x=>x.value='0');edit()};$('reset').onclick=()=>{if(initial)load(structuredClone(initial))};
+$('use').onclick=()=>{$('target').value=last.join(' ');$('demo').value='own';$('family').hidden=true;compare();msg(L('当前结果已设为目标。','Current output set as target.'))};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(last.join(' '));msg(L('已复制输出坐标。','Coordinates copied.'))}catch{$('target').value=last.join(' ');$('target').select();compare();msg(L('已选中输出，请复制。','Output selected for copying.'))}};
+$('save').onclick=()=>{
+ const b=new Blob([JSON.stringify(cert,null,2)],{type:'application/json'});let href=URL.createObjectURL(b),a=el('a');a.download='multicubes-sections-'+last.length+'.json';a.href=href;a.click();setTimeout(()=>URL.revokeObjectURL(href),3000);
+};
+$('imp').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('file').click()}};
+$('file').onchange=async e=>{
+ const file=e.target.files[0];if(!file)return;stop();const id=runId;
+ try{if(file.size>1500000)throw Error();let c=JSON.parse(await file.text());if(id!==runId)return;let v=S.evaluate(c).out.map(String);
+ if(!Array.isArray(c.vector)||c.vector.length!==v.length||v.some((x,i)=>c.vector[i]!==x))throw Error();
+ $('target').value=v.join(' ');$('demo').value='own';$('family').hidden=true;load(c);
+ }catch{msg(L('无法重放。请检查文件格式、固定编号及结果坐标。','Cannot replay. Check file format, fixed index and output.'),true)}finally{$('file').value=''}
+};
+let first=url.searchParams.get('demo');$('demo').value=demos.some(a=>a[0]===first)?first:'family';demo(true);
+</script>
+</body></html>

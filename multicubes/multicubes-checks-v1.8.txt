@@ -1,0 +1,29 @@
+Section 14, 15 December 2026. Finite checks, no formal verification.
+Python 3.10+  python3 multicubes-verify-v1.8.py examples.json
+E 1200 random forward-inverse checks, including 240 large common multiples
+M 1200 random forward-inverse checks, including 240 large common multiples
+S 1200 random forward-inverse checks, including 240 large common multiples
+Zero-product and Proposition 22 checks passed. Old six-variable example now has r=5.
+Progression step 82579396204313968079470350 Resultant and all 15 exclusions at 61 progression inputs passed.
+Proposition 23 on 1001 odd inputs. Observed absolute multipliers [3, 237]
+Theorem 26. Checked all crossing types at 48 primes.
+Full local regression set 1639 replayed
+
+JavaScript (Node 24)
+E 900 including shuffled orders, zeros and large scales
+M 900 including shuffled orders, zeros and large scales
+S 900 including shuffled orders, zeros and large scales
+n 6 direct/one/two [ 21, 35, 0 ] first secant [ [ 1, 5, 5, -2, -3, -6 ], 6 ]
+n 7 direct/one/two [ 76, 175, 9 ] first in two moves [
+   1, 12,  12, -3,
+  -7, -7, -14
+] first secant [
+  [
+     5,  6,  10, -1,
+    -1, -2, -11
+  ],
+  8
+]
+1272 free parameter edits, 1001 previous odd inputs. JSON records 1639
+
+Use examples.json for six selected records from the full regression set. The 1,639 figure includes edits and repeated inputs.
