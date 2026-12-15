@@ -18,15 +18,24 @@
   <main class="shell">
     <article class="reading">
       <h1>Polynomial parametrizations of zero sums of cubes in six or more variables</h1>
-      <p class="meta">Wang Mite · Preprint v1.14 · <time datetime="2026-12-15">15 December 2026</time></p>
+      <p class="meta">Wang Mite · Preprint v1.15 · <time datetime="2026-12-15">15 December 2026</time></p>
       <p class="equation">x₁³ + ⋯ + xₙ³ = 0 &nbsp; (n ≥ 6)</p>
       <ul class="resources">
-        <li><a href="multicubes-v1.14-en.pdf">Paper · PDF</a></li>
-        <li><a href="multicubes-v1.14-en.tex">LaTeX source</a></li>
-        <li><a href="multicubes-v1.14.bib">BibTeX</a></li>
+        <li><a href="multicubes-v1.15-en.pdf">Paper · PDF</a></li>
+        <li><a href="multicubes-v1.15-en.tex">LaTeX source</a></li>
+        <li><a href="multicubes-v1.15.bib">BibTeX</a></li>
         <li><a href="multicubes-verify-v1.5.py">Section 12 · Python verifier</a></li>
         <li><a href="multicubes-checks-v1.5.txt">Run log</a></li>
       </ul>
+      <section>
+        <h2>v1.15 · An injective family with n − 1 free integers from six terms on</h2>
+        <p><a href="tower/?lang=en">Try the new calculator</a>. Edit any parameter or enter an ordered solution. The algorithm decides membership in the selected image and, on success, recovers all inputs uniquely and verifies the entire tuple. It needs no integer factorization. In the general family, setting any tail parameter to zero from slot seven on deletes that entry and gives the lower-dimensional formula.</p>
+        <p><a href="multicubes-v1.15-en.pdf#page=79">Theorem 43</a> gives integer polynomials of degree at most 18. Their image is Zariski dense in the affine cone. Over the 17-adic integers the formula covers the entire residue ball of the origin value. <strong>The ordinary integral image is a proper subset.</strong> Select “Try an outsider” for a solution satisfying the congruences but missing the chosen image. Theorem 20 separately gives full coverage from eight terms. An independent general construction in six and seven terms remains open here.</p>
+        <h2>How many seven-term solutions need exactly two moves?</h2>
+        <p>The special seven-term formula extends the previous example to a family with six free integers. Every output needs exactly two paired moves to reach M or S of Theorem 24. No number of moves within one matching suffices. Tests at 7, 13, 17, 23 and 29 reduce the 7,560 quadratics to 4,320, 1,716, 636, 204 and finally zero. The calculator reproduces the certificate.</p>
+        <p><a href="multicubes-v1.15-en.pdf#page=82">Theorem 44</a> proves that the primitive outputs of this family are Zariski dense on the affine cone. The displayed path always has costs 1 and 2 there. Even so, imposing any fixed height bound on the first center misses a Zariski dense set of primitive outputs. This gives no uniform upper bound on the number of moves for all targets.</p>
+        <p><a href="tower/section21-v1.15.zip">Section 21 source and offline calculator</a> · <a href="tower/checks.txt">Test records</a> · <a href="paired7/?case=5&amp;lang=en">Earlier one-move test</a>. The preprint awaits independent review.</p>
+      </section>
       <section>
         <h2>v1.14 · What the cube of the single entry tells us</h2>
         <p>Group seven entries into three pairs and a single entry. If Q divides all three pair sums, it divides the cube of the remaining entry. <a href="multicubes-v1.14-en.pdf#page=75">Lemma 41 in Section 20</a> applies this observation in both directions of a secant. The old and new multipliers satisfy μ = ν × G₀/G. Outside the directly paired cases, a first center with ν = 1 can be chosen in both six and seven slots.</p>
@@ -164,6 +173,7 @@
         <h2>Status and checks</h2>
         <p>The five-variable case remains open here. This version is a preprint for scrutiny. It has no full formal verification. The v1.5 Python script checks Section 12 arithmetic, inverse examples and vanishing parameters using the standard library. It does not establish strong approximation or completeness. The new argument awaits independent review.</p>
         <p>This work continues the study of the <a href="../four-cubes/index.html">four-cube equation</a>. OpenAI ChatGPT and Codex were used extensively in developing arguments, especially the specialization and seven-variable norm arguments, and in literature searches, checks and drafting. This collaboration also covered the direct construction in Section 8.</p>
+        <p>Archive v1.14 · <a href="multicubes-v1.14-en.pdf">Paper</a> · <a href="multicubes-v1.14-en.tex">Source</a> · <a href="multicubes-v1.14.bib">BibTeX</a></p>
         <p>Archive v1.13 · <a href="multicubes-v1.13-en.pdf">Paper</a> · <a href="multicubes-v1.13-en.tex">Source</a> · <a href="multicubes-v1.13.bib">BibTeX</a></p>
         <p>Archive v1.12 · <a href="multicubes-v1.12-en.pdf">Paper</a> · <a href="multicubes-v1.12-en.tex">Source</a> · <a href="multicubes-v1.12.bib">BibTeX</a></p>
         <p>Archive v1.11 · <a href="multicubes-v1.11-en.pdf">Paper</a> · <a href="multicubes-v1.11-en.tex">Source</a> · <a href="product/section17-v1.11.zip">Verification</a></p>

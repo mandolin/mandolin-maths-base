@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>多立方和 · 自由整数与唯一反推</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}body{margin:0;color:#19394a;background:#f3f6f5;font:16px/1.58 system-ui,"Microsoft YaHei",sans-serif;--deep:#12394b;--teal:#006a61;--line:#d2dedc;--mid:#526a74}
+main,header,footer{width:min(1140px,94%);margin:auto}
+header,footer,.bar,.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header{padding:22px 0 18px;border-bottom:1px solid var(--line)}header strong{letter-spacing:.04em}
+footer{padding:16px 0 28px;color:var(--mid);font-size:.88rem}a{color:var(--teal);text-underline-offset:.2em}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(1.65rem,4vw,2.45rem);font-weight:660;line-height:1.25;color:var(--deep);margin:.25em 0 .32em;letter-spacing:-.022em}
+h2{font-size:1.16rem;font-weight:670}h3{font-size:1rem}small,.hint{color:var(--mid);font-size:.88rem}
+.intro{margin:25px 0 20px}.eyebrow{font:600 .78rem/1.4 system-ui;color:var(--teal);letter-spacing:.1em}
+.card{padding:20px;border:1px solid var(--line);border-radius:14px;background:white;min-width:0;margin-bottom:15px}
+.line{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+button,select,input,textarea{font:inherit;color:var(--deep);min-width:0;border:1px solid #afc6c6;border-radius:8px;background:#fff;padding:8px 11px;max-width:100%}
+button,select{font-weight:570;cursor:pointer;font-size:.92rem;min-height:42px}
+button:hover{background:#eef8f5;border-color:var(--teal)}button:disabled{opacity:.46;cursor:default}
+button.primary{color:#fff;background:var(--teal);border-color:var(--teal)}button.primary:hover{background:#00554e}
+:focus-visible{outline:3px solid #6ac2ba;outline-offset:2px}
+button.flat{min-height:32px;padding:4px 10px;font-size:.84rem}
+input,textarea,.mono{font: .98rem/1.51 ui-monospace,Consolas,monospace;font-variant-numeric:tabular-nums}
+input[type=number]{width:86px}
+textarea{display:block;width:100%;resize:vertical;overflow-wrap:anywhere;white-space:pre-wrap;background:#fbfdfc}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+#fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px;margin:13px 0 14px}
+#fields label{display:flex;flex-direction:column;min-width:0;font-size:.84rem;font-weight:560;color:var(--mid)}
+#fields input{width:100%;margin-top:3px}.pno{color:var(--teal);font-weight:700}
+#target{min-height:205px;margin:14px 0}.box{margin:11px 0;border-top:1px solid var(--line);padding-top:11px}
+#summary{padding:14px 16px;background:#e4f4ec;border:1px solid #b1d5c7;border-radius:10px;margin:0 0 15px;color:#095644;overflow-wrap:anywhere}
+#summary[data-level="warn"]{background:#fff5e2;border-color:#ecce9c;color:#774a00}
+#summary[data-level="edit"]{background:#e6eef5;border-color:#cadbe9;color:#2b506b}
+#summary[data-level="error"]{background:#fcedeb;border-color:#f1c3c3;color:#9c2824}
+#note{margin-top:10px}.actions{margin-top:9px}
+.num{font: .95rem/1.62 ui-monospace,Consolas,monospace;overflow-wrap:anywhere;word-break:break-word;white-space:pre-wrap;color:var(--deep);margin:6px 0 12px;max-height:240px;overflow:auto;background:#f5f8f7;padding:9px 12px;border-radius:8px}
+details{margin-top:9px}summary{cursor:pointer;color:var(--teal);font-weight:600}
+#facts p{overflow-wrap:anywhere;margin-top:6px}#primecheck{margin:14px 0 0}
+#nav{margin:10px 0}#nav input{width:90px}#all{margin-top:9px}#alltext{min-height:105px;margin:8px 0}
+[hidden]{display:none!important}.active{color:var(--teal);background:#ecf8f2}
+@media(max-width:770px){.cols{display:block}.card{padding:15px}header{padding:15px 0}.intro{margin:18px 0}.bar{align-items:flex-start}.intro p{font-size:.94rem}#target{min-height:172px}#fields{gap:8px}button{padding:8px 10px}}
+</style></head>
+<body>
+<header><strong>Mandolin Maths Base</strong><nav class="line"><a id="article"></a><button class="flat" id="lang"></button></nav></header>
+<main>
+<div class="intro"><div class="eyebrow">MULTICUBES &nbsp; / &nbsp; §21 &nbsp; · &nbsp; V1.15</div>
+<h1 id="title"></h1><p id="lead"></p></div>
+<div class="card">
+<div class="bar"><div class="line"><select id="mode" aria-label="Formula"><option value="star" id="star"></option><option value="base" id="base"></option></select>
+<label class="line"><span id="nl"></span><input type="number" value="7" min="6" step="1" id="n"></label><button id="apply"></button></div>
+<div class="line"><button id="origin"></button><button id="example"></button><button id="outside"></button></div></div>
+<p class="hint" id="note"></p></div>
+<div id="summary" role="status" aria-live="polite"><strong id="msg"></strong><div id="sub"></div></div>
+<div class="cols">
+<section class="card"><div class="bar"><h2 id="ph"></h2><button class="flat" id="copyP"></button></div>
+<div id="fields"></div>
+<div class="bar" id="nav"><button id="prev" class="flat">←</button><label class="line"><span id="goto"></span><input id="jump" type="number" min="1"><button id="go" class="flat"></button></label><button id="next" class="flat">→</button></div>
+<div class="line"><button id="forward" class="primary"></button><button id="undo"></button></div>
+<details id="all"><summary id="fullname"></summary><textarea id="alltext" spellcheck="false" aria-label="All p"></textarea><div class="line"><button class="flat" id="replace"></button><button class="flat" id="restore"></button></div></details>
+</section>
+<section class="card"><div class="bar"><h2 id="th"></h2><button class="flat" id="copyT"></button></div>
+<textarea id="target" aria-label="P" spellcheck="false"></textarea><div class="line"><button class="primary" id="back"></button><button id="clear"></button></div>
+<p id="targethelp" class="hint box"></p></section>
+</div>
+<div class="card" id="figures">
+<div class="bar"><h2 id="checktitle"></h2><span id="step" class="hint"></span></div>
+<div id="facts"></div><div id="primecheck" hidden><h3 id="certtitle"></h3><p class="hint" id="certexplain"></p><button id="check" class="actions"></button><div id="certlog" aria-live="polite"></div></div>
+</div>
+<details class="card" id="method"><summary id="how"></summary><div id="why"></div></details>
+</main>
+<footer><div class="line"><a id="paper"></a><a id="source"></a><a id="old"></a></div><span id="local"></span></footer>
+<script>
+/* v1.15 §21. Integer polynomial evaluation, 17-adic reconstruction and checks. */
+const Chart=(()=>{
+"use strict";
+const sum=x=>x.reduce((a,b)=>a+b,0n),abs=x=>x<0n?-x:x,mod=(x,m)=>(x%m+m)%m;
+const centered=(x,m)=>mod(x+m/2n,m)-m/2n,cube=x=>sum(x.map(a=>a*a*a));
+const gcd=(a,b)=>{while(b)[a,b]=[b,a%b];return abs(a)},ct=x=>x.reduce(gcd,0n);
+const range=n=>Array.from({length:n},(_,i)=>i);
+const eq=(x,y)=>x.length===y.length&&x.every((v,i)=>v===y[i]);
+function check(t,e='identity'){if(!t)throw Error(e)}
+function params(n,hard=false){
+ check(Number.isSafeInteger(n)&&n>=6&&(!hard||n===7),'size');
+ const zero=range(n-6).map(()=>0n);
+ return hard?{n,hard,q:72n,M:1031849n,u:-1n,v:3n,b:1n,c:0n,y:[-3n],W0:[-2n,6n,6n,-7n,-3n,-3n,-3n],P0:[13n,-1n,-1n,-2n,-9n,-9n,-9n]}:
+ {n,hard,q:64n,M:17n,u:-2n,v:-2n,b:0n,c:-1n,y:zero,W0:[11n,-12n,-4n,10n,-3n,-8n,...zero],P0:[-6n,1n,41n,-11n,-15n,-40n,...zero]}
+}
+const polar=(a,b)=>sum(a.map((x,i)=>x*x*b[i]));
+function sec(a,x){let D=polar(a,x),h=polar(x,a);return x.map((v,i)=>D*v-h*a[i])}
+function Aof(t,n){return [1n,-1n,-1n,1n,t,-t,...Array(n-6).fill(0n)]}
+function Bof(b,c,n){return [c,1n,b,-1n,-b,-c,...Array(n-6).fill(0n)]}
+function Rof(U,V,y){
+ let x=-4n,o=-24n;
+ for(const z of y){o+=x*z*(z-x);x-=z}
+ const r=U*V,u=r*U,v=r*V;
+ return [-4n*r,u+v-o,2n*r*x,u+o-v,v+o-u,-u-v-o,...y.map(h=>2n*r*h)]
+}
+/* Pairs (a,d) represent a + q d. No integer division in the forward routine. */
+function forward(C,p){
+ const {n,q,M}=C;check(p.length===n-1,'length');
+ const plus=([a,h],[b,k])=>[a+b,h+k],minus=([a,h],[b,k])=>[a-b,h-k],neg=([a,h])=>[-a,-h];
+ const mul=([a,h],[b,k])=>[a*b,a*k+b*h+q*h*k],tw=a=>plus(a,a),val=([a,h])=>a+q*h;
+ const pol=(a,x)=>a.reduce((s,t,i)=>plus(s,mul(mul(t,t),x[i])),[0n,0n]);
+ const one=[1n,0n],U=[C.u,M*p[0]],V=[C.v,M*p[1]],b=[C.b,M*p[2]],c=[C.c,M*p[3]],t=M*p[4];
+ const y=C.y.map((v,i)=>[v,M*p[5+i]]);
+ let x=[-4n,0n],o=[-24n,0n];
+ for(const z of y){o=plus(o,mul(mul(x,z),minus(z,x)));x=minus(x,z)}
+ const r=mul(U,V),u=mul(U,r),v=mul(V,r),a=plus(u,v);
+ const R=[neg(tw(tw(r))),minus(a,o),tw(mul(r,x)),minus(plus(u,o),v),minus(plus(v,o),u),neg(plus(a,o)),...y.map(z=>tw(mul(z,r)))];
+ const B=[c,one,b,neg(one),neg(b),neg(c),...y.map(()=>[0n,0n])];
+ const D=pol(B,R),h=pol(R,B);
+ const W=R.map((z,i)=>C.W0[i]+minus(mul(D,z),mul(h,B[i]))[1]);
+ const A=Aof(t,n),P=sec(A,W);
+ return {P,W,R:R.map(val),A,B:B.map(val),D:val(D),d:polar(A,W),s:sum(P),t}
+}
+function inv(x,m){
+ let a=m,b=mod(x,m),u=0n,v=1n;
+ while(b){const k=a/b;[a,b]=[b,a-k*b];[u,v]=[v,u-k*v]}
+ check(a===1n,'unit');return mod(u,m)
+}
+function solve(mat,rhs,m){
+ const a=mat.map((r,i)=>[...r,rhs[i]].map(v=>mod(v,m)));
+ for(let j=0;j<5;j++){
+  let k=j;while(k<5&&a[k][j]%17n===0n)k++;
+  check(k<5,'pivot');[a[k],a[j]]=[a[j],a[k]];
+  const d=inv(a[j][j],m);a[j]=a[j].map(x=>mod(x*d,m));
+  for(let i=0;i<5;i++)if(i!==j){
+   const v=a[i][j];a[i]=a[i].map((x,k)=>mod(x-v*a[j][k],m))
+  }
+ }
+ return a.map(x=>x[5])
+}
+/* Compute five coordinates only, modulo m, using the fixed coefficient q.
+   The non-core tail is already recovered. */
+function at(C,p,tail,m){
+ const {u,v,b,c,M,q}=C,k=q*m;
+ const U=mod(u+M*q*p[0],k),V=mod(v+M*q*p[1],k);
+ const B=Bof(mod(b+M*q*p[2],k),mod(c+M*q*p[3],k),6);
+ const r=U*V%k,i=U*r%k,j=V*r%k,o=tail.o%k;
+ const R=[-4n*r,i+j-o,2n*r*(tail.x%k),i+o-j,j+o-i,-i-j-o];
+ const W=sec(B,R).map(v=>mod(v,k)/q);
+ const a=sec(Aof(M*p[4],6),W);
+ return [0,2,3,4,5].map(i=>mod(a[i],m))
+}
+function inverse(C,P){
+ const {n,q,M,y,P0}=C;
+ if(P.length!==n)return {reason:'length'};
+ if(cube(P))return {reason:'cubic'};
+ if(P.some((x,i)=>(x-P0[i])%M))return {reason:'residue'};
+ const S=sum(P),H=P.reduce((a,x)=>a>abs(x)?a:abs(x),0n);
+ const outside=(reason,extra={})=>({reason,...extra});
+ let tail={x:-4n,o:-24n},yy=[],pt=[];
+ for(let j=0;j<y.length;j++){
+  const u=-6n*P[6+j];if(u%S)return outside('tail');
+  const z=u/S;if((z-y[j])%(q*M))return outside('tail');
+  pt.push((z-y[j])/(q*M));yy.push(z);tail.o+=tail.x*z*(z-tail.x);tail.x-=z
+ }
+ const limit=q*abs(S)+6n*H+10n,wanted=[0,2,3,4,5].map(i=>P[i]);
+ let p=[0n,0n,0n,0n,0n],r=1n,lifts=[],precision=0;
+ while(r<=2n*limit){
+  const a=r===1n?17n:r,step=M*r,m=step*a,f=at(C,p,tail,m);
+  const diff=(x,i)=>{check((x-f[i])%step===0n,'lift');return mod((x-f[i])/step,a)};
+  const rhs=wanted.map(diff);
+  const cols=range(5).map(j=>at(C,p.map((x,k)=>j===k?x+r:x),tail,m).map(diff));
+  const v=solve(range(5).map(i=>cols.map(c=>c[i])),rhs,a);
+  p=p.map((x,i)=>x+r*v[i]);r*=a;precision=precision?2*precision:1;lifts.push(precision)
+ }
+ p=p.map(x=>centered(x,r));
+ let info={lifts,precision,limit,r};
+ if([0,1,4].some(i=>abs(p[i])>limit))return outside('bound',info);
+ const u=C.u+q*M*p[0],v=C.v+q*M*p[1],t=M*p[4],R=Rof(u,v,yy);
+ const W=sec(Aof(t,n),P),sW=sum(W),sR=sum(R),K=R.map((x,i)=>sW*x-sR*W[i]);
+ if(!K[1]||K[2]%K[1]||K[0]%K[1])return outside('center',info);
+ const b=K[2]/K[1],c=K[0]/K[1];
+ if((b-C.b)%(q*M)||(c-C.c)%(q*M))return outside('center',info);
+ p[2]=(b-C.b)/(q*M);p[3]=(c-C.c)/(q*M);p.push(...pt);
+ const o=forward(C,p);if(!eq(P,o.P))return outside('replay',info);
+ return {p,...info,output:o}
+}
+return {params,forward,inverse,at,ct,cube,polar,sec,eq,sum,gcd,abs,mod,Rof,Aof,Bof};
+})();
+if(typeof module!=='undefined')module.exports=Chart;
+
+/* Direct coefficient computation at the representative of the congruence class. */
+function certifyClass(){
+ const P=[13,-1,-1,-2,-9,-9,-9],I=P.map((_,i)=>i),ps=[7,13,17,23,29];
+ const squares=ps.map(q=>new Set(Array.from({length:q},(_,i)=>i*i%q)));
+ function *pair(ix){
+   if(!ix.length){yield [];return}
+   for(let i=1;i<ix.length;i++)for(let R of pair(ix.filter((x,j)=>j&&j!==i)))yield [[ix[0],ix[i]],...R]
+ }
+ const dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0),keep=Array(6).fill(0),sets=keep.map(()=>new Set());
+ let skipped=0;
+ for(let j of I)for(let L of pair(I.filter(x=>x!==j))){
+  const E=I.map(x=>L.map(([a,b])=>Number(a===x)-Number(b===x)));
+  for(let d of I)for(let e of I)if(e!==d)for(let f of I)if(f>e&&f!==d){
+    const u=E[d].map((v,i)=>-v-E[e][i]-E[f][i]),w=E[d];
+    const v=[0,1,2].map(i=>u[(i+1)%3]*w[(i+2)%3]-u[(i+2)%3]*w[(i+1)%3]);
+    const a=-6-P[d],b=P[d]+P[e]+P[f]+18,k=v.findIndex(x=>x!==0);
+    if(k<0){
+      if(!((u.every(x=>!x)&&b)||(w.every(x=>!x)&&a)||u.some((x,i)=>x*a!==w[i]*b)))throw Error('rank');
+      skipped++;continue
+    }
+    const g=(k+1)%3,h=(k+2)%3,z=[0,0,0];
+    z[g]=(b*w[h]-a*u[h])/v[k];z[h]=(a*u[g]-b*w[g])/v[k];
+    if(dot(u,z)!==b||dot(w,z)!==a)throw Error('linear');
+    let A=0,B=0,C=0;
+    L.forEach(([i,r],t)=>{
+      const s=P[i]+P[r],diff=P[i]-P[r];
+      A+=s*v[t]*v[t];B+=s*v[t]*(2*z[t]+diff);C+=s*z[t]*(z[t]+diff)
+    });
+    const D=B*B-4*A*C;
+    if(!A||!Number.isSafeInteger(D))throw Error('quadratic');
+    for(let t=0;t<6;t++){
+      if(t&&!squares[t-1].has((D%ps[t-1]+ps[t-1])%ps[t-1]))break;
+      keep[t]++;sets[t].add(D)
+    }
+  }
+ }
+ const unique=sets.map(v=>v.size);
+ if(skipped!==3465||String(keep)!=='7560,4320,1716,636,204,0'||String(unique)!=='204,118,53,23,7,0')throw Error('certificate');
+ return {skipped,keep,unique,ps}
+}
+if(typeof module!=='undefined')module.exports=certifyClass;
+
+(()=>{
+'use strict';
+const $=s=>document.getElementById(s),url=new URL(location.href),en=url.searchParams.get('lang')==='en',l=(a,b)=>en?b:a;
+const site='https://mandolin.github.io/mandolin-maths-base/',api=Chart;
+document.documentElement.lang=l('zh-CN','en');
+const label=(id,a,b)=>$(id).textContent=l(a,b),link=(i,v,a,b)=>{$(i).href=site+v;label(i,a,b)};
+label('lang','English','中文');link('article',l('zh/','')+'multicubes/','研究文章','Article');
+link('paper','multicubes/multicubes-v1.15-en.pdf#page=79','第 21 节 · PDF','Section 21 · PDF');
+link('source','multicubes/tower/section21-v1.15.zip','源码与复算包','Reproduction files');
+link('old','multicubes/paired7/?case=5'+l('','&lang=en'),'旧版一步判定','Earlier one-move test');
+document.title=label('title','多立方和 · 自由整数与唯一反推','Zero sums of cubes · Exact recovery');
+label('lead','每套公式用 n − 1 个自由整数。可以判定一个有序解是否属于所选公式。其他解仍可能由别的公式生成。','Each formula uses n − 1 free integers. Membership is decided for the selected image. Other solutions may come from other formulas.');
+label('star','七项 · 恰好两步 F₇*','Seven · Exactly two moves F₇*');label('base','六项起 · 统一式 Fₙ','From six · General family Fₙ');
+label('nl','项数 n','Terms n');label('apply','应用项数','Apply n');label('origin','原点','Origin');label('example','非零参数例','Nonzero input');label('outside','试一个族外解','Try an outsider');
+label('copyP','复制参数','Copy inputs');label('copyT','复制目标','Copy target');label('forward','正推并核对反推 →','Generate & verify →');
+label('undo','恢复上次成功值','Restore verified inputs');label('goto','跳至 p','Go to p');label('go','定位','Go');label('fullname','批量查看或编辑全部参数','View or edit all inputs');
+label('replace','应用并正推','Apply & evaluate');label('restore','从单项编辑区载入','Reload individual entries');
+label('back','← 反推并逐项核对','← Recover & replay');label('clear','清空目标','Clear target');
+label('targethelp','按原顺序输入整数，用空格、逗号或换行分隔。程序保留整体公因数与符号，所有运算都在本机执行。','Enter ordered integers separated by spaces, commas or line breaks. The algorithm preserves the scale and signs. Computation runs locally.');
+label('checktitle','复算与见证','Verification & witnesses');label('certtitle','能否只用一种配对？','Could one matching suffice?');
+label('certexplain','本目标与代表元逐项模 1,031,849 同余。可在本机重算代表元的全部 11,025 个位置选择，验证整个同余类的一步排除。','The target matches the representative modulo 1,031,849. Check all 11,025 placements at that representative to exclude one move throughout the residue class.');
+label('check','重算五素数证书','Verify the five-prime certificate');
+label('how','反推为何终止？覆盖到哪里？','Why does recovery terminate? What is covered?');
+label('local','大整数 · 浏览器本地计算','BigInt · Runs in the browser');
+$('why').textContent=l('先由 yⱼ = −6Pⱼ / ΣPᵢ 恢复第七项起的参数，再解五个模方程。精度以 17 的幂次计，每轮翻倍。当模数超过 2(q |ΣPᵢ| + 6 max |Pᵢ| + 10) 时，三个参数只有一个可能的整数代表，另外两个由中心的坐标比直接还原。最后按原顺序精确回代。全体 17 进参数与相应的模 17 邻域一一对应，普通整数参数只命中其中的一部分。“族外解”按钮给出 (1 + M)P₀，它满足立方和为零且可以一直局部提升，但不能由本套整数参数生成。','Recover the tail from yⱼ = −6Pⱼ / ΣPᵢ, then solve five congruences. Double the exponent of 17 until the modulus exceeds 2(q |ΣPᵢ| + 6 max |Pᵢ| + 10). This gives at most one integer choice for three inputs. Recover two more from ratios of center entries and check the entire tuple. The 17-adic map covers its full residue ball. The outsider (1 + M)P₀ lifts locally but has no ordinary integral input in this formula.');
+let cfg,arr,prev,page=0;const size=12;
+const str=a=>a.join(', '),same=(x,y)=>x.every((v,i)=>v===y[i])&&x.length===y.length;
+function message(level,a,b=''){$('summary').dataset.level=level;$('msg').textContent=a;$('sub').textContent=b}
+function stale(a){$('figures').hidden=true;message('edit',a)}
+function parse(s,N){
+ let x=s.trim().replace(/[−－]/g,'-').replace(/^[（(\[]|[）)\]]$/g,'').trim().split(/[\s,，;；]+/);
+ if(x.length!==N||!x.every(t=>/^[+-]?\d+$/.test(t)))throw Error(l('请完整输入 '+N+' 个十进制整数。','Enter exactly '+N+' decimal integers.'));
+ return x.map(v=>BigInt(v))
+}
+function guarded(fn){return ()=>{try{fn()}catch(e){$('figures').hidden=true;message('error',l('输入或计算未完成','Incomplete input or calculation'),e.message)}}}
+function el(tag,text,cls){let x=document.createElement(tag);x.textContent=text;if(cls)x.className=cls;return x}
+function render(k=0){
+ page=Math.min(Math.floor((arr.length-1)/size),Math.max(0,k));const from=page*size,to=Math.min(arr.length,from+size);
+ $('ph').textContent=l('自由参数','Parameters')+' · '+(arr.length<=size?arr.length:(from+1)+'–'+to+' / '+arr.length);
+ $('nav').hidden=arr.length<=size;$('prev').disabled=!page;$('next').disabled=to===arr.length;$('jump').max=arr.length;$('jump').value=from+1;
+ $('fields').replaceChildren();
+ for(let i=from;i<to;i++){
+   const name=['u','v','b','c','t'][i]||('y'+(i+2)),lab=el('label',''),inp=document.createElement('input');
+   lab.append(el('span','p'+(i+1)+'  ·  '+name,'pno'));inp.value=arr[i];inp.id='p'+(i+1);inp.autocomplete='off';inp.spellcheck=false;
+   inp.oninput=()=>{arr[i]=inp.value;$('alltext').value=str(arr);stale(l('参数已改动。点击正推更新目标。','Inputs changed. Generate to update the target.'))};
+   lab.append(inp);$('fields').append(lab)
+ }
+ $('alltext').value=str(arr)
+}
+function draw(P,res){
+ $('figures').hidden=false;$('facts').replaceChildren();$('certlog').replaceChildren();$('primecheck').hidden=true;
+ const add=(text,cls)=>$('facts').append(el('p',text,cls));
+ const detail=(title,body)=>{let d=el('details','');d.append(el('summary',title),el('div',body,'num'));$('facts').append(d)};
+ const s=api.sum(P),c=api.cube(P),ct=api.ct(P);
+ $('step').textContent='M = '+cfg.M+'    ·    q = '+cfg.q;
+ add('Σ Pᵢ³ = '+c+'    ·    Σ Pᵢ = '+s+'    ·    gcd = '+ct,'mono');
+ if(res.lifts)detail(l('模 17 的提升记录','Lifting record'),l('指数','Exponents')+'   '+res.lifts.join(' → ')+'\nK = '+res.limit+'\n17^'+res.precision+' = '+res.r+' > 2K');
+ const cls=cfg.hard&&!c&&P.every((x,i)=>(x-cfg.P0[i])%cfg.M===0n);
+ $('primecheck').hidden=!cls;
+ if(res.reason){
+   const msg={
+    cubic:l('立方和不等于零。','The cube sum is nonzero.'),
+    residue:l('与原点的坐标同余条件不符。','The coordinate congruences fail.'),
+    tail:l('尾项不能还原成这套公式的整数参数。','The tail does not yield integral inputs.'),
+    bound:l('提升后的唯一候选超出了整数参数的必要界。','The unique lifted candidate exceeds the necessary bound.'),
+    center:l('第二个中心的坐标比或参数整除条件失败。','The second center fails the ratio or divisibility test.'),
+    replay:l('恢复的唯一候选未能逐项还原目标。','The only candidate fails exact replay.')
+   }[res.reason]||res.reason;
+   message('warn',c?l('输入不是零和解','Nonzero cube sum'):l('是零和解，但不属于当前公式的整数像','Valid zero, outside this integral image'),msg);
+   if(same(P,cfg.P0.map(x=>x*(1n+cfg.M))))add(l('这里 P = (1 + M)P₀。第一步所需的正平方迫使 t = 0，此时 1 + M = '+(1n+cfg.M)+' 不是平方数。详见第 81 页。','Here P = (1 + M)P₀. Positivity forces t = 0, but 1 + M = '+(1n+cfg.M)+' is not a square. See page 81.'));
+   return
+ }
+ const {W,R,A,B,d,D}=res.output;
+ const ok=(x,y)=>{if(!same(x,y))throw Error('Verification')};
+ ok(api.sec(A,P),W.map(x=>x*d**3n));ok(api.sec(B,W).map(x=>x*cfg.q**2n),R.map(x=>x*D**3n));
+ if([W,R,P].some(x=>api.cube(x)))throw Error('Cubic');
+ message('ok',l('已恢复全部 '+res.p.length+' 个自由整数，逐项回代一致','All '+res.p.length+' inputs recovered and replayed'),l('完成 '+res.lifts.length+' 轮模方程求解，无需质因数分解。','Solved '+res.lifts.length+' modular systems without factoring.'));
+ if(cls){
+  add(l('进入 M 或 S 截面恰需两步。第一步取 A，第二步改用 L。','Exactly two moves to M or S. Start with A and switch to L.'));
+  if(ct===1n)add(l('本原解 · 这条路径的两步代价 |κ₁| = 1，|κ₂| = 2。','Primitive output · This path has |κ₁| = 1, |κ₂| = 2.'));
+ }else add(l('两次反向割线等式均已核对。统一式未断言这条路径最短。','Both reverse secant identities verified. No minimality claim for this family.'));
+ detail(l('第一步 · 由 P 到 W','Move 1 · P to W'),'A = ('+str(A)+')\nδ = '+d+'\nT_A(P) = δ³ W\nW = ('+str(W)+')');
+ detail(l('第二步 · 由 W 到 R','Move 2 · W to R'),'L = ('+str(B)+')\nD = '+D+'\nq² T_L(W) = D³ R\nR = ('+str(R)+')');
+}
+function evaluate(p,keepPage=false){
+ const P=api.forward(cfg,p).P,r=api.inverse(cfg,P);
+ if(!r.p||!same(p,r.p))throw Error('Round trip');
+ arr=p.map(String);prev=arr.slice();render(keepPage?page:0);$('target').value=str(P);draw(P,r)
+}
+function back(){
+ const P=parse($('target').value,cfg.n),r=api.inverse(cfg,P);
+ if(r.p){arr=r.p.map(String);prev=arr.slice();render()}
+ draw(P,r)
+}
+function load(n,star,w){
+ if(!Number.isSafeInteger(n)||n<6||n>10000)throw Error(l('本页支持 6 至 10,000 项。','This page accepts 6 to 10,000 slots.'));
+ cfg=api.params(n,star);$('n').value=n;$('mode').value=star?'star':'base';$('n').disabled=star;$('apply').hidden=star;
+ $('th').textContent=l('有序目标 P','Ordered target P')+' · '+n;
+ label('note',star?'七项专式的每个输出都恰需两次配对割线才能进入论文的 M 或 S 截面。':'第七项起，令 pⱼ₋₁ = 0 就令第 j 项为零，删掉两者即为低一维公式。',star?'Every output of F₇* needs exactly two paired moves to reach M or S.':'From slot seven on, set pⱼ₋₁ = 0 to make slot j zero. Delete both to obtain the lower formula.');
+ evaluate(w||Array(n-1).fill(0n))
+}
+$('mode').onchange=guarded(()=>load($('mode').value==='star'?7:6,$('mode').value==='star'));
+$('apply').onclick=guarded(()=>{
+ const n=Number($('n').value);
+ if(!Number.isInteger(n)||n<6||n>10000)return load(n,false);
+ const p=arr.map(x=>parse(x,1)[0]);load(n,false,Array.from({length:n-1},(_,i)=>p[i]||0n))
+});
+$('n').onkeydown=e=>{if(e.key==='Enter')$('apply').click()};
+$('origin').onclick=()=>load(cfg.n,cfg.hard);
+$('example').onclick=guarded(()=>evaluate(Array.from({length:cfg.n-1},(_,i)=>cfg.hard?BigInt(i===4):BigInt(i%2?-(i+1):i+1))));
+$('outside').onclick=guarded(()=>{$('target').value=str(cfg.P0.map(x=>x*(1n+cfg.M)));back()});
+$('forward').onclick=guarded(()=>evaluate(arr.map(s=>parse(s,1)[0]),true));
+$('back').onclick=guarded(back);
+$('target').oninput=()=>stale(l('目标已改动。点击反推检查是否属于本套公式。','Target changed. Recover to test membership.'));
+$('clear').onclick=()=>{$('target').value='';$('target').oninput();$('target').focus()};
+$('undo').onclick=guarded(()=>evaluate(prev.map(BigInt),true));
+$('prev').onclick=()=>render(page-1);$('next').onclick=()=>render(page+1);
+$('go').onclick=()=>{const i=Number($('jump').value);if(i>0&&i<=arr.length&&Number.isInteger(i)){render(Math.floor((i-1)/size));$('p'+i).focus()}};
+$('jump').onkeydown=e=>{if(e.key==='Enter')$('go').click()};
+$('replace').onclick=guarded(()=>evaluate(parse($('alltext').value,cfg.n-1)));
+$('restore').onclick=()=>{$('alltext').value=str(arr)};
+$('alltext').oninput=()=>stale(l('批量编辑待应用。点击“应用并正推”提交。','Batch edits pending. Apply to submit.'));
+$('check').onclick=guarded(()=>{
+ const r=certifyClass(),s=el('div',l('同余类证书通过。剩余二次方程数随素数依次减少。','Certificate passed. Quadratics remaining after each prime.'),'hint');
+ $('certlog').replaceChildren(s,el('div',r.keep.map((x,i)=>i?'mod '+r.ps[i-1]+'   '+x:l('初始','Start')+'    '+x).join('\n'),'num'))
+});
+function copy(id,txt){$(id).onclick=async()=>{
+ let b=$(id),s=b.textContent;
+ try{await navigator.clipboard.writeText(txt());b.textContent=l('已复制','Copied')}
+ catch{const f=$(id==='copyP'?'alltext':'target');if(id==='copyP'){$('all').open=true;f.value=txt()}f.focus();f.select();b.textContent=l('请手动复制','Copy selection')}
+ setTimeout(()=>b.textContent=s,1300)
+}}
+copy('copyP',()=>str(arr));copy('copyT',()=>$('target').value);
+$('lang').onclick=()=>{url.searchParams.set('lang',en?'zh':'en');url.searchParams.set('mode',cfg.hard?'star':'base');url.searchParams.set('n',cfg.n);try{sessionStorage.setItem('cube21',JSON.stringify([cfg.hard,cfg.n,arr,$('target').value]))}catch{}location.assign(url.href)};
+const base=url.searchParams.get('mode')==='base',n=Number(url.searchParams.get('n'));
+load(base?(Number.isInteger(n)&&n>=6&&n<=10000?n:6):7,!base);
+try{const saved=JSON.parse(sessionStorage.getItem('cube21'));sessionStorage.removeItem('cube21');
+ if(saved&&saved[0]===cfg.hard&&saved[1]===cfg.n){
+   arr=saved[2];render();$('target').value=saved[3];if($('target').value===str(api.forward(cfg,arr.map(BigInt)).P))back();else $('target').oninput()
+ }
+}catch{}
+})();
+
+</script>
+</body></html>
