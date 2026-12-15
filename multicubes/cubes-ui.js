@@ -34,7 +34,7 @@ const termSwitch=only?'':'<div id="chooser"><label for="size">'+l('项数','Term
 $('app').innerHTML=`
 <header><div class="wide"><a class="brand" href="${en?'../../index.html':'../../zh/index.html'}">Mandolin Maths Base</a><nav><a href="${route}">${l('论文','Paper')} ↗</a><a href="${h(alt.href)}" id="lang" lang="${en?'zh-CN':'en'}">${l('English','中文')}</a></nav></div></header>
 <main class="wide">
-<div class="intro"><div><p class="eyebrow">NUMBER THEORY &nbsp; / &nbsp; MULTICUBES &nbsp; · &nbsp; v1.6</p>
+<div class="intro"><div><p class="eyebrow">NUMBER THEORY &nbsp; / &nbsp; MULTICUBES &nbsp; · &nbsp; v1.7</p>
 <h1>${title}</h1><p>${about} ${big}</p></div><a class="other" href="${other}">${only?l('多立方统一计算器','All term counts'):l('十二项专页','Twelve-cube page')} →</a></div>
 <p style="margin:0 0 16px"><a class="other" href="../secants/?lang=${en?'en':'zh'}">${l('n ≥ 8 割线消因子计算器','Secant cancellation for n ≥ 8')} →</a> &nbsp; ${l('第 12 节 · 定理 20 · 独立证书格式','Section 12 · Theorem 20 · Separate certificate format')}</p>
 <p style="margin:0 0 16px"><a class="other" href="../paired/?lang=${en?'en':'zh'}">${l('新 · 六、七项配对割线计算器','New · Six and seven cubes')} →</a> &nbsp; ${l('第 13 节 · 定理 21 · 已有见证的转换','Section 13 · Theorem 21 · Paired witnesses')}</p>
@@ -48,7 +48,7 @@ ${termSwitch}
 </div>
 <section class="foot"><h2>${l('如何理解结果','How to read the result')}</h2>
 <p>${l('生成、验算和重放页的绿色校验表示立方和精确等于零。同余提升页只判断余数。下方提供整数运算的重放数据。有限次计算无法证明全覆盖。','On the generation, verification and replay tabs a green check means the displayed vector has zero cube sum exactly. A certificate records inputs for replay. A finite test cannot prove coverage.')}</p>
-<p>${l('论文 v1.6 的定理 3 与 14 分别处理 n ≥ 12 和 n = 10、11。网页能核验部分统一编号，尚未实现任意目标的通用反推。十项的旧固定编号和十六项的单割线编号是补充例子。','Theorems 3 and 14 in v1.6 cover n ≥ 12 and n = 10, 11 respectively. This tool verifies individual indices. General recovery remains in progress. The older 10-term and one-secant 16-term presets are separate examples.')}</p>
+<p>${l('论文 v1.7 的定理 3 与 14 分别处理 n ≥ 12 和 n = 10、11。网页能核验部分统一编号，尚未实现任意目标的通用反推。十项的旧固定编号和十六项的单割线编号是补充例子。','Theorems 3 and 14 in v1.7 cover n ≥ 12 and n = 10, 11 respectively. This tool verifies individual indices. General recovery remains in progress. The older 10-term and one-secant 16-term presets are separate examples.')}</p>
 <details><summary>${l('验收标准与编号核验','Acceptance and index verification')}</summary>
 <p>${l('验收须支持所有参数编辑，从任意有序整数解自动反推出统一有限族中的编号和参数，逐项还原原值并重放。单次命中只说明当前例子成立。','Acceptance requires editing every input, recovering a uniform-family index and inputs from any ordered solution, checking the original coordinates and replaying the certificate. One match verifies only the current example.')}</p>
 <p>${l('令 B 为 997 以内的素数之积。第 8、9 节均有 L₁、L₂、c* ≥ B。本页检查 0 < |D₁| ≤ 42B²、0 < D₂ ≤ B²、0 < |c| ≤ B、e > 0、e 整除 c，进而核对 M、余类范围和 F(b) 的整除性。这是充分条件。','Let B be the product of primes through 997. Sections 8 and 9 give L₁, L₂, c* ≥ B. We check 0 < |D₁| ≤ 42B², 0 < D₂ ≤ B², 0 < |c| ≤ B and e a positive divisor of c, then verify M, the centered residue range and divisibility of F(b). These checks are sufficient.')}</p>
@@ -67,7 +67,7 @@ ${termSwitch}
 <p>${l('“全部”包含组内参数和最后的倍率 g。批量编辑和复制作用于所选组中全部匹配项，跨越分页。随机参数更改所有组。改动记录以当前分支初值为准，切换公式、项数或语言会在本页暂留编辑记录。刷新、重放或离开本页前请保存证书。','All includes the final scale g. Bulk edit and copy use the entire filtered selection across pages. Randomize affects every group. Changes refer to the initial inputs of this branch. Switching formulas, term counts or language keeps edits in this tab. Save a certificate before refreshing, replaying or leaving the page.')}</p>
 <p>${l('参数名称及矩阵下标从 1 开始。A、A′、V 分别是两组割线中心和切线中心，K[i,j] 表示斜对称矩阵的上三角元素。编号常量 M、b 及分组顺序另列，改动自由参数时保持不变。','Input numbers and matrix indices start at 1. A and A′ are the secant centers, V is the tangent center and K[i,j] is an upper entry of a skew matrix. Branch constants M, b and the layout stay fixed when the free inputs change.')}</p>
 </details>
-<a href="../multicubes-v1.6-en.pdf#page=11">${l('第 11 页 · 分层公式','Page 11 · Formula')}</a> &nbsp; · &nbsp; <a href="../multicubes-v1.6-en.pdf#page=18">${l('第 18 页 · 算例','Page 18 · Example')}</a> &nbsp; · &nbsp; <a href="../multicubes-v1.6-en.pdf#page=19">${l('第 19 页 · 十项与十一项','Page 19 · 10 and 11 terms')}</a> &nbsp; · &nbsp; <a href="${route}">${l('论文与源稿','Paper and source')} →</a></section>
+<a href="../multicubes-v1.7-en.pdf#page=11">${l('第 11 页 · 分层公式','Page 11 · Formula')}</a> &nbsp; · &nbsp; <a href="../multicubes-v1.7-en.pdf#page=18">${l('第 18 页 · 算例','Page 18 · Example')}</a> &nbsp; · &nbsp; <a href="../multicubes-v1.7-en.pdf#page=19">${l('第 19 页 · 十项与十一项','Page 19 · 10 and 11 terms')}</a> &nbsp; · &nbsp; <a href="${route}">${l('论文与源稿','Paper and source')} →</a></section>
 <div role="status" id="toast"></div>
 </main>`;
 function msg(s){$('toast').textContent=s;$('toast').classList.add('on');clearTimeout(timer);timer=setTimeout(()=>$('toast').classList.remove('on'),3000)}
@@ -646,7 +646,7 @@ function liftPanel(){
    (shown?'<div class="proof good"><b>'+l('一组已核验的整数解','One checked integral lift')+'</b><p><code>'+witness.join(', ')+'</code></p><p>'+formula+'</p><span>'+l('立方和为零，所有位置的余数逐项相符。','Exact zero sum. Every coordinate has the prescribed residue.')+'</span><div class="actions"><button id="liftUse">'+l('带入验算与反推','Use in recovery')+'</button></div></div>':'')+
    (n===6?'<p class="hint">'+l('模 2 至 10 的六项示例由独立搜索预先生成，按输入顺序还原。判定本身不使用查表。','For six terms and moduli 2 to 10, examples come from an independent search and are restored to input order. The test is independent of this table.')+'</p>':'')+
    '<p class="hint">'+l('C 表示立方和。最后一行余数为零时恰好可以提升。这里只判定存在性，不对指定整数向量反推参数。','C denotes the cube sum. A lift exists exactly when the last remainder is zero. This test does not recover parameters for a specified integer tuple.')+'</p>'+
-   '<a target="_blank" rel="noopener" href="../multicubes-v1.6-en.pdf#page=30">'+l('论文第 30 页 · 定理 19','Page 30 · Theorem 19')+'</a>';
+   '<a target="_blank" rel="noopener" href="../multicubes-v1.7-en.pdf#page=30">'+l('论文第 30 页 · 定理 19','Page 30 · Theorem 19')+'</a>';
   if(shown)$('liftUse').onclick=()=>{current=witness;panel('check')};
  })};
  function loadExample(mod,z){$('modN').value=String(mod);$('modZ').value=z.join(' ');run()}

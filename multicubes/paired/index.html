@@ -14,7 +14,8 @@ button,select,input,textarea,.upload{font:inherit;font-size:14px;line-height:1.5
 </style>
 </head>
 <body><nav><a href="../../">Mandolin Maths Base</a><div class="row"><a id="back" href="../calculator/"></a><a id="lang"></a></div></nav>
-<main><header><div class="cap">MULTICUBES　 /　 v1.6　 /　 §13</div><h1 id="title"></h1><p id="desc"></p></header>
+<main><header><div class="cap">MULTICUBES　 /　 v1.7　 /　 §13</div><h1 id="title"></h1><p id="desc"></p></header>
+<section style="padding:12px 16px"><details id="ob"><summary id="obar"></summary><p id="oinfo"></p><div class="row"><label>t　<input id="odd" value="1009" size="22" maxlength="40"></label><button id="oprobe" class="main"></button></div><pre id="oreport" hidden></pre></details></section>
 <div id="msg" role="status" aria-live="polite"></div>
 <div class="grid">
 <section><div class="row spread"><h2 id="targetHeading"></h2><div class="row"><button id="s8"></button><button id="s9"></button></div></div>
@@ -31,7 +32,7 @@ button,select,input,textarea,.upload{font:inherit;font-size:14px;line-height:1.5
 <details><summary id="bulkHead"></summary><textarea id="bulk" rows="4" spellcheck="false"></textarea><div class="row"><button id="fill"></button><button id="paste"></button></div></details>
 <details><summary id="labelHead"></summary><pre id="label"></pre></details></section>
 <section><p id="scope"></p></section>
-<footer class="row"><a id="paper" href="../multicubes-v1.6-en.pdf#page=42"></a><a id="py" href="../replay16.zip" download></a><a id="article"></a></footer></main>
+<footer class="row"><a id="paper" href="../multicubes-v1.7-en.pdf#page=42"></a><a id="py" href="../replay16.zip" download></a><a id="article"></a></footer></main>
 <script id="core">// Integer arithmetic only. A case file records all inputs as decimal strings.
 // The compact branch data has constants, inputs and +, -, * instructions.
 (function(){
@@ -1175,7 +1176,7 @@ function operation(job){
  const {d,vector}=evaluate(item,validate);
  return {item:{...item,vector},d,fields:desc(graph(item.n,item.order,item.other))}
 }
-globalThis.Graph16={operation,evaluate};
+globalThis.Graph16={operation,evaluate,convert};
 })();
 </script><script id="background" type="text/plain">onmessage=e=>{try{postMessage({result:Graph16.operation(e.data)})}catch(error){postMessage({error:error.message})}}</script><script>(function(){
 'use strict';
@@ -1217,7 +1218,7 @@ function state(){
 }
 function values(v=current){return [...v.u,v.g]}
 function remember(){undo.push(values());if(undo.length>20)undo.shift()}
-function modify(){stop();dirty=true;state();$('label').textContent=L('计算后更新','Recalculate to refresh');say(L('参数已改变，点击“按参数计算”。','Inputs changed. Select Evaluate.'))}
+function modify(){stop();$('oreport').hidden=true;dirty=true;state();$('label').textContent=L('计算后更新','Recalculate to refresh');say(L('参数已改变，点击“按参数计算”。','Inputs changed. Select Evaluate.'))}
 function setValues(v){
  if(!current||v.length!==fields.length)throw Error();
  current.u=v.slice(0,-1);current.g=v.at(-1);modify();draw()
@@ -1249,7 +1250,7 @@ function render(d,fresh,result){
  $('label').textContent=JSON.stringify({n:d.n,order:d.order,other:d.other,M:d.M,b:d.b,raw:a},null,2);
 }
 function launch(data){
- stop();const op=data.op;
+ stop();$('oreport').hidden=true;const op=data.op;
  if(op==='recover'||op==='load'){last=null;current=null;base=null;undo=[];fields=[];$('params').replaceChildren();$('label').textContent='';$('meta').textContent='';$('count').textContent='';dirty=true;state()}
  const light=op!=='recover'||data.vector.every(x=>x.length<=12);
  const w=worker=light?{terminate(){}}:new Worker(workerSrc);document.body.classList.add('working');
@@ -1284,10 +1285,45 @@ $('fill').onclick=safe(()=>$('bulk').value=values().join(' '));
 $('paste').onclick=safe(()=>{const v=integers($('bulk').value);if(v.length!==fields.length)throw Error();remember();setValues(v);$('run').click()});
 $('file').onchange=async()=>{try{const file=$('file').files[0];if(!file)return;const d=JSON.parse(await file.text());$('file').value='';launch({op:'load',d})}catch{say(L('无法读取证书。','Cannot read certificate.'),true)}};
 $('use').onclick=()=>{$('target').value=last.vector.join(' ');state();say(L('已填入坐标。反推只读取目标框。','Coordinates copied. Recovery uses the target box alone.'))};
-$('target').oninput=()=>{stop();state();say(L('目标已改变，重新反推后可核对。','Target changed. Select Recover to recalculate.'))};
+$('target').oninput=()=>{stop();$('oreport').hidden=true;state();say(L('目标已改变，重新反推后可核对。','Target changed. Select Recover to recalculate.'))};
 $('raw').onclick=()=>{$('label').parentElement.open=true;$('label').scrollIntoView({block:'center'})};
 $('save').onclick=()=>{const x=document.createElement('a');x.href=URL.createObjectURL(new Blob([JSON.stringify(last,null,2)],{type:'application/json'}));x.download='Paired-n'+last.n+'-v1.6.json';x.click();setTimeout(()=>URL.revokeObjectURL(x.href),2000)};
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(last.vector.join(' '));say(L('已复制全部坐标。','Copied all terms.'))}catch{$('target').value=last.vector.join(' ');$('target').select();state();say(L('已选中结果，可手动复制。','Output selected. Copy it now.'))}};
+// §13.3. Only an explicit family of witnesses. No search.
+function probeOdd(text){
+ const t=BigInt(text);
+ if(!/^\+?\d{1,40}$/.test(text)||t<=0n||t%2n===0n)throw Error('odd');
+ const {B,C,gcd,content}=CubeMath;
+ const X=[1n+t,1n+2n*t,-1n+4n*t,-1n-7n*t,1n+3n*t,-1n-3n*t+3n*t*t],V=[1n,-1n,1n,-1n,0n,0n];
+ const b=-4n*(3n*t+2n),h=t*(3n*t**4n-9n*t**3n+6n*t**2n-24n*t-19n);
+ const R=X.map((x,i)=>b*x-h*V[i]),P=R.map(x=>x/content(R)),c=B(P,V);
+ const A=[3n,4n,5n,-6n,0n,0n],W=[1n,2n,-1n,-2n,-2n,2n];
+ const Y=P.map((x,i)=>B(A,P)*x-B(P,A)*A[i]);
+ const residue=(x,m)=>(x%m+m)%m;
+ let k=t;while(k%3n===0n)k/=3n;
+ const a=B(Y,W);
+ if(C(P)||C(Y)||B(V,P)||!c||c%t||P.some(x=>(x*x-P[0]*P[0])%t)||B(W,Y)%t||gcd(a,k)!==1n)throw Error('identity');
+ const D=P[0]+P[1],O=[1,0,2,3,4,5],L=[0,1,2,3,4,5];
+ const cert=Graph16.convert(P,O,L,[1n,0n,0n],[1n,1n,0n]);
+ const result=Graph16.operation({op:'load',d:cert});
+ if(BigInt(cert.M)!==(3n*D*D*c)**2n)throw Error('scale');
+ return {result,P,c,t,k,a:residue(a,t),s:residue(P[0]*P[0],t)}
+}
+
+
+$('obar').textContent=L('命题 22 · 末端倍率障碍与非配对中心','Proposition 22 · The final multiplier and a different center');
+$('oinfo').textContent=L('输入最多 40 位的正奇数。按第 13.3 节生成目标并用交换前两项的配对割线构造证书。另取 (3, 4, 5, −6, 0, 0) 检验局部条件。下面的编辑器对应配对见证。','Choose a positive odd t of at most 40 digits. The editor uses the paired swap witness. A separate local test uses the center (3, 4, 5, −6, 0, 0).');
+$('oprobe').textContent=L('生成并重放','Generate and replay');
+$('oprobe').onclick=()=>{
+ try{
+  stop();const {result,P,c,t,k,a,s}=probeOdd($('odd').value.trim());$('target').value=P.join(' ');
+  render(result.item,true,result);
+  $('oreport').hidden=false;
+  $('oreport').textContent=L('六个平方模 t 的共同余数为 ','Common square modulo t = ')+s+'\\n'+L('直接切线 c / t = ','Direct tangent c / t = ')+(c/t)+'\\n'+L('非配对中心的局部检验值 B(Y,W) mod t = ','Local test at the other center, B(Y,W) mod t = ')+a+'\\n'+L('去掉 t 中 3 的幂，余下 k = ','After removing powers of three, k = ')+k+L('，gcd(B(Y,W), k) = 1。该检验只给局部结论。',', gcd(B(Y,W), k) = 1. This test is local only.');
+  say(L('已复算命题 22 的配对见证。编辑后请重新生成示例以恢复证书。','Paired witness verified. Regenerate after editing to restore this example.'));
+ }catch(e){say(L('请输入最多 40 位的正奇数。','Enter a positive odd integer of at most 40 digits.'),true)}
+};
+$('odd').oninput=()=>{$('oreport').hidden=true};
 function sample7(n){$('target').value=n===7?'2 -7 -5 -9 -3 6 10':'2 7 55 -1 -21 -54';$('go').click()}
 $('s8').onclick=()=>sample7(6);$('s9').onclick=()=>sample7(7);
 $('a8').onclick=()=>launch({op:'load',old:true,d:{
@@ -1356,6 +1392,6 @@ $('a8').onclick=()=>launch({op:'load',old:true,d:{
   ]
 }
 });
-if(url.searchParams.get('demo')==='wasm')$('a8').click();else sample7(url.searchParams.get('n')==='7'?7:6);
+if(url.searchParams.get('demo')==='odd'){$('ob').open=true;$('oprobe').click()}else if(url.searchParams.get('demo')==='wasm')$('a8').click();else sample7(url.searchParams.get('n')==='7'?7:6);
 })();</script>
 </body></html>
