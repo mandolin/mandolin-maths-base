@@ -1,0 +1,51 @@
+v1.11 · Section 17 · finite checks, 15 December 2026
+p=2 precision=16 normal=420100 extra=8436 centers=43 PASS
+p=3 precision=27 normal=9057045 extra=16215 centers=56 PASS
+p=5 precision=5 normal=679 extra=0 centers=13 PASS
+p=7 precision=7 normal=4059 extra=0 centers=10 PASS
+p=11 precision=11 normal=50115 extra=0 centers=9 PASS
+p=13 precision=13 normal=129765 extra=0 centers=11 PASS
+p=17 precision=17 normal=608684 extra=0 centers=10 PASS
+p=19 precision=19 normal=1161279 extra=0 centers=10 PASS
+p=23 precision=23 normal=3542275 extra=0 centers=9 PASS
+p=29 precision=29 normal=13813569 extra=0 centers=9 PASS
+p=31 precision=31 normal=20460495 extra=0 centers=9 PASS
+All 49272716 representative tests passed.
+{
+  replay: 989,
+  edits: 7530,
+  maxTerms: 100,
+  localTests: 608,
+  stats: {
+    '3/true/true': 2,
+    '9/false/false': 53,
+    '1/false/false': 888,
+    '1/true/false': 8,
+    '3/false/false': 34,
+    '9/true/false': 3,
+    '3/true/false': 1
+  },
+  highestObservedL: {
+    '2': 14,
+    '3': 14,
+    '5': 0,
+    '7': 0,
+    '11': 0,
+    '13': 0,
+    '17': 0,
+    '19': 0,
+    '23': 0,
+    '29': 0,
+    '31': 0,
+    '37': 0,
+    '41': 0,
+    '59': 0,
+    '101': 0,
+    '1009': 0,
+    '10007': 0,
+    '2147483647': 0,
+    '2305843009213693951': 0
+  }
+}
+PASS zh 6 presets, worker code, edits, reset, undo, bulk, export/import, 372 inputs, invalid target
+PASS en 6 presets, worker code, edits, reset, undo, bulk, export/import, 372 inputs, invalid target
