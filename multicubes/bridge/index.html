@@ -1,15 +1,15 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>从四项到六项 · Multicubes v1.17</title>
+<title>从四项到六项 · Multicubes v1.18</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f5f6f2;color:#162d39;font:16px/1.6 system-ui,"Microsoft YaHei",sans-serif}main,header{width:min(1100px,94%);margin:auto}header,.bar{display:flex;align-items:center;gap:9px;flex-wrap:wrap}header{padding:18px 0;border-bottom:1px solid #d2ded9}header b{margin-right:auto;letter-spacing:.06em;font-size:13px}a{color:#00685f;text-decoration-thickness:1px;text-underline-offset:4px}h1{font-size:clamp(26px,4vw,40px);line-height:1.25;letter-spacing:-.025em;margin:17px 0 10px}h2{font-size:20px;line-height:1.4;margin:0 0 12px}h3{font-size:16px;margin:13px 0 6px}p{margin:7px 0 14px}small,.muted,label{color:#48616b;font-size:14px}label{display:block;min-width:0}main{padding-bottom:60px}.cap{display:block;letter-spacing:.12em;font-weight:700;font-size:12px;color:#00685f;margin:22px 0 -8px}section{border:1px solid #d4dfda;background:white;border-radius:14px;padding:clamp(15px,2vw,24px);margin:15px 0}input,textarea,select{display:block;color:#122c39;border:1px solid #b4c8c6;border-radius:7px;background:#fcfdfc;padding:9px;width:100%;font:16px/1.5 ui-monospace,Consolas,monospace;min-width:0;margin:4px 0 8px}select{width:auto;max-width:100%;font-family:inherit}textarea{resize:vertical;min-height:80px;overflow-wrap:anywhere}button{font:inherit;font-size:15px;line-height:1.45;padding:9px 14px;background:#eef5f2;color:#085c55;border:1px solid #bfd7d1;border-radius:8px;cursor:pointer;font-weight:600}button:hover{background:#dfefea}button.pri{background:#00685f;border-color:#00685f;color:white}button.pri:hover{background:#004d46}button:disabled{opacity:.48;cursor:default}input:focus,textarea:focus,button:focus-visible,select:focus{outline:3px solid #29a292;outline-offset:2px}.fields{display:grid;gap:4px 12px;grid-template-columns:repeat(5,minmax(0,1fr))}.two{display:grid;grid-template-columns:1.1fr 1fr;gap:20px}.output{background:#112f3f;color:#fff;padding:17px;border-radius:10px;margin-top:12px}.output b{color:#a0ebd6;font-size:14px}pre,.math{white-space:pre-wrap;font:15px/1.6 ui-monospace,Consolas,monospace;overflow-wrap:anywhere;margin:9px 0;word-break:break-word}.math{background:#f3f6f5;border-radius:8px;padding:12px}.status{padding:12px;border-left:4px solid #08796b;background:#edf7f2;border-radius:6px;margin:12px 0;overflow-wrap:anywhere}.status[data-state="wait"]{background:#f9f2df;border-color:#b26a13}.status[data-state="err"]{background:#fff0eb;border-color:#b63424}summary{cursor:pointer;color:#00685f;margin:12px 0;font-weight:650}#vlist{max-height:290px;overflow:auto}.inrow{display:flex;gap:12px;align-items:end;flex-wrap:wrap}.inrow label{flex:1;min-width:138px}.inrow label:first-child{flex:2}hr{border:0;border-bottom:1px solid #d7e1dc;margin:18px 0}input[type=checkbox]{display:inline;width:auto;vertical-align:middle;accent-color:#00685f;transform:scale(1.25);margin:4px 6px}.badge{border-radius:20px;padding:3px 10px;color:#085c55;font-size:13px;background:#e5f2ef}.links{font-size:14px}.links a{margin-right:12px}#seq{font-size:17px}footer{margin:24px 0;color:#46606e}#log{max-height:440px;overflow:auto}
+*{box-sizing:border-box}body{margin:0;background:#f5f6f2;color:#162d39;font:16px/1.6 system-ui,"Microsoft YaHei",sans-serif}main,header{width:min(1100px,94%);margin:auto}header,.bar{display:flex;align-items:center;gap:9px;flex-wrap:wrap}header{padding:18px 0;border-bottom:1px solid #d2ded9}header b{margin-right:auto;letter-spacing:.06em;font-size:13px}a{color:#00685f;text-decoration-thickness:1px;text-underline-offset:4px}h1{font-size:clamp(26px,4vw,40px);line-height:1.25;letter-spacing:-.025em;margin:17px 0 10px}h2{font-size:20px;line-height:1.4;margin:0 0 12px}h3{font-size:16px;margin:13px 0 6px}p{margin:7px 0 14px}small,.muted,label{color:#48616b;font-size:14px}label{display:block;min-width:0}main{padding-bottom:60px}.cap{display:block;letter-spacing:.12em;font-weight:700;font-size:12px;color:#00685f;margin:22px 0 -8px}section{border:1px solid #d4dfda;background:white;border-radius:14px;padding:clamp(15px,2vw,24px);margin:15px 0}input,textarea,select{display:block;color:#122c39;border:1px solid #b4c8c6;border-radius:7px;background:#fcfdfc;padding:9px;width:100%;font:16px/1.5 ui-monospace,Consolas,monospace;min-width:0;margin:4px 0 8px}select{width:auto;max-width:100%;font-family:inherit}textarea{resize:vertical;min-height:80px;overflow-wrap:anywhere}button{font:inherit;font-size:15px;line-height:1.45;padding:9px 14px;background:#eef5f2;color:#085c55;border:1px solid #bfd7d1;border-radius:8px;cursor:pointer;font-weight:600}button:hover{background:#dfefea}button.pri{background:#00685f;border-color:#00685f;color:white}button.pri:hover{background:#004d46}button:disabled{opacity:.48;cursor:default}input:focus,textarea:focus,button:focus-visible,select:focus{outline:3px solid #29a292;outline-offset:2px}.fields{display:grid;gap:4px 12px;grid-template-columns:repeat(5,minmax(0,1fr))}.two{display:grid;grid-template-columns:1.1fr 1fr;gap:20px}.output{background:#112f3f;color:#fff;padding:17px;border-radius:10px;margin-top:12px}.output b{color:#a0ebd6;font-size:14px}pre,.math{white-space:pre-wrap;font:15px/1.6 ui-monospace,Consolas,monospace;overflow-wrap:anywhere;margin:9px 0;word-break:break-word}.math{background:#f3f6f5;border-radius:8px;padding:12px}.status{padding:12px;border-left:4px solid #08796b;background:#edf7f2;border-radius:6px;margin:12px 0;overflow-wrap:anywhere}.status[data-state="wait"]{background:#f9f2df;border-color:#b26a13}.status[data-state="err"]{background:#fff0eb;border-color:#b63424}summary{cursor:pointer;color:#00685f;margin:12px 0;font-weight:650}#vlist{max-height:290px;overflow:auto}.inrow{display:flex;gap:12px;align-items:end;flex-wrap:wrap}.inrow label{flex:1;min-width:138px}.inrow label:first-child{flex:2}hr{border:0;border-bottom:1px solid #d7e1dc;margin:18px 0}input[type=checkbox]{display:inline;width:auto;vertical-align:middle;accent-color:#00685f;transform:scale(1.25);margin:4px 6px}.badge{border-radius:20px;padding:3px 10px;color:#085c55;font-size:13px;background:#e5f2ef}.links{font-size:14px}.links a{margin-right:12px}#seq{font-size:17px}footer{margin:24px 0;color:#46606e}#seq{max-height:185px;overflow:auto}#log{max-height:220px;overflow:auto}
 @media(max-width:720px){.fields{grid-template-columns:repeat(3,minmax(0,1fr))}.two{display:block}section{padding:14px}header{gap:8px}.bar{gap:6px}button{padding:9px 12px}.two h3{margin-top:16px}#seq{font-size:15px}}
 </style></head><body>
-<header><b>MANDOLIN MATHS BASE</b><a id="paper" href="https://mandolin.github.io/mandolin-maths-base/multicubes/multicubes-v1.17-en.pdf#page=88"></a><a href="#terminal" id="toterm"></a><button id="lang"></button></header>
+<header><b>MANDOLIN MATHS BASE</b><a id="paper" href="https://mandolin.github.io/mandolin-maths-base/multicubes/multicubes-v1.18-en.pdf#page=88"></a><a href="#terminal" id="toterm"></a><button id="lang"></button></header>
 <main>
-<span class="cap">MULTICUBES &nbsp; / &nbsp; V1.17 &nbsp; · &nbsp; §§23–25</span>
+<span class="cap">MULTICUBES &nbsp; / &nbsp; V1.18 &nbsp; · &nbsp; §§23–26</span>
 <h1 id="title"></h1><p id="intro"></p>
-<div class="bar"><button id="demo"></button><button id="zero"></button><button id="miss"></button></div>
+<div class="bar"><button class="pri" id="p50"></button><button id="demo"></button><button id="zero"></button><button id="miss"></button></div>
 <section>
 <div class="two">
 <div><h2 id="hh"></h2><label for="goal" id="gl"></label><textarea id="goal" spellcheck="false" rows="3"></textarea>
@@ -20,6 +20,10 @@
 <div class="output"><b id="rr"></b><pre id="seq"></pre><b id="valid"></b></div>
 <pre class="math" id="log"></pre><div class="bar"><button id="send"></button><button id="replay"></button></div></div>
 </div>
+</section>
+<section id="congruence">
+<h2 id="h50"></h2><p id="e50"></p><div class="bar"><label><span id="m50"></span><input id="modulus" value="8874770436"></label><button id="test50"></button><a id="th50" href="https://mandolin.github.io/mandolin-maths-base/multicubes/multicubes-v1.18-en.pdf#page=95"></a></div>
+<div class="status" id="report50" role="status"></div><pre class="math" id="data50"></pre><small id="note50"></small>
 </section>
 <section>
 <h2 id="h3"></h2>
@@ -38,7 +42,7 @@
 <details open><summary id="allv"></summary><pre id="vlist"></pre></details>
 <small id="limitnote"></small>
 </section>
-<footer><div class="links"><a id="main" href="https://mandolin.github.io/mandolin-maths-base/multicubes/calculator/"></a><a id="article"></a><a id="source" href="https://mandolin.github.io/mandolin-maths-base/multicubes/bridge/section23-25-v1.17.zip"></a></div></footer>
+<footer><div class="links"><a id="main" href="https://mandolin.github.io/mandolin-maths-base/multicubes/calculator/"></a><a id="article"></a><a id="source" href="https://mandolin.github.io/mandolin-maths-base/multicubes/bridge/section23-26-v1.18.zip"></a></div></footer>
 </main>
 <script>// BigInt port of four-cubes/supplement/four_cubes.py. The six linear forms
 // evaluate the division-free formulas, including when a norm is zero.
@@ -623,8 +627,12 @@ if(typeof module!=='undefined'&&module.exports)module.exports=Bridge;
  let en=url.searchParams.get('lang')==='en',l=(z,e)=>en?e:z,seq=a=>a.join(', '),ver=0,last=null;
  function display(){
   document.documentElement.lang=en?'en':'zh-CN';
-  document.title=l('从四项到六项','From four cubes to six')+' · v1.17';
+  document.title=l('从四项到六项','From four cubes to six')+' · v1.18';
   const words={
+   p50:['定理 50 · 同余命中，整数失败','Thm 50 · Congruent, yet excluded'],h50:['同余检验和整数反推有什么区别？','What does a congruence test establish?'],
+   e50:['点击顶部的“定理 50”，用同一组输入比较当前目标与正向输出。再点击“反推并重放”，让程序对原目标试遍所有顺序。','Choose Theorem 50 at the top, then compare the target with the generated output. Select Recover & replay to try every order for the target.'],
+   m50:['正整数模数 M','Positive modulus M'],test50:['对照目标与当前参数','Compare the two tuples'],th50:['定理 50 的证明','Proof of Theorem 50'],
+   note50:['定理 50 证明每个 M 都存在相应参数。页面给出一个具体模数的证书。更改 M 后仍以当前参数核验，其他参数可能给出不同结果。','For each M, Theorem 50 gives existence of inputs. This witness is for one particular M. Changing M reuses the current inputs. Other inputs may give different results.'],
    paper:['论文','Paper'],toterm:['三对检验','Three pairs'],lang:['English','中文'],title:['从四立方到六立方','From four cubes to six'],
    intro:['把四项零和解放在前四个位置，再给末三项加上偏移量，最后同时变换三对数。15 个整数都可以改。定理 46 给出这一族的完整反推。这一族只覆盖六项解的一部分。','Start with a four-cube solution, shift the last three entries, then transform all three pairs together. Edit any of 15 integers. Theorem 46 decides membership in this family, which covers only part of the six-cube cone.'],
    demo:['新例 · 旧式均遗漏','Example · missed by both earlier maps'],zero:['试算 d = 0','Try d = 0'],miss:['试算换序仍遗漏的解','Try an excluded solution'],
@@ -647,7 +655,7 @@ if(typeof module!=='undefined'&&module.exports)module.exports=Bridge;
  function stat(id,msg,state='ok'){txt(id,msg);$(id).dataset.state=state}
  const set=(msg,s)=>stat('stat',msg,s);
  function stop(){ver++;$('stop').disabled=true}
- function dirty(){stop();txt('edited',l('有改动。点击“代入并验算”更新结果。','Edited. Evaluate to refresh the output.'));set(l('下方参数已修改，结果为上次验算值。','Inputs changed. Showing the last verified result.'),'wait')}
+ function dirty(){stop();clearMod();txt('edited',l('有改动。点击“代入并验算”更新结果。','Edited. Evaluate to refresh the output.'));set(l('下方参数已修改，结果为上次验算值。','Inputs changed. Showing the last verified result.'),'wait')}
  const inputs=labels.map(name=>{let t=document.createElement('label'),a=document.createElement('input');t.textContent=name;t.append(a);$('inputs').append(t);a.oninput=dirty;a.spellcheck=false;return a});
  function parse(s,n){let a=s.trim().split(/[\s,，;；]+/);if(a.length!==n||a.some(x=>!/^[-+]?\d+$/.test(x)))throw Error(l('请输入 '+n+' 个整数。','Enter '+n+' integers.'));return a.map(BigInt)}
  function read(){
@@ -662,10 +670,10 @@ if(typeof module!=='undefined'&&module.exports)module.exports=Bridge;
  }
  function load(a){
    stop();last={p:a.p,order:a.order,turns:a.turns,out:C.forward(a.p,a.turns,a.order)};
-   inputs.forEach((t,i)=>t.value=String(a.p[i]));$('turn').value=String(a.turns);$('order').value=seq(a.order.map(x=>x+1));$('raw').value=seq(a.p);txt('edited','');draw();
+   inputs.forEach((t,i)=>t.value=String(a.p[i]));$('turn').value=String(a.turns);$('order').value=seq(a.order.map(x=>x+1));$('raw').value=seq(a.p);txt('edited','');draw();modTest();
  }
  function compare(){
-   let goal=parse($('goal').value,6);
+   let goal=parse($('goal').value,6);modTest();
    if(C.same(goal,last.out.P))set(l('6 项逐一相等，顺序和尺度一致。','All six entries match in order and scale.'));
    else set(l('与当前目标不同。可把正向结果设为新目标。','Output differs from the target. You can use it as the new target.'),'wait')
  }
@@ -705,7 +713,7 @@ if(typeof module!=='undefined'&&module.exports)module.exports=Bridge;
    txt('vlist',vs.map(v=>(v.hit?'✓ ':'  ')+v.c+'    ('+seq(v.z)+')').join('\n')||'∅')
   }catch(e){stat('summary',e.message,'err');txt('vlist','');txt('local','')}
  }
- $('goal').oninput=$('all').onchange=()=>{stop();set(l('等待反推。','Ready to recover.'),'wait')};
+ $('goal').oninput=$('all').onchange=()=>{stop();clearMod();set(l('等待反推。','Ready to recover.'),'wait')};
  $('order').oninput=$('turn').onchange=dirty;
  $('forward').onclick=$('replay').onclick=guard(()=>{load(read());compare()});
  $('demo').onclick=()=>ex(false);$('zero').onclick=()=>ex(true);
@@ -718,7 +726,24 @@ if(typeof module!=='undefined'&&module.exports)module.exports=Bridge;
  $('useq').onclick=guard(()=>{const Q=parse($('qinput').value,4);if(C.cube(Q))throw Error('C₄ ≠ 0');let r=read();load(C.pack(Q,r.p[11],r.p.slice(12),r.order));compare()});
  $('slots').onchange=$('check').onclick=terminal;$('up').onclick=()=>{$('limit').value='60';terminal()};
  $('restart').onclick=()=>{$('direction').value='1, -1, 1';$('limit').value='12';terminal()};
- $('lang').onclick=()=>{stop();en=!en;display();draw();terminal();set(l('可重新验算。','Ready to verify.'),'wait')};
- display();$('slots').value=url.searchParams.get('n')==='7'?'7':'6';ex(false);terminal();
+ $('lang').onclick=()=>{stop();en=!en;display();draw();terminal();modTest();set(l('可重新验算。','Ready to verify.'),'wait')};
+ function clearMod(){txt('data50','');stat('report50',l('输入有变动，请重新对照。','Input changed. Compare again.'),'wait')}
+ function modTest(){
+  try{
+   const M=parse($('modulus').value,1)[0],T=parse($('goal').value,6),Y=last.out.P;
+   if(M<=0n)throw Error('M > 0');
+   const R=Y.map((x,i)=>C.mod(x-T[i],M)),hits=R.filter(x=>!x).length,equal=C.same(T,Y);
+   stat('report50',hits+l(' / 6 项同余。',' / 6 congruent. ')+(equal?l('整数也逐项相等。','Also equal over the integers.'):l('整数数列不同。','Different integer tuples.')),hits===6?'ok':'wait');
+   txt('data50','(Y − P) mod M = ('+seq(R)+')\\n'+l('当前输出的最大位数 ','Maximum output digits ')+Math.max(...Y.map(x=>String(x<0n?-x:x).length)));
+  }catch(e){stat('report50',e.message,'err');txt('data50','')}
+ }
+ $('modulus').oninput=clearMod;$('test50').onclick=guard(()=>{load(read());modTest()});
+ $('p50').onclick=()=>{
+   const p='624141115 -3644248653 -358723614 1 0 -2819696903 -2518839553 1 0 887127976 2232237337 3944342417 2218692609 -4142127330 1892959083'.split(' ').map(BigInt);
+   $('goal').value='7, -3, -15, 20, -13, -14';$('modulus').value='8874770436';$('all').checked=true;
+   load({p,turns:1,order:C.perm0});
+   set(l('6 项模 8,874,770,436 全部相等，但整数不同。点击“反推并重放”检验原目标。','All six entries agree modulo 8,874,770,436. Recover & replay tests the exact target.'),'wait')
+ };
+ display();$('slots').value=url.searchParams.get('n')==='7'?'7':'6';if(url.searchParams.get('case')==='50')$('p50').onclick();else ex(false);terminal();
 })();
 </script></body></html>

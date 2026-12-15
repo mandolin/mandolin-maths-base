@@ -18,15 +18,21 @@
   <main class="shell">
     <article class="reading">
       <h1>六项及以上立方和为零的多项式参数化</h1>
-      <p class="meta">Wang Mite · 预印本 v1.17 · <time datetime="2026-12-15">2026 年 12 月 15 日</time></p>
+      <p class="meta">Wang Mite · 预印本 v1.18 · <time datetime="2026-12-15">2026 年 12 月 15 日</time></p>
       <p class="equation">x₁³ + ⋯ + xₙ³ = 0 &nbsp; (n ≥ 6)</p>
       <ul class="resources">
-        <li><a href="../../multicubes/multicubes-v1.17-en.pdf">英文论文 · PDF</a></li>
-        <li><a href="../../multicubes/multicubes-v1.17-en.tex">LaTeX 源稿</a></li>
-        <li><a href="../../multicubes/multicubes-v1.17.bib">BibTeX</a></li>
+        <li><a href="../../multicubes/multicubes-v1.18-en.pdf">英文论文 · PDF</a></li>
+        <li><a href="../../multicubes/multicubes-v1.18-en.tex">LaTeX 源稿</a></li>
+        <li><a href="../../multicubes/multicubes-v1.18.bib">BibTeX</a></li>
         <li><a href="../../multicubes/multicubes-verify-v1.5.py">第 12 节复算与证书验证 · Python</a></li>
         <li><a href="../../multicubes/multicubes-checks-v1.5.txt">复算记录</a></li>
       </ul>
+      <section>
+        <h2>v1.18 · 能通过所有同余检验的漏解</h2>
+        <p>六个整数 <strong>(7, −3, −15, 20, −13, −14)</strong> 的立方和为零。对第 23 节的 15 参数公式，固定一个输出顺序，给出任何正整数 M，都能找到一组参数，使输出逐项等于目标模 M。要求整数逐项相等时，即使换遍 720 种顺序也找不到参数。</p>
+        <p><a href="../../multicubes/bridge/?case=50">打开计算器，试验定理 50</a>。页面载入 M = 8,874,770,436 的 15 个参数。下方六个差的余数全为 0。点“反推并重放”检验同一个小目标，程序会给出确定的否定结果。改变模数时需要区分当前参数的检验与其他参数的存在性。</p>
+        <p><a href="../../multicubes/multicubes-v1.18-en.pdf#page=95">第 26 节</a> 证明，这类本原解在六项零和锥上 Zariski 稠密。结论仅针对第 23 节公式。六、七项的一般独立构造仍待完成，预印本尚待独立核查。<a href="../../multicubes/bridge/section23-26-v1.18.zip">源码、离线页与证书</a> · <a href="../../multicubes/bridge/checks-v1.18.txt">复算结果</a></p>
+      </section>
       <section>
         <h2>v1.17 · 从四立方到六立方</h2>
         <p>取 <a href="../four-cubes/index.html">四立方公式</a> 的任一输出 Q，加上一对相反数。对末三项作偏移，再同时变换三对数。<a href="../../multicubes/bridge/">打开 15 参数计算器</a>，可以改动任一输入，或给出目标，反推并逐项重放。可直接试算 d = 0 的情形。</p>
@@ -187,6 +193,7 @@
         <h2>版本与核验范围</h2>
         <p>五项仍未解决。此版是供同行核查的预印本，尚无全篇形式化验证。v1.5 的 Python 脚本用标准库检查第 12 节的整系数运算、反推算例和零参数，无法代替对强逼近步骤及完整性的证明。新增论证尚待独立复核。</p>
         <p>研究延续自<a href="../four-cubes/index.html">四立方和为零的参数化</a>。OpenAI ChatGPT 与 Codex 深度参与了论证探索、文献检索、复算与写作，特别是参数特化及七项的范数论证。第 8、9 节的直接构造也延续了这一协作方式。</p>
+        <p>旧版 v1.17 · <a href="../../multicubes/multicubes-v1.17-en.pdf">论文</a> · <a href="../../multicubes/multicubes-v1.17-en.tex">源稿</a> · <a href="../../multicubes/multicubes-v1.17.bib">BibTeX</a></p>
         <p>旧版 v1.16 · <a href="../../multicubes/multicubes-v1.16-en.pdf">论文</a> · <a href="../../multicubes/multicubes-v1.16-en.tex">源稿</a> · <a href="../../multicubes/multicubes-v1.16.bib">BibTeX</a></p>
         <p>旧版 v1.15 · <a href="../../multicubes/multicubes-v1.15-en.pdf">论文</a> · <a href="../../multicubes/multicubes-v1.15-en.tex">源稿</a> · <a href="../../multicubes/multicubes-v1.15.bib">BibTeX</a></p>
         <p>旧版 v1.14 · <a href="../../multicubes/multicubes-v1.14-en.pdf">论文</a> · <a href="../../multicubes/multicubes-v1.14-en.tex">源稿</a> · <a href="../../multicubes/multicubes-v1.14.bib">BibTeX</a></p>

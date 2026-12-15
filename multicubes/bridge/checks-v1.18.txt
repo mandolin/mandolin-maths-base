@@ -1,0 +1,19 @@
+Primitive §23 example and rejection of Y6 across 720 orders passed
+500 arbitrary and edited cases including a 121-digit input, plus 320 d=0 recoveries passed
+440 Eisenstein divisor sets matched direct lattice enumeration
+6 slots: 0<c<=12, count 8 marked 0, first at 48
+7 slots: 0<c<=12, count 1 marked 0, first at 30
+zh DOM simulation: individual & bulk edits, order, seed, rejection, replay, d=0 two terminal examples and Theorem 50 passed
+en DOM simulation: individual & bulk edits, order, seed, rejection, replay, d=0 two terminal examples and Theorem 50 passed
+Cubic rotation, scale, double cover, both split binary identities and primitive example passed
+p = 5 e = 3 multisets 41 unit 41 all A zero 0
+p = 7 e = 3 multisets 145 unit 139 all A zero 6
+p = 11 e = 3 multisets 727 unit 727 all A zero 0
+p = 13 e = 3 multisets 1511 unit 1499 all A zero 12
+p = 17 e = 3 multisets 4388 unit 4388 all A zero 0
+p = 19 e = 3 multisets 7059 unit 7041 all A zero 18
+720 distinct split-prime obstructions checked, primes 1009 to 13681
+15 matchings (gcd, minimum |A|) [(1, 15701), (1, 14298), (1, 13178), (1, 1133), (1, 10028), (1, 8613), (3, 783), (1, 1208), (1, 913), (3, 10668), (1, 2198), (1, 12201), (1, 8943), (1, 1593), (1, 11891)]
+Degree-eight specialization: all 18 homogeneous gcd tests mod 101 passed
+M = 8874770436 four-cube seed (19768569168808810885648005589120446967693751804922439, -14943231677718037139169666138800116786205099848902507, -4618386156123571757971624955045274160853807845269363, -16248907448980175233665881812332019674928926249337609) t 3944342417 Z (2218692609, 4732643106, 1892959083) largest output digits 512
+Theorem 50: same order mod 8874770436 all 6 matched, all 720 exact orders excluded, max digits 701
