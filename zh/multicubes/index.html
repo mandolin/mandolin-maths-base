@@ -29,6 +29,11 @@
       </ul>
       <section>
         <h2>v1.6 · 六项和七项的一次配对割线</h2>
+        <ul class="resources">
+          <li><a href="../../multicubes/paired/">六项 · 一次配对割线</a></li>
+          <li><a href="../../multicubes/paired/?n=7">七项 · 编辑全部参数</a></li>
+          <li><a href="../../multicubes/paired/?demo=wasm">转换已有 Wasm 证书</a></li>
+        </ul>
         <p><strong><a href="../../multicubes/multicubes-v1.6-en.pdf#page=42">第 13 节，定理 21</a></strong>。给定一次配对割线和末端配对切线的见证，可以把原来乘在目标上的 (3c)²D³ 降为 (3c)²。两次配对可以不同。公式只用整系数多项式，允许自由输入为零。给定见证后，恢复这些参数可以只用最大公因数和整除运算，无需分解整数。</p>
         <p>六项例子 (2, 7, 55, −1, −21, −54) 的末级固定除数从 4,115,479,104 降到 5,645,376。另一组 WebAssembly 难例从 228 位降到 182 位。另有模 16 的固定余类步骤。寻找切线权重时仍可能用到因数分解。没有证明所有六、七项解都能在一次配对割线后命中，也没有统一控制 c。</p>
         <p><a href="../../multicubes/multicubes-verify-v1.6.py" download>第 13 节复算脚本</a> · <a href="../../multicubes/multicubes-checks-v1.6.txt">检验记录</a>。脚本可读入下方两个六项 JSON 证书。</p>

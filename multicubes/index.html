@@ -29,6 +29,11 @@
       </ul>
       <section>
         <h2>v1.6 · A paired secant in six and seven variables</h2>
+        <ul class="resources">
+          <li><a href="paired/?lang=en">Six terms · one paired secant</a></li>
+          <li><a href="paired/?n=7&amp;lang=en">Seven terms · edit all inputs</a></li>
+          <li><a href="paired/?demo=wasm&amp;lang=en">Convert an existing Wasm certificate</a></li>
+        </ul>
         <p><strong><a href="multicubes-v1.6-en.pdf#page=42">Section 13, Theorem 21</a>.</strong> Given a paired secant followed by a paired tangent, the new polynomial construction reduces the multiplier (3c)²D³ to (3c)². The matchings can differ. All free inputs may be zero. Recovery from such a witness uses gcd operations without factoring.</p>
         <p>In the six-term example (2, 7, 55, −1, −21, −54) the last fixed divisor falls from 4,115,479,104 to 5,645,376. In the WebAssembly test it falls from 228 to 182 digits. There is a separate fixed residue step modulo 16. Finding the weights can still require factorization. Neither existence of a one-step witness for every six- or seven-term target nor a uniform bound on c has been established.</p>
         <p><a href="multicubes-verify-v1.6.py" download>Section 13 · Python</a> · <a href="multicubes-checks-v1.6.txt">Run log</a>. The two six-term JSON files below can be supplied as arguments.</p>
