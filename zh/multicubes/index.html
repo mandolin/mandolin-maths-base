@@ -18,15 +18,21 @@
   <main class="shell">
     <article class="reading">
       <h1>六项及以上立方和为零的多项式参数化</h1>
-      <p class="meta">Wang Mite · 预印本 v1.4 · <time datetime="2026-12-15">2026 年 12 月 15 日</time></p>
+      <p class="meta">Wang Mite · 预印本 v1.5 · <time datetime="2026-12-15">2026 年 12 月 15 日</time></p>
       <p class="equation">x₁³ + ⋯ + xₙ³ = 0 &nbsp; (n ≥ 6)</p>
       <ul class="resources">
-        <li><a href="../../multicubes/multicubes-v1.4-en.pdf">英文论文 · PDF</a></li>
-        <li><a href="../../multicubes/multicubes-v1.4-en.tex">LaTeX 源稿</a></li>
-        <li><a href="../../multicubes/multicubes-v1.4.bib">BibTeX</a></li>
-        <li><a href="../../multicubes/multicubes-verify-v1.4.py">第 8 至 11 节复算 · Python</a></li>
-        <li><a href="../../multicubes/multicubes-checks-v1.4.txt">复算记录</a></li>
+        <li><a href="../../multicubes/multicubes-v1.5-en.pdf">英文论文 · PDF</a></li>
+        <li><a href="../../multicubes/multicubes-v1.5-en.tex">LaTeX 源稿</a></li>
+        <li><a href="../../multicubes/multicubes-v1.5.bib">BibTeX</a></li>
+        <li><a href="../../multicubes/multicubes-verify-v1.5.py">第 12 节复算与证书验证 · Python</a></li>
+        <li><a href="../../multicubes/multicubes-checks-v1.5.txt">复算记录</a></li>
       </ul>
+      <section>
+        <h2>v1.5 · 从八项起恢复原整数解</h2>
+        <p><strong><a href="../../multicubes/multicubes-v1.5-en.pdf#page=35">第 12 节，定理 20</a></strong>。对每个固定的 n ≥ 8，文中给出有限套整系数多项式。每个自由输入可取任意整数。反推覆盖全部有序整数解，包括零和带公共因子的解。这一证明不使用 Grechuk 的同时整除定理，仍待独立核查。</p>
+        <p>反向走一次割线会带入 D³。让内层输出在模 d 下与割线中心成比例，就能在多项式中消去 d³。做多步时，后续中心要同时保持前面各步的同余条件。最后用四对坐标，给一次式指定值后剩下三元二次型。利用实符号条件与强逼近，剩余倍率有只依赖项数的上界。六、七项只剩二元方程，本文没有给出对应的直接证明。</p>
+        <p>八项例子 (1, 12, −2, −11, 5, 8, −3, −10) 取 d = D = −324900，完整消去 D³。正文给出每一组输入。复算脚本还检查两步割线以及 d = 0。第 12 节给出的穷举反推在数学上保证终止，计算量可能极大。在线计算器的通用反推仍待验收。</p>
+      </section>
       <section>
         <h2>在线计算与反推</h2>
         <ul class="resources">
@@ -43,33 +49,33 @@
       </section>
       <section>
         <h2>v1.4 · 哪些余数能来自真正的整数解？</h2>
-        <p><a href="../../multicubes/multicubes-v1.4-en.pdf#page=30">第 11 节，定理 19</a>。设 n ≥ 6，给定余数 z 和正模数 N。令 d = gcd(N, z₁, …, zₙ)，L = N / d。存在逐项同余的整数零立方和，当且仅当各项 zᵢ / d 的立方和能被 L × gcd(L, 3) 整除。判定无需分解因数。</p>
+        <p><a href="../../multicubes/multicubes-v1.5-en.pdf#page=30">第 11 节，定理 19</a>。设 n ≥ 6，给定余数 z 和正模数 N。令 d = gcd(N, z₁, …, zₙ)，L = N / d。存在逐项同余的整数零立方和，当且仅当各项 zᵢ / d 的立方和能被 L × gcd(L, 3) 整除。判定无需分解因数。</p>
         <p><a href="../../multicubes/calculator/?n=6&amp;example=lift">试用同余提升</a>。例如 (1, 1, 2, 0, 0, 0) 模 5 可以提升为 (6, −4, −3, −5, 0, 0)。六项模 2 至 10 有 1,113 类可提升的余数（按排列合并）。可逐类查看由独立搜索得到的整数解，带入参数反推，再导出证书。</p>
-        <p>同一有限多项式族能在每个模数下命中所有可提升的余数。改变模数时允许参数变化。这项结果没有解决六至九项的独立精确整数覆盖，计算器的通用反推仍待验收。</p>
+        <p>同一有限多项式族能在每个模数下命中所有可提升的余数。改变模数时允许参数变化。仅靠同余提升无法保证对一个整数目标的精确覆盖。</p>
       </section>
       <section>
         <h2>v1.3 · 直接配对切线的边界</h2>
-        <p><a href="../../multicubes/multicubes-v1.4-en.pdf#page=26">第 10 节，定理 15、16</a> 讨论坐标非零、绝对值两两不同的解。直接配对切线从十项起覆盖这类解的全部有理方向。六至九项各有无穷多本原解，任何配对都受某个局部条件阻止。对六项，即使多用一次相反配对割线，按有限套固定除数恢复原尺度仍会漏解。第 8、9 节使用了更一般的中心。</p>
-        <p>试一试 <a href="../../multicubes/calculator/?n=6&amp;example=obstruction">(2, 7, 55, −1, −21, −54)</a>。15 种直接配对都失败。改用一次割线后能按原顺序得到全部六个整数。<a href="../../multicubes/multicubes-v1.4-en.pdf#page=29">第 29 页</a>给出 15 个素数见证、两个中心及 13 个自由输入的还原过程。</p>
-        <p>网页另设<a href="../../multicubes/multicubes-v1.4-en.pdf#page=28">推论 18</a> 的有界检验，适用于上述一般位置且约去公因数后最大绝对值不超过 10<sup>80</sup> 的目标。网页支持 6 至 120 项，搜索可能极慢，可随时停止。未命中快速搜索、排除全部直接配对、排除所有构造是三个不同结论。当前尚未完成任意目标的在线反推。</p>
+        <p><a href="../../multicubes/multicubes-v1.5-en.pdf#page=26">第 10 节，定理 15、16</a> 讨论坐标非零、绝对值两两不同的解。直接配对切线从十项起覆盖这类解的全部有理方向。六至九项各有无穷多本原解，任何配对都受某个局部条件阻止。对六项，即使多用一次相反配对割线，按有限套固定除数恢复原尺度仍会漏解。第 8、9 节使用了更一般的中心。</p>
+        <p>试一试 <a href="../../multicubes/calculator/?n=6&amp;example=obstruction">(2, 7, 55, −1, −21, −54)</a>。15 种直接配对都失败。改用一次割线后能按原顺序得到全部六个整数。<a href="../../multicubes/multicubes-v1.5-en.pdf#page=29">第 29 页</a>给出 15 个素数见证、两个中心及 13 个自由输入的还原过程。</p>
+        <p>网页另设<a href="../../multicubes/multicubes-v1.5-en.pdf#page=28">推论 18</a> 的有界检验，适用于上述一般位置且约去公因数后最大绝对值不超过 10<sup>80</sup> 的目标。网页支持 6 至 120 项，搜索可能极慢，可随时停止。未命中快速搜索、排除全部直接配对、排除所有构造是三个不同结论。当前尚未完成任意目标的在线反推。</p>
       </section>
       <section>
         <h2>v1.2 新增定理 14 · 十项与十一项</h2>
-        <p><a href="../../multicubes/multicubes-v1.4-en.pdf#page=19">第 9 节</a>把不依赖同时整除定理的构造下推到十项和十一项。先用六个位置构成一次和、立方和都为零的一条直线，再跨组配对。三次二次型的秩仍为 3、4、5。六个位置只用于中间步骤，一般六项还没有由此得到直接构造。</p>
-        <p>十项和十一项每套主公式分别有 69 和 163 个自由整数输入。<a href="../../multicubes/multicubes-v1.4-en.pdf#page=25">第 25 页</a>列出两个反推例子。复算脚本还检查了 15 列系数的行列式、全部 20 种三坐标选择和非本原倍数。</p>
+        <p><a href="../../multicubes/multicubes-v1.5-en.pdf#page=19">第 9 节</a>把不依赖同时整除定理的构造下推到十项和十一项。先用六个位置构成一次和、立方和都为零的一条直线，再跨组配对。三次二次型的秩仍为 3、4、5。六个位置只用于中间步骤，一般六项还没有由此得到直接构造。</p>
+        <p>十项和十一项每套主公式分别有 69 和 163 个自由整数输入。<a href="../../multicubes/multicubes-v1.5-en.pdf#page=25">第 25 页</a>列出两个反推例子。v1.4 的复算脚本还检查了 15 列系数的行列式、全部 20 种三坐标选择和非本原倍数。</p>
         <p><strong>对 v1.1 的更正。</strong> 第 8.2 节奇数长度分组的局部例子应取辅助向量 (1, 1, 0, …)。旧稿的 (1, −1, 0, …) 使切线系数为零。更正后得到 2(a² − b²)，十二项的四元分组算例不变。</p>
       </section>
       <section>
         <h2>定理 3 · 十二项及以上</h2>
         <p>对每个固定的 n ≥ 12，有限套整系数多项式精确生成全部有序整数解，含零解和非本原解。每套公式的参数都可以独立取任意整数。正向只做加减乘，无须筛选或约分。这一构造不依赖 Grechuk 的同时整除定理。</p>
-        <p><a href="../../multicubes/multicubes-v1.4-en.pdf#page=11">第 11 页的式 (14)–(15)</a> 给出最终分层公式。令 r = n − 8，先按 (4, 4, r) 分组，依次拆成 (2, 2, 4, r) 和 (2, 2, 2, 2, r)。两次割线和一次切线给出整数倍，再按预先固定的余类把倍数消进系数。<a href="../../multicubes/multicubes-v1.4-en.pdf#page=12">式 (17)</a> 证明能恢复原来的每一个坐标。</p>
-        <p><a href="../../multicubes/multicubes-v1.4-en.pdf#page=18">第 18 页的十二项例子</a> 用 103 个自由整数参数。反推时切线中心的公因数为 18，程序保留这个因子并逐坐标复算。统一编号的有限生成规则见第 8.4–8.6 节。整张表规模很大，尚未实际生成。一般反推有终止证明，未给出实用的耗时上界。</p>
+        <p><a href="../../multicubes/multicubes-v1.5-en.pdf#page=11">第 11 页的式 (14)–(15)</a> 给出最终分层公式。令 r = n − 8，先按 (4, 4, r) 分组，依次拆成 (2, 2, 4, r) 和 (2, 2, 2, 2, r)。两次割线和一次切线给出整数倍，再按预先固定的余类把倍数消进系数。<a href="../../multicubes/multicubes-v1.5-en.pdf#page=12">式 (17)</a> 证明能恢复原来的每一个坐标。</p>
+        <p><a href="../../multicubes/multicubes-v1.5-en.pdf#page=18">第 18 页的十二项例子</a> 用 103 个自由整数参数。反推时切线中心的公因数为 18，程序保留这个因子并逐坐标复算。统一编号的有限生成规则见第 8.4–8.6 节。整张表规模很大，尚未实际生成。一般反推有终止证明，未给出实用的耗时上界。</p>
       </section>
       <section>
         <h2>从解的方向到原整数解</h2>
         <p>给定一个非零整数解 P，能否用有限套整系数多项式，先生成它的某个非零整数倍，再精确生成 P 本身？这两个问题在文中分开处理。对每个固定的 n，公式的数量有限，每个参数都可独立取任意整数。</p>
         <p><strong>定理 1 给出方向覆盖。</strong> 对每个 n ≥ 6，所有输出都满足方程，而且每个非零解 P 都有某个非零整数倍能被命中。这一步不依赖 Grechuk 的同时整除定理。</p>
-        <p><strong>定理 2 给出覆盖六项起全范围的条件性结论。</strong> 采用 <a href="https://hexagonmath.org/pdf/2610.00569v3#page=15">Bogdan Grechuk 预印本 v3 的定理 6.1</a> 中指数为 1、目标模数非零的情形，便能命中每个有序整数解，包括非本原解和零解。正向代入无需筛选或可变除法。六至九项在本文仍用这一外部结果得到精确覆盖，尚未给出这一范围的独立直接构造。</p>
+        <p><strong>定理 2 给出覆盖六项起全范围的条件性结论。</strong> 采用 <a href="https://hexagonmath.org/pdf/2610.00569v3#page=15">Bogdan Grechuk 预印本 v3 的定理 6.1</a> 中指数为 1、目标模数非零的情形，便能命中每个有序整数解，包括非本原解和零解。正向代入无需筛选或可变除法。目前六、七项的精确覆盖仍依赖这一外部结果。八项起另见定理 20。</p>
       </section>
       <section>
         <h2>七项为什么需要单独处理</h2>
@@ -79,8 +85,9 @@
       </section>
       <section>
         <h2>版本与核验范围</h2>
-        <p>五项仍未解决。此版是供同行核查的预印本，尚无全篇形式化验证。v1.4 的 Python 脚本用标准库检查整数电路、反推算例和有限域样本，无法代替对强逼近步骤及完整性的证明。新增论证尚待独立复核。</p>
+        <p>五项仍未解决。此版是供同行核查的预印本，尚无全篇形式化验证。v1.5 的 Python 脚本用标准库检查第 12 节的整系数运算、反推算例和零参数，无法代替对强逼近步骤及完整性的证明。新增论证尚待独立复核。</p>
         <p>研究延续自<a href="../four-cubes/index.html">四立方和为零的参数化</a>。OpenAI ChatGPT 与 Codex 深度参与了论证探索、文献检索、复算与写作，特别是参数特化及七项的范数论证。第 8、9 节的直接构造也延续了这一协作方式。</p>
+        <p>旧版 v1.4 · <a href="../../multicubes/multicubes-v1.4-en.pdf">论文</a> · <a href="../../multicubes/multicubes-v1.4-en.tex">源稿</a> · <a href="../../multicubes/multicubes-verify-v1.4.py">复算</a></p>
         <p>旧版 v1.3 · <a href="../../multicubes/multicubes-v1.3-en.pdf">论文</a> · <a href="../../multicubes/multicubes-v1.3-en.tex">源稿</a> · <a href="../../multicubes/multicubes-verify-v1.3.py">复算</a></p>
         <p>旧版 v1.2 · <a href="../../multicubes/multicubes-v1.2-en.pdf">论文</a> · <a href="../../multicubes/multicubes-v1.2-en.tex">源稿</a> · <a href="../../multicubes/multicubes-verify-v1.2.py">复算</a></p>
         <p>旧版 v1.1 · <a href="../../multicubes/multicubes-v1.1-en.pdf">论文</a> · <a href="../../multicubes/multicubes-v1.1-en.tex">源稿</a> · <a href="../../multicubes/multicubes-verify-v1.1.py">复算</a> · <a href="../../multicubes/multicubes-checks-v1.1.txt">记录</a></p>
