@@ -18,15 +18,22 @@
   <main class="shell">
     <article class="reading">
       <h1>六项及以上立方和为零的多项式参数化</h1>
-      <p class="meta">Wang Mite · 预印本 v1.15 · <time datetime="2026-12-15">2026 年 12 月 15 日</time></p>
+      <p class="meta">Wang Mite · 预印本 v1.16 · <time datetime="2026-12-15">2026 年 12 月 15 日</time></p>
       <p class="equation">x₁³ + ⋯ + xₙ³ = 0 &nbsp; (n ≥ 6)</p>
       <ul class="resources">
-        <li><a href="../../multicubes/multicubes-v1.15-en.pdf">英文论文 · PDF</a></li>
-        <li><a href="../../multicubes/multicubes-v1.15-en.tex">LaTeX 源稿</a></li>
-        <li><a href="../../multicubes/multicubes-v1.15.bib">BibTeX</a></li>
+        <li><a href="../../multicubes/multicubes-v1.16-en.pdf">英文论文 · PDF</a></li>
+        <li><a href="../../multicubes/multicubes-v1.16-en.tex">LaTeX 源稿</a></li>
+        <li><a href="../../multicubes/multicubes-v1.16.bib">BibTeX</a></li>
         <li><a href="../../multicubes/multicubes-verify-v1.5.py">第 12 节复算与证书验证 · Python</a></li>
         <li><a href="../../multicubes/multicubes-checks-v1.5.txt">复算记录</a></li>
       </ul>
+      <section>
+        <h2>v1.16 · 换序和约分仍会漏掉哪些解</h2>
+        <p>试试<a href="../../multicubes/tower/?mode=h6">六项新公式 H₆</a> 或 <a href="../../multicubes/tower/?mode=h7">七项新公式 H₇</a>。先看页面上的本原整数解，再点击“用 F₆ 反推同一目标”或“用 F₇* 反推同一目标”。目标数列保持不变，旧式会给出确定的否定结果。切回 H 公式即可还原全部参数。</p>
+        <p>原因可以手算。设 S 为各项之和，逐对计算 −6(Pᵢ + Pⱼ) / S。<a href="../../multicubes/multicubes-v1.16-en.pdf#page=85">第 22 节公式 (50)</a> 表明，第 21 节的 F 公式至少有一对的结果为整数。两个新例子在全部 15 对、21 对中的最小约分分母分别为 525,383 和 5,519,469,090,903,767。换序只改变检查顺序，整体缩放不改变比值。</p>
+        <p><strong>定理 45</strong> 证明，新旧公式在各自对应的模 17 邻域上具有相同的 17 进像，普通整数下却有一批 Zariski 稠密的本原解只有新式能在这两套公式中表示。给定有限多个不与总和成比例的有理线性式，还能使它们除以总和后的约分分母同时超过任意预设界。H₇ 的每个输出仍恰需两步才能进入 M 或 S 截面。</p>
+        <p>两套新式都支持无分解的唯一反推。<strong>六、七项全体的独立精确构造仍待完成。</strong> 本稿尚待独立审阅。<a href="../../multicubes/tower/section22-v1.16.zip">第 21、22 节源码与复算包</a> · <a href="../../multicubes/tower/checks.txt">测试记录</a></p>
+      </section>
       <section>
         <h2>v1.15 · 六项起，每套公式只用 n − 1 个自由整数</h2>
         <p><a href="../../multicubes/tower/">打开可逆参数族计算器</a>，可以自由修改参数，或从给定的有序解反推。程序会判定目标是否属于当前公式，命中时唯一还原全部参数，再逐项核对。反推不需要分解大整数。选择“六项起 · 统一式”后，可以改变项数。从第七项起，将对应参数设为零，就能删去这一项，退回低一维的同一公式。</p>
@@ -173,6 +180,7 @@
         <h2>版本与核验范围</h2>
         <p>五项仍未解决。此版是供同行核查的预印本，尚无全篇形式化验证。v1.5 的 Python 脚本用标准库检查第 12 节的整系数运算、反推算例和零参数，无法代替对强逼近步骤及完整性的证明。新增论证尚待独立复核。</p>
         <p>研究延续自<a href="../four-cubes/index.html">四立方和为零的参数化</a>。OpenAI ChatGPT 与 Codex 深度参与了论证探索、文献检索、复算与写作，特别是参数特化及七项的范数论证。第 8、9 节的直接构造也延续了这一协作方式。</p>
+        <p>旧版 v1.15 · <a href="../../multicubes/multicubes-v1.15-en.pdf">论文</a> · <a href="../../multicubes/multicubes-v1.15-en.tex">源稿</a> · <a href="../../multicubes/multicubes-v1.15.bib">BibTeX</a></p>
         <p>旧版 v1.14 · <a href="../../multicubes/multicubes-v1.14-en.pdf">论文</a> · <a href="../../multicubes/multicubes-v1.14-en.tex">源稿</a> · <a href="../../multicubes/multicubes-v1.14.bib">BibTeX</a></p>
         <p>旧版 v1.13 · <a href="../../multicubes/multicubes-v1.13-en.pdf">论文</a> · <a href="../../multicubes/multicubes-v1.13-en.tex">源稿</a> · <a href="../../multicubes/multicubes-v1.13.bib">BibTeX</a></p>
         <p>旧版 v1.12 · <a href="../../multicubes/multicubes-v1.12-en.pdf">论文</a> · <a href="../../multicubes/multicubes-v1.12-en.tex">源稿</a> · <a href="../../multicubes/multicubes-v1.12.bib">BibTeX</a></p>

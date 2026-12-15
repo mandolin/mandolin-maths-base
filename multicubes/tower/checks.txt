@@ -1,3 +1,10 @@
+slots 6 Jacobian determinant 9130160947200 mod 17 13 leading mod 101 (5, 81) minor mod 101 34 gcd degree 0
+slots 7 Jacobian determinant 132618287038464 mod 17 16 leading mod 101 (53, 64) minor mod 101 92 gcd degree 0
+Generic non-square witness at P*: r has full degree 4 and is coprime to r-prime times D times Q mod 5
+H6 demo P = -85515215560314254,643128257493740817,950630597179892219,349574886903339187,-62817292574116471,-1052807609403576360 minimum denominator 525383
+H6 407 round trips, 26 primitive, 403 miss every old pair test, 25 both, 0 independent one-move quadratics
+H7 demo P = -1657680076449442513362869063926610151956784473213624868268,-138138543179435074112348234663008206671138051889091384464,-1519538818547548692768682816098668314011906751162229067245,-18595196687779454591384436764308366715782630690596,1933958520168893313269436703176542304432016164644861417109,-414424487695086267272889593705284482098951715418009556800,966984021057721567261491169079921939790569705567853164002 minimum denominator 5519469090903767
+H7 407 round trips, 210 primitive, 403 miss every old pair test, 206 both, 90720 independent one-move quadratics
 Inconsistent linear constraints 3465 quadratics 7560 distinct discriminants 204
 Negative 2268 nonnegative squares 0
 Two-move witness and exact return verified
@@ -26,5 +33,5 @@ All symbolic identities passed
 }
 All exact round trips, coefficient changes, zero deletions and nonmembership checks passed
 v1.14 independent one-move solver: 16 hard outputs, 120960 quadratics, no square, all complete
-zh 41 simulated actions OK: certificate, positive and negative, bulk, 6/7/8/12/513 slots, 1000 digits
-en 41 simulated actions OK: certificate, positive and negative, bulk, 6/7/8/12/513 slots, 1000 digits
+zh 55 simulated actions OK: certificate, positive and negative, bulk, H6/H7 cross tests, 6/7/8/12/513 slots, 1000 digits
+en 55 simulated actions OK: certificate, positive and negative, bulk, H6/H7 cross tests, 6/7/8/12/513 slots, 1000 digits
