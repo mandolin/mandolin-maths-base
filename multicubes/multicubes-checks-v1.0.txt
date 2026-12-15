@@ -1,0 +1,17 @@
+symbolic identities PASS
+split change of coordinates and constant sqrt(-3) PASS
+tangent 5 scale 144
+tangent 7 scale 144
+tangent 11 scale -156
+nine example (1, 1, 1, 1, 1, 1, 1, 1, -2) (1, 1, -1, 0, 0, 0, 0, 0, -1) (4, 4, -2, 1, 1, 1, 1, 1, -5) (8, 3, 0, 2, 5, 6, 1, 4, 7) (-5, 1, 4, -2, 1, 1, 4, 1, 1) [-4, 2, 2, 5] 108 scale 11664
+seven example PASS (2, -7, -6, -8, -1, 4, 10) D = -2 tangent = -336 scale = -225792
+700 rotation / secant / tangent tests PASS
+parity multisets and parity adjustments PASS 176
+finite-field checks for primes from 29 through 101 PASS 293520
+sample lines in last center only 7 variables: 8 of 8 coprime
+sample lines in last center only 9 variables: 8 of 8 coprime
+C 4 box 12 count 1993 {'swap1': 24, 'raw0': 1368, 'swap0': 600, 'zero': 1}
+C 6 box 5 count 16301 {'raw0': 15760, 'raw1': 30, 'swap0': 510, 'zero': 1}
+C 8 box 3 count 105519 {'swap1': 54, 'raw0': 97310, 'swap0': 8082, 'raw1': 72, 'zero': 1}
+C 10 box 2 count 375925 {'raw0': 355164, 'raw1': 180, 'swap0': 20540, 'swap1': 40, 'zero': 1}
+PASS. Finite and symbolic checks only. No proof of global coverage or of the external theorem.

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <link rel="icon" href="data:,">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>六项及以上立方和为零的多项式参数化 · Mandolin Maths Base</title>
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="alternate" hreflang="en" href="../../multicubes/index.html">
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell">
+      <a class="wordmark" href="../../zh/index.html">Mandolin Maths Base</a>
+      <nav class="language" aria-label="语言"><a href="../../multicubes/index.html" lang="en" hreflang="en">English</a> <a href="../../zh/multicubes/index.html" lang="zh-CN" hreflang="zh-CN" aria-current="page">中文</a></nav>
+    </div>
+  </header>
+  <main class="shell">
+    <article class="reading">
+      <h1>六项及以上立方和为零的多项式参数化</h1>
+      <p class="meta">Wang Mite · 预印本 v1.0 · <time datetime="2026-12-15">2026 年 12 月 15 日</time></p>
+      <p class="equation">x₁³ + ⋯ + xₙ³ = 0 &nbsp; (n ≥ 6)</p>
+      <ul class="resources">
+        <li><a href="../../multicubes/multicubes-v1.0-en.pdf">英文论文 · PDF</a></li>
+        <li><a href="../../multicubes/multicubes-v1.0-en.tex">LaTeX 源稿</a></li>
+        <li><a href="../../multicubes/multicubes-v1.0.bib">BibTeX</a></li>
+        <li><a href="../../multicubes/multicubes-verify-v1.0.py">复算脚本 · Python</a></li>
+        <li><a href="../../multicubes/multicubes-checks-v1.0.txt">复算记录</a></li>
+      </ul>
+      <section>
+        <h2>从解的方向到原整数解</h2>
+        <p>给定一个非零整数解 P，能否用有限套整系数多项式，先生成它的某个非零整数倍，再精确生成 P 本身？这两个问题在文中分开处理。对每个固定的 n，公式的数量有限，每个参数都可独立取任意整数。</p>
+        <p><strong>定理 1 给出方向覆盖。</strong> 对每个 n ≥ 6，所有输出都满足方程，而且每个非零解 P 都有某个非零整数倍能被命中。这一步不依赖 Grechuk 的同时整除定理。</p>
+        <p><strong>定理 2 给出有条件的精确覆盖。</strong> 采用 <a href="https://hexagonmath.org/pdf/2610.00569v3#page=15">Bogdan Grechuk 预印本 v3 的定理 6.1</a> 中指数为 1、目标模数非零的情形，便能命中每个有序整数解，包括非本原解和零解。正向代入无需筛选或可变除法。本文未展开该外部定理产生的全部代换。</p>
+      </section>
+      <section>
+        <h2>七项为什么需要单独处理</h2>
+        <p>偶数项可以对所有数对作同一个变换。奇数项单留一个坐标，用每对的和作为二次型的系数。十一项及以上可以使用 Meyer 定理。九项经配对与素数控制后，还能保证新素数处至少有三个单位系数。七项只能保证两个，局部可解性可能失效。</p>
+        <p>例如取 P = (2, −7, −5, −9, −3, 6, 10)。前三对的和是 (−5, −14, 3)。相应的三元二次型在模 3 约化后迫使前两个分量都被 3 整除，代回后第三个也必须被 3 整除。因此这个配对在 3 进数域无非零解。</p>
+        <p>保持三个和与末项不动，只改三个差，得到 Q = (2, −7, −6, −8, −1, 4, 10)。把第 6、7 项配在一起，单留第 5 项，新系数为 (−5, −14, 14)，可直接用 (0, 1, 1)。切线公式与逆向割线最终给出 −225792 P。论文第 6 节用两个同时范数条件和 Châtelet 曲面的算术证明一般情形。</p>
+      </section>
+      <section>
+        <h2>版本与核验范围</h2>
+        <p>五项仍未解决。此版是供同行核查的预印本，尚无全篇形式化验证。Python 脚本用 SymPy 检查代数恒等式、样例及若干有限范围的计算，不验证局部到整体的定理或外部预印本的完整证明。</p>
+        <p>研究延续自<a href="../four-cubes/index.html">四立方和为零的参数化</a>。OpenAI ChatGPT 与 Codex 深度参与了论证探索、文献检索、复算与写作，特别是参数特化及七项的范数论证。详见论文第 7 节。</p>
+        <p><a href="../../multicubes/index.html" hreflang="en">English paper page</a> · <a href="../research/index.html">个人研究成果</a></p>
+      </section>
+    </article>
+  </main>
+  <footer class="site-footer"><div class="shell">Mandolin Maths Base</div></footer>
+</body>
+</html>

@@ -1,0 +1,421 @@
+% pdfLaTeX, two runs. No external figures or bibliography files.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=25mm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{xcolor,booktabs,fancyhdr}
+\definecolor{ink}{HTML}{153652}
+\definecolor{teal}{HTML}{00695F}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,pdfauthor={Wang Mite},pdftitle={Polynomial parametrizations of zero sums of cubes in six or more variables},pdfsubject={Number theory. Preprint v1.0, 15 December 2026}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Wang Mite}
+\fancyhead[R]{\small\color{ink}Polynomial parametrizations of zero sums of cubes}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{rem}{Remark}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\C}{\mathbb C}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\Br}{\operatorname{Br}}
+\newcommand{\Nm}{\operatorname{N}}
+
+\newcommand{\F}{\mathbb F}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\etal}{\textit{et al.}}
+\renewcommand{\arraystretch}{1.16}
+\setlength{\emergencystretch}{1.4em}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{0pt plus .6pt}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\small\sffamily\color{teal}\textbf{NUMBER THEORY}\qquad PREPRINT v1.0\quad $\cdot$\quad 15 DECEMBER 2026}\\[12pt]
+{\LARGE\bfseries\color{ink}Polynomial parametrizations of zero sums\\[4pt] of cubes in six or more variables\par}
+\vspace{10pt}
+{\large Wang Mite}
+\end{center}
+\begin{abstract}
+For each fixed $n\ge 6$ we construct finitely many integer polynomial maps on unrestricted integer parameters whose nonzero values cover every rational direction on the cone $\sum x_i^3=0$. An Eisenstein norm identity handles even $n$. For odd $n$ we move the target by a bounded number of reversible secants and construct a rational zero of a quadratic form in the pair sums. We control primes outside a prescribed finite set by restricting the parameters to one line. In seven variables a further change of pairing leads to two simultaneous norms, which we handle by the arithmetic of Ch\^atelet surfaces. The direction result is independent of Grechuk's simultaneous divisibility theorem. Invoking that theorem in the form stated in his preprint 2610.00569v3 upgrades the result to exact coverage of all ordered integral solutions, including nonprimitive ones. The five-variable case is left open.
+\end{abstract}
+
+\section{Statements and scope}
+
+Put $C_n(X)=\sum_{i=1}^n X_i^3$ and $\cX_n=\{C_n=0\}$, an affine cone. A \emph{polynomial cover} of a set of integer points means a finite union of images of maps in $\Z[t_1,\ldots,t_r]^n$ on all of $\Z^r$, equal to that set. A \emph{direction cover} of a cone consists of finitely many such maps taking values on the cone and attaining a nonzero multiple of each nonzero integral point. One may equivalently require every rational projective point to be hit, since a free scalar clears any rational proportionality factor.
+
+\begin{thm}\label{direction}
+For every fixed $n\ge 6$, the cone $\cX_n$ has a direction cover.
+\end{thm}
+\begin{thm}\label{exact}
+Assume the exponent-one, nonzero-target-modulus case of Grechuk's Theorem~6.1 in \cite{gre}. Then for each fixed $n\ge 6$, the entire set $\cX_n(\Z)$ has a polynomial cover.
+\end{thm}
+
+All coordinate orders are included. Choices of permutations and numbers of steps give finitely many maps for a fixed $n$. No divisibility tests, divisions by variable quantities, or searches are required on the forward side. On the inverse side, only existence of suitable parameters is needed. We give the maps for Theorem~\ref{direction} by composition. Theorem~\ref{exact} uses an external existence theorem for the inner polynomial substitutions. We do not give parameter counts for these substitutions.
+
+\paragraph{Background.}
+Vaserstein \cite[Example 11]{vas} asked the question for four cubes. For that case see the explicit integral construction in \cite{wang}, the parametrizations discussed by Elkies \cite{elk}, and Grechuk's survey \cite[\S8.11]{survey}. Massarenti \cite{mass} studies rationality of even-dimensional projective Fermat cubics, corresponding here to even $n$. A rational parametrization on a dense open set does not by itself specify all integral scales. In odd projective dimension we seek coverage on rational points without claiming birationality. The tangent and secant constructions belong to the classical approach to cubic hypersurfaces, for which see also Koll\'ar \cite{kol}.
+
+\paragraph{Plan.}
+Section~\ref{scale} separates exact scales from directions and solves the even case. Section~\ref{moves} gives the polynomial maps for odd $n$. For $n\ge 11$ a short argument finishes the proof. The remaining cases are $9$ and $7$. Sections~\ref{local}--\ref{avoid} supply their common specialization argument. Section~\ref{seven} completes the seven-variable case. Throughout, the cited simultaneous divisibility theorem is used only in Section~\ref{scale}.
+
+\section{Recovering the scale and treating even numbers of terms}\label{scale}
+
+The external input \cite[Theorem 6.1, p.~15]{gre}, restricted as above, is the following statement. For any fixed $G_1,\ldots,G_b\in\Z[t]$, with $t$ a tuple, there are finitely many integer polynomial tuples $(d,T,Q_1,\ldots,Q_b)$ in unrestricted parameters satisfying
+\begin{equation}\label{div}
+ G_i(T)=dQ_i \qquad(1\le i\le b)
+\end{equation}
+identically, whose projections to $(d,T)$ attain each $(d_*,t_*)$ with $d_*\ne 0$ and $d_*\mid G_i(t_*)$ for every $i$. All the quotients at such a target are forced.
+
+\begin{prop}\label{upgrade}
+Under \eqref{div}, a direction cover of the common zero set of any finite list of homogeneous integer forms of positive degree gives a polynomial cover of its integral points.
+\end{prop}
+\begin{proof}
+For each direction map $G$, apply \eqref{div} to its coordinates together. Discard maps for which $d$ is the zero polynomial. Each defining form $H$ gives the polynomial identity
+\[
+ 0=H(G(T))=d^{\deg H}H(Q).
+\]
+Cancellation in an integral domain gives $H(Q)=0$, including at inputs where the value of $d$ is zero. If $G(t_*)=cP$ for a nonzero integer $c$, specify $d_*=c$ and $T=t_*$. The resulting $Q$ is exactly $P$. Add a constant zero map.
+\end{proof}
+
+\subsection{The even case via a common rotation}
+Write $X=(x_i,y_i)_{i=1}^m$ and put
+\[
+ N_i=x_i^2-x_iy_i+y_i^2,\quad A=\sum_i x_iN_i,\quad B=\sum_i y_iN_i,
+ \qquad H=A-2B,\quad F=A+B=C_{2m}(X).
+\]
+For two scalars $U,V$ let
+\[
+ L_{U,V}(X)_i=(Ux_i+Vy_i,\ (U+V)y_i-Vx_i).
+\]
+On each pair the norm is multiplied by $U^2+UV+V^2$, and the pair sum becomes $U(x_i+y_i)-V(x_i-2y_i)$. Thus
+\begin{equation}\label{rotate}
+ C_{2m}(L_{U,V}(X))=(U^2+UV+V^2)(UF-VH).
+\end{equation}
+In particular the quartic map
+\begin{equation}\label{R}
+ R(X)=L_{H,F}(X)
+\end{equation}
+always lands on $\cX_{2m}$. On a zero sum it gives $3AX$. For any nonzero target, arrange one unequal pair. If $A=0$, swapping that pair changes $A$ by $(y_i-x_i)N_i\ne 0$. Inverting the permutation gives a direction cover. Two matchings, the two alternating matchings of a cycle, suffice if one allows at most one internal swap. Indeed equality on all their edges would make the target constant.
+
+For an exact cover one may also apply \eqref{div} just to $H,F$, writing $H=dU$, $F=dV$. Use $L_{U,V}$ directly. At the target take $d_*=3A$, giving $U=1,V=0$. Here $d(UF-VH)=0$ identically, and again we discard substitutions with $d$ identically zero. For example, $(-8,2,2,4,6,6)$ has $A=-432$ in the indicated order, so $d_*=-1296$.
+
+\begin{rem}
+The product equation $MN=C_n(X)$ is already a special case of \cite[Corollary 1.2]{gre}. Imposing $M=0$ on polynomial outputs need not preserve polynomial parametrizability, as illustrated by the Pell example in \cite[\S1.2]{gre}. Formula \eqref{rotate} instead uses two compatible quotients.
+\end{rem}
+
+\section{Tangent maps and reversible secants}\label{moves}
+
+Write $n=2m+1$ and use adjacent pairs followed by a singleton. Let $s_i(X)=X_{2i-1}+X_{2i}$ and $u_i(X)=X_{2i-1}-X_{2i}$. Put
+\[
+ B(P,A)=\sum_j P_j^2 A_j,\qquad q_P(b)=\sum_{i=1}^m s_i(P)b_i^2 .
+\]
+Hereafter $B$ with two arguments denotes this polarized expression. A point is in \emph{general position} if its entries are nonzero and pairwise distinct up to sign.
+
+\begin{lem}\label{tangent}
+A target $P\in\cX_n(\Q)$ is covered in direction if some pairing and some rational $b$ satisfy
+\begin{equation}\label{iso}
+ q_P(b)=0,\qquad \sum_i s_i(P)u_i(P)b_i\ne 0 .
+\end{equation}
+For $P$ in general position it suffices that $q_P$ be isotropic over $\Q$.
+\end{lem}
+\begin{proof}
+Take as free integers $b_i$, the entries above the diagonal of a skew-symmetric matrix $K$, and $x_1,\dots,x_m,e$. Form
+\[
+ r=(b_i^2)_i,\quad s=Kr,\quad X=(x_1,s_1-x_1,\ldots,x_m,s_m-x_m,e),
+ \quad V=(b_1,-b_1,\ldots,b_m,-b_m,0).
+\]
+Then $C_n(V)=B(V,X)=0$. Expansion gives the polynomial map
+\begin{equation}\label{tanmap}
+ G=3B(X,V)X-C_n(X)V,\qquad C_n(G)=0 .
+\end{equation}
+For the inverse take an integral representative of $P$ and a primitive integral $b$. Since $r$ is primitive, choose $w\in\Z^m$ with $w^tr=1$. For $s=s(P)$ take $K=sw^t-ws^t$. Then $Kr=s$, and $G$ is a nonzero multiple of $P$.
+
+In general position $q_P$ is nonsingular and the linear functional in \eqref{iso} is nonzero. An isotropic nonsingular form has isotropic vectors spanning its space. Indeed, split off a hyperbolic plane with isotropic basis $e_1,e_2$. For each $v$ in the orthogonal complement one can choose $t$ so that $v+e_1+te_2$ is isotropic.
+\end{proof}
+
+For $A,P$ on the cone set
+\begin{equation}\label{sec}
+ D=B(A,P),\qquad h=B(P,A),\qquad T_A(P)=DP-hA .
+\end{equation}
+Direct expansion gives
+\begin{equation}\label{inv}
+ C_n(T_A(P))=0,\quad B(A,T_A(P))=D^2,\quad
+ B(T_A(P),A)=-D^2h,\quad T_A(T_A(P))=D^3P .
+\end{equation}
+We use $D\ne0$ on the inverse side only. The map $T$ is homogeneous of degree two separately in the center and in the point. Thus rational centers and intermediate points can be scaled independently. If a target is moved in a bounded number of steps to a direction covered by \eqref{tanmap}, applying the same centers in reverse order to \eqref{tanmap} recovers the starting direction.
+
+\paragraph{Allowed centers.}
+Fix any one slot equal to zero. On the other $2m$ slots use $R$ in \eqref{R} with fresh parameters. This fixed formula is projectively dense in the even cone over any characteristic-zero field: on $F=0$ it returns $3AX$, and $A$ is nonzero, for example at $(1,-1,0,\ldots,0)$. The projective Fermat hypersurface is smooth and geometrically integral for $2m\ge4$. Over each of $\R$ and $\Q_p$ every nonzero point is a projective limit of these outputs. Indeed the nonvanishing locus of $A$ is locally dense by smoothness and the implicit function theorem: a polynomial that vanishes on a local open set vanishes on the irreducible variety. This argument works for any fixed pairing of the free slots. For a prescribed rational center, allowing different pairings and swaps also gives exact direction coverage as in Section~\ref{scale}.
+
+\begin{lem}\label{prep}
+For $n\ge 7$ odd, a target with no zero entries can be moved into general position in one step \eqref{sec} with $D\ne0$.
+\end{lem}
+\begin{proof}
+Let the last slot of $A$ be zero. For each coordinate or sum or difference of two coordinates, denoted by $\lambda$, we must avoid
+\[
+ \lambda(P)D-h\lambda(A)=0.
+\]
+If $\lambda(P)\ne0$, this is a nonzero quadratic since $D$ has rank $2m$ and the product of linear forms has rank at most two. If $\lambda(P)=0$, both linear factors are nonzero on the coordinate space. None of these quadratics, or $D$, vanishes identically on the irreducible cubic. Projective density of $R$ and infinitude of $\Q$ give the assertion.
+\end{proof}
+
+A target with a zero entry is handled by inserting a zero into an even direction map. In general position we can always arrange two pair sums of opposite signs. When each sign occurs at least twice use two same-sign pairs. Otherwise the sole entry of its sign has greater absolute value than each other entry, so pair it with any other entry. All pair sums are nonzero. If $m\ge5$, Meyer's theorem on indefinite rational quadratic forms in at least five variables gives an isotropic $q_P$ \cite{meyer}. Lemma~\ref{tangent} proves Theorem~\ref{direction} for odd $n\ge11$.
+
+\section{Permutations at the different places}\label{local}
+
+We now take $n=7$ or $9$, so $m=3$ or $4$. We will need one rational point with local conditions at many places. The permutations used to obtain the local conditions need not agree.
+
+\begin{lem}\label{loc}
+After at most three further reversible steps we may suppose that $P$ is in general position and that at each finite place some pairing makes $q_P$ isotropic locally.
+\end{lem}
+\begin{proof}
+Start with a primitive integral representative. The number of odd entries is even and at least two. If there are at least four, put $(1,-1)$ in one odd-even pair and another $(1,-1)$ in an odd-odd pair of a center $A$, with zeros elsewhere. Both $D,h$ are odd. Thus $T_A$ flips just those four parities and the number of odds drops by two. Fix a zero slot of this center and approximate its direction $2$-adically with $R$. We may keep general position and $D\ne0$: the forbidden polynomial equalities are proper by the proof of Lemma~\ref{prep} and cannot exhaust an open set of parameters. Choose rational parameters there. Primitive parity is unchanged under sufficiently close projective approximation. Repeating leaves two odds after at most three steps.
+
+Their sum is zero modulo $8$ by the cube equation. Among the remaining at least five evens, if two sum to zero modulo $8$, pair those two separately with the odds. Otherwise residues $0$ and $4$ occur at most once each and $2,6$ cannot both occur. Four equal residues $2$ or $6$ sum to zero. If there are fewer than four of the frequent residue, we have $0,4$ and three copies of $2$ or of $6$; take $0,4$ and two copies. In both four-entry cases pair two evens with the odds and the remaining two together. The selected pair sums total zero modulo $8$ and include an odd coefficient. Put all selected variables equal to one except at one odd coefficient, and put unselected variables equal to zero. The missing square must be a unit congruent to $1$ modulo $8$, as desired.
+
+At an odd prime $p$, at least two entries are units. If exactly two are units, say $u,v$, then $(-u/v)^3=1$ in $\F_p$. Thus $-u/v$ is a square in $\F_p^\times$. Pair each with a nonunit and lift the resulting binary zero. With at least three units and at least three nonunits, make three unit-nonunit pairs. With two nonunits make two such pairs and choose a unit sum among at least three remaining units. With one nonunit make one such pair and choose two unit sums among at least five remaining units. With none, choose three unit sums successively. These choices work since three units in odd characteristic cannot all be pairwise opposite. A diagonal ternary form with unit coefficients has a nontrivial zero modulo $p$: set the third coordinate to one and intersect two sets of size $(p+1)/2$. The zero lifts by Hensel's lemma.
+\end{proof}
+
+\subsection{One parameter space for all permutations}
+
+Use $n-1$ successive passes through the adjacent transpositions $(1,2),\ldots,(n-1,n)$, each position permitting either a swap or the identity. This realizes every permutation by the usual left-to-right bubble sort applied to a suitable labeling. Realize each position by one secant \eqref{sec}. Fix its zero slot away from the two relevant entries and use $R$ on the remaining slots. A sparse center with entries $1,-1$ performs the swap up to the nonzero pair sum. To stay put, pair the free slots and take opposite entries $(b_i,-b_i)$ on them. We require
+\[
+ \sum_i(P_{r_i}^2-P_{t_i}^2)b_i=0,\qquad
+ \sum_i(P_{r_i}+P_{t_i}) b_i^2\ne0.
+\]
+The second form has rank $m$, so its zero set cannot contain the hyperplane of dimension $m-1>m/2$ in the first condition. Thus there is a rational center. Intermediate points stay in general position for these exact choices.
+
+Append a final step with last slot zero and $R$ using the standard pairs. It too can approximate the identity. In each completion the entire list can approximate any desired permutation, with all $D\ne0$, by the local density of $R$. The following conditions are open there. We impose general position, reversibility, signs at the real place and, when needed, isotropy for diagonal forms with nonzero coefficients. For the last assertion, sufficiently small perturbations preserve the square class of every coefficient. All these local choices use identical polynomial expressions with different parameter values.
+
+\section{Avoiding simultaneous prime divisors}\label{avoid}
+
+For nine variables we seek four pair sums with at least three units outside a finite set. For seven, write $(a,b,c)=(s_1,s_2,s_3)$ and $z=X_7$. We will use
+\begin{equation}\label{J}
+ J=a^3+b^3+c^3+4z^3,\qquad
+ -J/3=a u_1^2+b u_2^2+c u_3^2
+\end{equation}
+on the cone. The use of $J$ is specific to seven variables.
+
+\begin{lem}\label{gcd}
+In the parameter space of the preceding subsection remove the polynomial gcd of the coordinates just \emph{before} the final step. Apply the final step to this reduced vector, denoting its output by $Y$. Then the $s_i(Y)$ are pairwise relatively prime in the rational polynomial ring. For $n=7$ each is also relatively prime to $J(Y)$.
+\end{lem}
+\begin{proof}
+Write the reduced vector as $P=P(t)$, and let the last center be $A=(R(x),0)$ with independent parameters $x$. Write $p_i=s_i(P)$, $W_i=s_i(A)$ and
+\[
+ f_i=s_i(Y)=p_iD-hW_i,\qquad Y_n=P_nD .
+\]
+The reduced $P$ is generically in general position, since the earlier steps can approximate the identity. The reduction preserves homogeneity, and the removed factor is nonzero wherever the unreduced vector is nonzero.
+
+\smallskip
+\noindent\emph{Factors depending only on $t$.}
+Reduce modulo any irreducible polynomial in $t$ and pass to the fraction field. The reduced $P$ is still nonzero. Its first $2m$ entries cannot all vanish by the cube equation. If $f_i$ vanished identically, density of $R$ would force the quadratic $p_iD-hW_i$ to vanish on the entire even cone, hence on the ambient space by degree. Coefficients of mixed terms of $hW_i$ involving a slot outside pair $i$ force all those entries among the first $2m$ to vanish. For the remaining pair $(r,s)$ of $P$, coefficients within that pair force $rs=0$ and $r^2+s^2=0$. This is impossible. Thus no $f_i$ has such a factor.
+
+\smallskip
+\noindent\emph{The free center on the cubic.}
+Work over an algebraic closure of $\Q(t)$ and regard the first $2m$ entries of $A$ as free on $\cX_{2m}$, of dimension $2m-1$. We show that $f_i=f_j=0$ for $i\ne j$, or $f_i=J(Y)=0$ in seven variables, defines a set of dimension at most $2m-3$. Where $h=0$ we need $D=0$. Every hyperplane section of this even cone is geometrically integral. Indeed the singular points of the projective section satisfy $(A_k^2)_k$ proportional to the hyperplane normal, giving only finitely many possibilities. Two positive-degree components of a hypersurface in $\PP^{2m-2}$ would meet in dimension at least $2m-4$, and a repeated component would also contradict finiteness. The restriction of $D$ to $h=0$ has rank at least $2m-2$, so it cannot vanish on that cubic section. This proves the bound there.
+
+Where $h\ne0$ and $f_i=0$, substitute $D=hW_i/p_i$. For $f_j=0$ the additional equation is
+\[
+ p_j W_i-p_i W_j=0.
+\]
+For $J(Y)=0$ in seven variables it is
+\begin{equation}\label{WC}
+ \sum_{j\ne i}(p_j W_i-p_i W_j)^3+4(P_n W_i)^3=0 .
+\end{equation}
+In \eqref{WC} the three linear forms $p_jW_i-p_iW_j$ ($j\ne i$) and $P_nW_i$ are independent. Thus the equation defines a cone over a smooth plane cubic. In either case $W$ lies on an irreducible hypersurface of dimension $m-1$ whose general point has all entries nonzero and is not proportional to $(p_j)_j$.
+
+For fixed $W$ write $v_j=A_{2j-1}-A_{2j}$. The even cone equation is
+\[
+ \sum_j W_j^3+3\sum_j W_j v_j^2=0.
+\]
+For general $W$ on the indicated hypersurface this is an irreducible quadratic in $v$ by rank $m\ge3$. The degree-two part in $v$ of $f_i$ is $(p_i/4)\sum_j p_j v_j^2$, not proportional to the preceding one. The common fiber has dimension at most $m-2$. Over any exceptional nonzero $W$ the cone equation alone gives dimension at most $m-1$, and over $W=0$ the bound is $m$. All give total dimension at most $2m-3$.
+
+\smallskip
+\noindent\emph{Pullback through the quartic map.}
+It remains to check that substituting $A=(R(x),0)$ creates no divisorial common zeros. For each input pair $(x_j,y_j)$ of $R$ put
+\[
+ Z_j=\tfrac12(x_j+y_j+\sqrt{-3}(x_j-y_j)),\qquad
+ W'_j=\tfrac12(x_j+y_j-\sqrt{-3}(x_j-y_j)).
+\]
+Here $W'$ is independent of the notation $W$ for the center sums. We have $Z_jW'_j=N_j$ and $Z_j+W'_j=x_j+y_j$. With
+\[
+ \sigma=\sum Z_j(W'_j)^2,\qquad \tau=\sum Z_j^2 W'_j
+\]
+the two output rows in the same split coordinates are
+\begin{equation}\label{split}
+ \big(\sqrt{-3}\,\sigma Z,\ -\sqrt{-3}\,\tau W'\big).
+\end{equation}
+Indeed $L_{A-2B,A+B}$ in the notation of \eqref{R} multiplies the first split coordinate by $\sqrt{-3}\sum W'_jN_j$ and the second by $-\sqrt{-3}\sum Z_jN_j$.
+
+On $\sigma\tau\ne0$ each nonempty fiber has dimension one. Inputs giving the same output can only scale the two rows by $\lambda,\mu$, and the exact condition is $(\lambda\mu)^2=1$. The inverse images of the sets just bounded thus have dimension at most $2m-2$ in $2m$ variables.
+
+The polynomials $\sigma,\tau$ are distinct irreducibles, each a primitive linear form in one row over the polynomial ring in the other. On $\sigma=0$, $\tau\ne0$, the output is projectively dense in the plane with only the second row nonzero. Indeed for general $W'$ the linear equation in $Z$ defining $\sigma=0$ does not annihilate the rank-$m$ quadratic $\tau$. On that plane each pair of center entries has a fixed ratio equal to the negative of a nontrivial cube root of unity. Its square is nonreal, so $D$ restricts to a diagonal form of rank $m$: two nonzero coordinates of $P$ in $\Q(t)$ cannot cancel with this ratio squared. Hence $p_i D-hW_i$ does not vanish identically there, since the second term has rank at most two. The other plane works in the same way. This proves the claimed coprimalities.
+\end{proof}
+
+\begin{lem}\label{line}
+Let $f_1,\ldots,f_k$ be nonconstant homogeneous integer polynomials in the same parameters, pairwise coprime over $\Q$. Suppose a nonempty open set of parameters is specified at the real place and at each prime, invariant under common nonzero scaling. Fix a finite set $S_0$ of primes. One can choose an integer tuple satisfying the real condition and those at a finite set $S\supseteq S_0$ such that outside $S$ at most one value $f_j$ is divisible by any given prime. We may require all the values to be nonzero.
+\end{lem}
+\begin{proof}
+Choose an integral direction $v$ in the real open set with $\prod_i f_i(v)\ne0$, using rational density and scaling. Include in $S$ the primes in $S_0$, those at most $\sum_i\deg f_i$ and those dividing $\prod_i f_i(v)$. At each $p\in S$ choose integral local parameters in the indicated open set by scaling, and retain a sufficiently small congruence class. The Chinese remainder theorem gives a translate of a full lattice.
+
+Choose a base point $u$ in that translate so that the univariate polynomials $f_i(u+Tv)$ have pairwise nonzero resultants. In $N$ parameters each pair of original zero sets meets in dimension at most $N-2$ over $\C$. Translating their intersection along the line spanned by $v$ gives a set with closure of dimension at most $N-1$. The lattice translate is Zariski dense, so all these closed sets can be avoided simultaneously.
+
+Outside $S$ only primes dividing one of these nonzero integer resultants need attention. At each such prime the leading coefficients $f_i(v)$ are units and the sum of degrees is less than $p$. Choose a residue of $T$ avoiding all roots. Require $T$ to be zero modulo the chosen prime powers in $S$. The Chinese remainder theorem gives arbitrarily large positive $T$ meeting all requirements, and the real projective direction tends to $v$.
+\end{proof}
+
+In applying Lemma~\ref{line}, the polynomials are those of Lemma~\ref{gcd}, with a common fixed denominator of the vector cleared first. The reduced prefix and final center give an integral vector $Y$ at the chosen parameters. It represents the same direction as the raw sequence, since the removed factor is nonzero on the required open sets. Only the raw sequence is used for the forward maps. We include general position of the successive points and all $D\ne0$ among the local conditions. Homogeneity follows from \eqref{R}, \eqref{sec} and homogeneity of the polynomial gcd. Each $f_i$ has degree eight in the final parameters and $J(Y)$ has degree twenty-four there. None is identically zero by Lemma~\ref{gcd}.
+
+\paragraph{Nine variables.}
+Apply Lemma~\ref{line} to the four pair sums with $2\in S_0$. At every finite place impose isotropy of the adjacent-pair form and over $\R$ impose both signs. The local open sets exist by Lemma~\ref{loc} and the permutation construction. For every remaining prime at least three coefficients are units, so the ternary argument of Lemma~\ref{loc} applies. Hasse--Minkowski \cite[\S6.1]{sch} gives a rational zero other than the origin. Lemma~\ref{tangent} and the reversed secants finish the nine-variable case.
+
+\section{Seven variables and two norm conditions}\label{seven}
+
+Three pair sums leave only two guaranteed units at a new prime. A binary form on those units can be anisotropic. We use a change of pairing and an additional rational point on a quadric.
+
+\subsection{A simultaneous norm lemma}
+
+We spell out the consequence of the Ch\^atelet surface theorem needed here. For a quadratic field $E=\Q(\sqrt{\delta})$, say that a nonzero element of $\Q_v$ is a local norm if it is the norm of an invertible element of $E\otimes\Q_v$, including the split case.
+
+\begin{lem}\label{norm}
+Let $g\in\Q[T]$ be an irreducible quadratic and $l\in\Q[T]$ a nonconstant linear polynomial. Suppose that for each place $v$ of $\Q$ there is $t_v\in\Q_v$ for which $g(t_v)$ and $l(t_v)$ are both nonzero local norms from $E$. Then there exists $t\in\Q$ for which both values are nonzero norms from $E$.
+\end{lem}
+\begin{proof}
+On a smooth projective Ch\^atelet surface with affine equation
+\[
+ y^2-\delta z^2=g(T)l(T)
+\]
+take local points over $t_v$ by multiplying the two given norms. The cubic is separable with one linear and one irreducible quadratic factor. We use two known facts. First, modulo constant classes the Brauer group is generated by $(\delta,g(T))$, with the possibility that this class is constant. Multiplication by a constant to make $g$ monic changes only a constant class. Second, rational points are dense in the Brauer--Manin set by Colliot-Th\'el\`ene, Sansuc and Swinnerton-Dyer \cite{ct1,ct2}. See \cite[Introduction, Proposition 3.1 and the generators immediately following it]{nr} for these statements in this setting. If the quadratic splits over $E$, the quotient is trivial. Otherwise the indicated class evaluates to zero at every chosen point because $g(t_v)$ is a norm. Constant classes sum to zero by reciprocity. This gives an adelic point in the Brauer--Manin set.
+
+Choose a finite set of places containing infinity, $2$, the ramified primes, and all primes at which the coefficients are not integral, a leading coefficient is not a unit or the resultant is not a unit. Approximate the selected points there by a rational point in the displayed affine open with both factors nonzero. At these places both factors remain norms by openness. Elsewhere ignore split primes. At an unramified inert prime the norm condition is even valuation. If $t$ is integral there, at most one of the two values can have positive valuation. If $v_p(t)<0$, then $v_p(g(t))=2v_p(t)$. In either case the norm of the product forces both valuations to be even. Each value is now a global norm by Hasse--Minkowski applied to the associated norm conic.
+\end{proof}
+
+\subsection{Preparing the target}
+
+After Lemma~\ref{loc}, if some pairing already gives an isotropic ternary form over $\Q$, Lemma~\ref{tangent} finishes. Otherwise arrange mixed signs at the real place. For that pairing $J\ne0$, since the three differences would give an isotropic vector if $J=0$. Permute the pairs to make the third coefficient $c$ have sign opposite to $-J/3$.
+
+Apply Lemma~\ref{line} to $a,b,c,J$ of Lemma~\ref{gcd}, taking all primes at most $23$ in $S_0$. For the real open set use the mixed signs just obtained and the strict inequality $(-J/3)/c<0$. At each prime prescribe local isotropy for the \emph{alternative} pairs
+\[
+ (1,2),\quad(3,4),\quad(6,7),\qquad \text{singleton }5 .
+\]
+This is possible by Lemma~\ref{loc} followed by a suitable permutation at that prime. The two types of open conditions are imposed at different places. Let $P$ now denote the resulting integral representative. Write
+\[
+ a=s_1(P),\quad b=s_2(P),\quad c=s_3(P),\quad z=P_7,\qquad
+ k=-J(P)/3,\quad d=c+2z .
+\]
+Thus $k$ is integral by \eqref{J}, $k/c<0$, and for $p\notin S$ at most one of $a,b,c,k$ is divisible by $p$. The vector remains in general position.
+
+\subsection{Changing the third difference}
+
+Keep $a,b,c,z$ fixed and replace the differences by $(u,v,t)$. By \eqref{J} a new rational point of the cubic requires
+\begin{equation}\label{old}
+ au^2+bv^2=k-ct^2 .
+\end{equation}
+Its alternative last pair has sum $(d-t)/2$. A zero for the form of the alternative pairing, with last variable $1$, requires
+\begin{equation}\label{new}
+ ar^2+bs^2=(t-d)/2 .
+\end{equation}
+If $-b/a$ is a rational square, the original form is already isotropic. Otherwise set $\delta=-b/a$ and $E=\Q(\sqrt{\delta})$. Equations \eqref{old} and \eqref{new} seek the two norms
+\[
+ g(t)=(k-ct^2)/a,\qquad l(t)=(t-d)/(2a).
+\]
+The quadratic is irreducible because $k/c<0$, and the two polynomials have no common root.
+
+\begin{lem}\label{alllocal}
+At every place there is a common $t$ giving two nonzero local norms.
+\end{lem}
+\begin{proof}
+At a prime in $S$ take the actual difference $t=P_5-P_6$. Equation \eqref{old} holds with the original differences. Its right side is nonzero since $k/c<0$ and $t$ is rational. Equation \eqref{new} follows from local isotropy of the alternative nonsingular ternary form: its isotropic vectors span, so one has nonzero last entry. The right side is nonzero by general position. At the real place opposite signs of $a,b$ allow arbitrary nonzero right sides. If $a,b$ have the same sign, $-c$ has that sign by the mixed-sign condition. Take $t$ large in absolute value of the appropriate sign.
+
+Let $p\notin S$. If $a,b$ are units, choose $t$ modulo $p$ avoiding the roots of $k-ct^2$ and $t-d$. The former polynomial is nonzero modulo $p$ by the condition on $c,k$. A binary form with unit coefficients represents all units over $\Q_p$ by the finite-field norm map and lifting, or by splitting.
+
+Otherwise interchange $a,b$ if necessary in \eqref{old}--\eqref{new} so that $p\mid a$ and $b,c,k$ are units. Work first over $\F_p$, setting $u=r=0$. We need
+\begin{equation}\label{ell}
+ t=d+2bs^2,\qquad b v^2=k-c(d+2bs^2)^2,\qquad sv\ne0 .
+\end{equation}
+If $k\ne cd^2$ in the residue field, the quartic on the right is square-free, by differentiation and $k\ne0$. Its smooth projective double cover of the line has genus one. The Hasse--Weil bound gives at least $p+1-2\sqrt p$ points. At most two lie at infinity, two over $s=0$, and four over $v=0$. Since $p>23$, a suitable point remains. If $k=cd^2$, then $d\ne0$ and division by $bs^2$ gives
+\[
+ (v/s)^2=-4c(d+bs^2).
+\]
+Since $d$ is nonzero in the residue field, this smooth projective conic has $p+1$ points and at most six are lost at infinity or with either affine coordinate zero. In either case lift $s$ arbitrarily, set $t=d+2bs^2$ exactly and lift $v$ by Hensel's lemma. Both right sides are units. The interchange did not change the binary form up to exchanging its variables.
+\end{proof}
+
+Lemma~\ref{norm} now gives rational $t$ and solutions of both \eqref{old} and \eqref{new}. Form $Q$ with these new differences, the same three pair sums and singleton $z$. Its alternative pairing has nonzero coefficients and is isotropic by \eqref{new}. The linear functional of \eqref{iso} is nonzero, since \eqref{old} has nonzero right side and the first two pairs did not change their sums. Thus the spanning argument of Lemma~\ref{tangent} applies even if $Q$ is no longer in general position.
+
+\paragraph{Returning to the target.}
+If the original three-coefficient form at the prepared $P$ is isotropic, finish there. Otherwise, for $P\ne Q$ put $A=P-Q$. Its three pairs are opposite and its singleton is zero, so all such centers are covered by a linear map. Now
+\[
+ D=B(A,P)=\tfrac14 q_P\big((u_i(P)-u_i(Q))_{i=1}^3\big)\ne0
+\]
+by anisotropy. From $C_7(P-A)=0$ we have $B(P,A)=D$, hence $T_A(P)=DQ$. Apply \eqref{inv} in reverse. If $P=Q$ omit this step. This proves the seven-variable direction assertion.
+
+\clearpage
+\section{Finiteness, examples and the remaining case}
+
+For seven and nine variables the maximum number of secants used is bounded by
+\[
+ 1+3+(n-1)^2+1+\mathbf 1_{\{n=7\}} .
+\]
+The terms account for general position, the parity adjustment, the permutation positions, the final center and the possible difference change. Each step in the forward construction uses a center from \eqref{R} with one zero, or the final opposite-pair linear family. The number of steps, the slots and the permutations can all be selected from finite lists. The forward maps start with \eqref{tanmap} and apply the reverse list of secants. Choices of primes, polynomial gcds and rational approximations are confined to the inverse proof. Rational input directions for the centers can be realized using integral parameters by homogeneity of \eqref{R}. Formula \eqref{inv} preserves nonzero proportionality. This completes Theorem~\ref{direction}. Proposition~\ref{upgrade} gives Theorem~\ref{exact} under its stated hypothesis.
+
+\paragraph{An anisotropic pairing in seven variables.}
+Take $P=(2,-7,-5,-9,-3,6,10)$. Then $(a,b,c)=(-5,-14,3)$, $k=-386$ and $d=23$. The first ternary form is anisotropic over $\Q_3$: reduction modulo $3$ forces the first two coordinates to vanish modulo $3$, and then the third does too. In \eqref{old}--\eqref{new} take
+\[
+ (u,v,t)=(9,2,-5),\qquad (r,s)=(0,1).
+\]
+The two right sides are $-461$ and $-14$. This gives $Q=(2,-7,-6,-8,-1,4,10)$ and $B(P-Q,P)=-2$. The alternative pair sums $(-5,-14,14)$ admit $(0,1,1)$ with nonzero linear functional $-112$. Thus the change of differences can remove a genuine local obstruction for a chosen pairing.
+
+\paragraph{A small nine-variable example.}
+For $P=(1,1,1,1,1,1,1,1,-2)$ the first four adjacent sums are positive. With $A=(1,1,-1,0,0,0,0,0,-1)$ one obtains $D=1$, $h=-3$ and
+\[
+ T_A(P)=(4,4,-2,1,1,1,1,1,-5).
+\]
+Reorder this as $(-5,1,4,-2,1,1,4,1,1)$. The pair sums $(-4,2,2,5)$ admit $b=(1,1,1,0)$. Equation \eqref{tanmap} returns $108$ times the reordered point. Undoing the permutation and applying $T_A$ gives $11664P$.
+
+\paragraph{Five variables.}
+With two pairs the tangent criterion in general position requires $-s_1/s_2$ to be a rational square. The local-permutation argument above also uses a hyperplane of dimension $m-1>m/2$, which fails at $m=2$. After varying one of the two differences, only one square remains on the left in the analogue of \eqref{old}. The norm argument therefore does not settle the five-cube question in \cite[\S3, (12)]{survey}. No impossibility assertion is intended.
+
+\paragraph{Research process and status.}
+This preprint grew out of the author's work on integer polynomial parametrizations of the four-cube equation. OpenAI ChatGPT and Codex were used extensively in developing the arguments, in particular the specialization and seven-variable norm arguments, as well as for literature searches, symbolic checks and drafting. The proofs in this version are presented for scrutiny. No formal verification or independent verification of the full external preprint \cite{gre} is claimed. The direction theorem does not require that preprint.
+
+\clearpage
+\begingroup
+\small
+\begin{thebibliography}{99}
+\bibitem{ct1} J.-L. Colliot-Th\'el\`ene, J.-J. Sansuc and P. Swinnerton-Dyer,
+Intersections of two quadrics and Ch\^atelet surfaces. I,
+\emph{J. Reine Angew. Math.} \textbf{373} (1987), 37--107.
+\bibitem{ct2} J.-L. Colliot-Th\'el\`ene, J.-J. Sansuc and P. Swinnerton-Dyer,
+Intersections of two quadrics and Ch\^atelet surfaces. II,
+\emph{J. Reine Angew. Math.} \textbf{374} (1987), 72--168.
+\bibitem{meyer} H. Davenport, Indefinite quadratic forms in many variables,
+\emph{Mathematika} \textbf{3} (1956), 81--101, introductory paragraph.
+\href{https://doi.org/10.1112/S0025579300001741}{doi:10.1112/S0025579300001741}.
+\bibitem{elk} N. D. Elkies, Complete cubic parametrization of the Fermat cubic surface
+$w^3+x^3+y^3+z^3=0$. \href{https://people.math.harvard.edu/~elkies/4cubes.html}{Author's webpage}.
+\bibitem{survey} B. Grechuk, A systematic approach to Diophantine equations: open problems,
+\href{https://arxiv.org/abs/2404.08518v12}{arXiv:2404.08518v12}, 7 December 2026.
+\bibitem{gre} B. Grechuk, Polynomial parametrizations for two classes of Diophantine equations,
+\href{https://hexagonmath.org/2610.00569v3}{Hexagon 2610.00569v3}, 14 December 2026,
+especially \href{https://hexagonmath.org/pdf/2610.00569v3\#page=15}{Theorem 6.1}.
+\bibitem{kol} J. Koll\'ar, Unirationality of cubic hypersurfaces,
+\href{https://arxiv.org/abs/math/0005146}{arXiv:math/0005146}.
+\bibitem{mass} A. Massarenti, Rational points on even dimensional Fermat cubics,
+\href{https://arxiv.org/abs/2406.07223}{arXiv:2406.07223}.
+\bibitem{nr} M. Nakahara and S. Roven, Weak approximation on Ch\^atelet surfaces,
+\href{https://arxiv.org/abs/2206.10556v1}{arXiv:2206.10556v1}, pp.~1, 3.
+\bibitem{sch} R. Schulze-Pillot, \emph{Lecture Notes on Quadratic Forms and their Arithmetic},
+\href{https://www.math.uni-sb.de/ag/schulze/rsp_lecturenotes_quadraticforms.pdf}{author's manuscript}, \S6.1.
+\bibitem{vas} L. Vaserstein, Polynomial parametrization for the solutions of Diophantine equations and arithmetic groups, \emph{Ann. of Math.} \textbf{171} (2010), 979--1009.
+\href{https://doi.org/10.4007/annals.2010.171.979}{doi:10.4007/annals.2010.171.979}.
+\bibitem{wang} Wang Mite, A complete integer polynomial parametrization of the four-cube equation,
+preprint v1.2, \href{https://hexagonmath.org/2612.00824v1}{Hexagon 2612.00824v1}, 2026.
+\end{thebibliography}
+\endgroup
+\end{document}

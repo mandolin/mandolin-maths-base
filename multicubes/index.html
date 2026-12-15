@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <link rel="icon" href="data:,">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Polynomial parametrizations of zero sums of cubes in six or more variables · Mandolin Maths Base</title>
+  <link rel="stylesheet" href="../assets/site.css">
+  <link rel="alternate" hreflang="zh-CN" href="../zh/multicubes/index.html">
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell">
+      <a class="wordmark" href="../index.html">Mandolin Maths Base</a>
+      <nav class="language" aria-label="Language"><a href="../multicubes/index.html" lang="en" hreflang="en" aria-current="page">English</a> <a href="../zh/multicubes/index.html" lang="zh-CN" hreflang="zh-CN">中文</a></nav>
+    </div>
+  </header>
+  <main class="shell">
+    <article class="reading">
+      <h1>Polynomial parametrizations of zero sums of cubes in six or more variables</h1>
+      <p class="meta">Wang Mite · Preprint v1.0 · <time datetime="2026-12-15">15 December 2026</time></p>
+      <p class="equation">x₁³ + ⋯ + xₙ³ = 0 &nbsp; (n ≥ 6)</p>
+      <ul class="resources">
+        <li><a href="multicubes-v1.0-en.pdf">Paper · PDF</a></li>
+        <li><a href="multicubes-v1.0-en.tex">LaTeX source</a></li>
+        <li><a href="multicubes-v1.0.bib">BibTeX</a></li>
+        <li><a href="multicubes-verify-v1.0.py">Checks · Python</a></li>
+        <li><a href="multicubes-checks-v1.0.txt">Run log</a></li>
+      </ul>
+      <section>
+        <h2>From a direction to an integral point</h2>
+        <p>Given a nonzero integral solution P, can a finite list of integer polynomial maps attain some nonzero multiple of P? Can such a list attain P itself? We treat these questions separately. For each fixed n the list is finite, and every input parameter ranges independently over the integers.</p>
+        <p><strong>Theorem 1 gives direction coverage.</strong> For every n ≥ 6 all outputs solve the equation, and some nonzero integer multiple of every nonzero solution occurs. This result is independent of Grechuk’s simultaneous divisibility theorem.</p>
+        <p><strong>Theorem 2 gives conditional exact coverage.</strong> Using the exponent-one, nonzero-target-modulus case of <a href="https://hexagonmath.org/pdf/2610.00569v3#page=15">Theorem 6.1 in Bogdan Grechuk’s preprint v3</a>, we obtain every ordered integral solution, including nonprimitive points and zero. Evaluation requires no filtering or division by a variable quantity. The paper does not expand the substitutions supplied by that external theorem.</p>
+      </section>
+      <section>
+        <h2>Why seven variables need a separate argument</h2>
+        <p>For even n a common transformation works on all pairs. For odd n we leave one entry aside and use the pair sums as the coefficients of a quadratic form. Meyer’s theorem applies from eleven variables on. In nine variables a specialization leaves three unit coefficients at every new prime. In seven variables only two are guaranteed, and a local obstruction can occur.</p>
+        <p>For example, let P = (2, −7, −5, −9, −3, 6, 10). The first three pair sums are (−5, −14, 3). Reduction of the ternary form modulo 3 forces the first two coordinates of a zero to be divisible by 3, and substitution forces the same for the third. This pairing fails over the 3-adic field.</p>
+        <p>Changing the differences with the sums and final entry fixed gives Q = (2, −7, −6, −8, −1, 4, 10). Pair entries 6 and 7 and leave entry 5 aside. The coefficients (−5, −14, 14) now admit (0, 1, 1) as a zero. The tangent map and one reverse secant return −225792 P. Section 6 uses simultaneous norm conditions and the arithmetic of Châtelet surfaces for the general argument.</p>
+      </section>
+      <section>
+        <h2>Status and checks</h2>
+        <p>The five-variable case remains open here. This version is a preprint for scrutiny. It has no full formal verification. The Python script uses SymPy to check identities, examples and finite ranges. It does not verify local-to-global theorems or the proof of the external preprint.</p>
+        <p>This work continues the study of the <a href="../four-cubes/index.html">four-cube equation</a>. OpenAI ChatGPT and Codex were used extensively in developing arguments, especially the specialization and seven-variable norm arguments, and in literature searches, checks and drafting. See Section 7.</p>
+        <p><a href="../zh/multicubes/index.html" hreflang="zh-CN">中文导读</a> · <a href="../research/index.html">Research index</a></p>
+      </section>
+    </article>
+  </main>
+  <footer class="site-footer"><div class="shell">Mandolin Maths Base</div></footer>
+</body>
+</html>
