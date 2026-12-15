@@ -7,8 +7,8 @@
 textarea,input,pre,.num,.cell{font-family:Consolas,"SFMono-Regular",monospace;font-variant-numeric:tabular-nums}textarea{width:100%;display:block;resize:vertical;overflow-wrap:anywhere;line-height:1.55;font-size:16px}input{width:100%}pre{white-space:pre-wrap;overflow-wrap:anywhere;color:#15394a;background:#f2f7f7;padding:12px;max-height:325px;overflow:auto;border-radius:6px;font-size:13px}#idx{width:120px}.spread{justify-content:space-between}.chip{font-size:13px;border-radius:6px;background:var(--mint);color:#005348;display:inline-block;font-weight:650;padding:5px 9px;overflow-wrap:anywhere}.warn,.chip.warn{background:#fff0df;color:var(--warm)}#msg{font-weight:600;font-size:14px;color:var(--teal);overflow-wrap:anywhere}#msg.error{color:#a33316}#result{background:#f9fdfb;border-color:#bfdcd4}.cells{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.cell{border-radius:7px;background:white;border:1px solid var(--line);padding:8px 11px;font-size:19px;line-height:1.45;overflow-wrap:anywhere;max-height:130px;overflow:auto}.cell small{display:block;color:var(--hint);font-size:12px}.cell.long{font-size:14px}.neg{color:#874126}#eq{overflow-wrap:anywhere;font:15px/1.7 Cambria,Georgia,serif;color:var(--ink)}.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}.fields label{color:var(--hint);font-size:13px;font-weight:600}.fields input{margin-top:3px;color:var(--ink);font-size:15px}#lang{font-weight:600}label.button{display:inline-block}#fullvalues{font-size:14px}.actions{margin-left:auto}#stop{color:var(--warm)}[hidden]{display:none!important}#stats{font-size:14px}footer{margin-bottom:28px}.faint{opacity:.68}
 @media(max-width:780px){.grid{grid-template-columns:100%}section,details{padding:14px}.fields{grid-template-columns:repeat(2,minmax(0,1fr))}.cells{grid-template-columns:repeat(2,minmax(0,1fr))}header{padding-top:19px}nav{gap:6px 12px}nav a:first-child{width:100%}.actions{margin-left:0}input,select,textarea,.fields input{font-size:16px}}
 </style></head>
-<body><nav><a href="../../">mandolin maths base</a><a id="paper" href="../multicubes-v1.9-en.pdf#page=52">PDF · §15</a><a id="old" href="../paired/"></a><a id="general" href="../calculator/?n=6"></a><a id="lang"></a></nav>
-<main><header><div class="cap">MULTICUBES　/　v1.9　·　§14–15</div><h1 id="title"></h1><p id="intro"></p></header>
+<body><nav><a href="../../">mandolin maths base</a><a id="paper" href="../multicubes-v1.10-en.pdf#page=52">PDF · §15</a><a id="cut" href="../slice/?mode=b">八项置零</a><a id="old" href="../paired/"></a><a id="general" href="../calculator/?n=6"></a><a id="lang"></a></nav>
+<main><header><div class="cap">MULTICUBES　/　v1.10　·　§14–15</div><h1 id="title"></h1><p id="intro"></p></header>
 <div class="grid"><section>
 <div class="row spread"><h2 id="inhead"></h2><select id="demo" aria-label="Examples"></select></div>
 <div class="row" id="family"><label id="ilab" for="idx"></label><input id="idx" value="0"><button id="make"></button></div>
@@ -29,8 +29,8 @@ textarea,input,pre,.num,.cell{font-family:Consolas,"SFMono-Regular",monospace;fo
 <details id="trace"><summary id="steps"></summary><p id="explain"></p><pre id="stepsText"></pre></details>
 <details id="batch"><summary id="rawtitle"></summary><p id="rawhint"></p><textarea rows="4" id="fullvalues" aria-label="All free parameters" spellcheck="false"></textarea><button id="apply"></button><pre id="fixed"></pre></details>
 <details id="about"><summary id="scope"></summary><p id="meaning"></p><p id="bound"></p>
-<div class="row"><a id="article"></a><a href="../multicubes-v1.9-en.pdf#page=50" id="theorem"></a><a href="../multicubes-verify-v1.9.py" download>Python</a><a href="../multicubes-checks-v1.9.txt" id="checks"></a></div></details>
-</main><footer><span id="privacy"></span><a href="../multicubes-v1.9-en.tex" download>LaTeX</a><a href="examples.json" download>JSON</a></footer>
+<div class="row"><a id="article"></a><a href="../multicubes-v1.10-en.pdf#page=50" id="theorem"></a><a href="../multicubes-verify-v1.9.py" download>Python</a><a href="../multicubes-checks-v1.9.txt" id="checks"></a></div></details>
+</main><footer><span id="privacy"></span><a href="../multicubes-v1.10-en.tex" download>LaTeX</a><a href="examples.json" download>JSON</a></footer>
 <script id="math">/* §14. Exact integer arithmetic. Index data are fixed before changing free inputs. */
 const Sections=(()=>{
 const abs=x=>x<0n?-x:x, gcd=(a,b)=>{while(b)[a,b]=[b,a%b];return abs(a)};
@@ -369,7 +369,7 @@ if(typeof module!=='undefined')module.exports=Sections;
 const txt=(id,a,b)=>$(id).textContent=L(a,b),el=k=>document.createElement(k);
 document.documentElement.lang=en?'en':'zh-CN';
 const link=new URL(url);link.searchParams.set('lang',en?'zh':'en');$('lang').href=link.href;
-txt('lang','English','简体中文');txt('old','配对割线','Paired secants');txt('general','统一计算器','Main calculator');
+txt('lang','English','简体中文');if(en){$('cut').textContent='Eight to seven';$('cut').href='../slice/?mode=b&lang=en'}txt('old','配对割线','Paired secants');txt('general','统一计算器','Main calculator');
 txt('title','六、七立方和的 19 参数公式','A 19-parameter formula for six and seven cubes');
 document.title=$('title').textContent;
 txt('intro','输入一组立方和为零的有序整数，反推出自由参数，再逐项核对。公式覆盖三类满足附加条件的解。还可用一至两次配对割线尝试更多目标。','Recover parameters from an ordered zero sum of cubes and check every coordinate. The formulas cover three specified sections. One or two paired secants can reach additional targets.');
@@ -387,7 +387,7 @@ txt('steps','查看恢复的四项、尾部及割线中心','Inspect the quartet
 txt('rawhint','按上方顺序粘贴全部自由整数，最后一个是整体倍数 g。下方的余数和位置顺序由公式编号决定。','Paste all free integers in the displayed order, ending in the overall scale g. Residues and positions belong to the fixed map.');
 txt('apply','应用整列','Apply list');txt('scope','覆盖条件和验证范围','Coverage and verification');
 txt('meaning','第 14.2 节要求四项的一次和为 0。六项的其余两项无需额外条件。七项的末三项须满足 x + y = 2z 或 x + y + z = 0，位置可以重排。选择“仅直接公式”即可单独检验这些条件。','In §14.2 four entries must sum to zero. The last two entries in six variables are unrestricted apart from the cubic equation. For seven entries the last three satisfy x + y = 2z or x + y + z = 0. All orders are allowed.');
-txt('bound','短搜索的一步权重绝对值至多 2，两步先用 1，再用 2。短搜索每步 |κ| ≤ 64。扩大范围时每步 |κ| ≤ 128，两次反推的权重上限另试 (3, 3)、(4, 4)、(1, 7)，最后一组也单试一步至 7。第 15 节单独判定给定上限内的一步见证。若有未处理的低秩情形，界面会提示。定理 26 排除了这几类截面的一步全覆盖，两步是否充分仍未知。','Quick search tries weights up to 2, starting at height 1 for two moves. Quick costs are at most 64. Extended search uses a cap of 128 and tries height pairs (3,3), (4,4) and (1,7) in inverse order, plus one move up to 7. The separate §15 mode tests one move with a chosen cost bound and reports unresolved low-rank cases. Theorem 26 rules out universal one-move coverage into these sections. Two moves remain open.');
+txt('bound','短搜索的一步权重绝对值至多 2，两步先用 1，再用 2。短搜索每步 |κ| ≤ 64。扩大范围时每步 |κ| ≤ 128，两次反推的权重上限另试 (3, 3)、(4, 4)、(1, 7)，最后一组也单试一步至 7。第 15 节单独判定给定上限内的一步见证。若有未处理的低秩情形，界面会提示。定理 31 证明任意固定倍率上限下，增加步数也无法全覆盖。','Quick search tries weights up to 2, starting at height 1 for two moves. Quick costs are at most 64. Extended search uses a cap of 128 and tries height pairs (3,3), (4,4) and (1,7) in inverse order, plus one move up to 7. The separate §15 mode tests one move with a chosen cost bound and reports unresolved low-rank cases. Theorem 31 excludes universal paired recovery at any fixed cost cap, even with more moves.');
 txt('article','中英文导读','Article');$('article').href=en?'../index.html':'../../zh/multicubes/';txt('theorem','定理 26','Theorem 26');txt('checks','检验记录','Checks');
 txt('privacy','在此页面本地计算。无法完成的大输入可随时停止。','Arithmetic runs locally. Long searches can be stopped.');
 const demos=[

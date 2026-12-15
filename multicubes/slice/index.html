@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>八项置零 · 多立方计算器</title><link rel="icon" href="data:,">
+<style>
+:root{color-scheme:light;--ink:#143047;--blue:#254765;--green:#00665c;--line:#d3e0df;--muted:#496276;--gold:#904616;background:#f3f7f6;color:var(--ink);font:15px/1.55 system-ui,"Microsoft Yahei",sans-serif}*{box-sizing:border-box}body,h1,h2,h3,p{margin:0}nav,main,footer{width:min(1180px,94%);margin:auto}a{color:var(--green);text-underline-offset:3px}nav,footer,.row{display:flex;gap:10px 14px;flex-wrap:wrap;align-items:center}nav,footer{padding:18px 0;font-size:14px}nav{border-bottom:1px solid var(--line)}nav a:first-child{font:700 18px Georgia,serif;margin-right:auto;text-decoration:none;color:var(--ink)}header{padding:26px 0 17px}h1{font-size:clamp(25px,3vw,39px);letter-spacing:-.035em;line-height:1.35;margin:5px 0}h2{font-size:18px}h3{font-size:14px;letter-spacing:.02em}.cap{font-size:12px;font-weight:750;letter-spacing:.13em;color:var(--green)}p,.hint{font-size:14px;color:var(--muted);max-width:94ch}button,select,textarea,input,.button{max-width:100%;min-width:0;font:inherit;font-size:14px;color:inherit;padding:8px 12px;border:1px solid #a3bcb9;border-radius:7px;background:white}button,select,.button{cursor:pointer}button:hover,.button:hover,select:hover{background:#e9f6f3}button.active,button.primary{background:var(--green);color:white;border-color:var(--green)}button:disabled{opacity:.6;cursor:default}button:focus-visible,select:focus-visible,textarea:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #32a495;outline-offset:2px}textarea,input,pre,.num{width:100%;font:15px/1.45 Consolas,"SFMono-Regular",monospace;font-variant-numeric:tabular-nums}textarea{display:block;resize:vertical}#prime{width:110px}#tabs{gap:6px;margin-bottom:14px}#tabs button{padding:10px 15px;font-weight:650}.panes{display:grid;grid-template-columns:1fr 1.14fr;gap:15px}section,details{min-width:0;background:white;padding:19px;border:1px solid var(--line);border-radius:12px}section>*+*,details>*+*{margin-top:12px}details,#edit{margin-top:15px}summary{cursor:pointer;font-weight:650}.spread{justify-content:space-between}#result{background:#fafffe;border-color:#b7d5ce}#badge{color:var(--green);font-size:14px;font-weight:700;background:#dff4ed;border-radius:6px;padding:4px 9px}#badge.warn{background:#fff1de;color:var(--gold)}#msg{font-size:14px;font-weight:650;color:var(--green);overflow-wrap:anywhere}#msg.err{color:#9d381d}#values{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}.tile{min-width:0;background:white;border:1px solid var(--line);padding:7px 10px;border-radius:6px;overflow-wrap:anywhere;max-height:116px;overflow:auto}.tile.neg{color:var(--gold)}.tile small{display:block;color:var(--muted);font-size:12px}.tile span{font-weight:600;font-size:17px}.tile.long span{font-size:13px}#desc,#formula,#facts{overflow-wrap:anywhere}#facts{font-weight:600;font-size:14px}#cut-note{font-size:14px;line-height:1.55}.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:10px 13px}.fields label{font-size:13px;color:var(--muted);font-weight:650}.fields input{margin-top:4px;color:var(--ink)}pre{background:#f0f6f5;padding:12px;border-radius:6px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;max-height:300px;font-size:13px}#check{overflow-x:auto}table{border-collapse:collapse;width:100%;text-align:right}th,td{border-bottom:1px solid var(--line);padding:6px 10px;white-space:nowrap}th{font-size:13px;color:var(--muted)}[hidden]{display:none!important}
+@media(max-width:780px){.panes{grid-template-columns:100%}nav{gap:8px}nav a:first-child{width:100%}section,details{padding:14px}header{padding:18px 0}#tabs button{padding:8px 10px;font-size:13px}textarea,input,select{font-size:16px}.fields{grid-template-columns:repeat(2,minmax(0,1fr))}#values{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style></head>
+<body>
+<nav><a href="../../">mandolin maths base</a><a id="doc" href="../multicubes-v1.10-en.pdf#page=54">PDF · §16</a><a id="sections" href="../sections/"></a><a href="../calculator/?n=7" id="main"></a><a id="switch"></a></nav>
+<main>
+<header><div class="cap">MULTICUBES　 /　 v1.10　 ·　 §16</div><h1 id="title"></h1><p id="about"></p></header>
+<div id="tabs" class="row"><button id="r"></button><button id="p"></button><button id="b"></button></div>
+<div class="panes">
+<section>
+<div class="row spread"><h2 id="head"></h2><select id="example" aria-label="Example"></select></div>
+<p id="desc"></p><textarea id="target" rows="3" spellcheck="false" aria-label="Target"></textarea>
+<div class="row" id="pr"><label for="prime" id="plabel"></label><input id="prime" value="1009" inputmode="numeric"></div>
+<div class="row"><button id="run" class="primary"></button><button id="back"></button></div>
+<div id="msg" role="status" aria-live="polite"></div>
+</section>
+<section id="result"><div class="row spread"><h2 id="res"></h2><span id="badge"></span></div>
+<div id="values"></div><div id="facts"></div><p id="cut-note"></p>
+<div class="row"><button id="copy"></button><button id="export"></button><label class="button" id="load" for="import" tabindex="0"></label><input type="file" id="import" accept=".json" hidden></div>
+</section></div>
+<section id="edit" hidden><div class="row spread"><h2 id="editTitle"></h2><div class="row"><button id="restore"></button><button id="zero"></button><button id="calc"></button></div></div>
+<p id="explain"></p><div id="inputs"></div></section>
+<details id="details"><summary id="more"></summary><p id="formula"></p><pre id="proof"></pre><div id="check"></div></details>
+<details id="batch" hidden><summary id="whole"></summary><textarea id="list" rows="4" spellcheck="false" aria-label="Parameters"></textarea><button id="use"></button></details>
+<details><summary id="scope"></summary><p id="meaning"></p>
+<div class="row"><a href="../multicubes-verify-v1.10.py" download>Python</a><a href="barriers.json" download>barriers.json</a><a href="primitive.json" download>primitive.json</a><a href="../multicubes-checks-v1.10.txt" id="checks"></a><a href="../index.html" id="read"></a></div></details>
+</main>
+<footer><span id="foot"></span><a href="../multicubes-v1.10-en.tex" download>LaTeX</a></footer>
+<script>/* v1.10, Section 16. Coordinate arithmetic uses BigInt throughout. */
+const Cut=(()=>{
+const ok=x=>{if(!x)throw Error('invariant')},abs=a=>a<0n?-a:a;
+const seq=n=>Array.from({length:n},(_,i)=>i),sum=a=>a.reduce((u,v)=>u+v,0n);
+const gcd=(x,y)=>{while(y)[x,y]=[y,x%y];return abs(x)};
+const content=u=>u.reduce(gcd,0n),mod=(a,p)=>(a%p+p)%p,div=(a,p)=>{ok(p&&!(a%p));return a/p};
+const B=(u,v)=>sum(u.map((x,i)=>x*x*v[i])),C=u=>B(u,u);
+function T(a,x){let d=B(a,x),h=B(x,a);return x.map((u,i)=>d*u-h*a[i])}
+function G(x,v){ok(!B(v,x)&&!C(v));let b=3n*B(x,v),c=C(x);return x.map((u,i)=>b*u-c*v[i])}
+const norm=([a,b])=>a*a-a*b+b*b,mul=([a,b],[u,v])=>[a*u-b*v,a*v+b*u-b*v],conj=([a,b])=>[a-b,-b];
+function gcdE(z,w){
+ while(norm(w)){
+  let n=norm(w),q=mul(z,conj(w)).map(t=>((abs(t)+n/2n)/n)*(t<0n?-1n:1n)),h=mul(q,w);
+  [z,w]=[w,[z[0]-h[0],z[1]-h[1]]];ok(norm(w)<n);
+ }
+ return z;
+}
+function* pairs(a){
+ if(!a.length){yield [];return}
+ for(let j=1;j<a.length;j++)for(let m of pairs(a.filter((v,i)=>i&&i!==j)))yield [[a[0],a[j]],...m];
+}
+function rotate(x,o){
+ let h=0n,f=0n,r=Array(x.length),eq;
+ for(let k=0;k<o.length;k++){
+  let a=x[2*k],b=x[2*k+1],d=norm([a,b]);
+  if(k+1===o.length)eq=[d*d,b*h+(b-a)*f];
+  h+=(a-2n*b)*d;f+=(a+b)*d;
+ }
+ o.forEach(([i,j],k)=>{[r[i],r[j]]=mul([h,-f],x.slice(2*k,2*k+2))});
+ ok(!C(r)&&r[o.at(-1)[1]]===eq[1]-eq[0]);
+ return {r,h,f,eq};
+}
+function minimum(q){
+ ok(q.length===7&&!C(q));let g=content(q)||1n,p=q.map(x=>x/g).concat(0n);
+ let best=null,count=0,nonzero=0;
+ if(!content(q))return {g,p,o:[[0,1],[2,3],[4,5],[6,7]],x:p,b:1n,delta:[1n,0n],count:0,nonzero:0,zero:true};
+ const cache=new Map;
+ for(let matching of pairs(seq(8))){
+  let m=matching.filter(e=>!e.includes(7)).concat([matching.find(e=>e.includes(7))]);
+  for(let s=0;s<8;s++){
+   let o=m.map(([i,j],k)=>s&(1<<k)?[j,i]:[i,j]),z=o.map(([i,j])=>[p[i],p[j]]);
+   let h=sum(z.map(t=>(t[0]-2n*t[1])*norm(t)));count++;
+   if(!h)continue;nonzero++;
+   let delta=[0n,0n];
+   for(let k=0;k<4;k++){
+    if(norm(delta)===1n)break;
+    let key=k===1?o.slice(0,2).flat().join(','):'';
+    if(key&&cache.has(key))delta=cache.get(key);
+    else{delta=gcdE(delta,z[k]);if(key)cache.set(key,delta)}
+   }
+   let b=div(h,norm(delta)**2n);
+   if(!best||abs(b)<abs(best.b)){
+    let x=z.flatMap(t=>mul(t,conj(delta)).map(i=>div(i,norm(delta))));
+    let f=rotate(x,o);
+    ok(f.r.every((v,i)=>v===b*p[i]));
+    best={g,p,b,o,x,delta};
+   }
+  }
+ }
+ ok(best&&count===840);
+ return {...best,count,nonzero}
+}
+const base=n=>[-1n,0n,1n,0n,-1n,1n,-1n,1n,0n,...Array(n-6).fill(0n),1n,0n,0n,0n,-1n,0n,1n,-1n,1n,...Array(n-6).fill(0n)];
+function phi([a,b,c,l,m,h,x,y,z,...e]){
+ return G([x,l*b*b+m*c*c-x,y,-l*a*a+h*c*c-y,z,-m*a*a-h*b*b-z,...e],
+          [a,-a,b,-b,c,-c,...e.map(()=>0n)]);
+}
+function primitive(z){
+ let n=z.length/2-3,t=base(n).map((w,i)=>w+6n*z[i]),a=phi(t.slice(0,n+3)),b=phi(t.slice(n+3));
+ let r=T(a,b).map(x=>div(x,6n));ok(!C(r));
+ return {r,a,b};
+}
+function prime(p){if(!Number.isSafeInteger(p)||p<2)return false;for(let i=2;i*i<=p;i++)if(!(p%i))return false;return true}
+function pow(a,k,p){let b=1n;a=mod(a,p);while(k>0n){if(k&1n)b=b*a%p;a=a*a%p;k>>=1n}return b}
+function lift(q,p){
+ if(q.length!==7||!prime(p)||p<=1000||p>99991)throw Error('prime');
+ const m=BigInt(p),red=x=>mod(x,m),inv=x=>pow(x,m-2n,m);
+ if(red(C(q))||!q.some(x=>red(x)))throw Error('residue');
+ const root=new Map;for(let i=0n;i<=m/2n;i++)root.set(i*i%m,i);
+ let seed=31415927;function rand(){seed=(seed*48271)%2147483647;return BigInt(seed%p)}
+ let P=q.map(x=>red(6n*x)),b=base(7);
+ for(let attempt=1;attempt<=160;attempt++){
+  let t=seq(10).map(rand),A=phi(t).map(red),d=red(B(A,P)),sqr=root.get(d);
+  if(!sqr)continue;
+  let y=T(A,P).map(red),s=seq(3).map(j=>red(y[2*j]+y[2*j+1]));
+  if(!s.every(Boolean)||y[0]===y[1])continue;
+  let ic=inv(s[2]),j=0n,k;
+  for(;j<m;j++){k=root.get(red(-(s[0]+s[1]*j*j)*ic));if(k!==undefined)break}
+  ok(k!==undefined);
+  let a=1n,c;
+  for(let h of [1n,-1n]){
+   a=h;c=red(B(y,[a,-a,j,-j,k,-k,0n]));if(c)break;
+  }
+  ok(c);let sc=inv(3n*c*d*sqr),isc=inv(sc*sc);
+  let w=[sc*a,sc*j,sc*k,-s[1]*isc,-s[2]*isc,0n,y[0],y[2],y[4],y[6]].map(red);
+  let z0=t.concat(w).map((x,i)=>red((x-b[i])*inv(6n)));
+  for(let h=0;h<64;h++){
+   let z=z0.map(x=>x+m*(rand()%11n-5n)),f=primitive(z);
+   ok(f.r.every((x,i)=>!red(x-q[i])));
+   if(content(f.r)===1n)return {z,result:f.r,target:q,p,attempt};
+  }
+ }
+ throw Error('tries');
+}
+function barrier(obj,z){
+ let n=obj.n,m=BigInt(obj.content),t=obj.inputs.map((v,i)=>mod(BigInt(v),m)+m*z[i]);
+ let u=t.slice(0,n-1),x=t.slice(n-1);
+ u.splice(5,0,-u[0]-u[1]-u[4]);x.splice(3,0,-x[0]-x[1]-x[2]);
+ let a=G(u,[1n,-1n,0n,0n,1n,-1n,0n].slice(0,n)),b=G(x,[1n,-1n,1n,-1n,0n,0n,0n].slice(0,n));
+ let r=T(a,b).map(j=>div(j,m));ok(!C(r));return {a,b,r};
+}
+function seed(obj){
+ const m=BigInt(obj.content);
+ return obj.inputs.map(x=>div(BigInt(x)-mod(BigInt(x),m),m))
+}
+function certify(obj){
+ let {r,a}=barrier(obj,seed(obj)),n=r.length;
+ ok(content(r)===1n&&r.every((x,i)=>x&&String(x)===obj.P[i])&&new Set(r.map(abs)).size===n);
+ for(let i=0;i<n;i++)for(let j=0;j<i;j++)for(let k=0;k<j;k++)for(let l=0;l<k;l++)ok(r[i]+r[j]+r[k]+r[l]);
+ let table=new Map,counts=[];
+ for(let [i,j,p,c] of obj.cert){
+  ok(prime(p)&&p%12===1);
+  let key=[i,j].join(','),m=BigInt(p),v=redsum();
+  function redsum(){return mod(r[i]+r[j],m)}
+  ok(r.every((x,k)=>k===i||k===j||x%m===0n)&&pow(v,(m-1n)/2n,m)===mod(BigInt(c),m));
+  if(!table.has(key))table.set(key,new Set);
+  let S=table.get(key),before=S.size;
+  for(let k=-obj.K;k<=obj.K;k++)if(k&&pow(v*BigInt(k),(m-1n)/2n,m)===m-1n)S.add(k);
+  counts.push([i+1,j+1,p,v,c,S.size-before,S.size]);
+ }
+ let list=[...pairs(seq(n+n%2))];ok(list.every(m=>m.some(e=>table.get(e.join(','))?.size===2*obj.K)));
+ ok(!list.some(m=>m.every(([i,j])=>a[i]+(a[j]||0n)===0n)));
+ return {count:list.length,edges:table.size,counts}
+}
+return {minimum,rotate,primitive,lift,certify,barrier,seed,content,abs,mod,C};
+})();
+if(typeof module!=='undefined')module.exports=Cut;
+</script>
+<script>const cases=[{"n":6,"K":128,"inputs":["556847439450698922380811337799917136462001433982","449611998174202882990358302600790386043872257765","53330079323685122382871450948554575336266644015","427609214089572660397164996030649580979404523595","560637148279676752235995276380089966545358370214","-73999777378345485780271487657670582833819211905","285838076945649338341836015101952086958045679090","346516362968478525333961100973230260931917953527","-104405588194058382057680415148740407084040025971","579370432446286559054115620212588568561087589944"],"content":"12","P":["42749855278757513669830117994479102912942288736668204950068069485559980745558181394586598956105880111108860555772520892597969488302318171556752675961802565968377777831330035571692469227657904956809439564888268596709108403302636787014870115164338200517479691407764747017221193496860663715230112249273352919135397391610493517613781753430456986376046573696445475883959379653581778182840085807856098932848560366136973052205705891132677036814373004141854534121184886564339519734752976665327865648440107641478784396605235400862118186078235582998856962364099892628760786806630864662","463401452743096435110538313310108343208686760446683530188715749611798214011653233111632350380470262264322779033321515707608830497706005663453931287103233537363315237205340158051253015305971386011889333688520713953309825671053030053878248363749840836544674525711960595984774594787104758711013755320444658618322596558261894392990104036187793827003585110843859301786193478708009649397067628630274054229434781942634919955147635919640931116426552493278062202041213664100533977271859336931604160432911600754661940845127033025714608978948298664620592076802723614699516997927427418011","611811688707126362551746285909716822555359644944952764972166687318914633508624629329325853160010266331438833714389985216715222891319742167501978452099166865642219744439997908719415125163983848607681120630898374682601139332842668099504006767473238460197327122715912218336090507815860803390502586453255127671660420425694903520721662812836104498508894431241086769042678147541255168115581691307905782989749781238706370640585316366323101547768327228645836110139542073044984374022635533354946057132598553933947540799894775108517765852174964644350091498961144878928888139089368754046","-786570832968258852613068857188944505167480364563771996382700039045478738394981375535952177106380819970259274552530117245827493851912296575520374940822894855941369883165056211805074785248788371479459153620743710420658163731459405165150903590623585856968747608983111642889668763740622229711125866594283930810030935086603735148847157074004621180637503965363594375383912526404714304479426249858526588497955066487809293403704446203308187524629620407769634961241743451734492605666704506513991391693647422125698230563833741927648179475784059457699008690336963748790346142706963767206","-135658734170658439204744366065082926112135760197396889082836784751067773764720603807033824360251270924648014402713812345016065677859311791923791431385253125437870707657470877788142905519039277707063704612890500605194483083485575913438559288122381784287723042780315070134821063005685629852243650608318831983355484996522053758343874371983090871264922435113060750815370339702336382555964726215722811588384908310954298413682114590713604281444791388397200253413005079306822851360772800958247319243007974467848171315569751914732151305862289669376268702660158959609933112756291112971","543498310668056127147558761457738401506439018213970609912752555665453780228199704577530996440288015955732435338153912050506094085588545774065771003472272221635506782794506900497749426095116703352017445577165410508945948518386684155668385062375798158610479317023645400159482990463007843819818061221258153339777905709889075923691060910009909142665841775702429329534744603885097927124662031898001262327405017768052967837233231612180490054024612536686550828893821698858880308268893150190346940935517324332313041841660375220443210995980744526443355586260416138104067258246302453718"],"cert":[[0,1,5209,-1],[0,1,2521,1],[0,1,73,-1],[0,2,5569,-1],[0,2,1129,1],[0,2,1609,1],[0,3,5881,-1],[0,3,409,1],[0,3,457,1],[0,4,3529,-1],[0,4,1009,1],[0,4,577,1],[0,5,3889,-1],[0,5,1801,1],[0,5,97,-1],[0,5,13,1]]},{"n":7,"K":128,"inputs":["-27886170234442114367593031017769606873415760114153624827964413537808657017039293359267135990939952135","206898371166880997845682221101763295395241212269817507042257484603323307935747147688168893045501916924","-30213131538925599999406014377522251406089809988294990805567908769198591625020471925262697236562094420","155112676415202765519629024012162000998937637004120988396715631838387148600949882141608412853800673768","-163993381003332928040746225584271364841592591990896258238845153305659941730489678537882037228113368015","-149274978549967434193481649798798312504743863815041359871818363403839861539721369404188640460236966775","-108444132293164017779295788850762790636851913793586084370943303638342817767471299964987639634644329059","171913302773246678968657519448451686911431755070028947753258971661378536701070652952955924251318905631","-117060565640515570385657258284081790968858155284609474958920533427958567789890244554122113637265012346","-139822347426677155815777422634537294413750904258582432714471897971240520406533672346846189735887448908","23476001239879965207321711906679777022314993040498687450693698643749947086374516707636326486655916818","-70651742340100532165530089569011218958348823914849643531784295256329510790249194623961038499047511181"],"content":"6","P":["-87400109791118705596918335782287028029437171065381732185565478909077746152218756689714367359730558458431460183355802029991029821399214187050963311831201034793488227206629433633346908055419159741358139388080574938328914234977101487843274440517500554286287060314658652177779264779826581043675203929073880752721169357681711350667907073720225472097150890639819689362982586036075705939444699640800853838156101374684564266369391053359453503426615223313534926620292969318750049868503939206863962721051877955340164449011958240735041778781627660990570151184285052911729748628597899677184908429595330771554237952983401030837339277271009834122787914403505359302225781338367897396490873968885306489621707962263436997246958536042634336713701134626032341327621547228125057718413635188661412319175656822689649894081955058078331507154847488357534445900754857328270759371836260659019693448743542204538587251594192593137093234986689164354472813208689551590943008795970627359915871436620976759897134617556759419850763872594589575101783494709075919934484814068043634565007185185531845879191297211990369206149345202954466431420661325335618467482272396174410082338188338778558138846170049420309069217840929952683513077479840041958408893","-20229482806187430365651184436127424441483217597976581848784760614842991954260933952951979977138456779666725622643063181112594398740446558027520731713548046747261367250330658661632994099890420887267050553199727531186842093920195891106409768265990227829602844784772142787451061238242246180020906847264581427365575915900668036174462943575873544846937503942457108178651118102768457345538702524773383643533523743468931087114355427228036846474866941800603102441933643068278157773219774613131395276904253239404038047023132780703298185659841087865592954465535144603236506914100454368888671412592427660857220291610506404227491028000154623699085623100065292238433394035689764803101042111739649363526490345519365874822353203614413258379640504092833085672375631582988966056034073259092026791441713378443881561244947935814760673921043358123983012663279070765924609795065446652042181209549350666688372366830140894735999971912872923911349955525288385199036142362633996995035569268443524624521291021632199907059363207602938482428964205364241424075681208067793919100930013403332196871063241546962063354159700282502136132870604272236278393043014337111473599488398193045111343722741129505371771242507687129168157142779936566347626545","-16258103460941041136930951294084837952380760231185026626272810476049519937731969703594071319198364472805459368638753154933467347033230435994092531458126058829691204644663780204736489781358178751034613782246178601191791761742900079861903097382761448206493857828677726556040125582695684786280262938398326384274168599104435199576753500194352090635241788815417687153406376758336114169874163872175186218103797189336375704504758420150589504362040532686304031718568810665625757799393431699752161166228070654009662360798062050352362568837548240004868908840290678645677586746513725712362299307397023678629263845959849252120738743797696036341212946912695618548972219075533257022945218062379737451719518579095625637721971398337068201623680946321605949607118762316840292685847582180902032830208082586753556906020776787345516896911361370028574234185824555836101051796947153236864035978500074631872663896037827036670741646804206262212186645527683953763869543225465028816035920582708707359326337626638116378358985868055698928293242835581580539566994308015728787423167053053841893020868137570039763432279169423018204028440884356770294546366762029648108671018359480376098416181641266391724552831212488463353418517189413827233859804","-85194995435027242781933343777584462659710919331145542387200924213010843323018009580263603947176271050782001740880792890445184356929519036477527961327540828811963676443902686211925633274450761753851147682825473177766960989092482602757529842142603837852012582155911961160972512748860896158708577650915908022337259241011833659950218633609773218972213121556142687241595683235192635714581505908969531059226561244222405856143295192838509944574829002001272622748668229389950557265150249857292504864381356934606317101441686954201485797292164041181744655731519349696881468857285342555361331983541670331808848438113188240459453620612251203029199742523695365954141766267808871197029046453886603799309869425259612134416370406525475613721687078707919575556717244949681230797092202891865711408872728362346346735712185135269831406696859504047838273501632369928052326401354155821642390105085237415298752665316763375516481202857777179999915854611418535932403558306036577110898003544680977227605688983894176020961396876445620617002813944084924778888266695356356582008242792641828479797100267663472083764100949775765626929424072522548203048883668002978084222814074559163219639174606309883743907849241628332544895970840599373654262492","6970795792204056229566286993608080429082747214993984316544634149318373232794747077786134546105659113004582778364961811162465199914548763824645024210163635516408619792438227448891034614429127139852966589027129020606442130090495803886833178193261595279776143920764605267684927660299810321704223258779454529727484529162659164250801389066635884336589736824681971867896813891883925683230555161747102799966120857531529622014688151795371860936300419860841158863421691425130011966218381905398038989512295240688722285606533418880452945466217339056200955388559001206646308899741008878459719006938675171658274385088074159299509322779392597590446561080596260587091192059330144549572147521211806848584594295565894716350773586543617809405328849301106002408000838324414627781325268485219844538499003688065832626976692086377670111626177031610215512681126726329107928472550418557714349085947246795250031523955473011509639230996951727786538200884424691629329416863363779578838998567129683003653024778898433769096083907261361385575203746592300677095488731141802688752521238486886914312850781879550728530856033460017499884881127459128547714031390740594115445564552987771087727449037210873723540097737435099963198388937660544826959911","87724054029879089098463226425070784265832654962627179783846392425640809781726862346214728080501740150600202497148068774352363712441551860963500848698984824275034792484395677986946445589421273582225025602226709314598040986279793602354594627057641996591553010416236979764890227362127460981208422987758659358313114575085749259148489011920632759216582642953102560561381848472032611392376224654289064102445013429430176537529585979450311686124757834268638802019714135730281497940489357042253061805660626902576653622276563391584262784002234081779528229730377648188990096288458132831019942700255245843160787186652481213173498945568925905153044389745506204770674444183473361015474169424390053123657254456522449631280457994028529381905903598010509074124588090984450528805027192973485830735924807083143982382774587727743821840018449066667228203184459010292637023348952281398438210977326621549503641267903518327240601645752749784105808895007619988499037891943131919750473428402421541674217480587811284987130243517289326793545960026995893565420772771538972618723917854330337454063677501857279313980059377308271025822840706106384619420143584819799150020971756307005778607072770363270887071018082237214051245695309254742055150087","85414233121880145228610327709871819039620153786105750958346298429870051912168153110117020791253422238896839163735475071598320921109844440811951279350506639916489581949642540590806714175301868230266805627970519983637425239356292894072211848277487253747116836938236016984027032452568502525066414775761523071538534942486753867407096818899188157976457856205436928172178543665865763773842171518695670159475382521451598332584275008718293908769013009509462465948582685055638103689544790380111234635713323051021830494437676021457851071527938287116468014607736915292655195155106298795568188751582759364160889621302369320751998368723593743352265213377822158486954438146483088914961060186045431530596776721168885979599634934998470888954314463077732367609409473958528284180498687294218146820924915412407373246485541122174511945946778733416461425601816214747344637931453189305848278267980153676444707599777899596702619678182654222940820420094836344879551655364459212314682016896650318104980713199258684438698280489134657404151107669365331008058220662581875765268791215120369011132655133904301807313091361132365062756332090043847183176769481886094339010614823238185252886730291773281501515876769838880228282209761299919919040570"],"cert":[[0,1,5209,-1],[0,1,2521,1],[0,1,73,-1],[0,2,5569,-1],[0,2,1129,1],[0,2,1609,1],[0,3,5881,-1],[0,3,409,1],[0,3,457,1],[0,4,3529,-1],[0,4,1009,1],[0,4,577,1],[1,2,3889,-1],[1,2,1801,1],[1,2,97,-1],[1,2,13,1],[1,3,4561,-1],[1,3,1201,1],[1,3,673,1],[1,4,4729,-1],[1,4,3361,1],[1,4,1153,-1],[1,4,37,-1],[2,3,5641,-1],[2,3,601,1],[2,3,313,1],[2,4,3049,-1],[2,4,241,1],[2,4,937,1],[2,4,61,-1],[3,4,4801,-1],[3,4,5281,1],[3,4,1621,1],[3,4,109,1]]}];
+const $=id=>document.getElementById(id),url=new URL(location.href),en=url.searchParams.get('lang')==='en',L=(a,b)=>en?b:a,put=(i,a,b)=>$(i).textContent=L(a,b),node=t=>document.createElement(t);
+const S=Cut, stringify=x=>JSON.stringify(x,(_,v)=>typeof v==='bigint'?String(v):v,2);
+const eq=(a,b)=>a.length===b.length&&a.every((x,i)=>x===b[i]);
+const label=(i,a,b)=>put(i,a,b);
+const Q=[[3,3,3,-1,-2,-2,-4],[1,3,8,-2,-4,-5,-7],[2,-7,-5,-9,-3,6,10],[33,-5,-13,-18,-21,-21,-21]];
+const opts=[L('倍率 1','Scale 1'),L('倍率 3','Scale 3'),L('倍率 6','Scale 6'),L('倍率 1989','Scale 1989')];
+let mode,record=null,original=[],fields=[],timer,token=0;
+document.documentElement.lang=en?'en':'zh-CN';
+put('switch','English','简体中文');put('sections','19 参数公式','19 parameters');put('main','统一计算器','Main calculator');
+if(en){$('sections').href='../sections/?lang=en';$('main').href='../calculator/?n=7&lang=en'}
+put('title','从八立方到七立方','From eight cubes to seven');document.title=$('title').textContent;
+put('about','在八项公式中令最后一项为零。分别核对整数倍率、指定余类和配对割线的限制。','Set the last entry of the eight-cube formula to zero. Check the integer scale, a prescribed residue class and the limits of paired secants.');
+put('r','01　旋转反推','01　Rotation');put('p','02　本原余类','02　Primitive lifts');put('b','03　倍率障碍','03　Cost obstruction');
+put('plabel','素数 p，1009 至 99991','Prime p, 1009 to 99991');put('back','重新加载示例','Reload example');
+put('res','按当前参数输出','Current output');put('copy','复制坐标','Copy output');put('export','导出 JSON','Export JSON');put('load','导入 JSON','Import JSON');put('restore','还原','Reset');put('zero','全设为 0','Zero all');put('calc','重算','Evaluate');
+put('whole','整列编辑','Edit all parameters');put('use','应用整列','Apply list');put('scope','结论范围与复算文件','Scope and files');put('checks','检验记录','Checks');put('read','论文导读','Article');if(!en)$('read').href='../../zh/multicubes/';
+put('meaning','命题 29 计算原始共同旋转的最小非零倍率。定理 30 保证对素因数全大于 1000 的模数，在每个可行本原余类中有无穷多本原值。此处实现单个素数和有限搜索。定理 31 排除在第一步就限定倍率的配对路线。三项结论均未提供对任意七元整数解的独立完整反推。','Proposition 29 gives the least nonzero absolute scale of the raw common rotation. Theorem 30 gives infinitely many primitive values in every admissible primitive class for moduli with all prime factors above 1000. This page uses one prime and a bounded search. Theorem 31 excludes paired recovery with a fixed cost cap on the first move. Full independent integer recovery for seven entries remains open.');
+put('foot','在本地使用 BigInt 运算。示例证书可在下方编辑和复核。','Local BigInt arithmetic. All examples can be edited and checked.');
+function msg(s,err=false){$('msg').textContent=s;$('msg').className=err?'err':''}
+function badge(s,good){$('badge').textContent=s;$('badge').className=good?'':'warn'}
+function parse(s,max=1500){
+ const a=s.trim().replaceAll('−','-').split(/[\s,，;；]+/);
+ if(a.length>25||a.some(i=>!/^[+-]?\d+$/.test(i)||i.replace(/^[+-]/,'').length>max))throw Error('integer');return a.map(BigInt)
+}
+function clear(){
+ token++;clearTimeout(timer);record=null;fields=[];original=[];
+ $('edit').hidden=$('details').hidden=$('batch').hidden=true;
+ for(let key of ['facts','values','cut-note','proof','check','inputs'])$(key).replaceChildren();
+ $('copy').disabled=$('export').disabled=true;badge(L('待核对','Pending'),false);msg('')
+}
+function activate(m,id){
+ mode=m;clear();$('example').replaceChildren();
+ for(let key of ['r','p','b']){$(key).className=m===key?'active':'';$(key).setAttribute('aria-pressed',String(key===m))}
+ $('pr').hidden=m!=='p';$('target').readOnly=m==='b';$('target').rows=m==='b'?5:3;
+ $('details').open=false;
+ const names=m==='b'?[L('六项 · 576 位','Six · 576 digits'),L('七项 · 1214 位','Seven · 1214 digits')]:m==='p'?Q.map((_,i)=>L('余类示例 ','Residue ')+(i+1)):opts;
+ names.forEach((v,i)=>$('example').add(new Option(v,String(i))));
+ $('example').value=String(id);$('prime').value='1009';
+ if(m==='r'){
+  put('head','七项整数解','Seven-term solution');put('desc','输入七个有序整数，先提取整体公因数，再补零并核查全部 840 种排列。下方可修改八个旋转输入，观察最后一项是否仍为零。','Enter seven integers. Remove the content, append zero and test all 840 orders. Edit the eight rotation inputs to see whether the last output stays zero.');
+  put('run','计算最小倍率','Minimize scale');put('more','置零方程与最优配对','Zero equation and best pairing');
+ }else if(m==='p'){
+  put('head','七个目标余数','Seven target residues');put('desc','输入模 p 的非零向量，立方和须为 0 模 p。生成同余的本原整数解，逐项核对余数。','Supply a nonzero vector modulo p whose cube sum vanishes modulo p. Generate a primitive integral solution and compare residues.');
+  put('run','反推本原代表','Lift residues');put('more','逐项余数与固定公式','Residues and formula');
+ }else{
+  put('head','指定的本原解','Certified primitive point');put('desc','这里载入两组大整数和对应的生成证书。核查全部配对及 ±1 至 ±128 的倍率，再由非配对中心重放。','Two stored points with generation certificates. Test every matching and all signed costs up to 128, then replay with a center outside the paired spaces.');
+  put('run','验证并重放','Verify and replay');put('more','展开素数、配对与排除明细','Primes, edges and exclusions');
+ }
+ reload()
+}
+function reload(){
+ const j=Number($('example').value);
+ $('target').value=(mode==='b'?cases[j].P:Q[j]).join(' ');
+ let a=new URL(location.href);a.searchParams.set('mode',mode);a.searchParams.set('case',j);a.searchParams.set('lang',en?'zh':'en');$('switch').href=a.href;
+ search();
+}
+function table(headers,rows){
+ let t=node('table');for(let [i,row] of [headers,...rows].entries()){let a=node('tr');for(let x of row){let b=node(i?'td':'th');b.textContent=String(x);a.append(b)}t.append(a)}
+ $('check').replaceChildren(t)
+}
+function draw(z){
+ let f=record,m=f.mode,y,match=false,basic=eq(z,original),j=f.id;const q=f.target;
+ $('check').replaceChildren();$('proof').textContent='';
+ if(m==='r'){
+  let v=S.rotate(z,f.info.o),d=f.info,r=v.r; y=r;
+  let zero=!r[7],same=eq(r,q.concat(0n)),signed=eq(r,q.concat(0n).map(x=>-x));
+  match=same;
+  badge(same?L('逐项一致','Exact match'):signed?L('整体反号','Opposite sign'):zero?(basic?L('最小绝对倍率 ','Least absolute scale ')+S.abs(d.b):L('第八项为零','Eighth entry zero')):L('第八项非零','Eighth entry nonzero'),same||signed||zero&&basic&&S.abs(d.b)===1n);
+  $('facts').textContent='Σ xᵢ³ = '+S.C(r)+'　·　x₈ = '+r[7];
+  $('cut-note').textContent=basic?(d.zero?L('零向量单独处理。','The zero vector is handled separately.'):L('当前输出等于本原目标的 ','Output equals ')+d.b+L(' 倍。原目标的整体公因数为 ',' times the primitive target. Input content ')+d.g+L('。共检查 840 种，',' . Tested 840 orders, ')+d.nonzero+L(' 种的 H 非零。',' with nonzero H.')):L('已修改输入。八项仍满足立方和为零。只有第八项等于零时才得到七项解。','Inputs edited. The sum of eight cubes is still zero. A seven-term solution requires the last entry to vanish.');
+  put('formula','原始四次旋转的最后一对为 (u,v)。前三对给出 H₀ 和 F₀。右端减左端恰好是第八项。下列配对与 δ 来自初始目标。','The last pair is (u,v). The first three give H₀ and F₀. The right side minus the left side equals entry eight. The order and δ refer to the initial target.');
+  $('proof').textContent=d.o.map(e=>'('+e.map(x=>x+1).join(', ')+')').join('   ')+'\nδ = ('+d.delta.join(', ')+')\nH = '+v.h+'    F = '+v.f+'\n(u²−uv+v²)² = '+v.eq[0]+'\nvH₀+(v−u)F₀ = '+v.eq[1];
+ }else if(m==='p'){
+  let v=S.primitive(z);y=v.r;
+  let p=BigInt(f.p),a=q.map(x=>S.mod(x,p)),b=y.map(x=>S.mod(x,p)),g=S.content(y);match=eq(a,b);
+  badge(match&&g===1n?L('本原且同余','Primitive lift'):match?L('同余','Congruent'):L('余数不同','Residues differ'),match&&g===1n);
+  $('facts').textContent='Σ xᵢ³ = '+S.C(y)+'　·　gcd = '+g;
+  $('cut-note').textContent=L('模 ','Modulo ')+p+L(' 的实际余数为 ',' the actual residues are ')+b.join(', ')+(eq(y,q)?L('。恰好逐项一致。','. Exact equality.'):L('。整数坐标与目标不同。','. The integer coordinates differ from the target.'));
+  put('formula','固定编号 b，取两组切线，正向值为 Tₐ(Z) / 6。固定除数 6 已由输入余类保证。','With fixed b, two tangent inputs give Tₐ(Z) / 6. The input residues ensure divisibility by six.');
+  $('proof').textContent='A = ('+v.a.join(', ')+')\nZ = ('+v.b.join(', ')+')';
+  table([L('位置','Slot'),L('目标余数','Target'),L('实际余数','Output')],a.map((x,i)=>[i+1,x,b[i]]))
+ }else{
+  let o=cases[j],v=S.barrier(o,z);y=v.r;match=eq(y,q);let c=f.info;
+  badge(match?L('逐项一致','Exact match'):L('坐标已改变','Output changed'),match);
+  $('facts').textContent='Σ xᵢ³ = '+S.C(y)+'　·　gcd = '+S.content(y);
+  $('cut-note').textContent=match?L('原解的全部 '+c.count+' 种配对均排除 256 个带符号倍率。生成公式采用非配对中心。','All '+c.count+' matchings exclude 256 signed costs. The generator uses a different center.'):L('新坐标仍满足立方和为零。原倍率证书仅对应上方指定的目标。','The cube sum remains zero. The exclusion certificate applies only to the initial target.');
+  $('formula').textContent=L('原目标的每种配对都含有表中的一条边。对边外坐标为零的模 p 余类，配对和与 κ 的平方类必须一致，或 κ 为 0 模 p。末列统计这条边累计排除的带符号倍率个数。','For the initial target every matching contains a listed edge. With all other coordinates zero mod p, the edge sum and κ must have the same square class or κ must vanish mod p. The last column is cumulative for that edge.');
+  $('proof').textContent=L('固定除数 ','Fixed divisor ')+o.content+'    b = '+o.inputs.map(x=>S.mod(BigInt(x),BigInt(o.content))).join(' ')+L('\n当前中心 A = ','\nCurrent center A = ')+v.a.join(' ');
+  table([L('边','Edge'),'p',L('对和 mod p','Sum mod p'),'χ',L('新增','New'),L('累计','Total')],c.counts.map(([i,j,...w])=>[i+'–'+j,...w]))
+ }
+ $('values').replaceChildren();
+ y.forEach((x,i)=>{let d=node('div'),l=node('small'),k=node('span');d.className='tile num'+(x<0n?' neg':'')+(String(x).length>11?' long':'');l.textContent='x'+(i+1);k.textContent=String(x);d.append(l,k);$('values').append(d)});
+ f.z=z;f.output=y;$('list').value=z.join(' ');$('copy').disabled=$('export').disabled=false;
+}
+function edit(){
+ clearTimeout(timer);
+ try{let v=fields.map(i=>{let a=parse(i.value,3000);if(a.length!==1)throw Error();return a[0]});draw(v);msg(L('已用当前输入重算。','Recomputed using current inputs.'))}
+ catch{msg(L('请在每格填写一个整数。','Enter one integer per field.'),true);$('copy').disabled=$('export').disabled=true}
+}
+function set(z){if(z.length!==fields.length)throw Error();fields.forEach((x,i)=>x.value=String(z[i]));edit()}
+function init(f,z){
+ record=f;original=z.slice();
+ $('edit').hidden=$('details').hidden=$('batch').hidden=false;
+ $('editTitle').textContent=(mode==='r'?L('旋转输入','Rotation inputs'):L('自由整数','Free integers'))+' · '+z.length;
+ $('explain').textContent=mode==='r'?L('修改任意值后会重算全部八项。保持七项解需要满足下方置零方程。','Changes recompute eight outputs. A seven-term answer requires the equation below.'):L('每个输入均可自由修改。新解的本原性、余数或原目标命中情况会重新检查。','Every integer is editable. Primitivity, residues or equality are checked after each change.');
+ let names=mode==='r'?['x₁','y₁','x₂','y₂','x₃','y₃','u','v']:mode==='p'?['v₁','v₂','v₃','K₁₂','K₁₃','K₂₃','x₁','x₂','x₃','x₇']:z.length===10?['U₁','U₂','U₃','U₄','U₅','X₁','X₂','X₃','X₅','X₆']:['U₁','U₂','U₃','U₄','U₅','U₇','X₁','X₂','X₃','X₅','X₆','X₇'];
+ let d=node('div');d.className='fields';$('inputs').replaceChildren(d);
+ z.forEach((v,i)=>{let l=node('label'),a=node('input');a.value=String(v);a.spellcheck=false;
+ l.textContent=(i+1)+'  '+(mode==='p'?(i<10?'A · ':'Z · '):'')+names[i%names.length];l.append(a);d.append(l);fields.push(a);
+ a.oninput=()=>{clearTimeout(timer);$('export').disabled=$('copy').disabled=true;timer=setTimeout(edit,170)};a.onkeydown=e=>{if(e.key==='Enter')edit()}});
+ draw(z)
+}
+function search(imported){
+ clear();
+ try{
+  let j=Number($('example').value),q=parse($('target').value,mode==='r'?160:1500),p=Number($('prime').value),f={mode,id:j,target:q,p:mode==='p'?p:0},z;
+  if(mode==='r'){
+   if(q.length!==7||S.C(q))throw Error('cube');
+   f.info=S.minimum(q);z=f.info.x;
+  }else if(mode==='p'){
+   let a=S.lift(q,p);z=a.z;
+  }else{let o=cases[j];if(!eq(q,o.P.map(BigInt)))throw Error('cert');f.info=S.certify(o);z=S.seed(o)}
+  init(f,z);
+  if(imported){
+   let u=parse(imported.inputs.join(' '),3000);set(u);
+   if(!eq(record.output,parse(imported.output.join(' '),45000)))throw Error('import');
+  }
+  msg(imported?L('导入记录已重放。','Record replayed.'):mode==='b'?L('已核查每条同余和全部配对。','Checked all residues and matchings.'):mode==='p'?L('已验算立方和、本原性和七个余数。','Checked the cube sum, primitivity and all seven residues.'):L('已核对八项立方和及置零方程。','Verified the cube sum and the zero equation.'))
+ }catch(e){
+  clear();
+  const errors={integer:L('检查整数格式。旋转模式每项最多 160 位，其他模式 1500 位。','Check integer syntax. Rotation allows 160 digits per entry, other modes 1500.'),cube:L('需要七个整数，且立方和为零。','Enter seven integers whose cubes sum to zero.'),prime:L('需要 1009 至 99991 的素数。','Enter a prime from 1009 to 99991.'),residue:L('目标模 p 不能为全零，且立方和须为 0 模 p。','Supply a nonzero vector with cube sum 0 modulo p.'),tries:L('本次有限搜索未命中，无法据此排除解。','The bounded search missed. This is inconclusive.')};
+  msg(errors[e.message]||L('未能重放。请检查数据。','Replay failed. Check your data.'),true)
+ }
+}
+$('run').onclick=()=>search();$('back').onclick=reload;$('example').onchange=reload;
+$('target').oninput=$('prime').oninput=()=>{clear();msg(L('请按当前输入重新计算。','Recompute using the current input.'))};
+$('restore').onclick=()=>set(original);$('zero').onclick=()=>set(original.map(()=>0n));$('calc').onclick=edit;
+$('use').onclick=()=>{try{set(parse($('list').value,3000))}catch{msg(L('检查整数个数与格式。','Check the number and format of integers.'),true)}};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(record.output.join(' '));msg(L('已复制结果。','Copied.'))}catch{msg(L('无法使用剪贴板，可导出 JSON。','Clipboard unavailable. Export JSON instead.'),true)}};
+$('export').onclick=()=>{let r=record,data=stringify({version:'cut-1',mode:r.mode,id:r.id,p:r.p,target:r.target,inputs:r.z,output:r.output});
+ let a=node('a');a.href=URL.createObjectURL(new Blob([data],{type:'application/json'}));a.download='cubes-'+mode+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),500)};
+$('load').onkeydown=e=>{if(e.key==='Enter'||e.key===' ')$('import').click()};
+$('import').onchange=async e=>{let t=++token,file=e.target.files[0];e.target.value='';if(!file)return;
+ try{if(file.size>2000000)throw Error();let o=JSON.parse(await file.text());if(token!==t)return;
+ if(o.version!=='cut-1'||!['r','p','b'].includes(o.mode)||!Number.isInteger(o.id)||o.id<0||o.id>(o.mode==='b'?1:3)||![o.target,o.inputs,o.output].every(a=>Array.isArray(a)&&a.length<=25&&a.every(x=>typeof x==='string'&&/^-?\d+$/.test(x))))throw Error();
+ activate(o.mode,o.id);$('target').value=o.target.join(' ');$('prime').value=o.mode==='p'?String(o.p):'1009';search(o)
+ }catch{clear();msg(L('请导入本页面导出的 JSON。','Please select JSON exported by this page.'),true)}};
+for(let m of ['r','p','b'])$(m).onclick=()=>activate(m,m==='r'||m==='b'?1:0);
+let key=url.searchParams.get('mode')||'r';if(!['r','p','b'].includes(key))key='r';
+let idx=Number(url.searchParams.get('case')??(key==='p'?0:1));
+activate(key,Number.isInteger(idx)&&idx>=0&&idx<=(key==='b'?1:3)?idx:0);
+</script></body></html>
