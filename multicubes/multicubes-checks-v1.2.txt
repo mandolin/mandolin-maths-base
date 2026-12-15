@@ -1,0 +1,33 @@
+10 P (5, -15, -9, -10, 19, 23, 25, 12, -24, -26) info {'g': 1, 'a': [-10, -19, 42, 37, -50], 'u': [20, 1, -4, 13, 2], 'v': [1, 1, 1, 1, 1], 'c': -6}
+M 144 inputs 22 nodes 618
+exact recovery and 70 random integer tests OK
+10g P (-8, 1, 1, 1, 1, 2, 5, 5, 5, 5) info {'g': 6, 'a': [-1, 1, 1, 1, 1], 'u': [-10, -4, -4, -4, -4], 'v': [1, 0, 0, 0, 1], 'c': 6}
+M 144 inputs 22 nodes 581
+exact recovery and 70 random integer tests OK
+12 P (41259, -41269, -2233, 2261, 4, -1, -19493, 19486, -40487, 2236, -2262, 40499) info {'D': [81, 6561], 'h': [-182259, -44345799], 'c': -40669853253264, 'e': 18}
+M 12571608444280461689100430787239344650364349584807814671294253715896449446900089724290854105490857828822856023146496 inputs 103 nodes 3317
+exact recovery and 70 random integer tests OK
+16 P (-27, 2562, 6, -2550, -1267, 1308, 4, -9, -3, -2588, 2556, 5, -26, 19, 2561, -2551) info {'D': [81], 'h': [-11583], 'c': 708588, 'e': 18}
+M 2778146948724569113512799974260736 inputs 158 nodes 4025
+exact recovery and 70 random integer tests OK
+Section 9 10 P (-7, -5, -16, 15, 6, 8, 10, 2, 13, -14) {'D': [737, 62162], 'c': 594969949515781920, 'e': 1} inputs 69 ops 2288
+Exact recovery of three scales and 45 integer substitutions OK
+Section 9 11 P (9, 13, -7, 11, -10, -3, -6, 2, 4, -14, 1) {'D': [557, 8782], 'c': 9427143980096448, 'e': 1} inputs 163 ops 8406
+Exact recovery of three scales and 45 integer substitutions OK
+10 inputs before scale 68 nonzero mod 1000000007 25
+11 inputs before scale 162 nonzero mod 1000000007 25
+12 inputs before scale 102 nonzero mod 1000000007 25
+13 inputs before scale 240 nonzero mod 1000000007 25
+14 inputs before scale 133 nonzero mod 1000000007 25
+15 inputs before scale 411 nonzero mod 1000000007 25
+16 inputs before scale 168 nonzero mod 1000000007 25
+17 inputs before scale 637 nonzero mod 1000000007 25
+18 inputs before scale 207 nonzero mod 1000000007 25
+19 inputs before scale 918 nonzero mod 1000000007 25
+20 inputs before scale 250 nonzero mod 1000000007 25
+21 inputs before scale 1254 nonzero mod 1000000007 25
+22 inputs before scale 297 nonzero mod 1000000007 25
+23 inputs before scale 1645 nonzero mod 1000000007 25
+Squared minors, selected determinant: 268435456
+All twenty triples passed.
+Odd-block local example: corrected signs passed. Old signs give the zero vector.

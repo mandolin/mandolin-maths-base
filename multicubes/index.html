@@ -18,14 +18,14 @@
   <main class="shell">
     <article class="reading">
       <h1>Polynomial parametrizations of zero sums of cubes in six or more variables</h1>
-      <p class="meta">Wang Mite · Preprint v1.1 · <time datetime="2026-12-15">15 December 2026</time></p>
+      <p class="meta">Wang Mite · Preprint v1.2 · <time datetime="2026-12-15">15 December 2026</time></p>
       <p class="equation">x₁³ + ⋯ + xₙ³ = 0 &nbsp; (n ≥ 6)</p>
       <ul class="resources">
-        <li><a href="multicubes-v1.1-en.pdf">Paper · PDF</a></li>
-        <li><a href="multicubes-v1.1-en.tex">LaTeX source</a></li>
-        <li><a href="multicubes-v1.1.bib">BibTeX</a></li>
-        <li><a href="multicubes-verify-v1.1.py">Section 8 · Python</a></li>
-        <li><a href="multicubes-checks-v1.1.txt">Run log</a></li>
+        <li><a href="multicubes-v1.2-en.pdf">Paper · PDF</a></li>
+        <li><a href="multicubes-v1.2-en.tex">LaTeX source</a></li>
+        <li><a href="multicubes-v1.2.bib">BibTeX</a></li>
+        <li><a href="multicubes-verify-v1.2.py">Sections 8–9 · Python</a></li>
+        <li><a href="multicubes-checks-v1.2.txt">Run log</a></li>
       </ul>
       <section>
         <h2>Online calculators</h2>
@@ -34,19 +34,26 @@
           <li><a href="calculator/?lang=en">All term counts</a></li>
         </ul>
         <p>The twelve-cube page opens with the example from page 18. Choose “Check &amp; recover” and then “Recover” to inspect both secants. For shorter numbers choose “12-term blocks · M = 1”. The general calculator checks sums with 4 to 2,000 terms.</p>
+        <p><strong>General recovery remains in progress.</strong> The implementation goal requires editable inputs and recovery of an index in the uniform finite family from any ordered integral solution, with exact coordinate comparison and independent replay. Editors support direct lookup, bulk input and undo. Presets, target-specific classes and bounded searches alone do not meet this goal.</p>
         <p>Both calculators use local integer arithmetic with downloadable, replayable certificates. If the chosen centers miss, a target-specific residue class may still work. Each result identifies the method used. Finite checks cannot prove coverage.</p>
       </section>
       <section>
-        <h2>New in v1.1 · Theorem 3 from twelve variables on</h2>
+        <h2>New in v1.2 · Theorem 14 for ten and eleven variables</h2>
+        <p><a href="multicubes-v1.2-en.pdf#page=19">Section 9</a> extends the direct construction to ten and eleven variables, independently of the simultaneous divisibility theorem. A moving line on the Segre cubic occupies six slots. Cross pairs preserve the successive quadratic ranks 3, 4 and 5. The six-slot block has an additional linear constraint, so it does not settle the unrestricted six-variable case.</p>
+        <p>Each principal map has 69 inputs for ten variables and 163 for eleven. <a href="multicubes-v1.2-en.pdf#page=25">Page 25</a> gives two inverse examples. The Python script also checks the determinant for fifteen coefficient columns, all twenty triples and nonprimitive multiples.</p>
+        <p><strong>Correction to v1.1.</strong> The local odd-block example in Section 8.2 needs the auxiliary vector (1, 1, 0, …). The old choice (1, −1, 0, …) gave zero. The corrected functional is 2(a² − b²). The twelve-variable example uses only even blocks and is unchanged.</p>
+      </section>
+      <section>
+        <h2>Theorem 3 from twelve variables on</h2>
         <p>For every fixed n ≥ 12 a finite family of integer polynomials covers every ordered integral solution, including zero and nonprimitive points. All parameters in each map range freely over the integers. Evaluation uses only addition, subtraction and multiplication. The construction is independent of Grechuk’s simultaneous divisibility theorem.</p>
-        <p><a href="multicubes-v1.1-en.pdf#page=11">Equations (14)–(15) on page 11</a> give the formulas. With r = n − 8, the blocks change from (4, 4, r) to (2, 2, 4, r) and finally (2, 2, 2, 2, r). Two secants and a tangent give a controlled multiple. Fixed residue classes absorb that multiple into the coefficients. <a href="multicubes-v1.1-en.pdf#page=12">Equation (17)</a> proves exact recovery.</p>
-        <p><a href="multicubes-v1.1-en.pdf#page=18">The twelve-variable example on page 18</a> has 103 integer inputs. The check retains the tangent center’s content of 18 and verifies every output coordinate. Sections 8.4–8.6 give terminating procedures for the finite index bounds. The full tables have not been computed. The paper gives no practical running-time bound for inversion.</p>
+        <p><a href="multicubes-v1.2-en.pdf#page=11">Equations (14)–(15) on page 11</a> give the formulas. With r = n − 8, the blocks change from (4, 4, r) to (2, 2, 4, r) and finally (2, 2, 2, 2, r). Two secants and a tangent give a controlled multiple. Fixed residue classes absorb that multiple into the coefficients. <a href="multicubes-v1.2-en.pdf#page=12">Equation (17)</a> proves exact recovery.</p>
+        <p><a href="multicubes-v1.2-en.pdf#page=18">The twelve-variable example on page 18</a> has 103 integer inputs. The check retains the tangent center’s content of 18 and verifies every output coordinate. Sections 8.4–8.6 give terminating procedures for the finite index bounds. The full tables have not been computed. The paper gives no practical running-time bound for inversion.</p>
       </section>
       <section>
         <h2>From a direction to an integral point</h2>
         <p>Given a nonzero integral solution P, can a finite list of integer polynomial maps attain some nonzero multiple of P? Can such a list attain P itself? We treat these questions separately. For each fixed n the list is finite, and every input parameter ranges independently over the integers.</p>
         <p><strong>Theorem 1 gives direction coverage.</strong> For every n ≥ 6 all outputs solve the equation, and some nonzero integer multiple of every nonzero solution occurs. This result is independent of Grechuk’s simultaneous divisibility theorem.</p>
-        <p><strong>Theorem 2 gives conditional exact coverage.</strong> Using the exponent-one, nonzero-target-modulus case of <a href="https://hexagonmath.org/pdf/2610.00569v3#page=15">Theorem 6.1 in Bogdan Grechuk’s preprint v3</a>, we obtain every ordered integral solution, including nonprimitive points and zero. Evaluation requires no filtering or division by a variable quantity. For 6 ≤ n ≤ 11 exact coverage here still uses this external result. The direct formula starts at twelve variables.</p>
+        <p><strong>Theorem 2 gives conditional exact coverage.</strong> Using the exponent-one, nonzero-target-modulus case of <a href="https://hexagonmath.org/pdf/2610.00569v3#page=15">Theorem 6.1 in Bogdan Grechuk’s preprint v3</a>, we obtain every ordered integral solution, including nonprimitive points and zero. Evaluation requires no filtering or division by a variable quantity. For 6 ≤ n ≤ 9 exact coverage here still uses this external result. The direct formula starts at ten variables.</p>
       </section>
       <section>
         <h2>Why seven variables need a separate argument</h2>
@@ -56,8 +63,9 @@
       </section>
       <section>
         <h2>Status and checks</h2>
-        <p>The five-variable case remains open here. This version is a preprint for scrutiny. It has no full formal verification. The v1.1 Python script checks integer circuits, inverse examples and finite-field samples using the standard library. It does not establish strong approximation or completeness. The new argument awaits independent review.</p>
+        <p>The five-variable case remains open here. This version is a preprint for scrutiny. It has no full formal verification. The v1.2 Python script checks integer circuits, inverse examples and finite-field samples using the standard library. It does not establish strong approximation or completeness. The new argument awaits independent review.</p>
         <p>This work continues the study of the <a href="../four-cubes/index.html">four-cube equation</a>. OpenAI ChatGPT and Codex were used extensively in developing arguments, especially the specialization and seven-variable norm arguments, and in literature searches, checks and drafting. This collaboration also covered the direct construction in Section 8.</p>
+        <p>Archive v1.1 · <a href="multicubes-v1.1-en.pdf">Paper</a> · <a href="multicubes-v1.1-en.tex">Source</a> · <a href="multicubes-verify-v1.1.py">Checks</a> · <a href="multicubes-checks-v1.1.txt">Log</a></p>
         <p>Archive v1.0 · <a href="multicubes-v1.0-en.pdf">Paper</a> · <a href="multicubes-v1.0-en.tex">Source</a> · <a href="multicubes-verify-v1.0.py">Earlier checks</a> · <a href="multicubes-checks-v1.0.txt">Log</a></p>
         <p><a href="../zh/multicubes/index.html" hreflang="zh-CN">中文导读</a> · <a href="../research/index.html">Research index</a></p>
       </section>
