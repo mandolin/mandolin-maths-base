@@ -17,7 +17,7 @@
 <div class="bar casebar" id="cases"></div>
 <div class="layout">
 <section class="card form"><h2 data-en="1 · Target and center">1　目标解与配对中心</h2>
-<div class="bar mix"><label for="idx" data-en="Family index j">样本序号 j</label><input id="idx" value="0" inputmode="numeric"><button id="load" data-en="Load sample">载入样本</button><div class="hint" data-en="§20.5 · t = 11 + 8940j. These inputs only set the example.">§20.5　t = 11 + 8940j。序号只用于生成样本。</div></div>
+<div class="bar mix"><label for="idx" data-en="Family index j">样本序号 j</label><input id="idx" value="0" inputmode="numeric"><button id="load" data-en="Load sample">载入样本</button><div id="sampleRule" class="hint" aria-live="polite"></div></div>
 <label for="target" data-en="Ordered target · 6 or 7 integers">有序目标解　6 或 7 个整数</label><textarea id="target" rows="2" spellcheck="false"></textarea>
 <label for="center" data-en="Paired center A · same length">配对中心 A　与目标等长</label><textarea id="center" rows="2" spellcheck="false"></textarea>
 <div class="bar"><button class="primary" id="solve" data-en="Recover parameters">反推参数</button><button id="first" data-en="Choose a center (§19.4)">按定理 39 选中心</button><button id="find" data-en="Search small weights">试小权重</button></div>
@@ -702,6 +702,7 @@ function load(i){
   let h=int($('idx').value);if(h<0n)throw Error(L('样本序号须非负。','Use a nonnegative index.'));
   kind=i;let n=i%2?7:6,t=i===4?20n+2n*h:11n+8940n*h;
   const {X:x,A:a}=i===4?((v)=>({X:v.P,A:v.A}))(extra(t)):(i<2?family:family2)(n,t);
+  put('sampleRule',(i===4?'§20.6 · t = 20 + 2j':'§19.5 · t = 11 + 8940j')+L('。序号只用于生成样本。','. The index only changes the example.'));
   $('target').value=x.join(', ');$('center').value=a.join(', ');
   [...$('cases').children].forEach((b,j)=>b.setAttribute('aria-pressed',String(i===Number(b.dataset.sample))));
   $('lang').setAttribute('href','?case='+i+'&lang='+(en?'zh':'en'));
