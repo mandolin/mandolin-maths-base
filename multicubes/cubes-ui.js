@@ -1,7 +1,7 @@
-(function(){
 'use strict';
+(function mount(cache=new Map(),address=location.href,initialMode="make"){
 const $=s=>document.getElementById(s),math=CubeMath,branch=cubeBranches;
-const only=document.body.dataset.page==='12',url=new URL(location.href),en=url.searchParams.get('lang')==='en';
+const only=document.body.dataset.page==='12',url=new URL(address),en=url.searchParams.get('lang')==='en';
 const l=(c,e)=>en?e:c,str=x=>String(x),json=x=>JSON.stringify(x,(_,v)=>typeof v==='bigint'?String(v):v,2);
 const h=x=>str(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const range=n=>Array.from({length:n},(_,i)=>i);
@@ -16,12 +16,16 @@ const raw12=branch[12].label;
 const defaultBlock=()=>({kind:'block',n:12,M:BigInt(raw12.M),layout:raw12.layout,b:raw12.b.map(BigInt),u:Array(102).fill(0n),g:1n});
 const small12=()=>({...defaultBlock(),M:1n,b:Array(102).fill(0n),u:[0,1,-1,-1,1,-1,-1,1,0,1,-1,1,1,-1,1,1,1,0,1,-1,1,1,0,-1,1,-1,1,0,0,1,0,0,0,-1,0,0,0,0,-1,1,0,0,0,1,0,0,-1,-1,0,0,-1,1,1,0,0,-1,-1,-1,0,1,0,1,-1,1,0,-1,-1,1,0,0,0,0,0,1,-1,0,1,-1,0,1,1,-1,0,-1,-1,-1,1,-1,1,0,0,-1,-1,1,0,1,1,0,-1,-1,-1,1].map(BigInt)});
 const theta=d=>d.kind==='fixed'?branch[d.n].label:d;
-const kind=d=>d.kind==='fixed'?l('固定编号','Fixed branch')+' · '+d.n:(d.kind==='simple'?l('小整数构造','Small-input family'):d.kind==='block'?l('十二项分组公式','12-term block map'):l('目标专用余类','Target residue class')+' · '+d.kind);
-const about=l('可独立输入正负整数和零。生成后逐项计算立方，检查总和。','Use negative integers, positive integers or zero. Each cube is checked in the browser.');
+const kind=d=>d.kind==='general'?l('完整分组','Section 8 blocks'):d.kind==='compact'?l('奇数项简化分组','Odd blocks without swaps'):d.kind==='fixed'?l('固定编号','Fixed branch')+' · '+d.n:(d.kind==='simple'?l('小整数构造','Small-input family'):d.kind==='block'?l('十二项分组公式','12-term block map'):l('目标专用余类','Target residue class')+' · '+d.kind);
+const about=only?l('可编辑全部 103 个自由参数，按组定位，逐项复算。','Edit all 103 free inputs and check every term.'):l('4–2,000 项可验算与生成简式。第 8 节分组公式支持 12–120 项。','Check sums and try simple formulas for 4–2,000 terms. Section 8 blocks support 12–120.');
 const big=l('使用 BigInt 在本机计算，不上传输入。','Exact BigInt arithmetic. Your inputs stay on this device.');
-let d=math.preset(n),current=null,verified=null,mode='make',timer;
+function startPreset(n){
+ if(n>=12&&n<=120&&!branch[n])return CubeGeneral.preset(n,n%2?'compact':'general');
+ return math.preset(n);
+}
+let d=startPreset(n),current=null,mode='make',timer;
 const settings=l('分组与编号','Branch data'),certName=l('下载证书','Save certificate');
-const termSwitch=only?'':'<div id="chooser"><label for="size">'+l('项数','Terms')+'</label><input type="number" id="size" min="4" max="2000" value="'+n+'">'+[6,8,10,12,16].map(k=>'<button class="chip" data-n="'+k+'">'+k+'</button>').join('')+'<button id="apply">'+l('切换','Apply')+'</button></div>';
+const termSwitch=only?'':'<div id="chooser"><label for="size">'+l('项数','Terms')+'</label><input type="number" id="size" min="4" max="2000" value="'+n+'">'+[6,8,10,12,13,16,30,100].map(k=>'<button class="chip" data-n="'+k+'">'+k+'</button>').join('')+'<button id="apply">'+l('切换','Apply')+'</button></div>';
 $('app').innerHTML=`
 <header><div class="wide"><a class="brand" href="${en?'../../index.html':'../../zh/index.html'}">Mandolin Maths Base</a><nav><a href="${route}">${l('论文','Paper')} ↗</a><a href="${h(alt.href)}" id="lang" lang="${en?'zh-CN':'en'}">${l('English','中文')}</a></nav></div></header>
 <main class="wide">
@@ -37,12 +41,17 @@ ${termSwitch}
 </div>
 <section class="foot"><h2>${l('如何理解结果','How to read the result')}</h2>
 <p>${l('绿色校验表示当前向量的立方和精确等于零。下方提供整数运算的重放数据。有限次计算无法证明全覆盖。','A green check means the displayed vector has zero cube sum exactly. A certificate records inputs for replay. A finite test cannot prove coverage.')}</p>
-<p>${l('论文 v1.1 的定理 3 对每个固定的 n ≥ 12 给出有限套整式与反推论证。这里直接执行选定分支，未枚举全部编号。十项是专项例子，十六项采用另一个单割线分支。','Theorem 3 of v1.1 gives a finite family and inverse argument for each fixed n ≥ 12. This tool evaluates selected branches without enumerating the entire list. Ten terms use a separate example. Sixteen terms use a one-secant variant.')}</p>
+<p>${l('论文 v1.1 的定理 3 对每个固定的 n ≥ 12 给出有限套整式与反推论证。这里直接执行选定分支，未枚举全部编号。十项固定编号是专项例子，十六项固定编号采用另一种单割线分支。第 8 节的通用分组选 M = 1、b = 0。','Theorem 3 of v1.1 gives a finite family and inverse argument for each fixed n ≥ 12. This tool evaluates selected branches without enumerating the entire list. The fixed presets for 10 and 16 terms use a separate example and a one-secant variant, respectively. General Section 8 blocks use M = 1 and b = 0.')}</p>
 <details><summary>${l('公式和反推范围','Formulas and inverse scope')}</summary>
 <p>${l('记 C(X) = Σxᵢ³，B(X,Y) = Σxᵢ²yᵢ。十二项取三组、四组、五组中心，依次记作 A、A′、V。用斜对称矩阵 K 取 X = K(Vᵢ²)，再算 G = 3B(X,V)X − C(X)V。','Write C(X) = Σxᵢ³ and B(X,Y) = Σxᵢ²yᵢ. In twelve variables, A, A′, V use three, four and five blocks respectively. With K skew-symmetric, set X = K(Vᵢ²), then G = 3B(X,V)X − C(X)V.')}</p>
 <p class="eq">T<sub>A</sub>(X) = B(A,X)X − B(X,A)A<br>F = T<sub>A</sub>(T<sub>A′</sub>(G)) &nbsp; · &nbsp; P = g F(b + M u) / M</p>
 <p>${l('编号固定后，F(b)/M 为整数常量。其余部分用差分乘法展开，正向输入仅参与加减乘。用自选中心反推时，按原尺度重算并逐项比较。网页只尝试指定的中心，不自动穷举全部中心。','For a fixed label, F(b)/M is an integer constant. The remaining polynomial uses addition, subtraction and multiplication. Recovery checks the chosen centers and compares each coordinate at the original scale. The browser does not search all centers.')}</p>
 <p>${l('小整数模式在偶数项用 R，奇数项用相邻差确定配对和并作切线。快速反推先约去目标公因数。偶数项取 R(P)=H(P)P，必要时交换两个位置，再为这一目标选 M=|H|。奇数项仅尝试去掉零坐标，或选择等于全体坐标和的单项并满足切线条件。快速反推的编号取决于目标，未给统一上界。','Small inputs use R for even n or a tangent map with cyclic differences as pair sums for odd n. Fast recovery removes the content. For even n use R(P)=H(P)P, swapping entries when needed, then M=|H|. For odd n this shortcut tries removing a zero or finding a singleton equal to the total with a nonzero tangent factor. Labels depend on the target, without a uniform bound.')}</p>
+</details>
+<details><summary>${l('编辑、筛选与导出','Editing, filters and export')}</summary>
+<p>${l('输入全局编号（如 #37）或名称（如 K[1,2]）后按回车。点击每格的 ↗ 可以查看及编辑完整整数。↑ ↓ 可加减 1。↶ 可恢复单项初值。','Enter an index such as #37 or a name such as K[1,2] and press Enter. Use ↗ for full-length editing, ↑ ↓ for steps of 1 and ↶ to revert one input.')}</p>
+<p>${l('“全部”包含组内参数和最后的倍率 g。批量编辑和复制作用于所选组中全部匹配项，跨越分页。随机参数更改所有组。改动记录以当前分支初值为准，切换公式、项数或语言会在本页暂留编辑记录。刷新、重放或离开本页前请保存证书。','All includes the final scale g. Bulk edit and copy use the entire filtered selection across pages. Randomize affects every group. Changes refer to the initial inputs of this branch. Switching formulas, term counts or language keeps edits in this tab. Save a certificate before refreshing, replaying or leaving the page.')}</p>
+<p>${l('参数名称及矩阵下标从 1 开始。A、A′、V 分别是两组割线中心和切线中心，K[i,j] 表示斜对称矩阵的上三角元素。编号常量 M、b 及分组顺序另列，改动自由参数时保持不变。','Input numbers and matrix indices start at 1. A and A′ are the secant centers, V is the tangent center and K[i,j] is an upper entry of a skew matrix. Branch constants M, b and the layout stay fixed when the free inputs change.')}</p>
 </details>
 <a href="../multicubes-v1.1-en.pdf#page=11">${l('第 11 页 · 分层公式','Page 11 · Formula')}</a> &nbsp; · &nbsp; <a href="../multicubes-v1.1-en.pdf#page=18">${l('第 18 页 · 算例','Page 18 · Example')}</a> &nbsp; · &nbsp; <a href="${route}">${l('论文与源稿','Paper and source')} →</a></section>
 <div role="status" id="toast"></div>
@@ -63,63 +72,380 @@ function list(s,len,max=150000){
 }
 function setSize(k){
  if(k<4||k>2000||!Number.isInteger(k)){msg(l('项数可取 4 到 2000。','Choose between 4 and 2,000 terms.'));return}
- n=k;d=math.preset(n);verified=null;current=null;
+ if(k===n){$('size').value=n;return}
+ stash();n=k;restore();
  if(!only){$('size').value=n;const u=new URL(location.href);u.searchParams.set('n',k);history.replaceState({},'',u);u.searchParams.set('lang',en?'zh':'en');$('lang').href=u.href}
- panel(mode);
+ panel(mode);restoreForm();
 }
+const groupedType=k=>k==='general'||k==='compact';
+const canUse=(k,size)=>size>=12&&size<=120&&(k==='general'||(k==='compact'&&size%2===1));
 function groupRanges(state){
- if(state.kind==='block'||state.kind==='fixed'&&n===12)return [['A',15],['A′',12],['V',9],['K',66]];
- if(state.kind==='fixed'&&n===16)return [['A',20],['V',17],['K',120]];
- if(state.kind==='fixed'&&n===10)return [['v',5],['K',10],['g₀',1],['u',5]];
+ if(groupedType(state.kind))return CubeGeneral.groups(state.n,state.kind);
+ if(state.kind==='block'||state.kind==='fixed'&&state.n===12)return [['A',15],['A′',12],['V',9],['K',66]];
+ if(state.kind==='fixed'&&state.n===16)return [['A',20],['V',17],['K',120]];
+ if(state.kind==='fixed'&&state.n===10)return [['v',5],['K',10],['g₀',1],['u',5]];
  return [[state.kind==='simple'?'t':'u',state.u.length]];
 }
 const labelText=state=>{
  const v=theta(state);if(!v.M)return '';
- return '<details class="label"><summary>'+settings+'</summary><p>'+l('坐标编号从 0 开始。','Coordinate indices start at 0.')+'</p><p>M = '+h(v.M)+'</p><p>b = ('+h(v.b.join(', '))+')</p><p>'+h(json(v.layout||v.order).replace(/\s/g,''))+'</p></details>';
+ return '<details class="label"><summary>'+settings+'</summary><p>'+l('以下是固定编号常量。布局中的坐标从 0 起算，编辑器中的参数从 1 起算。','These are constants of the selected branch. Layout slots start at 0. Editable inputs start at 1.')+'</p><p>M = '+h(v.M)+'</p><p>b = ('+h(v.b.join(', '))+')</p><p>'+h(json(v.layout||v.order).replace(/\s/g,''))+'</p></details>';
 };
-function make(){
- const inputSelect=(branch[n]?'<option value="fixed">'+l('固定编号 · '+n+' 项','Fixed branch · '+n+' terms')+'</option>':'')+
- (n===12?'<option value="raw">'+l('十二项分组 · M = 1','12-term blocks · M = 1')+'</option>':'')+
- '<option value="simple">'+l('小整数模式','Small-input family')+'</option>'+
- (d.kind!=='simple'&&d.kind!=='fixed'&&!(d.kind==='block'&&d.M===1n)?'<option value="'+d.kind+'">'+kind(d)+'</option>':'');
- const note=d.kind==='block'&&d.M===1n?l('分组原式，M = 1，b = 0。预设只用 0 和 ±1。','Block formula with M = 1, b = 0. Preset uses only 0 and ±1.'):d.kind==='simple'?(n%2?l('奇数项在此使用简化切线构造。','Odd sizes use a simplified tangent construction. '):'')+l('修改下方整数，或随机换一组。此分支只演示一族解。','Edit the integers below or try a random set. This is one family of solutions.'):
- d.kind==='block'||d.kind==='fixed'?l('默认参数可原尺度复算。先试试改变 g。其他参数即使只加 1，也可能产生很长的整数。','The preset replays the exact example. Try changing g first. A unit step in other parameters can produce very long integers.'):
- l('此余类从指定目标得到。可继续修改自由参数产生新解。','This class was built from the target. Vary the free inputs to generate new solutions.');
- let pos=0;
- const group=groupRanges(d).map(([name,len],i)=>{
-  const s=d.u.slice(pos,pos+len);pos+=len;
-  return '<details '+(d.kind==='simple'||i===0?'open':'')+'><summary>'+name+' <span>'+l(len+' 个整数',len+' integers')+'</span></summary><textarea rows="'+Math.min(6,Math.max(2,Math.ceil(len/11)))+'" aria-label="'+name+'" class="params" spellcheck="false" data-count="'+len+'">'+s.join(' ')+'</textarea></details>';
- }).join('');
- $('controls').innerHTML=`<div class="row"><h2>${l('自由参数','Free inputs')}</h2><button id="reset" class="text">${l('恢复预设','Reset')}</button></div>
- <label for="method">${l('构造方式','Formula')}</label><select id="method">${inputSelect}</select>
- <p class="hint">${note}</p>
- <div class="scale"><label for="scale">${l('倍率','Scale')} g</label><button id="minus" aria-label="g − 1">−</button><input id="scale" value="${d.g}" spellcheck="false"><button id="plus" aria-label="g + 1">+</button></div>
- <div id="groups">${group}</div>
- <p class="hint">${l('共 '+(d.u.length+1)+' 个自由整数。用空格或逗号分隔。',(d.u.length+1)+' free integers. Separate entries with spaces or commas.')}</p>
- <div class="actions"><button class="primary" id="generate">${l('计算整数解','Compute')}</button><button id="random">${l('随机参数','Randomize')}</button></div>
- ${labelText(d)}<p class="error" role="alert" id="err"></p>`;
- $('method').value=d.kind==='block'&&d.M===1n?'raw':d.kind;
- $('method').onchange=()=>{d=$('method').value==='raw'?small12():$('method').value==='simple'?{kind:'simple',n,g:1n,u:math.base(n)}:math.preset(n);make()};
- $('reset').onclick=()=>{d=math.preset(n);make()};
- const go=()=>guard(()=>{
-  const u=Array.from(document.querySelectorAll('.params')).flatMap(x=>list(x.value,Number(x.dataset.count),d.kind==='fixed'||d.kind==='block'?256:2000));
-  d={...d,u,g:number($('scale').value,512)};
-  render(math.run(d),d);
- });
- for(const [id,step] of [['minus',-1n],['plus',1n]])$(id).onclick=()=>guard(()=>{$('scale').value=number($('scale').value)+step;go()});
- $('random').onclick=()=>{
-  const a=document.querySelectorAll('.params');
-  for(const el of a)el.value=range(Number(el.dataset.count)).map(()=>Math.floor(Math.random()*7)-3).join(' ');
-  if($('scale').value==='0')$('scale').value='1';go();
- };
- $('generate').onclick=go;
- $('controls').oninput=()=>dirty();
- go();
+function namesFor(state){
+ const groups=[],labels=[],N=state.u.length;
+ for(const [title,count]of groupRanges(state)){
+  const start=labels.length;
+  if(groupedType(state.kind)||state.n===12&&['block','fixed'].includes(state.kind)){
+   const labelKind=groupedType(state.kind)?state.kind:'general';
+   for(let i=0;i<count;i++)labels.push(CubeGeneral.label(state.n,labelKind,start+i));
+  }else if(title==='K'){
+   const size=state.n===10?5:state.n;
+   for(let i=1;i<size;i++)for(let j=i+1;j<=size;j++)labels.push('K['+i+','+j+']');
+  }else{
+   for(let i=0;i<count;i++)labels.push(count===1?title:title+'['+(i+1)+']');
+  }
+  groups.push({title,start,count});
+ }
+ if(labels.length!==N)fail('invalid');
+ labels.push('g');
+ return {groups,labels};
 }
-function dirty(){if($('err'))$('err').textContent='';if($('old'))$('old').hidden=false}
+function integerLimit(state){return groupedType(state.kind)||['fixed','block'].includes(state.kind)?256:2000}
+const pretty=x=>x.toLocaleString(en?'en-US':'zh-CN');
+function editor(state){
+ const {groups,labels}=namesFor(state),N=state.u.length;
+ const base=[...state.u.map(str),str(state.g)];
+ return {source:state,groups,labels,N,base,values:base.slice(),section:0,filter:'all',page:0,per:8,
+  changed:new Set(),invalid:new Set(),past:[],future:[],applied:true,live:true};
+}
+let edit=null,calcTimer;
+let drafts=new Map(),fields={},imported=false;
+function stash(){
+ clearTimeout(timer);clearTimeout(calcTimer);
+ fields={};
+ for(const id of ['target','layout','centers','json','locate'])if($(id))fields[id]=$(id).value;
+ // A tab-local cache keeps edits through count and language switches.
+ // Avoid retaining large untouched presets as the user explores term counts.
+ if(imported||drafts.size||edit?.changed.size||edit?.past.length||edit?.future.length||mode!=='make'||edit?.section||edit?.filter!=='all'||edit?.per!==8||edit?.live===false||fields.locate||edit?.page)
+  cache.set(n,{d,edit,drafts,fields,current,imported});
+ else cache.delete(n);
+}
+function restore(){
+ const state=cache.get(n);
+ if(state){({d,edit,drafts,fields,current,imported}=state);cache.delete(n)}
+ else{d=startPreset(n);edit=null;drafts=new Map();fields={};current=null;imported=false}
+}
+function restoreForm(){
+ for(const [id,value]of Object.entries(fields)){
+  if(!$(id)||$(id).value===value)continue;
+  $(id).value=value;if(id==='target'||id==='json'||id==='centers'||id==='layout')dirty();
+ }
+}
+
+function formulaFor(state){
+ if(state.kind==='block'&&state.M===1n&&state.b.every(x=>x===0n))return 'raw';
+ return state.kind;
+}
+function presetFor(k){
+ if(k==='simple')return {kind:'simple',n,g:1n,u:math.base(n)};
+ if(k==='raw')return small12();
+ if(groupedType(k))return CubeGeneral.preset(n,k);
+ return math.preset(n);
+}
+function errorText(ex){
+ if(ex?.message==='budget')return n%2&&d.kind!=='compact'
+  ?l('数值超过浏览器计算预算。请撤销，或将奇数组外乘数改回 0，或切换至“奇数项简化分组”。','The result exceeds the browser budget. Undo, zero the odd-block scales or choose “Odd blocks without swaps”.')
+  :l('结果超过浏览器的计算预算。请撤销修改、减小输入或改用小整数模式。','This result exceeds the browser budget. Undo the edit, reduce values or use the small-input family.');
+ return ex?.message==='invalid'||!(ex instanceof Error)||ex.name!=='Error'?l('数据或编号无效，请检查输入。','Invalid data or branch. Check the inputs.'):ex.message;
+}
+function make(){
+ clearTimeout(calcTimer);
+ if(!edit||edit.source!==d)edit=editor(d);
+ const E=edit,{N,values,base,groups,labels,changed,invalid,past,future}=E;
+ const form=formulaFor(d),max=integerLimit(d);
+ const options=[
+  ...(branch[n]?[['fixed',l('固定编号 · '+n+' 项','Fixed branch · '+n+' terms')]]:[]),
+  ...(n===12?[['raw',l('十二项分组 · M = 1','12-term blocks · M = 1')]]:[]),
+  ...(canUse('general',n)?[['general',l('第 8 节完整分组 · M = 1','Section 8 blocks · M = 1')]]:[]),
+  ...(canUse('compact',n)?[['compact',l('奇数项简化分组','Odd blocks without swaps')]]:[]),
+  ['simple',l('小整数模式','Small-input family')],
+  ...['R','S','block'].filter(k=>k===form||drafts.has(k)).map(k=>[k,kind(k===form?d:drafts.get(k).source)])
+ ];
+ const note=form==='raw'?l('原式取 M = 1，b = 0。初值仅用 0 和 ±1。','Initial values are 0 or ±1. Here M = 1 and b = 0.'):
+  form==='general'?(n%2?l('包含全部置换门。预设与随机输入将 A3、A′4、V5 的外乘数 t 置 0。可逐一修改，若结果过大请用简化分组。','All swaps included. Presets and random inputs set t on A3, A′4 and V5 to zero. You can edit each. For very large results try the simplified blocks.'):l('使用第 8 节默认顺序，M = 1，b = 0。自由输入为 u 和倍率 g。','Section 8 in default order with M = 1, b = 0. Edit u and the scale g.')):
+  form==='compact'?l('省略奇数组的置换门，演示便于计算的子族。','A smaller family omitting the odd-block swap gates.'):
+  form==='simple'?l('此模式演示一族解。也可以输入目标直接验算。','This mode shows one family. You can also check a target directly.'):
+  form==='block'||form==='fixed'?l('调节 g 可整体缩放。单个参数改变 1 就可能产生很长的整数。','Change g to rescale. Unit steps in other inputs can yield very long numbers.'):
+  l('这组余类由目标反推得到。可编辑自由参数生成新解。','This class was recovered from a target. Vary inputs for new solutions.');
+ const opt=(k,title)=>'<option value="'+h(k)+'">'+h(title)+'</option>';
+ const step=(id,delta)=>'<button type="button" class="step" id="'+id+'" aria-label="g '+(delta>0?'+':'−')+' 1">'+(delta>0?'+':'−')+'</button>';
+ const b=(id,t)=>'<button type="button" class="edBtn" id="'+id+'">'+t+'</button>';
+ $('controls').innerHTML=
+  '<div class="row cap"><h2>'+l('自由参数','Free inputs')+' <span class="count">'+pretty(N+1)+'</span></h2>'+
+  '<div class="tools">'+b('undo',l('撤销','Undo'))+b('redo',l('重做','Redo'))+b('reset',l('恢复预设','Reset'))+'</div></div>'+
+  '<label class="sr" for="method">'+l('构造方式','Formula')+'</label><select id="method">'+options.map(x=>opt(...x)).join('')+'</select>'+
+  '<p class="hint introNote">'+note+'</p>'+
+  '<div class="scale" id="gRow"><label for="scale">'+l('倍率','Scale')+' g <small>#'+(N+1)+'</small></label>'+
+  step('minus',-1)+'<input id="scale" spellcheck="false" autocomplete="off" aria-label="'+l('倍率 g','Scale g')+'">'+step('plus',1)+
+  '<button id="bigG" class="edBtn" aria-label="'+l('展开倍率','Expand scale')+'">↗</button></div>'+
+  '<div id="sections" class="segments" role="group" aria-label="'+l('参数分组','Input groups')+'">'+
+   groups.map((g,i)=>'<button id="sec'+i+'" title="#'+(g.start+1)+'–'+(g.start+g.count)+'">'+h(g.title)+'<span>'+pretty(g.count)+'</span></button>').join('')+
+   '<button id="allGroups">'+l('全部','All')+'<span>'+pretty(N+1)+'</span></button></div>'+
+  '<div class="edRow"><select id="filter" aria-label="'+l('筛选参数','Filter inputs')+'">'+
+   opt('all',l('全部值','All values'))+opt('diff',l('已改动','Changed'))+opt('nonzero',l('非零','Nonzero'))+opt('error',l('输入有误','Invalid'))+'</select>'+
+   '<div class="jump"><input id="locate" placeholder="'+(groups.length>1?'#37, K[1,2]':'#'+Math.min(N,10)+', '+h(labels[0]))+'" aria-label="'+l('参数序号或名称','Input number or name')+'" autocomplete="off" spellcheck="false">'+b('jump',l('定位','Go'))+'</div></div>'+
+  '<div class="edRow view"><div><span id="scope"></span> <button class="text" id="edits"></button></div>'+
+   '<div class="tools">'+b('bulk',l('批量编辑','Bulk edit'))+b('copySet',l('复制','Copy'))+'</div></div>'+
+  '<div id="cells"></div><div id="pages" class="edRow pager">'+
+   '<div class="tools">'+b('prev',l('上一页','Prev'))+'<span id="pageNo"></span>'+b('next',l('下一页','Next'))+'</div>'+
+   '<select id="per" aria-label="'+l('每页显示数量','Inputs per page')+'">'+[8,16,32,64].map(a=>opt(a,a+l(' 个/页',' / page'))).join('')+(N<=500?opt(N+1,l('整组显示','Whole group')):'')+'</select></div>'+
+  '<p class="error" role="alert" id="err"></p>'+
+  '<div class="edActions"><div class="tools">'+b('random',l('随机参数','Randomize'))+'<label class="liveToggle"><input id="live" type="checkbox">'+l('自动计算','Live')+'</label></div>'+
+  '<button class="primary" id="generate">'+l('计算整数解','Compute')+'</button></div>'+
+  '<div id="edStatus" role="status"></div>'+labelText(d)+
+  '<dialog id="editDialog" aria-labelledby="dlgTitle"><div class="row"><h2 id="dlgTitle"></h2><button id="closeDlg" aria-label="'+l('关闭','Close')+'">×</button></div>'+
+   '<p id="dlgHint" class="hint"></p><textarea rows="8" id="pad" spellcheck="false" aria-labelledby="dlgTitle"></textarea>'+
+   '<p id="dlgError" class="error" role="alert"></p><p id="padCount" class="hint"></p>'+
+   '<div class="actions">'+b('padCopy',l('复制','Copy'))+b('padReset',l('填入初值','Initial values'))+'<button class="primary" id="applyPad">'+l('应用','Apply')+'</button></div></dialog>';
+ $('method').value=form;$('scale').value=values[N];$('filter').value=E.filter;$('per').value=String(E.per);$('live').checked=E.live;
+ const cell=i=>$('par'+i),input=i=>i===N?$('scale'):cell(i);
+ let indices=[],display=[],pendingPad=[],typing=null;
+ function visible(){
+  const g=groups[E.section],start=g?g.start:0,end=g?g.start+g.count:N+1;
+  if(E.filter==='diff'||E.filter==='error'){
+   const set=E.filter==='diff'?changed:invalid;
+   return [...set].filter(i=>i>=start&&i<end).sort((a,b)=>a-b);
+  }
+  const all=[];
+  for(let i=start;i<end;i++)if(E.filter==='all'||(!invalid.has(i)&&!/^[-+]?0+$/.test(values[i])))all.push(i);
+  return all;
+ }
+ function updateTools(){
+  $('undo').disabled=!past.length;$('redo').disabled=!future.length;
+  $('edits').textContent=l('已改 ','Changed ')+pretty(changed.size);
+  $('edits').disabled=!changed.size;
+  $('edits').title=l('查看全部已改参数','View all changes');
+  $('copySet').title=l('复制筛选结果，包含所有分页','Copy all matches across pages');
+  $('bulk').title=l('批量编辑筛选结果，包含所有分页','Edit all matches across pages');
+  $('random').title=l('对所有组随机赋值，保留倍率 g','Randomize all groups and keep the scale g');
+  $('gRow').classList.toggle('modified',changed.has(N));
+  $('scale').setAttribute('aria-invalid',invalid.has(N));
+  for(const i of display){
+   $('field'+i)?.classList.toggle('modified',changed.has(i));
+   cell(i)?.setAttribute('aria-invalid',invalid.has(i));
+   if($('revert'+i))$('revert'+i).disabled=!changed.has(i);
+  }
+ }
+ function paint(){
+  typing=null;indices=visible();
+  const pages=Math.ceil(indices.length/E.per);
+  E.page=Math.max(0,Math.min(E.page,pages-1));
+  const from=E.page*E.per;
+  display=indices.slice(from,from+E.per);
+  $('allGroups').setAttribute('aria-pressed',E.section<0);
+  groups.forEach((_,i)=>$('sec'+i).setAttribute('aria-pressed',i===E.section));
+  $('filter').value=E.filter;
+  $('scope').textContent=(display.length?pretty(from+1)+'–'+pretty(from+display.length):'0')+' / '+pretty(indices.length);
+  $('copySet').disabled=$('bulk').disabled=!indices.length;
+  $('pages').hidden=indices.length<=8&&E.per===8;
+  $('prev').disabled=E.page===0;$('next').disabled=E.page>=pages-1;
+  $('pageNo').textContent=pretty(pages?E.page+1:0)+' / '+pretty(pages);
+  const src=display.map(i=>{
+   const name=h(labels[i]),tag= h(labels[i]+' · #'+(i+1)),stepper=(k,t)=>'<button id="'+k+i+'" aria-label="'+name+' '+t+' 1">'+t+'</button>';
+   return '<div class="field" id="field'+i+'"><div class="fieldName">'+
+   '<label title="'+tag+'" for="par'+i+'"><b>'+name+'</b><span>#'+(i+1)+'</span></label>'+
+   '<button id="revert'+i+'" title="'+l('恢复初值 ','Restore ')+h(short(base[i]))+'" aria-label="'+l('还原 ','Restore ')+name+'">↶</button>'+
+   '<button id="open'+i+'" title="'+l('展开编辑','Expand')+'" aria-label="'+l('展开编辑 ','Expand ')+name+'">↗</button></div>'+
+   '<div class="stepper">'+stepper('dec','−')+'<input id="par'+i+'" aria-label="'+tag+'" autocomplete="off" spellcheck="false">'+stepper('inc','+')+'</div></div>';
+  }).join('');
+  $('cells').innerHTML=src||'<div class="none">'+l('当前分组没有匹配项。','No matching inputs here.')+' <button id="unfilter" class="text">'+l('显示全部值','Show all values')+'</button></div>';
+  $('cells').scrollTop=0;
+  if(!src)$('unfilter').onclick=()=>selectGroup(E.section,'all');
+  for(const i of display){
+   const el=cell(i);el.value=values[i];bind(el,i);
+   $('dec'+i).onclick=()=>bump(i,-1n);$('inc'+i).onclick=()=>bump(i,1n);
+   $('revert'+i).onclick=()=>commit([[i,base[i]]]);
+   $('open'+i).onclick=()=>openPad([i]);
+  }
+  updateTools();
+ }
+ function selectGroup(g,f=E.filter){
+  E.section=g;E.filter=f;E.page=0;paint();
+ }
+ function locate(i){
+  E.filter='all';E.section=groups.findIndex(g=>i>=g.start&&i<g.start+g.count);
+  E.page=Math.floor((i-(groups[E.section]?.start||0))/E.per);paint();
+  const el=cell(i)||input(i);
+  if(el){el.focus();el.select()}
+ }
+ function find(){
+  const normalize=s=>s.toLowerCase().replaceAll('′',"'").replaceAll('，',',').replace(/[()（）\[\]\s_]/g,'');
+  const t=normalize($('locate').value);
+  const i=/^#?[0-9]+$/.test(t)?Number(t.replace('#',''))-1:labels.findIndex(x=>normalize(x)===t);
+  if(i<0||i>N||!Number.isInteger(i)){msg(l('请输入 1 到 '+(N+1)+' 的编号，或参数名称。','Enter 1 to '+(N+1)+' or an input name.'));return}
+  locate(i);
+ }
+ function bind(el,i){
+  el.oninput=()=>commit([[i,el.value]],i,el);
+  el.onblur=()=>{
+   typing=null;
+   if(!invalid.has(i))el.value=values[i];
+   if(E.filter==='all')return;
+   setTimeout(()=>{
+    if(mode!=='make'||edit!==E||$('editDialog')?.open||$('cells')?.contains?.(document.activeElement))return;
+    const shown=visible();
+    if(shown.length!==indices.length||shown.some((i,j)=>i!==indices[j]))paint();
+   },160);
+  };
+  el.onkeydown=e=>{
+   if(e.key==='Enter'){e.preventDefault();compute(true)}
+   if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();bump(i,e.key==='ArrowDown'?-1n:1n)}
+  };
+ }
+ function limit(i){return Math.max(i===N?512:max,base[i].length)}
+ function write(i,value,active=null){
+  const s=String(value).trim().replaceAll('−','-');
+  const valid=/^[+-]?[0-9]+$/.test(s)&&s.length<=limit(i);
+  values[i]=valid?String(BigInt(s)):s;
+  if(valid)invalid.delete(i);else invalid.add(i);
+  if(values[i]!==base[i])changed.add(i);else changed.delete(i);
+  if(i===N&&$('scale')!==active)$('scale').value=values[i];
+  if(cell(i)&&cell(i)!==active)cell(i).value=values[i];
+ }
+ function stale(){
+  dirty();E.applied=false;
+  for(const id of ['take','save','copy'])if($(id))$(id).disabled=true;
+  $('edStatus').textContent=l('已编辑，等待计算。','Edited. Results pending.');
+ }
+ function changedUI(active){
+  clearTimeout(calcTimer);stale();
+  if(!active&&E.filter!=='all')paint();else updateTools();
+  if(invalid.size){
+   const i=invalid.values().next().value;
+   $('err').innerHTML='<button id="invalidLink" class="text">'+h(labels[i])+' #'+(i+1)+'</button> '+l('请输入十进制整数，最多 '+limit(i)+' 个字符。','Enter a decimal integer of at most '+limit(i)+' characters.');
+   $('invalidLink').onclick=()=>locate(i);
+   $('edStatus').textContent=l('有 '+invalid.size+' 项输入有误。',invalid.size+' invalid input(s).');
+  }else if(E.live){
+   if(active||N>5000)calcTimer=setTimeout(()=>compute(),N>5000?500:300);
+   else compute();
+  }
+ }
+ function commit(items,editAt=null,active=null){
+  const delta=[];
+  for(const [i,v]of items){
+   const old=values[i];write(i,v,active);
+   if(old!==values[i])delta.push([i,old,values[i]]);
+  }
+  if(!delta.length){updateTools();return;}
+  if(editAt!==null&&typing===editAt&&past.length&&past.at(-1).length===1&&past.at(-1)[0][0]===editAt){
+   const last=past.at(-1)[0];last[2]=values[editAt];if(last[1]===last[2])past.pop();
+  }else{
+   past.push(delta);
+   while(past.length>1&&(past.length>80||past.reduce((n,a)=>n+a.length,0)>160000))past.shift();
+  }
+  typing=editAt;future.length=0;changedUI(active);
+ }
+ function travel(from,to,dir){
+  if(!from.length)return;typing=null;
+  const step=from.pop();to.push(step);
+  for(const t of step)write(t[0],t[dir]);
+  if(step.length===1&&step[0][0]!==N&&!display.includes(step[0][0]))locate(step[0][0]);
+  changedUI(false);
+ }
+ function bump(i,delta){
+  const x=invalid.has(i)?0n:BigInt(values[i]);const val=str(x+delta);
+  if(val.length>limit(i)){msg(l('超出当前输入长度上限。','Input length limit exceeded.'));return}
+  commit([[i,val]]);
+ }
+ function compute(explicit=false){
+  clearTimeout(calcTimer);if(mode!=='make'||edit!==E)return;
+  if(invalid.size){if(explicit)locate(invalid.values().next().value);return}
+  try{
+   const next={...d,g:BigInt(values[N]),u:values.slice(0,N).map(BigInt)};
+   const result=math.run(next);
+   $('err').textContent='';render(result,next,'',true);d=E.source=next;E.applied=true;
+   $('edStatus').innerHTML='<a href="#result">'+l('已计算 · 查看结果 ↓','Updated · View result ↓')+'</a>';
+   if(explicit&&window.innerWidth<=740)$('result').scrollIntoView({block:'start'});
+  }catch(ex){
+   stale();$('err').textContent=errorText(ex);
+   $('edStatus').textContent=l('计算未完成，请调整输入。','Calculation stopped. Adjust the inputs.');
+  }
+ }
+
+
+ function padCount(){
+  const s=$('pad').value.trim();
+  const count=s?s.split(/[\s,，;；、]+/).filter(Boolean).length:0;
+  $('padCount').textContent=l('已输入 ','Entered ')+pretty(count)+' / '+pretty(pendingPad.length)+l(' 个整数',' integers')+(pendingPad.length===1?' · '+pretty(s.length)+l(' 字符',' characters'):'');
+  $('dlgError').textContent='';
+ }
+ function openPad(ids){
+  if(!ids.length)return;
+  pendingPad=ids.slice();const count=ids.length;
+  const idText=i=>labels[i]+' (#'+(i+1)+')';
+  $('dlgTitle').textContent=count===1?idText(ids[0]):l('批量编辑','Bulk edit')+' · '+pretty(count);
+  const summary=ids.length<=12?ids.map(idText).join('  '):idText(ids[0])+' … '+idText(ids.at(-1));
+  $('dlgHint').textContent=count===1?l('初值 ','Initial ')+short(base[ids[0]],48):
+   l('按当前筛选后的顺序，包含所有分页。用空格、换行或逗号分隔。','All filtered rows across pages, in order. Use spaces, line breaks or commas.')+' '+summary;
+  $('pad').value=ids.map(i=>values[i]).join('\n');padCount();
+  $('editDialog').showModal();$('pad').focus();$('pad').select();
+ }
+ $('closeDlg').onclick=()=>$('editDialog').close();
+ $('pad').oninput=padCount;
+ $('padCopy').onclick=()=>copy($('pad').value,l('已复制参数','Inputs copied'));
+ $('padReset').onclick=()=>{$('pad').value=pendingPad.map(i=>base[i]).join('\n');padCount()};
+ $('applyPad').onclick=()=>{
+  try{
+   const p=list($('pad').value,pendingPad.length,pendingPad.reduce((m,i)=>Math.max(m,limit(i)),0));
+   const items=pendingPad.map((i,k)=>{
+    const s=String(p[k]);if(s.length>limit(i))fail(labels[i]+l(' 超出输入长度限制。',' exceeds its length limit.'));
+    return [i,s];
+   });
+   $('editDialog').close();commit(items);
+  }catch(e){$('dlgError').textContent=errorText(e)}
+ };
+ $('bulk').onclick=()=>openPad(visible());
+ $('copySet').onclick=()=>copy(visible().map(i=>values[i]).join('\n'),l('已复制当前筛选的参数','Filtered inputs copied'));
+ $('bigG').onclick=()=>openPad([N]);
+ $('method').onchange=()=>{
+  const k=$('method').value;
+  drafts.set(form,E);
+  edit=drafts.get(k)||null;d=edit?edit.source:presetFor(k);current=null;
+  if(edit&&!edit.applied)$('result').innerHTML='';
+  make();
+ };
+ $('undo').onclick=()=>travel(past,future,1);$('redo').onclick=()=>travel(future,past,2);
+ $('reset').onclick=()=>{
+  commit([...changed].map(i=>[i,base[i]]));
+  $('locate').value='';selectGroup(0,'all');
+  if(!E.live&&!invalid.size)compute();
+ };
+ $('random').onclick=()=>{
+  const random=()=>String(Math.floor(Math.random()*7)-3);
+  const entries=range(N).map(i=>[i,(form==='general'&&n%2&&/^((A3|A′4|V5)·t)$/.test(labels[i]))?'0':random()]);
+  if(invalid.has(N)||values[N]==='0')entries.push([N,'1']);
+  commit(entries);
+  if(!E.live)compute();
+ };
+ $('generate').onclick=()=>compute(true);
+ $('live').onchange=()=>{E.live=$('live').checked;clearTimeout(calcTimer);if(E.live&&!E.applied)compute()};
+ $('minus').onclick=()=>bump(N,-1n);$('plus').onclick=()=>bump(N,1n);bind($('scale'),N);
+ groups.forEach((_,j)=>$('sec'+j).onclick=()=>selectGroup(j));
+ $('allGroups').onclick=()=>selectGroup(-1);
+ $('filter').onchange=()=>selectGroup(E.section,$('filter').value);
+ $('edits').onclick=()=>selectGroup(-1,'diff');
+ $('per').onchange=()=>{E.per=Number($('per').value);E.page=0;paint()};
+ $('prev').onclick=()=>{E.page--;paint()};
+ $('next').onclick=()=>{E.page++;paint()};
+ $('locate').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();find()}};
+ $('jump').onclick=find;
+ paint();if(invalid.size){$('result').innerHTML='';changedUI(null)}else compute();
+}
+
+
+function dirty(){if($('err'))$('err').textContent='';if($('old')){$('old').hidden=false;for(const id of ['take','save','send','copy'])if($(id))$(id).disabled=true}}
 function guard(fn){
  if($('err'))$('err').textContent='';
- try{fn()}catch(ex){dirty();const m=ex.message==='invalid'||!(ex instanceof Error)||ex.name!=='Error'?l('数据或编号无效，请检查输入。','Invalid data or label. Check your inputs.'):ex.message;
+ try{fn()}catch(ex){dirty();const m=errorText(ex);
  if($('err'))$('err').textContent=m;else msg(m);}
 }
 function verify(){
@@ -138,7 +464,7 @@ function verify(){
  <p class="hint">${l('优先复用已知编号或指定中心。若未命中，再试目标专用余类。后者没有统一编号上界。','Known inputs and chosen centers take priority. The fallback uses a target-specific residue class with no uniform bound here.')}</p>
  <p class="error" id="err" role="alert"></p>`;
  $('target').value=p.join(' ');$('controls').oninput=dirty;
- $('demo').onclick=()=>{$('target').value=math.run(math.preset(n)).join(' ');if(n===12){$('centers').value=raw12.b.slice(0,36).join(' ');$('layout').value=JSON.stringify(raw12.layout)}test()};
+ $('demo').onclick=()=>{$('target').value=math.run(startPreset(n)).join(' ');if(n===12){$('centers').value=raw12.b.slice(0,36).join(' ');$('layout').value=JSON.stringify(raw12.layout)}test()};
  function test(recover=false,strict=false){guard(()=>{
   const y=list($('target').value,n);
   if(math.C(y)!==0n||!recover){render(y,null);return}
@@ -147,7 +473,7 @@ function verify(){
    if(w){render(y,w.d,l('指定中心命中，逐坐标相等。','Chosen centers recovered every coordinate.')+' D₁ = '+w.D[0]+', D₂ = '+w.D[1]+', e = '+w.e+', c = '+w.c);return}
   }
   if(strict){render(y,null,l('指定中心未命中或超出本页中心反推范围。此结果不排除其他中心。','The centers did not match or the target exceeds the center-search size limit. Other centers remain possible.'));return}
-  for(const trial of [d,math.preset(n)]){
+  for(const trial of [d,startPreset(n)]){
    const v=math.run({...trial,g:1n}),k=v.findIndex(x=>x!==0n);
    if(k>=0&&y[k]%v[k]===0n){
     const g=y[k]/v[k];
@@ -171,8 +497,9 @@ function replay(){
  const read=()=>guard(()=>{blank();
   const body=$('json').value;if(body.length>12000000)fail(l('文件过大。','File too large.'));
   const data=JSON.parse(body),o=data.inputs,k=o.n;
-  if(data.format!=='multicubes-1.1'||!Number.isInteger(k)||k<4||k>2000||only&&k!==12||!Array.isArray(o.u)||!Array.isArray(data.vector)||data.vector.length!==k||o.u.length>2200)fail(l('证书版本或项数不符。','Wrong certificate version or term count.'));
+  if(data.format!=='multicubes-1.1'||!Number.isInteger(k)||k<4||k>2000||only&&k!==12||!Array.isArray(o.u)||!Array.isArray(data.vector)||data.vector.length!==k||(groupedType(o.kind)?(!canUse(o.kind,k)||o.u.length!==CubeGeneral.groups(k,o.kind).reduce((sum,v)=>sum+v[1],0)):o.u.length>2200))fail(l('证书版本或项数不符。','Wrong certificate version or term count.'));
   const a=x=>{if(typeof x!=='string')fail('invalid');return number(x,600000)};
+  if(groupedType(o.kind)&&(o.u.some(x=>typeof x!=='string'||x.length>256)||typeof o.g!=='string'||o.g.length>512))fail('invalid');
   const r={kind:o.kind,n:k,g:a(o.g),u:o.u.map(a)};
   if(['R','S','block'].includes(o.kind)){
    if(!Array.isArray(o.b)||o.b.length!==o.u.length)fail('invalid');
@@ -183,30 +510,30 @@ function replay(){
   if(['block','fixed'].includes(o.kind)&&[...r.u,...(r.b||[]),r.g,r.M||1n].some(x=>String(x).length>5000))fail(l('编号或输入过长。','Label or inputs too long.'));
   const v=math.run(r);
   if(String(v)!==String(data.vector.map(a))||math.C(v)!==0n)fail(l('重放不符。请检查参数与目标坐标。','Replay mismatch. Check parameters and coordinates.'));
-  n=k;d=r;if(!only){$('size').value=n;const path=new URL(location.href);path.searchParams.set('n',n);history.replaceState({},'',path);path.searchParams.set('lang',en?'zh':'en');$('lang').href=path.href}heading();
+  n=k;cache.delete(k);imported=true;d=r;edit=null;drafts.clear();if(!only){$('size').value=n;const path=new URL(location.href);path.searchParams.set('n',n);history.replaceState({},'',path);path.searchParams.set('lang',en?'zh':'en');$('lang').href=path.href}heading();
   render(v,r,l('证书重放成功。所有坐标一致。','Replay passed. All coordinates agree.'));
  });
  $('upload').onchange=async()=>{const f=$('upload').files[0];if(!f)return;if(f.size>12000000){msg(l('文件过大','File too large'));return}
  const t=await f.text();if(!$('json'))return;$('json').value=t;read()};
- $('runfile').onclick=read;$('example').onclick=()=>{const x=math.preset(n);$('json').value=certificate(x,math.run(x));read()};
+ $('runfile').onclick=read;$('example').onclick=()=>{const x=startPreset(n);$('json').value=certificate(x,math.run(x));read()};
 }
 function certificate(x,v){return json({format:'multicubes-1.1',inputs:x,vector:v})}
 function save(filename,s){
  const link=document.createElement('a');link.download=filename;link.href=URL.createObjectURL(new Blob([s],{type:'application/json'}));link.click();setTimeout(()=>URL.revokeObjectURL(link.href),4000);
 }
-async function copy(s){
+async function copy(s,note){
  try{await navigator.clipboard.writeText(s)}
  catch{const el=document.createElement('textarea');document.body.append(el);el.value=s;el.select();const ok=document.execCommand('copy');el.remove();if(!ok){msg(l('请手动复制。','Please copy manually.'));return}}
- msg(l('完整坐标已复制','All coordinates copied'));
+ msg(note||l('完整坐标已复制','All coordinates copied'));
 }
 function short(x,k=24){const a=str(x);return a.length<=k?a:a.slice(0,10)+'…'+a.slice(-7)+' ('+(x<0n?a.length-1:a.length)+l(' 位)', ' digits)')}
-function render(v,x,note=''){
- if(x&&String(math.run(x))!==String(v))fail('invalid');
- current=v;verified=x;
+function render(v,x,note='',computed=false){
+ if(x&&!computed&&String(math.run(x))!==String(v))fail('invalid');
+ current=v;
  const sum=math.C(v),ok=sum===0n,G=math.content(v),m=v.reduce((z,x)=>z>math.abs(x)?z:math.abs(x),0n);
  const p=v.filter(x=>x>0n).length,q=v.filter(x=>x<0n).length;
  const line=(a,i)=>'<div class="num"><small>x<sub>'+(i+1)+'</sub></small><code class="'+(a<0n?'negative':'')+'">'+short(a,18)+'</code></div>';
- const extra=x&&mode!=='make'?'<details class="witness" open><summary>'+l('反推 / 重放参数','Recovered or replayed inputs')+'</summary><p>'+kind(x)+' · g = '+x.g+(x.M?' · M = '+short(x.M):'')+'</p><p class="small">u = ('+x.u.map(a=>short(a)).join(', ')+')</p><button id="send">'+l('带入生成页','Use in generator')+' →</button></details>':'';
+ const extra=x&&mode!=='make'?'<details class="witness" open><summary>'+l('反推 / 重放参数','Recovered or replayed inputs')+'</summary><p>'+kind(x)+' · g = '+x.g+(x.M?' · M = '+short(x.M):'')+'</p><p class="small">u = ('+x.u.slice(0,20).map(a=>short(a)).join(', ')+(x.u.length>20?' … '+l('共 '+pretty(x.u.length)+' 项，可带入生成页逐项编辑。',pretty(x.u.length)+' entries. Use in generator to edit.'):'')+')</p><button id="send">'+l('带入生成页','Use in generator')+' →</button></details>':'';
  const shown=v.slice(0,60);
  $('result').innerHTML=`
  <p id="old" hidden>${l('输入已改。下方仍为上次计算结果。','Inputs changed. The previous result is still shown.')}</p>
@@ -228,8 +555,10 @@ function render(v,x,note=''){
  $('copy').onclick=()=>copy(v.join(', '));
  if($('take'))$('take').onclick=()=>panel('check');
  if(x){
-  const data=certificate(x,v);$('data').value=data;$('save').onclick=()=>save('multicubes-'+n+'-v1.1.json',data);
-  if($('send'))$('send').onclick=()=>{d=x;panel('make')};
+  const data=certificate(x,v);$('data').value=data;
+  if(data.length>12000000)$('save').insertAdjacentText('afterend',l('证书超过本页重放上限，可下载留存。','Certificate exceeds the replay limit. You can still save it.'));
+  $('save').onclick=()=>save('multicubes-'+n+'-v1.1.json',data);
+  if($('send'))$('send').onclick=()=>{if(edit)drafts.set(formulaFor(edit.source),edit);d=x;imported=true;edit=null;panel('make')};
  }
 }
 function heading(){
@@ -237,6 +566,14 @@ function heading(){
  document.querySelectorAll('[data-n]').forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.n)===n));
 }
 function panel(k){
+ clearTimeout(calcTimer);
+ if(mode==='make'&&$('generate')&&k!=='make'&&edit?.source===d&&!edit.applied){
+  if(!edit.invalid.size)$('generate').click();
+  if(edit&&!edit.applied){
+    msg(l('仍有未完成的输入。下方使用上次有效结果。','Some edits are pending. Using the last valid result.'));
+    if(!current||current.length!==n)current=math.run(startPreset(n));
+  }
+ }
  mode=k;heading();
  for(const t of ['make','check','replay'])$(t).setAttribute('aria-pressed',t===mode);
  $('controls').oninput=null;
@@ -247,6 +584,16 @@ if(!only){
  document.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>setSize(Number(b.dataset.n)));
 }
 for(const t of ['make','check','replay'])$(t).onclick=()=>panel(t);
-panel('make');
+$('lang').onclick=event=>{
+ if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey||event.button>0)return;
+ event.preventDefault();stash();
+ const next=new URL($('lang').href||alt.href);
+ if(!only)next.searchParams.set('n',n);
+ history.replaceState({},'',next);
+ const previous=mode;mode='unmounted';
+ mount(cache,next.href,previous);
+};
+if(cache.has(n))restore();
+mode=initialMode;panel(initialMode);restoreForm();
 })();
 

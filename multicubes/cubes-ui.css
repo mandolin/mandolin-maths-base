@@ -89,3 +89,90 @@ td:first-child{color:var(--muted)}
 @media(max-width:740px){.workspace{display:flex;flex-direction:column}.panel{width:100%;border-radius:10px}.intro{margin:22px 0 13px}.intro .eyebrow{font-size:.68rem}.tabs{margin-bottom:13px}.tabs>div{width:100%;gap:0}.tabs button,.tabs button[aria-pressed=true]{padding:12px 3px;flex:1;font-size:.89rem}#formula{display:none}.brand{font-size:1.12rem}nav{font-size:.84rem;gap:12px}header .wide{min-height:55px}.actions button{white-space:normal;padding:9px 10px}.chip{padding:6px 11px}.num{padding:8px}.foot{padding-bottom:35px}.other{font-size:.88rem}.intro p{font-size:.86rem}.actions{margin:14px 0}.eqsum{font-size:1.45rem}.stats{padding:12px 8px}.scale{margin:13px 0}.scale input{max-width:33%}}
 @media(max-width:375px){.brand{font-size:1rem}nav{gap:9px}.panel{padding:13px}.tabs button{font-size:.82rem}.num code{font-size:.89rem}}
 
+
+/* v1.2 — free-input editor */
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;padding:0!important;margin:-1px!important;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+button:disabled{cursor:default;opacity:.44;transform:none}
+button:disabled:hover{background:inherit;color:inherit}
+.wide{width:min(1240px,94%)}
+.intro{margin:23px 0 18px}
+.workspace{grid-template-columns:minmax(450px,1fr) minmax(0,1.13fr);gap:18px}
+.panel{padding:20px;box-shadow:0 3px 18px #1b3d420a}
+#controls .row.cap{gap:8px;margin-bottom:12px}
+.cap h2{font-size:1.22rem}
+.count{font:600 .9rem var(--mono);border-radius:8px;background:#e5f3ee;padding:4px 7px;color:#0b685d;vertical-align:2px}
+.tools,.edRow,.edActions,.jump,.segments,.stepper,.fieldName,.fieldName label{display:flex;align-items:center;min-width:0}
+.tools{gap:6px}
+.edRow,.edActions,.fieldName{justify-content:space-between;gap:7px}
+.edRow{margin-top:12px}
+.edBtn,.fieldName button,.stepper button,#closeDlg,.segments button{font-size:.825rem;min-height:32px;padding:5px 8px;color:#234b52;line-height:1.35}
+.edBtn{white-space:nowrap}
+#method{font-weight:620;font-size:.94rem;color:var(--ink);background:#f7f9fa}
+#controls .introNote{font-size:.82rem;margin:7px 0;line-height:1.5}
+.scale{margin:11px 0 14px;gap:4px}
+.scale input{width:110px;height:36px;min-height:36px;padding:4px}
+.scale small,.fieldName span{font:400 .73rem var(--mono);color:var(--muted)}
+.scale .step{height:36px;min-height:36px;min-width:36px;border-color:var(--rule);font-size:1.1rem}
+#bigG{border-color:transparent;font-size:1rem}
+.scale.modified label{color:var(--teal)}
+.scale.modified input{background:#e4f5ec}
+.segments{gap:5px;flex-wrap:wrap}
+.segments button{flex:1 0 auto;min-height:36px;display:flex;gap:6px;align-items:center;justify-content:center;border-color:var(--rule);background:#f6f9f9;font-size:.93rem}
+.segments button span{font:.76rem var(--mono);color:#526f75}
+.segments button:hover,.edBtn:hover,#bigG:hover{border-color:var(--teal);background:#eaf5f3}
+.segments button[aria-pressed=true]{color:#075d53;background:#dcf2e9;border-color:#6fb5a5;box-shadow:inset 0 -2px 0 var(--teal)}
+.segments button[aria-pressed=true] span{color:#075d53}
+.edRow select,.jump input{height:37px;min-height:37px;padding:5px 8px;font-size:.875rem}
+#filter{width:auto;max-width:42%}
+.jump{flex:1;gap:5px}
+.jump input{flex:1;min-width:0;width:100%;background:#fcfdfd}
+.jump button{min-height:36px;padding-inline:12px}
+.view,.pager{margin:8px 0;line-height:1.4;font-size:.82rem}
+#scope,#pageNo{font:500 .82rem var(--mono);color:var(--muted)}
+#edits{font-size:.8rem;padding-left:6px}
+#edits:disabled{color:var(--muted);opacity:.86}
+.view .edBtn{border-color:transparent;color:var(--teal);font-size:.84rem}
+#cells{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-height:590px;overflow-y:auto;padding:3px;margin:-3px;scrollbar-width:thin;scrollbar-color:#95b6b3 #f3f7f6}
+.none{grid-column:1/-1;padding:20px 5px;text-align:center;color:var(--muted);background:#f7f9f9;font-size:.86rem}
+.field{min-width:0;background:#f7faf9;border:1px solid #dce6e5;border-radius:9px;padding:3px 8px 8px}
+.field.modified{background:#e4f5ec;border-color:#9fcfc2}
+.field:focus-within{border-color:var(--teal);box-shadow:0 0 0 2px #c6e6df}
+.fieldName{gap:1px;margin-bottom:3px}
+#controls .fieldName label:not(.scale label){display:flex;margin:0;gap:6px;font:500 .83rem var(--mono);flex:1 1 0;flex-wrap:wrap;row-gap:1px;cursor:text}
+.fieldName b{font-weight:650;overflow-wrap:anywhere}
+.fieldName button{background:none;padding:1px;min-width:28px;min-height:28px;font:500 1rem system-ui;color:#406069;border:0}
+.fieldName button:not([disabled]):hover{background:#daeae5;color:#0a6659}
+.stepper{border:1px solid #cddcdb;border-radius:6px;background:white}
+.stepper button,.stepper input{background:none;min-height:33px;border:none;border-radius:5px}
+.stepper button{flex:0 0 32px;text-align:center;font:500 1.06rem system-ui;padding:2px;color:#184d49}
+.stepper button:hover{background:#dbede6}
+.stepper input{font-size:1rem;flex:1 1 0%;min-width:0;width:0;text-align:center;padding:3px 2px;font-variant-numeric:tabular-nums}
+.stepper input[aria-invalid=true],#scale[aria-invalid=true]{color:#9a2b11;background:#fff0e4;box-shadow:0 0 0 1px #d0644e}
+#per{max-width:122px;width:auto;font-size:.8rem;color:var(--muted)}
+.pager{flex-wrap:wrap;margin-top:11px}
+.pager .tools{gap:8px}
+#err{font-size:.88rem;margin-block:7px}
+#err:empty{display:none}
+.edActions{margin:14px -4px 0;flex-wrap:wrap;position:sticky;bottom:0;z-index:1;padding:12px 4px 7px;border-top:1px solid var(--rule);background:white}
+.edActions #generate{margin-left:auto;min-height:40px;min-width:130px}
+.edActions .tools{gap:14px}
+#controls .edActions label.liveToggle:not(.scale label){margin:0;display:flex;align-items:center;gap:6px;font-size:.85rem;color:var(--muted);cursor:pointer;font-weight:500}
+#live{min-height:17px;height:17px;width:17px;accent-color:var(--teal);margin:0}
+#edStatus{font-size:.81rem;color:var(--muted);padding-bottom:6px}
+#edStatus a{text-decoration:none;color:var(--teal)}
+#editDialog{padding:23px;border:1px solid var(--rule);border-radius:15px;box-shadow:0 8px 80px #10292c33;max-width:min(600px,94vw);width:100%;max-height:90dvh;color:var(--ink)}
+#editDialog .row{margin-bottom:10px}
+#editDialog h2{overflow-wrap:anywhere}
+#editDialog::backdrop{background:#10272ea1}
+#editDialog textarea{line-height:1.55;font-size:1rem;min-height:190px}
+#editDialog button{white-space:normal}
+#closeDlg{font-size:1.28rem;line-height:1;padding:4px 9px}
+#result{scroll-margin-top:10px}
+@media(min-width:961px){.results{position:sticky;top:12px;max-height:calc(100vh - 28px);overflow-y:auto;scrollbar-width:thin}}
+@media(max-width:1080px){.panel{padding:16px}.workspace{grid-template-columns:minmax(390px,1.05fr) minmax(0,1fr);gap:13px}.nums{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:880px){.wide{width:95%}.workspace{grid-template-columns:minmax(355px,1.05fr) minmax(0,1fr);gap:10px}.panel{padding:14px}.view .tools{gap:2px}.segments button{padding:4px 6px}.edActions #generate{min-width:110px}.stepper button{flex-basis:30px}.actions button{white-space:normal}.field{padding-inline:6px}}
+@media(max-width:740px){.wide{width:min(94%,580px)}.intro{margin:15px 0 14px}#chooser{gap:6px}.chip{padding:6px 10px}#filter,.jump input,.stepper input,.scale input,#method{font-size:1rem}.workspace{gap:14px}.fieldName button{min-width:31px;min-height:31px}.stepper button{flex-basis:34px;min-height:38px}.segments button{min-height:39px}.edActions{padding-bottom:max(8px,env(safe-area-inset-bottom));box-shadow:0 -4px 14px #ffffffcc}.field{padding-bottom:6px}.edBtn{min-height:35px}.scale{flex-wrap:nowrap}.scale input{min-width:0;max-width:34%}.fieldName span{font-size:.7rem}#cells{max-height:65svh}.pager .tools{gap:4px}}
+@media(max-width:430px){.panel{padding:12px}.cap h2{font-size:1.09rem}.edBtn{font-size:.8rem;padding:5px 7px}.edRow{gap:5px}.view .edBtn{font-size:.8rem;padding:5px}.edActions .tools{gap:8px}.edActions #generate{min-width:unset;padding:8px 11px}.fieldName button{min-width:26px}.field{padding-inline:5px}.fieldName b{font-size:.8rem}.stepper button{flex-basis:30px}.pager #per{padding-inline:5px}.segments{gap:4px}.segments button{font-size:.88rem;padding:4px 6px}.jump button{padding-inline:8px}.jump input{padding-inline:6px;font-size:.9rem}.view{flex-wrap:wrap}.cap .tools{gap:4px}}
+@media(max-width:355px){.wide{width:96%}.workspace .panel{padding:10px}.scale small{display:none}.scale button.step{min-width:30px}.fieldName button{min-width:25px}.stepper button{flex-basis:25px}.fieldName span{font-size:.68rem}#editDialog{padding:13px}#cells{gap:5px}}
+

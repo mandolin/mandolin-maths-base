@@ -191,6 +191,7 @@ function twelveBack(p,layout,z){
 
 
 function run(d){
+ if(d.kind==="general"||d.kind==="compact")return CubeGeneral.run(d);
  const {kind,n,g,u}=d;
  if(kind==='block')return twelve(d);
  if(kind==='fixed')return tape(n,[...u,g]);
