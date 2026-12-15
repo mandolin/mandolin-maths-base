@@ -1,0 +1,1452 @@
+% pdfLaTeX, two runs. No external figures or bibliography files.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=25mm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{xcolor,booktabs,fancyhdr}
+\definecolor{ink}{HTML}{153652}
+\definecolor{teal}{HTML}{00695F}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,pdfauthor={Wang Mite},pdftitle={Polynomial parametrizations of zero sums of cubes in six or more variables},pdfsubject={Number theory. Preprint v1.6, 15 December 2026}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Wang Mite}
+\fancyhead[R]{\small\color{ink}Polynomial parametrizations of zero sums of cubes}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{rem}{Remark}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\C}{\mathbb C}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\Br}{\operatorname{Br}}
+\newcommand{\Nm}{\operatorname{N}}
+
+\newcommand{\F}{\mathbb F}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\etal}{\textit{et al.}}
+\renewcommand{\arraystretch}{1.16}
+\setlength{\emergencystretch}{1.4em}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{0pt plus .6pt}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\small\sffamily\color{teal}\textbf{NUMBER THEORY}\qquad PREPRINT v1.6\quad $\cdot$\quad 15 DECEMBER 2026}\\[12pt]
+{\LARGE\bfseries\color{ink}Polynomial parametrizations of zero sums\\[4pt] of cubes in six or more variables\par}
+\vspace{10pt}
+{\large Wang Mite}
+\end{center}
+\begin{abstract}
+For each fixed $n\ge8$ we give a finite family of integer polynomial maps on unrestricted integer inputs covering every ordered integral solution of $\sum x_i^3=0$. The new construction cancels unbounded secant multipliers in the polynomial ring. Four pairs suffice for the final tangent, using integral approximation on a ternary quadric with a real sign condition. We give an explicit index bound and a terminating inverse, with no efficiency claim. We retain shorter constructions for $n\ge10$. For every $n\ge6$ we also cover rational directions and decide which residue classes lift to integral points. The direction result yields exact integral coverage in six and seven variables on invoking the simultaneous divisibility theorem in Grechuk's preprint 2610.00569v3. Our construction for $n\ge8$ is independent of that theorem. We leave five variables open.
+\end{abstract}
+
+\section{Statements and scope}
+
+Put $C_n(X)=\sum_{i=1}^n X_i^3$ and $\cX_n=\{C_n=0\}$, an affine cone. A \emph{polynomial cover} of a set of integer points means a finite union of images of maps in $\Z[t_1,\ldots,t_r]^n$ on all of $\Z^r$, equal to that set. A \emph{direction cover} of a cone consists of finitely many such maps taking values on the cone and attaining a nonzero multiple of each nonzero integral point. One may equivalently require every rational projective point to be hit, since a free scalar clears any rational proportionality factor.
+
+\begin{thm}\label{direction}
+For every fixed $n\ge 6$, the cone $\cX_n$ has a direction cover.
+\end{thm}
+\begin{thm}\label{exact}
+Assume the exponent-one, nonzero-target-modulus case of Grechuk's Theorem~6.1 in \cite{gre}. Then for each fixed $n\ge 6$, the entire set $\cX_n(\Z)$ has a polynomial cover.
+\end{thm}
+
+\begin{thm}\label{directthm}
+For each fixed $n\ge12$, equations \eqref{raw} and \eqref{final} of Section~\ref{direct}, together with the zero and opposite-pair maps, give a polynomial cover of $\cX_n(\Z)$. The finite index set is computable from $n$, and every target has a terminating inverse procedure.
+\end{thm}
+
+All coordinate orders are included. Choices of permutations and numbers of steps give finitely many maps for a fixed $n$. No divisibility tests, divisions by variable quantities, or searches are required on the forward side. The inverse may use arithmetic operations and search. We give the maps for Theorem~\ref{direction} by composition. Theorem~\ref{exact} invokes an external theorem for the inner polynomial substitutions. We do not give parameter counts for these substitutions.
+
+\paragraph{What changed in v1.6.}
+Theorem~\ref{graphth} on page~\pageref{graphth} removes the entire secant multiplier for one paired step, including in six and seven variables. The inverse from a witness uses gcd operations without prime factorization. The tangent multiplier is still present. Theorem~\ref{eight} on page~\pageref{eight} gives the direct exact construction starting at eight variables, introduced in v1.5. Sections~\ref{direct} and 9 retain shorter formulas for ten or more variables.
+
+\paragraph{Background.}
+Vaserstein \cite[Example 11]{vas} asked the question for four cubes. For that case see the explicit integral construction in \cite{wang}, the parametrizations discussed by Elkies \cite{elk}, and Grechuk's survey \cite[\S8.11]{survey}. Massarenti \cite{mass} studies rationality of even-dimensional projective Fermat cubics, corresponding here to even $n$. A rational parametrization on a dense open set does not by itself specify all integral scales. In odd projective dimension we seek coverage on rational points without claiming birationality. The tangent and secant constructions belong to the classical approach to cubic hypersurfaces, for which see also Koll\'ar \cite{kol}.
+
+\paragraph{Plan.}
+Section~\ref{scale} separates exact scales from directions and solves the even case. Section~\ref{moves} gives the polynomial maps for odd $n$. For $n\ge 11$ a short argument finishes the proof. The remaining cases are $9$ and $7$. Sections~\ref{local}--\ref{avoid} supply their common specialization argument. Section~\ref{seven} completes the seven-variable case. Throughout, the cited simultaneous divisibility theorem is used only in Section~\ref{scale}.
+
+\section{Recovering the scale and treating even numbers of terms}\label{scale}
+
+The external input \cite[Theorem 6.1, p.~15]{gre}, restricted as above, is the following statement. For any fixed $G_1,\ldots,G_b\in\Z[t]$, with $t$ a tuple, there are finitely many integer polynomial tuples $(d,T,Q_1,\ldots,Q_b)$ in unrestricted parameters satisfying
+\begin{equation}\label{div}
+ G_i(T)=dQ_i \qquad(1\le i\le b)
+\end{equation}
+identically, whose projections to $(d,T)$ attain each $(d_*,t_*)$ with $d_*\ne 0$ and $d_*\mid G_i(t_*)$ for every $i$. All the quotients at such a target are forced.
+
+\begin{prop}\label{upgrade}
+Under \eqref{div}, a direction cover of the common zero set of any finite list of homogeneous integer forms of positive degree gives a polynomial cover of its integral points.
+\end{prop}
+\begin{proof}
+For each direction map $G$, apply \eqref{div} to its coordinates together. Discard maps for which $d$ is the zero polynomial. Each defining form $H$ gives the polynomial identity
+\[
+ 0=H(G(T))=d^{\deg H}H(Q).
+\]
+Cancellation in an integral domain gives $H(Q)=0$, including at inputs where the value of $d$ is zero. If $G(t_*)=cP$ for a nonzero integer $c$, specify $d_*=c$ and $T=t_*$. The resulting $Q$ is exactly $P$. Add a constant zero map.
+\end{proof}
+
+\subsection{The even case via a common rotation}
+Write $X=(x_i,y_i)_{i=1}^m$ and put
+\[
+ N_i=x_i^2-x_iy_i+y_i^2,\quad A=\sum_i x_iN_i,\quad B=\sum_i y_iN_i,
+ \qquad H=A-2B,\quad F=A+B=C_{2m}(X).
+\]
+For two scalars $U,V$ let
+\[
+ L_{U,V}(X)_i=(Ux_i+Vy_i,\ (U+V)y_i-Vx_i).
+\]
+On each pair the norm is multiplied by $U^2+UV+V^2$, and the pair sum becomes $U(x_i+y_i)-V(x_i-2y_i)$. Thus
+\begin{equation}\label{rotate}
+ C_{2m}(L_{U,V}(X))=(U^2+UV+V^2)(UF-VH).
+\end{equation}
+In particular the quartic map
+\begin{equation}\label{R}
+ R(X)=L_{H,F}(X)
+\end{equation}
+always lands on $\cX_{2m}$. On a zero sum it gives $3AX$. For any nonzero target, arrange one unequal pair. If $A=0$, swapping that pair changes $A$ by $(y_i-x_i)N_i\ne 0$. Inverting the permutation gives a direction cover. Two matchings, the two alternating matchings of a cycle, suffice if one allows at most one internal swap. Indeed equality on all their edges would make the target constant.
+
+For an exact cover one may also apply \eqref{div} just to $H,F$, writing $H=dU$, $F=dV$. Use $L_{U,V}$ directly. At the target take $d_*=3A$, giving $U=1,V=0$. Here $d(UF-VH)=0$ identically, and again we discard substitutions with $d$ identically zero. For example, $(-8,2,2,4,6,6)$ has $A=-432$ in the indicated order, so $d_*=-1296$.
+
+\begin{rem}
+The product equation $MN=C_n(X)$ is already a special case of \cite[Corollary 1.2]{gre}. Imposing $M=0$ on polynomial outputs need not preserve polynomial parametrizability, as illustrated by the Pell example in \cite[\S1.2]{gre}. Formula \eqref{rotate} instead uses two compatible quotients.
+\end{rem}
+
+\section{Tangent maps and reversible secants}\label{moves}
+
+Write $n=2m+1$ and use adjacent pairs followed by a singleton. Let $s_i(X)=X_{2i-1}+X_{2i}$ and $u_i(X)=X_{2i-1}-X_{2i}$. Put
+\[
+ B(P,A)=\sum_j P_j^2 A_j,\qquad q_P(b)=\sum_{i=1}^m s_i(P)b_i^2 .
+\]
+Hereafter $B$ with two arguments denotes this polarized expression. A point is in \emph{general position} if its entries are nonzero and pairwise distinct up to sign.
+
+\begin{lem}\label{tangent}
+A target $P\in\cX_n(\Q)$ is covered in direction if some pairing and some rational $b$ satisfy
+\begin{equation}\label{iso}
+ q_P(b)=0,\qquad \sum_i s_i(P)u_i(P)b_i\ne 0 .
+\end{equation}
+For $P$ in general position it suffices that $q_P$ be isotropic over $\Q$.
+\end{lem}
+\begin{proof}
+Take as free integers $b_i$, the entries above the diagonal of a skew-symmetric matrix $K$, and $x_1,\dots,x_m,e$. Form
+\[
+ r=(b_i^2)_i,\quad s=Kr,\quad X=(x_1,s_1-x_1,\ldots,x_m,s_m-x_m,e),
+ \quad V=(b_1,-b_1,\ldots,b_m,-b_m,0).
+\]
+Then $C_n(V)=B(V,X)=0$. Expansion gives the polynomial map
+\begin{equation}\label{tanmap}
+ G=3B(X,V)X-C_n(X)V,\qquad C_n(G)=0 .
+\end{equation}
+For the inverse take an integral representative of $P$ and a primitive integral $b$. Since $r$ is primitive, choose $w\in\Z^m$ with $w^tr=1$. For $s=s(P)$ take $K=sw^t-ws^t$. Then $Kr=s$, and $G$ is a nonzero multiple of $P$.
+
+In general position $q_P$ is nonsingular and the linear functional in \eqref{iso} is nonzero. An isotropic nonsingular form has isotropic vectors spanning its space. Indeed, split off a hyperbolic plane with isotropic basis $e_1,e_2$. For each $v$ in the orthogonal complement one can choose $t$ so that $v+e_1+te_2$ is isotropic.
+\end{proof}
+
+For $A,P$ on the cone set
+\begin{equation}\label{sec}
+ D=B(A,P),\qquad h=B(P,A),\qquad T_A(P)=DP-hA .
+\end{equation}
+Direct expansion gives
+\begin{equation}\label{inv}
+ C_n(T_A(P))=0,\quad B(A,T_A(P))=D^2,\quad
+ B(T_A(P),A)=-D^2h,\quad T_A(T_A(P))=D^3P .
+\end{equation}
+We use $D\ne0$ on the inverse side only. The map $T$ is homogeneous of degree two separately in the center and in the point. Thus rational centers and intermediate points can be scaled independently. If a target is moved in a bounded number of steps to a direction covered by \eqref{tanmap}, applying the same centers in reverse order to \eqref{tanmap} recovers the starting direction.
+
+\paragraph{Allowed centers.}
+Fix any one slot equal to zero. On the other $2m$ slots use $R$ in \eqref{R} with fresh parameters. This fixed formula is projectively dense in the even cone over any characteristic-zero field: on $F=0$ it returns $3AX$, and $A$ is nonzero, for example at $(1,-1,0,\ldots,0)$. The projective Fermat hypersurface is smooth and geometrically integral for $2m\ge4$. Over each of $\R$ and $\Q_p$ every nonzero point is a projective limit of these outputs. Indeed the nonvanishing locus of $A$ is locally dense by smoothness and the implicit function theorem: a polynomial that vanishes on a local open set vanishes on the irreducible variety. This argument works for any fixed pairing of the free slots. For a prescribed rational center, allowing different pairings and swaps also gives exact direction coverage as in Section~\ref{scale}.
+
+\begin{lem}\label{prep}
+For $n\ge 7$ odd, a target with no zero entries can be moved into general position in one step \eqref{sec} with $D\ne0$.
+\end{lem}
+\begin{proof}
+Let the last slot of $A$ be zero. For each coordinate or sum or difference of two coordinates, denoted by $\lambda$, we must avoid
+\[
+ \lambda(P)D-h\lambda(A)=0.
+\]
+If $\lambda(P)\ne0$, this is a nonzero quadratic since $D$ has rank $2m$ and the product of linear forms has rank at most two. If $\lambda(P)=0$, both linear factors are nonzero on the coordinate space. None of these quadratics, or $D$, vanishes identically on the irreducible cubic. Projective density of $R$ and infinitude of $\Q$ give the assertion.
+\end{proof}
+
+A target with a zero entry is handled by inserting a zero into an even direction map. In general position we can always arrange two pair sums of opposite signs. When each sign occurs at least twice use two same-sign pairs. Otherwise the sole entry of its sign has greater absolute value than each other entry, so pair it with any other entry. All pair sums are nonzero. If $m\ge5$, Meyer's theorem on indefinite rational quadratic forms in at least five variables gives an isotropic $q_P$ \cite{meyer}. Lemma~\ref{tangent} proves Theorem~\ref{direction} for odd $n\ge11$.
+
+\section{Permutations at the different places}\label{local}
+
+We now take $n=7$ or $9$, so $m=3$ or $4$. We will need one rational point with local conditions at many places. The permutations used to obtain the local conditions need not agree.
+
+\begin{lem}\label{loc}
+After at most three further reversible steps we may suppose that $P$ is in general position and that at each finite place some pairing makes $q_P$ isotropic locally.
+\end{lem}
+\begin{proof}
+Start with a primitive integral representative. The number of odd entries is even and at least two. If there are at least four, put $(1,-1)$ in one odd-even pair and another $(1,-1)$ in an odd-odd pair of a center $A$, with zeros elsewhere. Both $D,h$ are odd. Thus $T_A$ flips just those four parities and the number of odds drops by two. Fix a zero slot of this center and approximate its direction $2$-adically with $R$. We may keep general position and $D\ne0$: the forbidden polynomial equalities are proper by the proof of Lemma~\ref{prep} and cannot exhaust an open set of parameters. Choose rational parameters there. Primitive parity is unchanged under sufficiently close projective approximation. Repeating leaves two odds after at most three steps.
+
+Their sum is zero modulo $8$ by the cube equation. Among the remaining at least five evens, if two sum to zero modulo $8$, pair those two separately with the odds. Otherwise residues $0$ and $4$ occur at most once each and $2,6$ cannot both occur. Four equal residues $2$ or $6$ sum to zero. If there are fewer than four of the frequent residue, we have $0,4$ and three copies of $2$ or of $6$; take $0,4$ and two copies. In both four-entry cases pair two evens with the odds and the remaining two together. The selected pair sums total zero modulo $8$ and include an odd coefficient. Put all selected variables equal to one except at one odd coefficient, and put unselected variables equal to zero. The missing square must be a unit congruent to $1$ modulo $8$, as desired.
+
+At an odd prime $p$, at least two entries are units. If exactly two are units, say $u,v$, then $(-u/v)^3=1$ in $\F_p$. Thus $-u/v$ is a square in $\F_p^\times$. Pair each with a nonunit and lift the resulting binary zero. With at least three units and at least three nonunits, make three unit-nonunit pairs. With two nonunits make two such pairs and choose a unit sum among at least three remaining units. With one nonunit make one such pair and choose two unit sums among at least five remaining units. With none, choose three unit sums successively. These choices work since three units in odd characteristic cannot all be pairwise opposite. A diagonal ternary form with unit coefficients has a nontrivial zero modulo $p$: set the third coordinate to one and intersect two sets of size $(p+1)/2$. The zero lifts by Hensel's lemma.
+\end{proof}
+
+\subsection{One parameter space for all permutations}
+
+Use $n-1$ successive passes through the adjacent transpositions $(1,2),\ldots,(n-1,n)$, each position permitting either a swap or the identity. This realizes every permutation by the usual left-to-right bubble sort applied to a suitable labeling. Realize each position by one secant \eqref{sec}. Fix its zero slot away from the two relevant entries and use $R$ on the remaining slots. A sparse center with entries $1,-1$ performs the swap up to the nonzero pair sum. To stay put, pair the free slots and take opposite entries $(b_i,-b_i)$ on them. We require
+\[
+ \sum_i(P_{r_i}^2-P_{t_i}^2)b_i=0,\qquad
+ \sum_i(P_{r_i}+P_{t_i}) b_i^2\ne0.
+\]
+The second form has rank $m$, so its zero set cannot contain the hyperplane of dimension $m-1>m/2$ in the first condition. Thus there is a rational center. Intermediate points stay in general position for these exact choices.
+
+Append a final step with last slot zero and $R$ using the standard pairs. It too can approximate the identity. In each completion the entire list can approximate any desired permutation, with all $D\ne0$, by the local density of $R$. The following conditions are open there. We impose general position, reversibility, signs at the real place and, when needed, isotropy for diagonal forms with nonzero coefficients. For the last assertion, sufficiently small perturbations preserve the square class of every coefficient. All these local choices use identical polynomial expressions with different parameter values.
+
+\section{Avoiding simultaneous prime divisors}\label{avoid}
+
+For nine variables we seek four pair sums with at least three units outside a finite set. For seven, write $(a,b,c)=(s_1,s_2,s_3)$ and $z=X_7$. We will use
+\begin{equation}\label{J}
+ J=a^3+b^3+c^3+4z^3,\qquad
+ -J/3=a u_1^2+b u_2^2+c u_3^2
+\end{equation}
+on the cone. The use of $J$ is specific to seven variables.
+
+\begin{lem}\label{gcd}
+In the parameter space of the preceding subsection remove the polynomial gcd of the coordinates just \emph{before} the final step. Apply the final step to this reduced vector, denoting its output by $Y$. Then the $s_i(Y)$ are pairwise relatively prime in the rational polynomial ring. For $n=7$ each is also relatively prime to $J(Y)$.
+\end{lem}
+\begin{proof}
+Write the reduced vector as $P=P(t)$, and let the last center be $A=(R(x),0)$ with independent parameters $x$. Write $p_i=s_i(P)$, $W_i=s_i(A)$ and
+\[
+ f_i=s_i(Y)=p_iD-hW_i,\qquad Y_n=P_nD .
+\]
+The reduced $P$ is generically in general position, since the earlier steps can approximate the identity. The reduction preserves homogeneity, and the removed factor is nonzero wherever the unreduced vector is nonzero.
+
+\smallskip
+\noindent\emph{Factors depending only on $t$.}
+Reduce modulo any irreducible polynomial in $t$ and pass to the fraction field. The reduced $P$ is still nonzero. Its first $2m$ entries cannot all vanish by the cube equation. If $f_i$ vanished identically, density of $R$ would force the quadratic $p_iD-hW_i$ to vanish on the entire even cone, hence on the ambient space by degree. Coefficients of mixed terms of $hW_i$ involving a slot outside pair $i$ force all those entries among the first $2m$ to vanish. For the remaining pair $(r,s)$ of $P$, coefficients within that pair force $rs=0$ and $r^2+s^2=0$. This is impossible. Thus no $f_i$ has such a factor.
+
+\smallskip
+\noindent\emph{The free center on the cubic.}
+Work over an algebraic closure of $\Q(t)$ and regard the first $2m$ entries of $A$ as free on $\cX_{2m}$, of dimension $2m-1$. We show that $f_i=f_j=0$ for $i\ne j$, or $f_i=J(Y)=0$ in seven variables, defines a set of dimension at most $2m-3$. Where $h=0$ we need $D=0$. Every hyperplane section of this even cone is geometrically integral. Indeed the singular points of the projective section satisfy $(A_k^2)_k$ proportional to the hyperplane normal, giving only finitely many possibilities. Two positive-degree components of a hypersurface in $\PP^{2m-2}$ would meet in dimension at least $2m-4$, and a repeated component would also contradict finiteness. The restriction of $D$ to $h=0$ has rank at least $2m-2$, so it cannot vanish on that cubic section. This proves the bound there.
+
+Where $h\ne0$ and $f_i=0$, substitute $D=hW_i/p_i$. For $f_j=0$ the additional equation is
+\[
+ p_j W_i-p_i W_j=0.
+\]
+For $J(Y)=0$ in seven variables it is
+\begin{equation}\label{WC}
+ \sum_{j\ne i}(p_j W_i-p_i W_j)^3+4(P_n W_i)^3=0 .
+\end{equation}
+In \eqref{WC} the three linear forms $p_jW_i-p_iW_j$ ($j\ne i$) and $P_nW_i$ are independent. Thus the equation defines a cone over a smooth plane cubic. In either case $W$ lies on an irreducible hypersurface of dimension $m-1$ whose general point has all entries nonzero and is not proportional to $(p_j)_j$.
+
+For fixed $W$ write $v_j=A_{2j-1}-A_{2j}$. The even cone equation is
+\[
+ \sum_j W_j^3+3\sum_j W_j v_j^2=0.
+\]
+For general $W$ on the indicated hypersurface this is an irreducible quadratic in $v$ by rank $m\ge3$. The degree-two part in $v$ of $f_i$ is $(p_i/4)\sum_j p_j v_j^2$, not proportional to the preceding one. The common fiber has dimension at most $m-2$. Over any exceptional nonzero $W$ the cone equation alone gives dimension at most $m-1$, and over $W=0$ the bound is $m$. All give total dimension at most $2m-3$.
+
+\smallskip
+\noindent\emph{Pullback through the quartic map.}
+It remains to check that substituting $A=(R(x),0)$ creates no divisorial common zeros. For each input pair $(x_j,y_j)$ of $R$ put
+\[
+ Z_j=\tfrac12(x_j+y_j+\sqrt{-3}(x_j-y_j)),\qquad
+ W'_j=\tfrac12(x_j+y_j-\sqrt{-3}(x_j-y_j)).
+\]
+Here $W'$ is independent of the notation $W$ for the center sums. We have $Z_jW'_j=N_j$ and $Z_j+W'_j=x_j+y_j$. With
+\[
+ \sigma=\sum Z_j(W'_j)^2,\qquad \tau=\sum Z_j^2 W'_j
+\]
+the two output rows in the same split coordinates are
+\begin{equation}\label{split}
+ \big(\sqrt{-3}\,\sigma Z,\ -\sqrt{-3}\,\tau W'\big).
+\end{equation}
+Indeed $L_{A-2B,A+B}$ in the notation of \eqref{R} multiplies the first split coordinate by $\sqrt{-3}\sum W'_jN_j$ and the second by $-\sqrt{-3}\sum Z_jN_j$.
+
+On $\sigma\tau\ne0$ each nonempty fiber has dimension one. Inputs giving the same output can only scale the two rows by $\lambda,\mu$, and the exact condition is $(\lambda\mu)^2=1$. The inverse images of the sets just bounded thus have dimension at most $2m-2$ in $2m$ variables.
+
+The polynomials $\sigma,\tau$ are distinct irreducibles, each a primitive linear form in one row over the polynomial ring in the other. On $\sigma=0$, $\tau\ne0$, the output is projectively dense in the plane with only the second row nonzero. Indeed for general $W'$ the linear equation in $Z$ defining $\sigma=0$ does not annihilate the rank-$m$ quadratic $\tau$. On that plane each pair of center entries has a fixed ratio equal to the negative of a nontrivial cube root of unity. Its square is nonreal, so $D$ restricts to a diagonal form of rank $m$: two nonzero coordinates of $P$ in $\Q(t)$ cannot cancel with this ratio squared. Hence $p_i D-hW_i$ does not vanish identically there, since the second term has rank at most two. The other plane works in the same way. This proves the claimed coprimalities.
+\end{proof}
+
+\begin{lem}\label{line}
+Let $f_1,\ldots,f_k$ be nonconstant homogeneous integer polynomials in the same parameters, pairwise coprime over $\Q$. Suppose a nonempty open set of parameters is specified at the real place and at each prime, invariant under common nonzero scaling. Fix a finite set $S_0$ of primes. One can choose an integer tuple satisfying the real condition and those at a finite set $S\supseteq S_0$ such that outside $S$ at most one value $f_j$ is divisible by any given prime. We may require all the values to be nonzero.
+\end{lem}
+\begin{proof}
+Choose an integral direction $v$ in the real open set with $\prod_i f_i(v)\ne0$, using rational density and scaling. Include in $S$ the primes in $S_0$, those at most $\sum_i\deg f_i$ and those dividing $\prod_i f_i(v)$. At each $p\in S$ choose integral local parameters in the indicated open set by scaling, and retain a sufficiently small congruence class. The Chinese remainder theorem gives a translate of a full lattice.
+
+Choose a base point $u$ in that translate so that the univariate polynomials $f_i(u+Tv)$ have pairwise nonzero resultants. In $N$ parameters each pair of original zero sets meets in dimension at most $N-2$ over $\C$. Translating their intersection along the line spanned by $v$ gives a set with closure of dimension at most $N-1$. The lattice translate is Zariski dense, so all these closed sets can be avoided simultaneously.
+
+Outside $S$ only primes dividing one of these nonzero integer resultants need attention. At each such prime the leading coefficients $f_i(v)$ are units and the sum of degrees is less than $p$. Choose a residue of $T$ avoiding all roots. Require $T$ to be zero modulo the chosen prime powers in $S$. The Chinese remainder theorem gives arbitrarily large positive $T$ meeting all requirements, and the real projective direction tends to $v$.
+\end{proof}
+
+In applying Lemma~\ref{line}, the polynomials are those of Lemma~\ref{gcd}, with a common fixed denominator of the vector cleared first. The reduced prefix and final center give an integral vector $Y$ at the chosen parameters. It represents the same direction as the raw sequence, since the removed factor is nonzero on the required open sets. Only the raw sequence is used for the forward maps. We include general position of the successive points and all $D\ne0$ among the local conditions. Homogeneity follows from \eqref{R}, \eqref{sec} and homogeneity of the polynomial gcd. Each $f_i$ has degree eight in the final parameters and $J(Y)$ has degree twenty-four there. None is identically zero by Lemma~\ref{gcd}.
+
+\paragraph{Nine variables.}
+Apply Lemma~\ref{line} to the four pair sums with $2\in S_0$. At every finite place impose isotropy of the adjacent-pair form and over $\R$ impose both signs. The local open sets exist by Lemma~\ref{loc} and the permutation construction. For every remaining prime at least three coefficients are units, so the ternary argument of Lemma~\ref{loc} applies. Hasse--Minkowski \cite[\S6.1]{sch} gives a rational zero other than the origin. Lemma~\ref{tangent} and the reversed secants finish the nine-variable case.
+
+\section{Seven variables and two norm conditions}\label{seven}
+
+Three pair sums leave only two guaranteed units at a new prime. A binary form on those units can be anisotropic. We use a change of pairing and an additional rational point on a quadric.
+
+\subsection{A simultaneous norm lemma}
+
+We spell out the consequence of the Ch\^atelet surface theorem needed here. For a quadratic field $E=\Q(\sqrt{\delta})$, say that a nonzero element of $\Q_v$ is a local norm if it is the norm of an invertible element of $E\otimes\Q_v$, including the split case.
+
+\begin{lem}\label{norm}
+Let $g\in\Q[T]$ be an irreducible quadratic and $l\in\Q[T]$ a nonconstant linear polynomial. Suppose that for each place $v$ of $\Q$ there is $t_v\in\Q_v$ for which $g(t_v)$ and $l(t_v)$ are both nonzero local norms from $E$. Then there exists $t\in\Q$ for which both values are nonzero norms from $E$.
+\end{lem}
+\begin{proof}
+On a smooth projective Ch\^atelet surface with affine equation
+\[
+ y^2-\delta z^2=g(T)l(T)
+\]
+take local points over $t_v$ by multiplying the two given norms. The cubic is separable with one linear and one irreducible quadratic factor. We use two known facts. First, modulo constant classes the Brauer group is generated by $(\delta,g(T))$, with the possibility that this class is constant. Multiplication by a constant to make $g$ monic changes only a constant class. Second, rational points are dense in the Brauer--Manin set by Colliot-Th\'el\`ene, Sansuc and Swinnerton-Dyer \cite{ct1,ct2}. See \cite[Introduction, Proposition 3.1 and the generators immediately following it]{nr} for these statements in this setting. If the quadratic splits over $E$, the quotient is trivial. Otherwise the indicated class evaluates to zero at every chosen point because $g(t_v)$ is a norm. Constant classes sum to zero by reciprocity. This gives an adelic point in the Brauer--Manin set.
+
+Choose a finite set of places containing infinity, $2$, the ramified primes, and all primes at which the coefficients are not integral, a leading coefficient is not a unit or the resultant is not a unit. Approximate the selected points there by a rational point in the displayed affine open with both factors nonzero. At these places both factors remain norms by openness. Elsewhere ignore split primes. At an unramified inert prime the norm condition is even valuation. If $t$ is integral there, at most one of the two values can have positive valuation. If $v_p(t)<0$, then $v_p(g(t))=2v_p(t)$. In either case the norm of the product forces both valuations to be even. Each value is now a global norm by Hasse--Minkowski applied to the associated norm conic.
+\end{proof}
+
+\subsection{Preparing the target}
+
+After Lemma~\ref{loc}, if some pairing already gives an isotropic ternary form over $\Q$, Lemma~\ref{tangent} finishes. Otherwise arrange mixed signs at the real place. For that pairing $J\ne0$, since the three differences would give an isotropic vector if $J=0$. Permute the pairs to make the third coefficient $c$ have sign opposite to $-J/3$.
+
+Apply Lemma~\ref{line} to $a,b,c,J$ of Lemma~\ref{gcd}, taking all primes at most $23$ in $S_0$. For the real open set use the mixed signs just obtained and the strict inequality $(-J/3)/c<0$. At each prime prescribe local isotropy for the \emph{alternative} pairs
+\[
+ (1,2),\quad(3,4),\quad(6,7),\qquad \text{singleton }5 .
+\]
+This is possible by Lemma~\ref{loc} followed by a suitable permutation at that prime. The two types of open conditions are imposed at different places. Let $P$ now denote the resulting integral representative. Write
+\[
+ a=s_1(P),\quad b=s_2(P),\quad c=s_3(P),\quad z=P_7,\qquad
+ k=-J(P)/3,\quad d=c+2z .
+\]
+Thus $k$ is integral by \eqref{J}, $k/c<0$, and for $p\notin S$ at most one of $a,b,c,k$ is divisible by $p$. The vector remains in general position.
+
+\subsection{Changing the third difference}
+
+Keep $a,b,c,z$ fixed and replace the differences by $(u,v,t)$. By \eqref{J} a new rational point of the cubic requires
+\begin{equation}\label{old}
+ au^2+bv^2=k-ct^2 .
+\end{equation}
+Its alternative last pair has sum $(d-t)/2$. A zero for the form of the alternative pairing, with last variable $1$, requires
+\begin{equation}\label{new}
+ ar^2+bs^2=(t-d)/2 .
+\end{equation}
+If $-b/a$ is a rational square, the original form is already isotropic. Otherwise set $\delta=-b/a$ and $E=\Q(\sqrt{\delta})$. Equations \eqref{old} and \eqref{new} seek the two norms
+\[
+ g(t)=(k-ct^2)/a,\qquad l(t)=(t-d)/(2a).
+\]
+The quadratic is irreducible because $k/c<0$, and the two polynomials have no common root.
+
+\begin{lem}\label{alllocal}
+At every place there is a common $t$ giving two nonzero local norms.
+\end{lem}
+\begin{proof}
+At a prime in $S$ take the actual difference $t=P_5-P_6$. Equation \eqref{old} holds with the original differences. Its right side is nonzero since $k/c<0$ and $t$ is rational. Equation \eqref{new} follows from local isotropy of the alternative nonsingular ternary form: its isotropic vectors span, so one has nonzero last entry. The right side is nonzero by general position. At the real place opposite signs of $a,b$ allow arbitrary nonzero right sides. If $a,b$ have the same sign, $-c$ has that sign by the mixed-sign condition. Take $t$ large in absolute value of the appropriate sign.
+
+Let $p\notin S$. If $a,b$ are units, choose $t$ modulo $p$ avoiding the roots of $k-ct^2$ and $t-d$. The former polynomial is nonzero modulo $p$ by the condition on $c,k$. A binary form with unit coefficients represents all units over $\Q_p$ by the finite-field norm map and lifting, or by splitting.
+
+Otherwise interchange $a,b$ if necessary in \eqref{old}--\eqref{new} so that $p\mid a$ and $b,c,k$ are units. Work first over $\F_p$, setting $u=r=0$. We need
+\begin{equation}\label{ell}
+ t=d+2bs^2,\qquad b v^2=k-c(d+2bs^2)^2,\qquad sv\ne0 .
+\end{equation}
+If $k\ne cd^2$ in the residue field, the quartic on the right is square-free, by differentiation and $k\ne0$. Its smooth projective double cover of the line has genus one. The Hasse--Weil bound gives at least $p+1-2\sqrt p$ points. At most two lie at infinity, two over $s=0$, and four over $v=0$. Since $p>23$, a suitable point remains. If $k=cd^2$, then $d\ne0$ and division by $bs^2$ gives
+\[
+ (v/s)^2=-4c(d+bs^2).
+\]
+Since $d$ is nonzero in the residue field, this smooth projective conic has $p+1$ points and at most six are lost at infinity or with either affine coordinate zero. In either case lift $s$ arbitrarily, set $t=d+2bs^2$ exactly and lift $v$ by Hensel's lemma. Both right sides are units. The interchange did not change the binary form up to exchanging its variables.
+\end{proof}
+
+Lemma~\ref{norm} now gives rational $t$ and solutions of both \eqref{old} and \eqref{new}. Form $Q$ with these new differences, the same three pair sums and singleton $z$. Its alternative pairing has nonzero coefficients and is isotropic by \eqref{new}. The linear functional of \eqref{iso} is nonzero, since \eqref{old} has nonzero right side and the first two pairs did not change their sums. Thus the spanning argument of Lemma~\ref{tangent} applies even if $Q$ is no longer in general position.
+
+\paragraph{Returning to the target.}
+If the original three-coefficient form at the prepared $P$ is isotropic, finish there. Otherwise, for $P\ne Q$ put $A=P-Q$. Its three pairs are opposite and its singleton is zero, so all such centers are covered by a linear map. Now
+\[
+ D=B(A,P)=\tfrac14 q_P\big((u_i(P)-u_i(Q))_{i=1}^3\big)\ne0
+\]
+by anisotropy. From $C_7(P-A)=0$ we have $B(P,A)=D$, hence $T_A(P)=DQ$. Apply \eqref{inv} in reverse. If $P=Q$ omit this step. This proves the seven-variable direction assertion.
+
+\clearpage
+\section{Finiteness, examples and the remaining case}
+
+For seven and nine variables the maximum number of secants used is bounded by
+\[
+ 1+3+(n-1)^2+1+\mathbf 1_{\{n=7\}} .
+\]
+The terms account for general position, the parity adjustment, the permutation positions, the final center and the possible difference change. Each step in the forward construction uses a center from \eqref{R} with one zero, or the final opposite-pair linear family. The number of steps, the slots and the permutations can all be selected from finite lists. The forward maps start with \eqref{tanmap} and apply the reverse list of secants. Choices of primes, polynomial gcds and rational approximations are confined to the inverse proof. Rational input directions for the centers can be realized using integral parameters by homogeneity of \eqref{R}. Formula \eqref{inv} preserves nonzero proportionality. This completes Theorem~\ref{direction}. Proposition~\ref{upgrade} gives Theorem~\ref{exact} under its stated hypothesis.
+
+\paragraph{An anisotropic pairing in seven variables.}
+Take $P=(2,-7,-5,-9,-3,6,10)$. Then $(a,b,c)=(-5,-14,3)$, $k=-386$ and $d=23$. The first ternary form is anisotropic over $\Q_3$: reduction modulo $3$ forces the first two coordinates to vanish modulo $3$, and then the third does too. In \eqref{old}--\eqref{new} take
+\[
+ (u,v,t)=(9,2,-5),\qquad (r,s)=(0,1).
+\]
+The two right sides are $-461$ and $-14$. This gives $Q=(2,-7,-6,-8,-1,4,10)$ and $B(P-Q,P)=-2$. The alternative pair sums $(-5,-14,14)$ admit $(0,1,1)$ with nonzero linear functional $-112$. Thus the change of differences can remove a genuine local obstruction for a chosen pairing.
+
+\paragraph{A small nine-variable example.}
+For $P=(1,1,1,1,1,1,1,1,-2)$ the first four adjacent sums are positive. With $A=(1,1,-1,0,0,0,0,0,-1)$ one obtains $D=1$, $h=-3$ and
+\[
+ T_A(P)=(4,4,-2,1,1,1,1,1,-5).
+\]
+Reorder this as $(-5,1,4,-2,1,1,4,1,1)$. The pair sums $(-4,2,2,5)$ admit $b=(1,1,1,0)$. Equation \eqref{tanmap} returns $108$ times the reordered point. Undoing the permutation and applying $T_A$ gives $11664P$.
+
+\paragraph{Five variables.}
+With two pairs the tangent criterion in general position requires $-s_1/s_2$ to be a rational square. The local-permutation argument above also uses a hyperplane of dimension $m-1>m/2$, which fails at $m=2$. After varying one of the two differences, only one square remains on the left in the analogue of \eqref{old}. The norm argument therefore does not settle the five-cube question in \cite[\S3, (12)]{survey}. No impossibility assertion is intended.
+
+\clearpage
+\section{A direct integral formula from twelve variables on}\label{direct}
+
+This section proves Theorem~\ref{directthm} independently of \eqref{div}. The reader needs only the identities \eqref{R}, \eqref{tanmap}, \eqref{sec} and \eqref{inv} from the preceding sections. Write $C=C_n$ in the ambient space, using the appropriate dimension on each block.
+
+\subsection{The formula and its inverse certificate}
+
+For each $k\ge4$ use the polynomial $Z_k$ specified in Section~\ref{blocks} below. A block of length $k$ contributes $tZ_k$, and a block of length two contributes $(t,-t)$. Every occurrence uses fresh integer parameters, including $t$. Put $r=n-8$. Form three vectors by concatenating blocks of the following lengths.
+\[
+\begin{array}{c|c|l}
+ \text{vector}&\text{block lengths}&\text{change in the partition}\\ \hline
+ A&(4,4,r)&\text{initial}\\
+ A'&(2,2,4,r)&\text{split the first four}\\
+ V&(2,2,2,2,r)&\text{split the next four}
+\end{array}
+\]
+Allow all coordinate orders and all internal orders of the indicated blocks. Place the outputs back in the common original coordinates. Let $K$ be an arbitrary skew-symmetric $n\times n$ matrix with independent upper entries. With $z$ denoting the list of all parameters so far, set
+\begin{equation}\label{raw}
+ \boxed{\begin{aligned}
+ R_V&=(V_i^2)_{i=1}^n,\qquad X=K R_V,\\
+ G&=3B(X,V)X-C(X)V,\\
+ F(z)&=T_A\big(T_{A'}(G)\big).
+ \end{aligned}}
+\end{equation}
+Indeed $C(A)=C(A')=C(V)=0$ and $B(V,X)=R_V^t K R_V=0$. Consequently $C(F)=0$ identically.
+
+The constants $L_1,L_2,c_*$ defined below by terminating residue computations depend only on $n$. Take integers
+\[
+ 1\le |D_1|\le42L_1^2,\qquad 1\le D_2\le L_2^2,\qquad
+ 1\le |c|\le c_*,\qquad e>0,\quad e\mid c .
+\]
+For each such choice put $M=(3e^6c)^4 D_2^6 |D_1|^3$. List all constant tuples $b$ in $[-M/2,M/2)$ componentwise for which $F(b)\equiv0\bmod M$. This is an operation on the finite index set. The final maps, with independent integer inputs $g,u$, are
+\begin{equation}\label{final}
+ \boxed{\quad g\left(\frac{F(b)}{M}+\Delta_M F(b;u)\right).\quad}
+\end{equation}
+To compute $\Delta_M$, start each variable at $(b_i,u_i)$, and each integer constant $a$ at $(a,0)$. Add and subtract componentwise, and multiply by
+\[
+ (a,s)(b,t)=(ab,at+bs+Mst).
+\]
+Read the second components at the outputs. The pairs encode $a+Ms$, so \eqref{final} equals $g F(b+Mu)/M$. The only quotient in the displayed formula is a precomputed integer vector. This proves polynomiality over $\Z$ and soundness even when parameters vanish. Include also zero and the maps putting $a,-a$ in any two slots and zero elsewhere.
+
+For completeness let $P$ be a primitive zero sum of support at least three. We will arrange
+\begin{equation}\label{cert}
+ \begin{aligned}
+ D_1&=B(A,P),&Y&=T_A(P),\\
+ D_2&=B(A',Y),&Y'&=T_{A'}(Y),\\
+ 0&=B(V,Y'),& c&=B(Y',V)
+ \end{aligned}
+\end{equation}
+within the stated bounds. Put $e=\gcd_i|V_i|$, so $e\mid c$, and take $w^tR_V=e^2$ by B\'ezout. For $K=Y'w^t-w(Y')^t$ we get $X=e^2Y'$ and $B(X,V)=e^4c$. Thus $G=3e^6cY'$. Applying \eqref{inv} twice gives
+\begin{equation}\label{mult}
+ F(z)=(3e^6c)^4D_2^6D_1^3 P.
+\end{equation}
+Take $b$ the specified residue of $z$, $u=(z-b)/M$, and $g$ the content of the original target times the sign of $D_1$. This recovers the original ordered point. For a terminating inverse one may enumerate integral parameters of the three centers in increasing simultaneous height, testing \eqref{cert} and the bounds, over the finitely many orders. No bound on the time of this procedure is intended.
+
+\subsection{Block polynomials}\label{blocks}
+
+For even $k$ take \eqref{R} as written. For odd $k=2m+1$ take the polynomial of Lemma~\ref{tangent}, with its displayed free inputs, followed by the following fixed sequence. The only overall scalar per block is the multiplier in Section~8.1. Repeat the list $1,\ldots,k-1$ exactly $k$ times. At index $i$ use a secant with center $(a,-a,b,-b)$ in slots $i,i+1$ and the two smallest remaining slots, zero elsewhere. Use fresh $a,b$ at every step. These maps are weighted homogeneous with positive weights. At the odd starting map use weight one for the $b_i$ and the skew matrix, and three for the $x_i$ and the singleton. All further new parameters have weight one. An ordinary total degree bound $d_k$ is 5 for even $k$. For odd $k$ start with 10, apply $d\mapsto 2d+2$ once per step and add one at the end. Set
+\[
+ d=\max(d_4,d_r),\qquad p_0=1000(n+d+1)^4 .
+\]
+
+\begin{lem}\label{blockproperties}
+Over an algebraically closed field of characteristic zero or greater than three, $Z_k$ is dominant on the cubic cone. Over $\R$ or $\Q_p$ its directions approximate every nonzero vector supported on two disjoint opposite pairs, in arbitrary slots.
+\end{lem}
+\begin{proof}
+The cone is geometrically integral, with smooth projective base. For even $k$, $R$ on it is multiplication by a generically nonzero scalar. The local assertion follows by perturbation on the smooth locus. At a general point of the odd cone write $s_i=x_i+y_i$ and $l_i=x_i^2-y_i^2$. The null vectors of $\sum s_i b_i^2$ span, including in dimension two over the algebraic closure. Choose one with $l\cdot b\ne0$. The skew matrix in Lemma~\ref{tangent} realizes $s$ by its inverse construction over the field, so the point occurs up to a nonzero factor. For the local assertion the initial four slots may realize $(a,b,-a,-b)$ up to scale. Use $(1,1,0,\ldots)$ for the vector of auxiliary coefficients, skew entry $K_{12}=a+b$, all other upper entries zero, and the indicated first coordinates of the pairs. Then $V$ begins with $(1,-1,1,-1)$ and the linear functional is $2(a^2-b^2)$, generically nonzero. The opposite signs for the two auxiliary coefficients printed in v1.1 would give zero.
+
+Each step can preserve direction or transpose the first two indicated entries. Write $u,v$ for the two sums and $p_1,p_2$ for their differences. Center coefficients $(1,0)$ implement the swap up to factor $u$. Choosing $(vp_2,-up_1)$ gives $h=0$ and $D=uv(up_1^2+vp_2^2)$. These factors are generically nonzero, since the cubic in parentheses has mixed terms and is no multiple of the defining cubic. The fixed sequence permits every permutation by adjacent swaps and skips. Perturb the initial parameters to avoid the finitely many exceptional polynomials for the desired permutation. This proves both assertions. Positive weights allow clearing local denominators without changing direction, and over the algebraic closure allow arbitrary rescaling of nonzero values.
+\end{proof}
+
+\begin{lem}\label{classes}
+Let $k\in\{4,r\}$ and $p>p_0$. If $E\in\F_p^k$ has at least two nonzero entries, $Q_E(Z_k)=\sum E_i Z_{k,i}^2$ attains either prescribed nonzero square class. One may simultaneously avoid the zero sets of nonzero polynomials in the input parameters of total combined degree at most $25d$.
+\end{lem}
+\begin{proof}
+Work first over $\overline{\F}_p$. The coordinate ring of the cubic cone is normal by Serre's criterion, since it is a hypersurface smooth off the vertex. A square root of $Q_E$ in its fraction field would be integral and hence in the ring. Comparing degrees makes it linear. The rank is at least two and there are no quadratic relations on the cone. This excludes such a root. In the even case restricting the input to the cone proves the nonsquareness of the composite immediately.
+
+In the odd case use the generic point of the cone with function field $L$. For $m\ge3$ take the generic point of the geometrically integral quadric $\sum s_i b_i^2=0$ over $L$. Its function field adds no algebraic constants. For $m=2$ it suffices to adjoin $\sqrt{-s_1/s_2}$. Each $s_i=0$ on the five-variable cone gives a distinct reduced prime divisor, since after cancellation the remaining ternary cubic is geometrically integral. On at least one of these divisors $Q_E$ does not vanish identically. Indeed vanishing on $s_1=0$ forces $E_1+E_2=0$ and all remaining coefficients zero. At the selected divisor $Q_E/(-s_1/s_2)$ has odd order. Thus $Q_E$ stays nonsquare also in this quadratic extension. Substituting the skew matrix of Lemma~\ref{tangent} now realizes the generic point times a nonzero scalar over the respective field. A polynomial square after composition would contradict what was just proved. Specializing the subsequent steps to preserve direction gives the same conclusion for $Z_k$.
+
+Let $h\le 2d$ be the degree of the composite. Choose an $\F_p$-direction where its leading form is nonzero, and use this as first axis. Each geometric irreducible factor has constant leading coefficient in the first variable and full degree in that variable. The product of the distinct factors has nonzero discriminant in this variable, of degree at most $2h^2$ in the others, since $h<p$. Avoid this discriminant and one nonzero coefficient for each extra polynomial. The sum of degrees is less than $p$, so the finite grid suffices, also for coefficients in the algebraic closure. The resulting univariate polynomial has a root of odd multiplicity. By the multiplicative character sum bound of Weil \cite[Theorem 4]{weil}, each nonzero square class occurs at least $(p-h-h\sqrt p)/2>25d$ times. This suffices.
+\end{proof}
+
+\subsection{Two approximation facts}\label{arith}
+
+We use integral points on $q(t)=D$, where $q$ is a nondegenerate indefinite integral form and $D\ne0$. Suppose integral solutions exist in every $\Z_p$. Then integral points approximate the given local points at any finite set of finite places in either of the following cases.
+\begin{enumerate}
+\item The rank is at least four.
+\item The rank is three and $-D\det(q)<0$.
+\end{enumerate}
+For the first case use \cite[Proposition 3.2]{cx2} with the real place omitted. Rational affine changes of coordinates are allowed provided the original local integral lattice conditions are retained at the finitely many exceptional primes. Away from them the models agree.
+
+For the second case apply \cite[Theorem 6.3 and the following computational recipes]{cx1} with $m=3$, $n=1$, $f=q$, $g=\langle D\rangle$. Local points give a rational base point. The quadratic extension defined by $-D\det(q)$ is imaginary, so the real norm quotient has two signs. The identity and a product of reflections in a positive and a negative vector have opposite spinor norm signs in $\mathrm{SO}(q)(\R)$. Applying these transformations to the base point realizes both real values of the local map in part (iii) of that theorem. Choose the real point to cancel the sum of the finite invariants. Since $q$ is isotropic at the real place, the asserted approximation follows. The sign can also be read off from the definite binary orthogonal complement of a real point, or from \cite[Proposition 4.1]{cx2}.
+
+One can also avoid finitely many proper closed subsets by imposing an open condition at an auxiliary prime. A smooth local open ball on a geometrically integral quadric is Zariski dense by the implicit function theorem. In particular, finitely many nonconstant integer coordinates may all be made arbitrarily large in absolute value by excluding finitely many levels. We will also use that a nondegenerate quaternary form over $\Q_p$ represents any nonzero value. Diagonalize and replace the coefficients by rational numbers of the same local square classes, choosing their real signs to make the form indefinite by weak approximation. Replace the value likewise. The rational point assertion in \cite[Proposition 3.2]{cx2} suffices. In particular every nondegenerate five-variable form over $\Q_p$ is isotropic.
+
+
+\subsection{The first secant and the constant \texorpdfstring{$L_1$}{L1}}
+
+Let $\mathcal L$ consist of the coordinate forms and all sums and differences of two distinct coordinates. For a partition with directions $U_j$, input blocks $P_j$ and center $A=(t_jU_j)_j$, write
+\[
+ a_j=B(U_j,P_j),\quad l_j=B(P_j,U_j),\qquad
+ D=\sum a_jt_j^2,\quad h=\sum l_j t_j,\qquad Y=DP-hA.
+\]
+Initially there are three blocks, each containing a nonzero coordinate. At both 3 and 7 distribute the units among as many distinct blocks as possible, up to three. For each prime there are at least two units since $P$ is primitive and $C(P)=0$. Choose up to three unit representatives for each prime. Assign their intersection to distinct blocks, and then extend each assignment to be injective. If both sets have size two and their union has at least three elements, the assignment can use all three blocks. Otherwise use an extra nonzero coordinate if needed. The capacities, all at least four, allow the remaining entries to be filled arbitrarily.
+
+For $f\in\mathcal L$, the polynomial
+\begin{equation}\label{test}
+ B(A,P)f(P)-B(P,A)f(A)
+\end{equation}
+is nonzero whenever at least two entries of $P$ are nonzero. If one is outside the support of $f$, use a mixed term. Otherwise $P$ is supported on the two indicated slots, and a square coefficient is $\pm P_iP_j$. The product of the three cubic cones has no relations of degree at most two. Hence by Lemma~\ref{blockproperties} the assertion persists after substitution of the block maps.
+
+\paragraph{Finite prescription at $p\le p_0$.}
+Let $\mathcal D=\{\pm1,\pm2,\pm3,\pm6\}$ and $\mathcal D_1=\mathcal D\cup(-7)\mathcal D$. Define $E_p$ as the first $E\ge1$ passing the following finite test. Work modulo $p^{E+4}$. For every vector $P$ nonzero modulo $p$ with $C(P)=0\bmod p$, imposing also the stated unit distribution at $p=3,7$ for that prime, enumerate block inputs and $t$. Require a choice for which $D,h$ and every $f(Y)$ have valuations at most $E$. At odd primes require this separately with $D$ in each square class represented by $\mathcal D_1$ in $\Q_p^\times$. At 2 accept any one class. The precision suffices to read the valuation parity and the unit class, modulo 8 at 2.
+
+To see termination, first fix admissible $p$-adic $P$. At an odd prime any block nonzero modulo $p$ has a pair of unit sum, by considering three slots. At 3 and 7, three active blocks give three unit coefficients from opposite pairs in the center. A nondegenerate ternary form over the residue field is isotropic, and a nonsingular zero lifts to give a hyperbolic plane over $\Q_p$. With only two units $x,y$ in $P$, use a zero residue as partner for each. Then $(-x/y)^3=1\bmod p$, so $-x/y$ is a square and the binary form splits. This handles all required square classes at these primes.
+
+At other odd primes we need only unit classes. If two blocks are active use one unit pair sum in each. If only one block is active it contains at least two units and has two disjoint pairs of unit sum. Indeed otherwise the edges of nonzero sum are pairwise intersecting, hence a star or a triangle. A star forces all entries off its center to vanish. For a triangle every outside entry is opposite to each of the three equal nonzero entries, and there can be only one outside entry. This contradicts $2x^3=0\bmod p$. A binary unit form represents any nonzero residue by intersecting two translates of scaled square sets, each of size $(p+1)/2$. Nonzero residues lift by Hensel's lemma. Both pairs within a single block are allowed in Lemma~\ref{blockproperties}.
+
+At 2 it suffices to make $D$ nonzero. The eight classes are represented by $\mathcal D$, and multiplication by $-7$ changes sign while preserving the local class. In all cases approximate the required directions by the block maps, absorbing individual factors in the $t_j$ and clearing their denominators by a common scaling. Perturb the parameters in the resulting open set to avoid $h=0$ and all the zero sets \eqref{test}. The admissible $p$-adic inputs form a compact set, and each witness works on an open neighborhood. A finite subcover gives a uniform valuation bound, which proves termination of the residue test.
+
+\paragraph{Real signs and scaling.}
+Choose real block directions, each with at least two positive and two negative entries, such that the three $a_j$ are nonzero and of mixed signs. Indeed, if no block contained a positive pair sum then each would have negative cube sum. A positive entry, if present, is dominated in absolute value by each other entry. Similarly a negative pair sum must occur. They can be taken in different blocks since every nonzero block has some nonzero pair sum. Use one large opposite pair and a smaller one in each center direction and apply Lemma~\ref{blockproperties}. Choose $d_1\in\mathcal D_1$ in the selected 2-adic class and of the sign giving $-d_1 a_1a_2a_3<0$. Put
+\[
+ L_1=\prod_{p\le p_0}p^{E_p},\qquad D_1=d_1L_1^2 .
+\]
+At each small prime rescale all $t_j$ by one factor $\lambda$ to make $D=D_1$. The square class choices give $0\le v_p(\lambda)\le E_p$. Every $f(Y)$ now has valuation at most $3E_p$. At least one derivative $2a_jt_j$ is nonzero. The local implicit function theorem preserves solubility and the valuation bounds under sufficiently small perturbations of the block parameters.
+
+\paragraph{Large primes and one choice of integer directions.}
+In each block choose a minor $m_j=P_{ji}U_{jk}-P_{jk}U_{ji}$ with $P_{ji}\ne0$. Let $S_0$ consist of the small primes and the prime divisors of these selected $P_{ji}$. At $p\in S_0$ above $p_0$ we arrange that all three $Y_j$ are nonzero modulo $p$. In each active block ($P_j\ne0\bmod p$) take $a_j,l_j$ nonzero and $U_j$ nonparallel to $P_j$ modulo $p$. These are nonzero polynomial tests of small degree by dominance. If only one block is active use also Lemma~\ref{classes} to put $a_j$ in the class of $D_1$, possible since the block has at least two nonzero residues. Solve $a_jt_j^2=D_1$ there. With at least two active blocks solve on two, setting the other active variables to zero. A binary nondegenerate form represents a nonzero value in $p-1$ or $p+1$ ways by the split product or the finite field norm. Exclude the axes and $h=0$, losing at most six points. In every inactive block take $U_j\ne0$ and $t_j=1$. Thus all output blocks are nonzero, and a unit derivative permits lifting.
+
+Outside $S_0$, $I_j=a_jl_jm_j$ is a nonzero polynomial modulo $p$ of degree less than $p$. Select the three sets of direction parameters successively over $\Z$. Preserve the finitely many local open conditions above. At every prime outside $S_0$ dividing an earlier nonzero integer $I_i$, now require $I_j\ne0\bmod p$, possible by the finite grid bound. Impose these congruences by the Chinese remainder theorem. The real conditions, including $I_j\ne0$, can be met simultaneously. For real parameters $z_i$ of positive weights $w_i$, take integers in the prescribed classes within bounded distance of $T^{w_i}z_i$ as $T\to+\infty$. The scaled outputs approach the required directions. Thus outside $S_0$ at most one test fails at each prime. Two unit coefficients suffice to represent $D_1$ and lift. Each passing block has $Y_j\ne0\bmod p$ for any such solution by the minor condition.
+
+Apply the ternary case of Section~\ref{arith} to $D=D_1$, preserving the local conditions in $S_0$. Take $h\ne0$ and all $|t_j|$ sufficiently large. Since $|h|\ge1$, each $Y_j$ has at least two entries of each sign. At every large prime at least two blocks are nonzero modulo $p$. At every small prime all $f(Y)$ have valuation at most $3E_p$, in particular none vanish over $\Q$.
+
+\subsection{The second secant and the constant \texorpdfstring{$L_2$}{L2}}
+
+Split the first four entries of $Y$ into a positive pair and a negative pair. Reuse the notation $a_j,l_j,t_j$ for this new partition into four blocks, with $U_1=U_2=(1,-1)$. Write
+\[
+ q_2=B(A',Y)=\sum a_j t_j^2,\quad h_2=B(Y,A'),\qquad Y'=q_2Y-h_2A'.
+\]
+The first two coefficients have opposite real signs. Call blocks 3 and 4 long.
+
+For $p\le p_0$ take the least $E=E'_p\ge 3E_p+1$ such that, modulo $p^{E+4}$, every $Y$ with $v_p(f(Y))\le3E_p$ for all $f\in\mathcal L$ admits parameters with $q_2$ in the nonzero square class of 1 and $q_2,h_2,f(Y')$ all of valuation at most $E$. Indeed over $\Q_p$ both long directions can be chosen with $a_j\ne0$. The resulting quaternary form represents 1. The homogeneous quadratic expression for each $f(Y')$ is nonzero, by the coefficient $a_i f(Y)$ from a block disjoint from the support of $f$. It cannot vanish identically on $q_2=1$. Avoid all these zeros and $h_2=0$, clear denominators in $t$ by common scaling, and apply compactness as before. Set
+\[
+ L_2=\prod_{p\le p_0}p^{E'_p},\qquad D_2=L_2^2 .
+\]
+The same rescaling and local openness argument gives $q_2=D_2$ with $v_p(f(Y'))\le3E'_p$.
+
+At large primes dividing some $f(Y)$ we require that every two entries of $Y'_3$ have nonzero sum modulo $p$ and that $Y'_4\ne0\bmod p$. At least one long block is active by the first step. In active long blocks again take $a_j,l_j$ units and nonparallel directions, in inactive ones nonzero directions and $t_j=1$. Require all two-entry sums of $U_3$ nonzero.
+\begin{itemize}
+\item If both long blocks are active use them for a binary representation of $D_2$. If only one is active and some pair sum is a unit, use that pair and the active block. Set all other variables except those in inactive long blocks to zero. Avoid zero values of the two selected variables and $h_2$. If block 3 is active, also exclude $D_2 f(Y_3)-h_2t_3 f(U_3)=0$ for each two-entry sum $f$ there. When $f(Y_3)\ne0$ the exclusion is proper by setting $t_3=0$ over the algebraic closure. Otherwise the preceding conditions suffice. Each extra quadratic excludes at most four points of the conic. If block 3 is inactive its condition already holds. Block 4 is nonzero by nonparallelism or inactivity with $h_2\ne0$.
+\item If only one long block is active and both pair sums vanish, the active block itself has cube sum zero modulo $p$, hence at least two nonzero entries. Set the pair variables to zero. By Lemma~\ref{classes} make its coefficient a nonzero square. If it is block 3, also avoid $a_3 f(Y_3)-l_3 f(U_3)=0$ for all six sums, using \eqref{test} on this block. All extra tests together have degree at most $25d$. Solve for the one active variable, giving both required output conditions.
+\end{itemize}
+In either case we have a unit derivative and can lift.
+
+At all remaining primes the first two sums are units and are multiplied by $D_2$ under the secant. For the long blocks use the preceding successive choice of parameters with tests $a_j l_j m_j$, adjoining to the test for block 3 the following twelve factors. For each of its three pairings choose independently either sum or difference in each pair and let $\sigma$ extract the two chosen quantities. Adjoin
+\[
+ \det(\sigma Y_3,\sigma U_3).
+\]
+Each is a nontrivial linear form on $U_3$ since all the $f(Y)$ are units here. The total degree of the block test is at most $16d$. Ensure that at most one long block fails. If block 3 passes, then for any pairing at least one output pair there has both sum and difference units. Otherwise choose a vanishing quantity from each, contradicting the determinant test. If block 4 passes, its output is nonzero modulo $p$. The original two pair coefficients alone suffice for local representation of $D_2$.
+
+Choose the long directions in real open sets with at least two entries of each sign and nonzero coefficients. Apply the quaternary case of Section~\ref{arith}, taking $h_2\ne0$ and the long variables sufficiently large in absolute value. Both long outputs have at least two entries of each sign. The original pair sums retain their signs since $D_2>0$. Split block 3 into a positive and a negative pair.
+
+
+\subsection{The five-block tangent and the constant \texorpdfstring{$c_*$}{c*}}
+
+In the final partition write $V=(v_i W_i)_{i=1}^5$, with $W_i=(1,-1)$ for $i\le4$ and $W_5=Z_r$. Define
+\[
+ \alpha_i=B(W_i,Y'_i),\quad \beta_i=B(Y'_i,W_i),\qquad
+ q(v)=\sum\alpha_i v_i^2,\quad \ell(v)=\sum\beta_i v_i.
+\]
+The first four coefficients of $q$ include two positive and two negative ones. For a pair $(x,y)$ the coefficients are $x+y$ and $(x+y)(x-y)$.
+
+For $p\le p_0$ take the first $m=m_p\ge6E'_p$ such that modulo $p^{m+1}$, for every $Y'$ with $v_p(f(Y'))\le3E'_p$ for all $f\in\mathcal L$, some last-block parameters make every $\alpha_i,\beta_i$ of valuation at most $m$. This terminates by dominance in characteristic zero and compactness. Put
+\[
+ c_*=\prod_{p\le p_0}p^{m_p+1}.
+\]
+For any directions meeting these local conditions take a primitive $p$-adic integral zero of $q$ by five-variable isotropy. Flip the sign at a unit coordinate $v_i$. The two values of $\ell$ differ by $2\beta_i v_i$, so one has valuation at most $m_p+1$. Scaling by $c_*/\ell(v)\in\Z_p$ gives $q(v)=0$, $\ell(v)=c_*$ locally.
+
+At each large prime the second step ensures at least three unit $\alpha_i$, with a unit $\beta_i$ among them, after choosing $\alpha_5,\beta_5$ units whenever the last block is active and needed. Indeed at the exceptional primes the two new sums are units and the last block is active. Elsewhere the first two sums are units and either one new pair has both sum and difference units or the last block is active. Only finitely many primes need any choice, since outside the divisors of the $f(Y')$ all four pairs suffice. Dominance and the finite grid bound give those choices. On the unit part of $q$ the null vectors modulo $p$ span by splitting off a hyperbolic plane. Take a zero with $\ell\ne0$, setting unused coordinates to zero, then scale to $c_*$. The gradients of $q$ and $\ell$ are independent, since the first is nonzero and their pairings with $v$ are $0,c_*$ respectively. This solution lifts.
+
+At the real place choose $\alpha_5\beta_5\ne0$ and
+\[
+ J=\sum_i \beta_i^2/\alpha_i\ne0.
+\]
+The last ratio is nonconstant. Otherwise on the last cubic cone a nonzero linear form squared would be proportional to a diagonal form of rank at least two, impossible by the absence of quadratic relations. The ratio is invariant under scalar multiplication of the direction. Choose one integral parameter tuple for $W_5$ by the congruence and weighted approximation argument above. With $H=\operatorname{diag}(\alpha_i)$, set
+\[
+ v=(c_*/J)H^{-1}\beta+w,\qquad \beta^tw=0,\qquad
+ q(w)=-c_*^2/J .
+\]
+The restriction of $q$ to $\ker\ell$ has rank four because $J\ne0$. It is indefinite since $q$ has at least two signs of each kind. The right hand side is nonzero. The local integral solutions just constructed, in the original coordinates, therefore give an integral $v$ by Section~\ref{arith}. This proves \eqref{cert} with $c=c_*$ and completes the proof of Theorem~\ref{directthm}.
+
+\clearpage
+\subsection{An exact twelve-variable check}\label{worked}
+
+The constants above are loose. Here is a smaller witness using the same maps and the indicated block orders within the common coordinates. Put
+\[
+\begin{aligned}
+ P={}&(41259,-41269,-2233,2261,4,-1,\\
+     &\hspace{14mm}-19493,19486,-40487,2236,-2262,40499),\\
+ A={}&9(-2,2,0,0,0,0,1,-1,2,0,0,-2),\\
+ A'={}&9(-1,1,3,-3,0,0,-1,1,0,-3,3,0),\\
+ V={}&18(1,-1,1,-1,1,-1,1,-1,1,-1,1,-1).
+\end{aligned}
+\]
+Within each four-block of a secant center put the positive position first and its negative partner second, and use $R(1,-1,0,0)=9(1,-1,0,0)$ times the required scalar. The last block of $V$ uses $R(1,-1,1,-1)=18(1,-1,1,-1)$. The other pairs use their linear maps. Direct calculation gives
+\[
+ D_1=81,\quad D_2=6561,\quad e=18,\quad c=-40669853253264 .
+\]
+The last intermediate point is
+\[
+ Y'=81^3(6,-16,20,8,4,-1,7,-14,15,-17,-9,-3).
+\]
+One may take $w$ equal to the first standard basis vector. Equations \eqref{raw}--\eqref{mult} now specify all coefficients of one map and an input returning $P$. There are 15, 12 and 9 parameters for the three centers, 66 for $K$ and one final scalar. The count 103 is per map and carries no minimality claim.
+
+\paragraph{Scope of the computation.}
+The accompanying integer circuit verifies this example, including the content $18$ and the two exact secant multipliers. The proof of finiteness uses the three terminating residue procedures. Their full tables have not been generated. The argument in this section starts with three blocks of length at least four. We next reduce the number of slots required for the same sequence of ranks.
+
+\clearpage
+\section{Ten and eleven variables}\label{short}
+
+\begin{thm}\label{shortthm}
+For $n=10,11$ formulas \eqref{raw} and \eqref{final} with the centers and constants below, together with zero and the opposite-pair maps, give a polynomial cover of $\cX_n(\Z)$. The index set is finite and computable. Every target has a terminating inverse.
+\end{thm}
+
+Here the three, four and five variables of the successive quadratic forms fit into fewer slots. The first two coefficients come from a moving line on the Segre cubic. The second secant pairs entries \emph{across} the two initial blocks. We must ensure that these new groups remain usable modulo every large prime. We prove this simultaneously for a finite list of possible pairings before choosing one by real signs.
+
+\subsection{The centers and the moving line}
+
+Write $r=n-6\in\{4,5\}$. All orders in the following prescription are included. Let $E$ consist of six positions and $W$ of the other $r$. For $\xi=(x,y,z)$ let $L,N$ have consecutive pairs
+\begin{equation}\label{movingline}
+ (x,-x),\qquad (y^2-z^2-yz,\,y^2-z^2+yz),
+\end{equation}
+respectively, followed in each case by the two cyclic replacements. Use the following independent inputs.
+\begin{enumerate}
+\item $A=(tL+uN,wU)$ on $E,W$, where $U=Z_r$ from Section~\ref{blocks}. The variables are $\xi,t,u,w$ and the inputs of $U$.
+\item Select three distinct positions $I$ of $E$ and three distinct positions $J$ of $W$, matched in the indicated orders. On the three pairs put $(b_i,-b_i)$ for $1\le i\le3$. Put $b_4 U'$ on the remaining $r$ positions $H$, with a fresh $U'=Z_r$. This gives $A'$.
+\item Keep these three pairs and split $H$ into two more pairs and, for $r=5$, a singleton. Put $(v_i,-v_i)$ on the five pairs, zero on the singleton. This gives $V$.
+\end{enumerate}
+Use all upper entries of $K$ and the scalar $g$ as in Section~\ref{direct}. There are $69$ inputs per principal map for ten variables and $163$ for eleven, counting the gates of Section~\ref{blocks}.
+
+The six entries of $tL+uN$ sum to zero and their cubes sum to zero. Indeed, with $s=y^2-z^2$, one has $s^3+3s(yz)^2=y^6-z^6$, and the two mixed terms vanish by $\sum_{\rm cyc}x^2s=\sum_{\rm cyc}s=0$. Thus the forward identities and the recovery calculation \eqref{cert}--\eqref{mult} apply unchanged.
+
+We give the geometry needed here explicitly. For background on the Segre cubic and its lines see \cite{man}. Over an algebraically closed field of characteristic zero or greater than three, the cone $\sum X_i=\sum X_i^3=0$ in six slots is integral. Its projective singularities have all squares equal, hence are finite, whereas distinct components would intersect in positive dimension. In its linear span there is no quadratic relation. The line construction dominates this cone. Indeed write $s_i,d_i$ for half sums and half differences. Then
+\[
+ \sum s_i=0,\qquad s_1s_2s_3+\sum s_i d_i^2=0 .
+\]
+The second identity says that the matrix of $\xi\mapsto d\times\xi-\operatorname{diag}(s)\xi$ is singular. Generically it has rank two with kernel generated by a vector $\xi$ whose squares are not all equal. For example use $N(1,2,3)$, with a minor $-36$. Taking the dot product with $\xi$ gives $\sum s_i\xi_i^2=0$. Thus $s=u(y^2-z^2,z^2-x^2,x^2-y^2)$ and $d+u(yz,zx,xy)=t\xi$. This proves the assertion. Over $\R$ and $\Q_p$ we can approximate any arrangement of three opposite pairs, including zero pairs. A singular point can first be perturbed within that arrangement. Near a smooth point every open neighborhood meets the preceding dense open set by the implicit function theorem.
+
+Two small coefficient checks will be useful. Set $\delta_{ij}=L_iN_j-L_jN_i$. The fifteen $\delta_{ij}^2$ are linearly independent in every odd characteristic. Indeed take the coefficient rows of $x^i y^j z^{6-i-j}$ for $i=0,1$ with all $j$, then $(i,j)=(2,0),(2,2)$. In increasing lexicographic order for rows and pairs, the determinant is $2^{28}$. For every triple of slots, its three $\delta_{ij}$ are linearly independent over $\Q$. Both computations can be reproduced by the following short exact procedure.
+\begin{quote}\small
+For a list of degree-$k$ forms put their coefficients in columns, looping through $0\le i\le k$, $0\le j\le k-i$. For the squares retain the rows just specified and take the determinant. For the three minors on each of the twenty triples use $k=3$ and all rows. The Smith entries are $(1,1,2)$ or $(1,2,2)$.
+\end{quote}
+In particular, if at least two entries of $P_E$ are nonzero, the generic binary restriction of $\sum_{i\in E} P_i X_i^2$ to our line has rank two, by the determinant $\sum_{i<j}P_iP_j\delta_{ij}^2$. For a triple $I$ and any fixed nonzero rational column $a$ of length three, $\det[L_I,N_I,a]$ is a nonzero polynomial.
+
+\subsection{Preparing the first secant}
+
+We need only primitive $P$ of support at least four, by Fermat's theorem for exponent three. Choose the blocks so that $P_W\ne0$, $P_E$ has either three or six nonzero entries, at least one a unit at 7, all three initial pair sums in $E$ are nonzero and $\sum_E P_i\ne0$.
+
+Here are details of this choice. Fix a 7-adic unit $k$ among the entries. With at least three zeros, pair three nonzero entries including $k$ with zeros. If every such triple summed to zero, all other nonzero entries would equal $-k/2$, requiring support nine by the cube equation, which is impossible here. Otherwise, with at most two zeros choose six nonzero entries including $k$ of nonzero sum. Failure would similarly require support $126$. Six nonzero entries can be matched avoiding opposite pairs unless they are all $\pm a$ with odd multiplicities. To see this start with a matching minimizing opposite pairs. With a bad pair $a,-a$, every other pair must be $a,a$ or $-a,-a$ since otherwise one can rematch those four. Equal multiplicities are excluded by the sum. In the case of five $a$ and one $-a$, replace $-a$ by any outside nonzero entry other than $-a,-5a$. If none exists replace one $a$ by an outside nonzero entry. This preserves a unit at 7 and gives a permissible matching and sum.
+
+Write $T=(t,u,w)^t$ and
+\[
+ q_1(T)=B(A,P)=a t^2+2m tu+f u^2+\gamma w^2,\quad
+ h=B(P,A),\qquad Y=q_1 P-hA.
+\]
+Here $a=\sum_E P_i L_i^2$, $m=\sum_E P_i L_iN_i$, $f=\sum_E P_i N_i^2$, $\gamma=B(U,P_W)$. As polynomials in $\xi$, $a,m$ are coprime over $\overline{\Q}$. The ternary $a$ has rank three and the coefficient of $xyz$ in $m$ is $-\sum_E P_i\ne0$, impossible for a linear multiple of $a$.
+
+Let $\mathcal A$ consist of the six single coordinates on $E$ and all $X_i\pm X_j$ with $i\in E,j\in W$. For every $P$ of support at least two over the fields used in the dominance argument,
+\[
+ q_1\,\lambda(P)-h\,\lambda(A)\ne0
+ \quad\text{as a polynomial, for each }\lambda\in\mathcal A.
+\]
+Indeed we may test on the whole linear span $\sum_E A_i=0$ by dominance and degree. When $\lambda(P)=0$, the only obstruction would be $h$ identically zero. This requires $P_W=0$ and all six squares on $E$ equal, then $\lambda(P)\ne0$. Otherwise restrict to $A_i=0$ and, for a cross form, also $A_j=0$. Vanishing would force every coefficient of the diagonal form outside the indicated slots to vanish. On the remaining five $E$ slots this follows by testing opposite pairs. We are left only with the cross case supported on $i,j$, where the coefficient of $A_i^2$ after substitution of the linear relation is $\pm P_i P_j\ne0$ (eliminate an unused slot).
+
+\paragraph{The small primes.}
+Use $d=\max(5,d_r)$ and $p_0=1000(n+d+1)^4$ with the present $r$. Use $\mathcal D_1$ of Section~8.4. For $p\le p_0$ choose the first $E_p\ge1$ passing the following test modulo $p^{E_p+4}$. Take every $P$ primitive modulo $p$ with $C(P)=0\bmod p$, requiring also $C(P)=0\bmod 9$ at 3 and $P_E\ne0\bmod7$ at 7. For each class represented by $\mathcal D_1$ at odd $p$, or some class at 2, require inputs with $q_1$ in that class and
+\[
+ v_p(q_1),\ v_p(\lambda(Y))\le E_p\qquad(\lambda\in\mathcal A).
+\]
+There is no valuation test on $h$.
+
+For local approximation use disjoint pairs within each block. Their sums nonzero modulo $p$ give unit coefficients by taking opposite entries in the center. For $p=2$ it suffices that $q_1$ is not identically zero over $\Q_2$. At odd primes two unit coefficients give all unit classes. There are two such pairs if both blocks are active. With one active block the star or triangle argument of Section~8.4 applies.
+
+At 3 and 7 we need three unit coefficients or two giving a split binary form. In the following counts units are entries of $P$.
+\begin{itemize}
+\item With exactly two units match each with a zero residue in its block. Their negative ratio is a cube root of unity and hence a square.
+\item If both blocks are active, a block with at least two units has two disjoint unit sums except possibly for $(a,a,a,-a)$ in four slots, by the same star or triangle argument. This exception matters only with a single unit $k$ in $E$. Then $k^3=-2a^3$ modulo $p$, impossible at 7. At 3, $k=a$ and the coefficients $k,2a$ split.
+\item With only $W$ active we need consider only 3. Unit cubes are $\pm1$ modulo 9. With at most five entries there are equally many of each sign. For four units use the two same-sign pairs.
+\item With only $E$ active, three units can all be matched to zeros. With four first take a nonopposite pair, then match the other two to zeros. With five match one to zero leaving four admitting a good matching. Indeed if the first four exhibit the only obstruction, three $a$ and one $-a$, interchange the fifth with $-a$ unless the fifth equals $-a$, in which case interchange it with an $a$. With six, the matching argument above leaves multiplicities $5,1$ or $3,3$ of $a,-a$. The former contradicts the cube equation and the latter gives split coefficients $2a,-2a$.
+\end{itemize}
+By local density of \eqref{movingline} and Lemma~\ref{blockproperties} this gives the required classes. Scaling $\xi$ by $k$ scales $L,N$ by $k,k^2$, absorbed in $t,u$. Clear remaining denominators by common scaling of $T$. Perturb to avoid the finitely many proper polynomial zeros just proved. Compactness as in Section~8.4 proves termination.
+
+Over $\R$ choose $\xi$ so the binary part has rank two and represents a value of one sign, with $\gamma$ of the other sign. Use a dominant opposite pair in each block. There are pair sums of opposite signs in different blocks by the cube-sum argument of Section~8.4. Take $U$ with at least two entries of each sign. Density and openness allow the additional nonvanishings below. Choose $d_1\in\mathcal D_1$ in the selected 2-adic class and of the sign giving $-d_1\det(q_1)<0$. Set
+\[
+ L_1=\prod_{p\le p_0}p^{E_p},\qquad D_1=d_1 L_1^2.
+\]
+Rescaling $T$ at the small primes gives $q_1=D_1$ with $v_p(\lambda(Y))\le3E_p$. A derivative in $T$ is nonzero. The open conditions persist under sufficiently small changes of $\xi$ and the inputs of $U$.
+
+\subsection{Simultaneous control of cross pairs}
+
+For ordered triples $I,J$ as above write $E_0=E\setminus I$ and $W_0=W\setminus J$. Call the choice admissible if
+\begin{equation}\label{adm}
+ P_{E_0}\ne0,\qquad P_{W_0}\ne0,\qquad s=P_I+P_J\ne0
+\end{equation}
+as rational vectors. These conditions are used only in the inverse. We shall obtain
+\begin{equation}\label{cross}
+ Y_{E_0}\ne0,\qquad Y_I+Y_J\ne0\pmod p
+\end{equation}
+for every admissible choice at every $p>p_0$, with nonvanishing understood vectorwise.
+
+\paragraph{Counting convention.}
+Over $\F_p$ a quadratic form of rank at least two in $k=3$ or 4 variables represents a prescribed unit with a unit derivative, even with the proper exclusions below. Indeed the affine level is geometrically integral since homogenization has rank at least three. After diagonalizing, fix the last $k-2$ variables and solve in two nondegenerate coordinates. This gives at least $(p^{k-2}-2p^{k-3})(p-1)$ points by ignoring zero right sides. A proper equation of degree $j$ excludes at most $2jp^{k-2}$ by B\'ezout. In detail the sum of the degrees of the geometric components is at most $2j$, and a component of dimension $b$ and degree $e$ has at most $ep^b$ grid points by induction, slicing by a nonconstant coordinate. There are at most $\binom63 r(r-1)(r-2)\le1200$ matchings, counting each once, and fewer than $3000$ exclusions on each level, of degrees at most three. For choosing directions ordinary grid avoidance suffices with combined degree below $10^5(d+1)$.
+
+\paragraph{First finite set.}
+Fix an integral direction $\xi_\infty$ in the chosen real open set with $a(\xi_\infty)\ne0$, using homogeneity. Require rank two on every triple of $[L,N]$, no zero row or pair of equal or opposite rows, and nonzero determinants
+\[
+ \det[L_{E_0},N_{E_0},P_{E_0}],\qquad \det[L_I,N_I,s]
+\]
+for every admissible matching. These conditions follow generically from the coefficient checks. Let $S$ consist of the small primes and the prime divisors of $a(\xi_\infty)$, of all nonzero entries of $P$ and of all nonzero entries of the vectors $s$ in \eqref{adm}.
+
+At $p\in S$ above $p_0$ require every $\lambda(Y)$ for $\lambda\in\mathcal A$ nonzero modulo $p$. If $E$ is active, arrange rank at least two for $q_1$. This follows from the squared minors with two units in $E$. With just one the binary part is generically nonzero and $W$ is active, giving $\gamma\ne0$. Keep each test a nonzero quadratic in $T$ by retaining one nonzero coefficient. A nonzero homogeneous polynomial cannot vanish on the entire nonzero level, by scaling over the algebraic closure. Thus the counting argument applies. With only $W$ active use Lemma~\ref{classes} for $r=4$ or 5 to put $\gamma$ in the class of $D_1$ and keep $B(P_W,U)\ne0$. Solve $\gamma w^2=D_1$. Each test now varies with the indicated coordinate on $E$, so grid avoidance in $\xi,t,u$ suffices. All these solutions lift and give open conditions.
+
+\paragraph{Keeping the binary part nonzero.}
+Choose $\xi_0$ by Chinese remaindering in the prescribed neighborhoods at $S$, so that
+\[
+ \operatorname{Res}_v\big(a(\xi_0+v\xi_\infty),m(\xi_0+v\xi_\infty)\big)\ne0
+\]
+using the actual degrees in $v$. Indeed with variable $\xi_0$ these polynomials remain coprime by invertible translation, hence also over $\Q(\xi_0)$, and a congruence class is Zariski dense. Take $v$ divisible by the prescribed moduli and, at each prime outside $S$ dividing this nonzero resultant, avoid the at most two roots of $a$ in $v$. Its leading coefficient is a unit there. For sufficiently large positive such $v$, the integer $\xi=\xi_0+v\xi_\infty$ retains the real conditions and rational nonvanishings. Outside $S$ the binary part of $q_1$ never vanishes identically, since $a,m$ cannot vanish together.
+
+\paragraph{Choosing the last direction.}
+Outside $S$ there are only finitely many primes where the binary part or any triple restriction $[L_I,N_I]$ loses rank. There choose $\gamma$ a unit. Whenever $[L_I,N_I]$ has rank one also require $U_J$ outside its span for every relevant $J$. These tests are proper by dominance on the $W$ cone and its lack of linear or quadratic relations. Elsewhere outside $S$ the binary part already has rank two.
+
+Over $\Q$ require $B(P_W,U)\ne0$ and all entries and two-entry sums and differences of $U$ nonzero. For each admissible choice set
+\[
+ R=[L_I,N_I,U_J],\qquad Z=\operatorname{adj}(R)s,
+ \qquad \det R\ne0,\qquad q_1(Z)-(\det R)h(Z)\ne0 .
+\]
+Here $h$ is evaluated as a linear form in $T$. The determinant is a nonzero linear form in $U$. The last test is a quadratic in $U$. The last coordinate of $Z$ is $\det[L_I,N_I,s]\ne0$. For $k\in W_0$ with $P_k\ne0$, the coefficient of $U_k^2$ is $P_k Z_3^2\ne0$, since $R$ uses only $U_J$. Thus the test is proper on the cubic cone. Weighted approximation as in Section~8.4 gives an integral choice of the parameters of $U$, keeping the conditions at $S$, at infinity and at the indicated exceptional primes.
+
+\paragraph{The remaining local conditions.}
+Outside $S$ and the divisors of the nonzero determinants and quadratic tests above, \eqref{cross} is automatic on $q_1=D_1$. The first assertion follows from $\det[L_{E_0},N_{E_0},P_{E_0}]\ne0$. Failure of the second gives $D_1s=h(T)RT$, hence $h(T)\ne0$ and $T$ proportional to $R^{-1}s$. Substitution gives $q_1(R^{-1}s)=h(R^{-1}s)$, a contradiction.
+
+At the remaining finitely many primes outside $S$, the rank of $q_1$ is at least two. For either projection in \eqref{cross} write the test vector as $q_1(T)b-h(T)DT$, with $b$ the corresponding nonzero projection of $P$ and $D$ projecting the center. If $D$ has rank at least two this cannot vanish identically, since its image would have to lie in the line spanned by $b$ when $h$ is nonzero, and otherwise the assertion is immediate. For the first projection with rank loss the pure $w^2$ coefficient is $\gamma b\ne0$. For the second projection rank below two is possible only when $[L_I,N_I]$ is zero modulo $p$, by the choice of $U$. Restrict to $w=0$ and use the nonzero binary part. Thus all exclusions are proper. Count and lift as above. At every other prime outside $S$ the rank alone suffices.
+
+Apply the ternary approximation of Section~\ref{arith} preserving these finitely many open conditions. Take $h\ne0$, $|w|$ and the absolute values of the six entries of $tL+uN$ arbitrarily large by excluding finitely many levels. We may also require every two-entry sum and difference of $Y$ nonzero over $\Q$. For a form within $E$ with nonzero value on $P$ use the $w^2$ coefficient, and within $W$ use the binary part. If its value on $P$ vanishes use $h$ and the corresponding nonzero linear form on the center. The cross forms already satisfy the small-prime tests. Each block of $Y$ has at least two entries of each sign. Indeed $|h|\ge1$ and the center dominates $D_1P$ coordinatewise. Six nonzero real entries with both sum and cube sum zero cannot have just one entry of either sign, by strict superadditivity of the cube on positive numbers.
+
+\subsection{The matching and the second secant}
+
+
+Reserve a slot of $W$ with $P_j\ne0$. Among the remaining positions choose a triple including a positive and a negative entry of $Y_W$. Match these to a positive and a negative entry of $Y_E$. We can do this subject to \eqref{adm}.
+\begin{itemize}
+\item If $P_E$ is nonconstant, match the third $W$ slot first, to an $E$ slot giving nonzero sum on $P$. Both signs are still available on $Y_E$. With three nonzero entries of $P_E$, use a zero of $P_E$ for this third match if possible. Otherwise include a zero of $P_E$ in the two signed matches, by taking any remaining such slot and one of the opposite sign on $Y_E$. This leaves a nonzero entry of $P_E$ unused.
+\item If $P_E$ is constant $a$, include in the selected $W$ triple a slot with $P_j\ne-a$. Where $P_W$ has a zero use that slot. Otherwise choose a slot different from $-a$ before reserving a different one. Such a slot exists since $6>r$ and $C(P)=0$. Any prescribed slot among the unreserved ones can be included in a triple with both signs.
+\end{itemize}
+
+Write $a_i$ and $d_i$ for the three cross sums and differences of $Y$ and set
+\[
+ a_4=B(U',Y_H),\quad l_4=B(Y_H,U'),\quad
+ q_2=\sum_{i=1}^4 a_i b_i^2,\quad
+ h_2=\sum_{i=1}^3 a_id_i b_i+l_4 b_4,\quad Y'=q_2Y-h_2A'.
+\]
+The first three $a_i$ include both signs and at least one is a unit at every large prime. $Y_H$ is nonzero there. For $\mathcal B$ take the three cross sums and differences and all two-entry sums and differences inside $H$.
+
+\paragraph{Small primes.}
+For $p\le p_0$ take the first $E'_p\ge3E_p+1$ passing this test modulo $p^{E'_p+4}$. Take every $Y$ with all $a_i,d_i$ for $i\le3$ of valuations at most $3E_p$ and at least one entry in $Y_H$ of valuation at most $3E_p$. Our $Y$ qualifies by the tests on $E$. Require $q_2$ of square class one and $q_2,h_2$ and every $\lambda(Y')$ for $\lambda\in\mathcal B$ of valuations at most $E'_p$. Indeed take $a_4$ and all two-entry sums and differences of $U'$ nonzero over $\Q_p$. The rank-four form represents 1. For a form with $\lambda(Y)\ne0$ use a square coefficient in another block to prove properness. Otherwise the form is in $H$ and $-h_2 b_4\lambda(U')$ is nonzero as a polynomial. Again clear denominators, use compactness and rescale, obtaining $q_2=D_2=L_2^2$, $L_2=\prod_{p\le p_0}p^{E'_p}$ and valuations at most $3E'_p$ on $\mathcal B$ at $Y'$.
+
+\paragraph{Large primes.}
+At primes above $p_0$ dividing some $\lambda(Y)$ for $\lambda\in\mathcal B$, choose $a_4,l_4$ and all two-entry sums and differences of $U'$ units. Solve on block 4 and one unit cross coefficient, setting the other variables to zero. Avoid $h_2 b_4=0$ and require all sums and differences in $Y'_H$ units. If the original value is nonzero this is a proper exclusion by setting $b_4=0$ over the algebraic closure. Otherwise the requirement already follows from the choices. Each quadratic exclusion costs at most four points of the conic. This gives at least three unit pair sums after any final split, including a pair with unit difference, since the chosen cross sum is multiplied by $D_2$.
+
+Choose $U'$ integrally with these conditions and the small-prime ones. Use the following additional real and rational requirements. Take at least two entries of each sign in $U'$, and $a_4\ne0$. For every final split in $H$ with sums $s_4,s_5$ and singleton $z_0$ (zero if absent), require
+\[
+ s_4(U')^3+s_5(U')^3+4z_0(U')^3\ne0.
+\]
+Use $(1,12,-9,-10)$ with a zero appended if necessary in the chosen order to see properness. Also, selecting a sum or difference in each of the two pairs by a two-row matrix $\sigma$, require $\det(\sigma Y_H,\sigma U')\ne0$ for every choice. These are nontrivial linear forms. All requirements follow by dominance and weighted approximation.
+
+At every other large prime the three cross sums are units. Away from the divisors of these last determinants, at least one of the two new pairs has both sum and difference units. Otherwise choosing a vanishing quantity in each pair contradicts the corresponding determinant, since $\sigma Y'_H=D_2\sigma Y_H-h_2b_4\sigma U'$ and $\sigma Y_H$ has unit entries. At the finitely many extra divisors take $b_1=b_4=0$ and solve on pairs 2 and 3. Pair 1 then retains a unit difference as well as a unit sum. All these local solutions lift.
+
+Apply quaternary approximation from Section~\ref{arith} with $h_2\ne0$ and $|b_4|$ sufficiently large. For every split also require
+\[
+ \sum_{i=1}^5 s_i(Y')^3+4z_0(Y')^3\ne0 ,
+\]
+where $s_i$ denote the five pair sums. This is a proper exclusion. Evaluate the homogeneous polynomial on $q_2=0$ over the algebraic closure with $h_2 b_4\ne0$, possible by rank four. Then $Y'=-h_2 A'$ and the test follows from that on $U'$. Homogeneity gives properness on $q_2=D_2$. Now split $Y'_H$ into a positive pair and a negative pair, leaving the singleton if present.
+
+\subsection{Closing the inverse}
+
+Write $\alpha_i=s_i(Y')$, $\beta_i=\alpha_i u_i(Y')$ with $u_i$ the pair differences. All are nonzero. The first three sums retain both signs, so $q(v)=\sum\alpha_i v_i^2$ has at least two signs of each kind. Also
+\[
+ J=\sum_{i=1}^5\beta_i^2/\alpha_i
+ =-\tfrac13\left(\sum_{i=1}^5\alpha_i^3+4z_0(Y')^3\right)\ne0
+\]
+by the cube equation. At each small prime the valuations of $\beta_i$ are at most $6E'_p$. Take $c_*=\prod_{p\le p_0}p^{6E'_p+1}$. At each large prime at least three $\alpha_i$ are units, with a unit $\beta_i$ among them. The local sign change and finite-field arguments in Section~8.6 therefore give $q(v)=0$ and $\sum\beta_i v_i=c_*$ integrally at every finite place. The same translation to an indefinite rank-four form gives an integral $v$. This proves \eqref{cert}. Use the very same lists of $D_1,D_2,c,e,b$ in Section~8.1 with the constants defined here. Search by height as there. This proves Theorem~\ref{shortthm}.
+
+The constants specify a finite algorithm. No claim of practical enumeration of this index set, or of a fast inverse for arbitrary large targets, is intended. See Section~\ref{cancel} for a different construction down to $n=8$.
+
+
+\paragraph{Two checks with the same layout.}
+Take $E=(1,\ldots,6)$, $I=(1,2,3)$, $J=(7,8,9)$ and $H=(4,5,6,10)$ followed by 11 if present. Pair consecutive positions in $H$. Put $w=b_4=0$, with unused block inputs zero, and $v=(1,0,1,0,0)$. For the two rows use the following targets and parameters.
+\[
+\begin{aligned}
+ P_{10}&=(-7,-5,-16,15,6,8,10,2,13,-14),\\
+ P_{11}&=(9,13,-7,11,-10,-3,-6,2,4,-14,1).
+\end{aligned}
+\]
+\begin{center}\small
+\begin{tabular}{@{}ccccrrr@{}}\toprule
+$n$&$\xi$&$(t,u)$&$(b_1,b_2,b_3)$&$D_1$&$D_2$&$c$\\ \midrule
+10&$(3,2,1)$&$(2,1)$&$(-2,-1,-1)$&737&62162&594969949515781920\\
+11&$(1,2,3)$&$(2,1)$&$(-1,-1,-1)$&557&8782&9427143980096448\\ \bottomrule
+\end{tabular}
+\end{center}
+Both have $e=1$. These indices satisfy the stated bounds without computing the full tables. In fact $L_1,L_2,c_*$ are each at least the product of the primes up to $997$, since every exponent is positive. The accompanying script constructs $K$, compiles the two residue maps and checks every returned entry, including at two further scales. These examples use more zero center inputs than the existence argument requires.
+
+\clearpage
+\section{What a paired tangent can and cannot do}\label{limit}
+
+A paired vector has entries $(v_i,-v_i)$ on disjoint ordered pairs and is zero elsewhere. Complete the pairing with zero weights, leaving one singleton if necessary. A \emph{direct paired tangent} means precisely
+\[
+ G=3B(X,V)X-C(X)V,\qquad B(V,X)=0,\qquad V\ \text{paired}.
+\]
+We allow arbitrary $X$ satisfying this equation. In particular all choices of the skew matrix in \eqref{tanmap} are allowed. The condition on a target direction $P$ is severe. Since $B(V,G)=0$, a nonzero output proportional to $P$ requires
+\begin{equation}\label{qpair}
+ \sum_{i=1}^{\lfloor n/2\rfloor} s_i(P)v_i^2=0,\qquad v\ne0 .
+\end{equation}
+Here and below, general position means nonzero entries of pairwise distinct absolute values.
+
+\begin{thm}\label{boundary}
+Among $n\ge6$, the direct paired tangent covers every general-position rational direction on $\cX_n$ exactly for $n\ge10$. For each $6\le n\le9$ there are infinitely many general-position primitive targets such that for \emph{every} pairing, \eqref{qpair} has no solution over some $\Q_p$.
+\end{thm}
+
+We first record how we combine the local conditions. For even $n$ the directions of integral points on the cubic approximate prescribed nonzero local points on the cubic at any finite set of primes simultaneously. By Section~\ref{blocks}, or directly by \eqref{R}, the input at each prime can be perturbed on the smooth cone so $H\ne0$. At such a point the value of $R$ is proportional to the input. Approximate the finitely many inputs by a single integral tuple after local scaling, using the Chinese remainder theorem. Proper algebraic exceptions in the parameters can be avoided since a congruence class is Zariski dense. In particular we can avoid any finite list of directions and require general position. The same conclusion holds on the even cone in a specified zero slot for odd $n$, with general position imposed on the remaining entries.
+
+In this last case remove the zero slot, say the last, by a small projective perturbation. For the integral point $W$ just obtained, put $A=(a,b,-b,0,\ldots,0,-a)$,
+\[
+ a=W_2^2-W_3^2,\qquad b=-W_1^2 .
+\]
+Then $B(W,A)=0$, and $B(A,W)$ can be taken nonzero. This extra open condition holds at $(1,-1,2,-2,0,\ldots,0)$. At the initial $a$, $T_A(W)$ has direction $W$. Vary $a$ by a nonzero multiple of a sufficiently large product of prime powers. The last coordinate becomes nonzero, and the other exclusions cost only finitely many values of $a$. This also gives infinitely many directions since the last coordinate vanishes at the initial value but varies away from it. Local conditions throughout are on directions. Dividing out the global content has no effect on them.
+
+\begin{proof}[Proof of Theorem~\ref{boundary}]
+For $n\ge10$ arrange two pair sums of opposite signs. If each sign occurs at least twice use same-sign pairs. If one sign occurs once, that entry has greater absolute value than each other entry by the cube equation. Use it in one pair and two of the remaining entries in another. Complete to five pairs. The five coefficients are nonzero. Meyer's theorem gives a nonzero rational zero. At any active coordinate changing the sign changes $\sum s_i u_i v_i$ by a nonzero amount. Lemma~\ref{tangent}, leaving any unused entries of $X$ free, gives the assertion.
+
+For the converse assign a distinct prime $p\equiv79\pmod{168}$ to every pairing, using Dirichlet's theorem. There are at most $945$ pairings. At that prime choose two of the pairs, avoiding the last slot when $n$ is odd. In their four positions place
+\[
+ (-1,-6,9,-8).
+\]
+These cubes sum to zero. In all other positions place $p$, except for the last position when $n$ is odd, where we place zero. This is a solution modulo $p^2$. Hensel lifting one of the first four specified entries gives a local point preserving all residues modulo $p^2$.
+
+Any split of the four entries into two pairs has sums $a,b$ with $-ab$ equal to $7,112$ or $27$. All are nonsquares modulo $p$ by quadratic reciprocity. The remaining one or two coefficients have valuation one, and after division by $p$ are $1$ or $2$ modulo $p$. As $p\equiv7\bmod 8$, a binary form on these units is anisotropic too. In \eqref{qpair} reduction first forces the two coordinates with unit coefficients to vanish modulo $p$. After division by $p$ the remaining coordinates vanish modulo $p$. This contradicts primitivity of any local zero. The same holds throughout these open neighborhoods, after a common scaling of coefficients. Apply simultaneous approximation as above.
+\end{proof}
+
+\subsection{An obstruction to exact scale after paired secants}
+
+A second obstruction persists even in dimensions where \eqref{qpair} always works in general position. Consider the raw output $F$ obtained from $G$ by at most $r$ secants $T_A$, each with an independently paired center. Allow all pairings and integer arguments. We permit any fixed finite set of nonzero integer divisors $M$ and an arbitrary integer multiplier $g$, with $F/M$ integral before applying $g$. This includes any finite selection of residue maps \eqref{final} of this type, irrespective of how their integer inputs are parametrized.
+
+\begin{thm}\label{countbar}
+For even $n=2m\ge6$, these maps miss infinitely many general-position primitive targets whenever
+\[
+ (r+1)2^m<\binom{2m}{m}.
+\]
+In particular a single paired secant in six variables cannot suffice. In eight variables even three paired secants cannot suffice. In every $n\ge6$, including odd $n$, direct paired tangents alone with fixed finite divisors cannot give exact coverage.
+\end{thm}
+\begin{proof}
+For each ordered list of at most $r+1$ pairings choose a different odd prime $p>3$ dividing none of the allowed divisors. For the moment $n=2m$. There are $\binom{2m}{m}$ vectors of signs with zero sum. Only $2^m$ lie in the paired linear space of any one pairing. Choose a balanced sign vector $U$ outside every paired space of this list. It is an exact zero of the cubic. Prescribe its projective reduction at $p$. The simultaneous approximation argument gives infinitely many primitive targets $P$ in general position satisfying all prescriptions.
+
+If $P=gF/M$ then $g=\pm1$ by primitivity. Modulo the prime for this list, $F$ is therefore a nonzero multiple of $U$. For every paired center in the list, $B(U,A)=0$ since $U_i^2=1$. Suppose $T_A(Z)$ is a nonzero multiple of $U$. Writing $D=B(A,Z)$, one must have $D\ne0$ modulo $p$, since otherwise $T_A(Z)$ lies in the paired space of $A$. Equation~\eqref{inv} now gives $D^3 Z=T_A(T_A(Z))$, so $Z$ too is a nonzero multiple of $U$. Repeating gives the same assertion for $G$. But
+\[
+ B(G,V)=9 B(X,V)^3
+\]
+by $C(V)=B(V,X)=0$. Thus $B(X,V)=0\bmod p$, and $G$ belongs to the paired space of $V$, a contradiction.
+
+For a direct tangent in odd dimension take one prime for each pairing. In two complete pairs put $(1,1)$ and $(-1,-1)$, with all other entries zero. Choose these pairs away from the last slot. Again $B(U,V)=0$ and $U$ lies outside the paired space in question. The same approximation and last step prove the claim.
+\end{proof}
+
+This obstruction concerns only the specified centers and fixed divisors. In particular the blocks $Z_k$ and the moving line in Sections~8 and~9 are not restricted to a finite union of paired subspaces. The theorem puts no lower bound on the number of general secants or on arbitrary polynomial maps.
+
+\subsection{A bounded inverse and a small exact family}\label{practical}
+
+Use $m=\min(5,\lfloor n/2\rfloor)$ pairs, leaving $n-2m$ free single entries in $X$. Set $B_0=\prod_{p\le997}p$. We give an explicit sufficient range for the direct branch. The following elementary descent is in the spirit of Cassels' small-zero theorem \cite{cass}.
+
+\begin{lem}\label{smallzero}
+Let $q=\sum_{i=1}^m s_i t_i^2$ have nonzero integral coefficients and a nonzero rational zero. Put $S=\sum|s_i|$ and $L=\lfloor\sqrt{3S}\rfloor+1$. Then there is a nonzero integer zero of sup norm at most $L^{m-1}$.
+\end{lem}
+\begin{proof}
+Let $x$ be a nonzero integral zero of least sup norm $N$, with $x_m=N$ after reordering and sign change. Suppose $N>L^{m-1}$. Partition the unit $(m-1)$-cube into $L^{m-1}$ equal boxes. Comparing fractional parts of $j(x_1,\ldots,x_{m-1})/N$ for $0\le j\le L^{m-1}$ gives $1\le h\le L^{m-1}$ and an integral $y$ with $y_m=h$ and $\|w\|_\infty<1/L$ for $w=y-hx/N$. Thus $\|y\|_\infty=h<N$. Write $b$ for the symmetric bilinear form of $q$ with $b(x,x)=q(x)$. The integral zero
+\[
+ z=q(y)x-2b(x,y)y=q(w)x-2b(x,w)w
+\]
+has norm at most $3SN/L^2<N$. Thus $z=0$. Minimality gives $q(y)\ne0$, so $x,y$ are proportional, contradicting $q(y)\ne0$.
+\end{proof}
+
+Use \eqref{tanmap} with the $m$ pairs and the extra single entries, and optionally one secant with its own $m$ pairs and weights. In the inverse, normalize the target to a primitive $P$. Without a secant take $Y=P$. With a secant choose $A$ and take $D=B(A,P)\ne0$, $Y=T_A(P)$. Take primitive $v$ satisfying \eqref{qpair} for $Y$, $c=B(Y,V)\ne0$. As in Lemma~\ref{tangent}, set $s=s(Y)$, choose $w$ with $\sum w_i v_i^2=1$, and use $K=sw^t-ws^t$ to realize $X=Y$. Thus $G=3cY$. To use \eqref{final}, take
+\[
+ \begin{array}{c|cc}
+ &F&M\\ \hline
+ \text{direct}&G&3|c|\\
+ \text{one secant}&T_A(G)&(3c)^2 |D|^3
+ \end{array}
+\]
+with $0<|c|\le B_0$ and, where used, $0<|D|\le B_0$. All orders and all fixed admissible residues are allowed. The sign of $g$ is respectively that of $c$ or $D$, and $|g|$ restores the original content. These are finite families for fixed $n$. The numbers of free inputs per map are $n+\binom m2+1$ and $n+m+\binom m2+1$. Include also the linear maps containing just opposite pairs, with a zero singleton when needed.
+
+\begin{cor}\label{finiteheight}
+Let $P$ be primitive in general position and $H=\|P\|_\infty\le10^{80}$. If a choice of $m$ pairs gives a rationally isotropic form, the direct family just described recovers $P$ and every integral multiple. For $n\ge10$ such a choice always exists.
+\end{cor}
+\begin{proof}
+Use Lemma~\ref{smallzero}, divide out the content and choose signs to get $c\ne0$. Since $S\le10H$ and $L<7\sqrt H$,
+\[
+ |c|\le m H^2 L^{m-1}\le 5\cdot7^4 H^4<B_0.
+\]
+The last inequality follows already by multiplying the primes up to $997$, a product of $416$ decimal digits. For $n\ge10$ use the sign choice and Meyer argument above.
+\end{proof}
+The height bound is deliberately conservative. Searching all weights up to the lemma's bound is a finite mathematical algorithm. The calculator separates a fast search using ternary equations from a bounded test of this corollary. The latter can require prohibitive time. A miss by the fast search is inconclusive.
+
+\subsection{Six variables, with an inverse that changes the pairing}\label{sixcheck}
+
+Take $P=(2,7,55,-1,-21,-54)$. Pair the first entry with each of the other five, in order. For the remaining four indices $i<j<k<l$ use $ij|kl$, $ik|jl$, $il|jk$ in that order. The following lists one obstructing prime for each of the fifteen possibilities.
+\[
+ \begin{array}{c|ccccc}
+ \text{partner of position 1}&2&3&4&5&6\\ \hline
+ ij|kl &3&19&31&5&31\\
+ ik|jl &11&5&7&19&17\\
+ il|jk &11&11&47&47&13
+ \end{array}
+\]
+To check a column, remove even powers of the indicated prime from each coefficient by rescaling over $\Q_p$. Group the remaining units by valuation parity after removing a possible factor of $p$. Each group has size one or two. For each binary group with units $a,b$, $-ab$ is a nonsquare. Reduction and division by $p$ then work as in Theorem~\ref{boundary}. For instance $(9,54,-75)$ at $3$ reduces to $(1,6,-75)$, with $-2(-25)\equiv2\bmod3$.
+
+Nevertheless take
+\[
+ \begin{aligned}
+ A&=(2,1,1,-2,-1,-1),&D&=-9,& B(P,A)&=-277,\\
+ Y&=(536,214,-218,-545,-88,209),\\
+ V&=(11,0,0,-11,-3,3),&B(V,Y)&=0,&c&=792 .
+ \end{aligned}
+\]
+Use pairs $(1,4),(2,3),(5,6)$ for the tangent. Their sums are $(-9,-4,121)$ and $-9\cdot11^2+121\cdot3^2=0$. Take $w=(-2,0,27)$, since $-2\cdot121+27\cdot9=1$.
+
+The upper entries of $K$ are $(-8,-1,-108)$. The secant uses pairs $(1,4),(2,5),(3,6)$ with weights $(2,1,1)$. Thus the raw input tuple and the integer divisor are
+\[
+ b=(2,1,1,\,11,0,-3,\,536,214,-88,\,-8,-1,-108),
+ \qquad M=4\,115\,479\,104 .
+\]
+Indeed $F(b)=-MP$. In \eqref{final} take twelve zero inputs and $g=-1$. Changing these inputs with $b$ fixed gives a polynomial family. The prime table excludes all direct paired tangents even for rational directions. Theorem~\ref{countbar} explains why the success of one paired secant here cannot establish exact coverage for all six-tuples.
+
+
+\subsection{Testing the ternary equation before factoring}
+
+For six terms the fast inverse can lead to many auxiliary equations
+$ax^2+by^2+cz^2=0$ with $abc\ne0$. Two inexpensive necessary conditions limit the number of factorizations. First remove powers of four from the coefficients independently. A rational zero gives a primitive integral zero of the rescaled equation. Its three squares modulo eight belong to $\{0,1,4\}$, at least one being $1$.
+
+Second, let $u$ be the largest odd divisor of $|a|$ coprime to $bc$. It can be obtained by removing powers of two, then repeatedly dividing by the gcd with $bc$ until that gcd is one. If $u>1$, we require the Jacobi symbol
+\[
+ \left(\frac{-bc}{u}\right)=1,
+\]
+and likewise cyclically. Indeed if $p\mid u$ has odd valuation in $a$, remove even powers of $p$ from $a$ by rescaling the first variable. A nonsquare $-bc$ modulo $p$ forces both other variables divisible by $p$, then the first as well, a contradiction. Even valuations contribute $1$ to the symbol.
+
+The web calculator applies these tests before splitting coefficients in the six-term secant search. For example, one coefficient of a successful auxiliary equation factors as
+\[
+ 7\,074\,301\,963\,581\,348\,764\,984\,128\,577
+ =31\,805\,426\,251\cdot222\,424\,372\,110\,369\,827 .
+\]
+Such factors help to construct a candidate. Once the inputs have been found, their evaluation and comparison with the target require no factorization.
+
+\clearpage
+\section{Which residue classes lift to integral solutions?}\label{lift}
+
+We give a separate result valid already in six variables. It uses no simultaneous divisibility theorem or strong approximation theorem. For a finite family of polynomial maps, call a vector attained modulo $N$ if some value on integral inputs is congruent to it coordinate by coordinate. We allow $N=1$.
+
+\begin{thm}\label{res}
+For fixed $n\ge6$ there is a computable finite family of integer polynomial maps into $\cX_n$, in unrestricted integer parameters, with the following property. Given $z\in\Z^n$ and $N>0$, put
+\[
+ d=\gcd(N,z_1,\ldots,z_n),\qquad L=N/d,\qquad Q=z/d.
+\]
+The following are equivalent.
+\begin{enumerate}
+\item An integral zero of $C_n$ is congruent to $z$ modulo $N$.
+\item The vector $z$ is attained modulo $N$ by the family.
+\item $L\gcd(L,3)$ divides $C_n(Q)$.
+\end{enumerate}
+In fact the same family, interpreted over $\Z_p$, covers every $\Z_p$-point for each prime $p$.
+\end{thm}
+
+For example $(1,1,2,0,0,0)$ modulo $5$ lifts to $(6,-4,-3,-5,0,0)$.
+In contrast $(2,0,0,0,0,0)$ modulo $4$ and $(1,1,1,0,0,0)$ modulo $3$ both solve the cubic congruence but neither lifts. Testing the criterion only uses gcd, exact division and arithmetic modulo $L\gcd(L,3)$. The existence of values at every precision does not give a single parameter tuple attaining a prescribed integer point.
+
+\begin{proof}[Reduction to polynomial coverage over the local rings]
+Assume (1) and divide a lift by $d$. The resulting zero differs from $Q$ by a multiple of $L$. Cubing shows that the difference of the cube sums is divisible by $L$, and even by $3L$ when $3\mid L$.
+
+Assume (3). For every $p\mid N$ with $e=\operatorname{ord}_p L>0$, some coordinate of $Q$ is a unit at $p$. For $p\ne3$ lift to an exact zero over $\Z_p$ by varying that coordinate. At $3$ start with $C_n(Q)\equiv0\bmod 3^{e+1}$. Adding $3^j t$ to a unit $u$, $j\ge e$, changes its cube by $3^{j+1}u^2t\bmod 3^{j+2}$, so each extra digit can be corrected. Multiply by $d$ to recover the prescribed class modulo $p^{\operatorname{ord}_p N}$. If $p\mid N$ but $e=0$, simply use the zero vector.
+
+We will construct a \emph{single} polynomial tuple $H$ with $C_n(H)=0$ and a fixed positive integer $M$ such that
+\begin{equation}\label{targetlocal}
+ M\cX_n(\Z_p)\subset H(\Z_p^r)\qquad\text{for every prime }p.
+\end{equation}
+Use all residues $b$ modulo $M$ with $H(b)\equiv0\bmod M$, and the maps
+\[
+ H(b)/M+\Delta_M H(b;u)
+\]
+of \eqref{final}, with no extra multiplier needed. This gives local coverage by choosing $b$ to agree with the local inputs at $p$ to the precision of $M$ and with zero inputs at its other prime divisors, since $H(0)=0$. For simultaneous congruences choose integral inputs $w$ agreeing with the local ones modulo $p^{\operatorname{ord}_p(MN)}$ for each $p\mid MN$, using zero at primes absent from $N$. Take $b\equiv w\bmod M$ and $u=(w-b)/M$. This proves (2). Each polynomial value is an integral zero, giving (1).
+\end{proof}
+
+\clearpage
+\subsection{One fixed sequence of secants}\label{onesec}
+
+Use the first three adjacent pairs in \eqref{tanmap}, with all $n-6$ remaining entries of $X$ free and the corresponding entries of $V$ zero. Denote the resulting tuple in $n+3$ parameters by $\Phi(t)$. Explicitly, for a skew matrix $K$ of order three put
+\[
+ s=K(v_1^2,v_2^2,v_3^2)^t,\quad X_{2i-1}=x_i,\quad X_{2i}=s_i-x_i,\quad
+ (V_{2i-1},V_{2i})=(v_i,-v_i)
+\]
+for $1\le i\le3$, and $\Phi=3B(X,V)X-C_n(X)V$. With fresh inputs at each step take
+\[
+ \begin{aligned}
+ k&=5\lfloor n/2\rfloor+19,\qquad r=(k+1)(n+3)+1,\\
+ H&=g\, T_{\Phi(t_1)}\circ\cdots\circ T_{\Phi(t_k)}\big(\Phi(t_{k+1})\big).
+ \end{aligned}
+\]
+The scalar $g$ multiplies the final vector. In the inverse put $Y_0=P$, $A_i=\Phi(t_i)$, $D_i=B(A_i,Y_{i-1})$ and $Y_i=T_{A_i}(Y_{i-1})$. If $\Phi(t_{k+1})=3cY_k$, then \eqref{inv} gives
+\begin{equation}\label{locmult}
+ H=g\lambda P,\qquad
+ \lambda=(3c)^{2^k}\prod_{i=1}^k D_i^{3\cdot2^{i-1}} .
+\end{equation}
+This also holds with any positive number of steps in place of $k$.
+
+\subsection{Unit factors at large primes}
+
+Call $Z$ regular here if the three pair sums are nonzero modulo $p$ and at least one of the three differences is nonzero modulo $p$. Suppose $p\ge5$ and $Z$ is a regular local zero. Then $\Phi$ attains $3cZ$ with $c$ a unit. Indeed set $v_j=1$ at a nonzero difference. Solve $\sum s_i(Z)v_i^2=0$ modulo $p$ in the two remaining variables by intersecting two sets of size $(p+1)/2$. Change the sign of $v_j$ if necessary to make $c=B(Z,V)$ a unit, and lift in $v_j$. As in Lemma~\ref{tangent}, the unit coordinate supplies $w$ with $\sum w_i v_i^2=1$. Set $K=s(Z)w^t-ws(Z)^t$ and take $X=Z$. The argument works also over the residue field.
+
+Let $p\ge37$ and $P$ be primitive at $p$. We find a regular center $A$ modulo $p$ with $D=B(A,P)\ne0$ and $T_A(P)$ regular. If the first six entries of $P$ vanish modulo $p$, use $(1,0,1,0,-1,0)$ there and $-1$ in one further unit position of $P$, with all other entries zero. Then $D$ and $B(P,A)$ are nonzero.
+
+Otherwise take $A$ supported on the first six slots. The six-variable cone has at least
+\[
+ (p-1)^3(p^2-p-1)>30p^4
+\]
+regular points. For each triple of nonzero sums $s_i$ the differences $u_i$ satisfy
+$3\sum s_i u_i^2=-\sum s_i^3$. A nondegenerate ternary form splits off a hyperbolic plane over the finite field by the preceding intersection argument. In coordinates $xy+az^2$, each $z$ gives at least $p-1$ choices of $x,y$. Remove at most the zero difference triple.
+
+Exclude $D=0$ and $Df(P)-B(P,A)f(A)=0$ for the three sums and the first difference $f$. All five quadratics in the six variables are nonzero. For the latter four, if $f(P)=0$ use the product of two nonzero linear forms. Otherwise use a square coefficient at a nonzero position outside the pair, if present. With just the pair active use a square coefficient if both entries are nonzero and the cross term if only one is. The cubic cone is geometrically integral, so none vanishes identically on it. Each exclusion costs at most $6p^4$ by the degree bound of Section~9.3. This proves the assertion.
+
+Realize a unit multiple of $A$ by $\Phi$ modulo $p$ and lift its \emph{parameters} arbitrarily to $\Z_p$. The new center is an exact zero and both open conditions persist. Repeat this step as often as required, each time with a primitive input. The final point is regular. All factors in \eqref{locmult} are units. In particular the map with just one secant and $2n+7$ inputs suffices at every $p\ge37$.
+
+\clearpage
+\subsection{The finitely many remaining primes}
+
+We work first over $\Q_p$. We claim that for every nonzero local point $P$ there are exactly $k$ steps with $D_i\ne0$ after which $Y=Y_k$ is in general position and
+\begin{equation}\label{trilocal}
+ \sum_{i=1}^3 s_i(Y)v_i^2=0,\qquad c=B(Y,V)\ne0
+\end{equation}
+is solvable. It suffices to find a nontrivial zero of the quadratic form, since a sign change gives the second condition. This requirement is open at such a point, by a nonzero derivative. In discussing residues we always take a primitive representative.
+
+\paragraph{Available moves.}
+The directions of $\Phi$ are Zariski dense on the projective cubic. Indeed over an algebraic closure Lemma~\ref{tangent} applies to the first three sums at a general point. Over $\Q_p$ we can approximate any center with two opposite nonzero entries. For entries in distinct initial pairs, take $v$ supported on those pairs with both weights of magnitude one and signs making $c\ne0$. In every other case two initial pairs are unused. Add a small opposite pair across those two pairs and apply the same argument with $v$ supported there. We can also approximate $(a,b,-a,-b,0,\ldots)$ since $v=(1,1,0)$ gives $c=2(a^2-b^2)$, and we may perturb $a,b$. In particular we can approximate the center $(1,1,-1,-1,0,\ldots)$. A sparse opposite pair swaps two coordinates up to their sum.
+
+For fixed nonzero $Y$, the map on center directions $A\mapsto T_A(Y)=-T_Y(A)$ is birational by \eqref{inv}. The conditions $B(Y,A)\ne0$ and $B(A,Y)\ne0$ are nonempty open conditions since no nonzero linear or quadratic form vanishes on the cone. Thus in any open parameter neighborhood we may keep $D\ne0$ and put the image in general position. A nonzero polynomial over $\Q_p$ cannot vanish on a parameter ball. Use one such step initially. We can pad the sequence immediately afterwards with any number of identity steps on directions. Indeed, writing $l_i=Y_i^2-Y_{i+2}^2$ for \emph{coordinates} of this point, take $a=l_2,b=-l_1$ in the four-entry center above. Then $B(Y,A)=0$, and we may require $D(a^2-b^2)\ne0$ in the initial open choice, as seen at $(1,2,0,0,-1,-2,0,\ldots)$. Thus this center occurs exactly in direction. All moves below can be made first in the indicated slots by swaps and then approximated as closely as needed. We may retain general position after each move.
+
+\paragraph{Odd primes.}
+At least two entries are units. If exactly two, pair each with a nonunit. For the two units $a,b$, $(-a/b)^3=1$ in the residue field, so $-a/b$ is a square. This gives a binary zero which lifts. With at least three units, use three mixed pairs if available. With two nonunits choose a unit pair with unit sum and two mixed pairs. With one nonunit choose two disjoint unit pairs with unit sums and one mixed pair. Three units always supply a unit pair of unit sum. With no nonunits and $n\ge7$ this gives three disjoint pairs.
+
+For six units minimize the number of zero sums in a matching. If a pair $(a,-a)$ remains, any other pair containing an element outside $\{a,-a\}$ permits a cross pairing with both sums nonzero. Thus all entries would be $\pm a$, with both sign counts odd. Counts $1,5$ or $5,1$ contradict the cube sum in odd characteristic. Counts $3,3$ give two opposite nonzero sums by pairing equal signs. In that case use a binary zero. Otherwise we have three unit sums and the ternary argument above applies. In every case permute the desired pairs into the first six slots.
+
+\paragraph{The prime two.}
+The number of odd entries is positive and even. If all are odd, choose four with sum divisible by four, possible by taking four in one residue class or two of each. Move them into positions $1,2,5,6$. Use
+\[
+ A=(3,5,4,-6,1,-1,0,\ldots).
+\]
+This center is in the image up to scale, with $v=(1,2,0)$, sums $(8,-2,0)$ and $c=-56$. Here $D\equiv0\bmod4$ and $B(P,A)\equiv6\bmod8$ for the current primitive point $P$. Thus $T_A(P)/2$ has exactly four odd entries. We may perturb the center so $D\ne0$ while preserving this parity conclusion. When there are at least four odds and an even, put three odds and an even in the first four slots and use $(1,1,-1,-1,0,\ldots)$. Both coefficients are odd, so those four parities flip and the odd count falls by two. Continue until two odds remain.
+
+The odd entries sum to zero modulo eight. We want two or four even entries with sum zero modulo eight. Pair the odds separately with two of the chosen evens and, if necessary, pair the two other chosen evens together. The selected pair sums total zero modulo eight and the first two are odd. Give the selected weights value one, all other weights zero, and adjust the first weight by taking a square root of a unit congruent to one modulo eight. This gives \eqref{trilocal} after the possible sign change.
+
+If no two even entries sum to zero modulo eight, residues $0,4$ occur at most once each and $2,6$ cannot both occur. Four equal residues work, as do $0,4$ and two copies of $2$ or of $6$. Thus only $n=6$ can fail, with residues in some order
+\[
+ P=(e,o,b,b,b,-o),\qquad e\in\{0,4\},\quad b\in\{2,6\},\quad o\ \text{odd}.
+\]
+Use in order the two centers
+\[
+ A=(-1,-1,0,1,1,0),\qquad A'=(-1,0,-1,0,1,1).
+\]
+These are permutations of the four-entry move, each performed by first arranging four slots and retaining the new labels. Modulo eight $Y=T_A(P)=(e+o+2b)P+A$, $B(A',Y)=-1$, $B(Y,A')=5$. Hence $T_{A'}(Y)=-Y+3A'$ has two odd entries. Positions $2,6$ have residues $-e-4,e$, one zero and one four. Position 5 is $2-ob$, also zero or four. Two even entries now sum to zero modulo eight.
+
+Placing $j$ named entries requires at most $j$ transpositions. We used one initial step, at most seven steps for the all-odd case, at most $5(\lfloor n/2\rfloor-1)$ for parity reduction, at most ten for the two exceptional moves and at most six for the final permutation. For the exceptional moves only the four occupied slots need be placed each time, since the positions in the displayed calculation may be tracked by relabeling. The sum is $k$. This proves the claim after padding. To justify approximations, each finite string of swaps acts at a point in general position. Its intermediate pair sums are nonzero. The residue conditions on normalized images and the terminal nonsingular isotropy condition are open. One can therefore approximate each required permutation sufficiently closely before the next move, retaining those conditions. The generic choices just described apply within these neighborhoods.
+
+\subsection{A terminating choice of the fixed divisor}\label{fixedlocal}
+
+For each prime $p<37$, choose integral inputs for the centers in the preceding argument. This is possible since $\Phi$ is homogeneous of weight ten for weights one on $v,K$ and three on the other inputs. Take $v$ in \eqref{trilocal} primitive over $\Z_p$ and realize $X=Y$ as before. Thus all factors of $\lambda$ in \eqref{locmult} are integral and nonzero. Here is a finite procedure making their valuations uniformly bounded.
+
+Try precisions $a=1,2,\ldots$. For every primitive $P$ modulo $p^a$ with $C_n(P)=0\bmod p^a$ require witnesses $t_1,\ldots,t_k,v$ modulo $p^a$ with $v$ primitive, all $D_i$ nonzero modulo $p^a$, the quadratic in \eqref{trilocal} zero modulo $p^a$, and $c$ nonzero modulo $p^a$. For some coordinate $j$ require
+\[
+ b=\operatorname{ord}_p(2s_j(Y)v_j),\qquad
+ a>2b,\qquad a>b+\operatorname{ord}_p(c).
+\]
+All tests are finite. A successful witness works for every exact lift of the input. Lift the center parameters arbitrarily, then Hensel lift in $v_j$ with correction divisible by $p^{a-b}$. This preserves primitivity and the valuation of $c$.
+
+The procedure terminates. Otherwise take failing inputs of unbounded precision and pass to a convergent subsequence in $\Z_p^n$. The limit is a primitive exact point. It has the above witnesses at some precision, since the derivative in at least one coordinate is nonzero. Every sufficiently close higher-precision input inherits the witness: lift the center parameters and apply the same Hensel step to its quadratic, which needs no exact cube equation. Reducing back to the higher precision gives a contradiction.
+
+Take $M$ with exponent at each such prime equal to
+\[
+ (a-1+\operatorname{ord}_p3)\,2^k+3(a-1)(2^k-1)
+\]
+at its successful precision, and no other prime factors. Now $g=M/\lambda$ belongs to $\Z_p$ locally at every prime. For a nonprimitive point multiply $g$ by its local content. Use zero for the zero point. This gives \eqref{targetlocal} and completes the proof of Theorem~\ref{res}.
+
+\paragraph{Numerical checks.}
+The accompanying Python script tests all the exceptional residue moves above. For $n=6$ and $2\le N\le10$ there are $11\,439$ input classes up to permutation. Exactly $1\,553$ solve the raw congruence. The criterion retains $1\,113$, and for each retained class a separate search found an integral lift with coordinates of absolute value at most $96$. The search matches sums of two triples. It supplies no evidence of impossibility in a missed class. The necessity argument proves the exclusions.
+
+\paragraph{Scope.}
+The finite search for $M$ can be extremely large. It need never be run to decide the criterion of Theorem~\ref{res}. Even though a fixed finite family suffices for \emph{all} moduli, its witnesses may vary with the modulus. Section~\ref{cancel} supplies separate arguments to recover the exact integral scale for $n\ge8$.
+
+
+\clearpage
+\section{Cancelling the secant multipliers}\label{cancel}
+We now give a different exact construction. A secant normally costs $D^3$ in the inverse. Its large prime factors can all be removed \emph{in the polynomial ring}, by coordinating the centers and the final tangent. This leaves four pairs for the last step, even in eight variables.
+
+\begin{thm}\label{eight}
+For each $n\ge8$ the maps in Sections~\ref{recipe}--\ref{recovery} give a finite polynomial cover of $\cX_n(\Z)$ with a terminating inverse. This construction does not use Theorem~\ref{exact}. The upper bounds below are for finiteness only.
+\end{thm}
+
+\subsection{Free inputs and the forward maps}\label{recipe}
+
+Use the first four adjacent pairs. The other $n-8$ positions are singletons. Write $V(v)=(v_1,-v_1,\ldots,v_4,-v_4,0,\ldots,0)$, $r(v)=V(v)^{[2]}$ (coordinatewise squares). Write $s_i,u_i$ for pair sum and first minus second. Use the tangent
+\[
+ G(X,v)=3 B(X,V(v))X-C_n(X)V(v),\qquad r(v)^tX=0 .
+\]
+For a center $\Psi(t)$ take $v$, a skew matrix $K$ of order four (six upper entries), four first entries and the singletons of $X$ as inputs. Complete $X$ by $s(X)=K(v_i^2)_i$, and set $\Psi(t)=G(X,v)$. This costs $n+6$ inputs. Give $v,K$ weight one and the specified entries of $X$ weight three. Then $\Psi$ has weight ten. Write $[e]t$ for multiplying each input by $e$ to its weight.
+
+Here is a polynomial choice $I(A)$ of center inputs. Put
+\[
+ a=A_2^2-A_4^2,\quad b=A_3^2-A_1^2,\quad
+ U=(a,b,-a,-b,0,\ldots,0).
+\]
+Take $v=(1,1,0,0)$, $K_{12}=a+b$ with other upper entries zero, and the specified entries of $U$. Thus
+\[
+ L(A)=\Psi(I(A))=6(a^2-b^2)U,\quad B(A,L(A))=0,\quad
+ \delta(A)=B(L(A),A).
+\]
+The last polynomial is nonzero in the first four entries, e.g. at $(1,2,0,0)$. In particular $T_{L(A)}(A)=\delta(A)A$.
+
+Choose $0\le k\le k_0=5\lfloor n/2\rfloor+19$. Introduce free variables $d_i$ for $1\le i\le k$. Write $E_j=\prod_{i<j}d_i$, $E_{ji}=\prod_{l<j,\,l\ne i}d_l$, $E=E_{k+1}$ and $E^{(i)}=E_{k+1,i}$. With a fresh tuple $t_j^0$ and scalars $z_{ji}$ form, in increasing order,
+\begin{equation}\label{ctrnew}
+ t_j=E_j t_j^0+\sum_{i<j}[z_{ji}E_{ji}]I(A_i),\qquad
+ A_j=\Psi(t_j),\qquad w_j=\text{the four weights in }t_j .
+\end{equation}
+The first multiplication in $t_j$ is ordinary scalar multiplication. With fresh variables $v^0\in\Z^4$, $R^0,l\in\Z^n$ and $\xi_i,\eta_i\in\Z$ take
+\begin{equation}\label{terminal}
+ \begin{split}
+ v&=Ev^0+\sum_i E^{(i)}\xi_i w_i,\qquad
+ R=ER^0+\sum_i E^{(i)}\eta_i A_i,\\
+ X&=(r(v)^tl)R-(r(v)^tR)l,\qquad Z_{k+1}=G(X,v).
+ \end{split}
+\end{equation}
+In descending order apply the following operation:
+\begin{equation}\label{drop}
+ Z_i=\operatorname{drop}_{d_i,3}\big(T_{A_i}(Z_{i+1})\big),\qquad F=Z_1 .
+\end{equation}
+On a polynomial in $d_i$ the operation sends $\sum a_jd_i^j$ to $\sum_{j\ge3}a_jd_i^{j-3}$. All steps use integer polynomial arithmetic, including at $d_i=0$.
+
+For an explicit finite index bound use $m=1+n(n-1)$ and put
+\[
+ L_0=0,\quad N_j=L_{j-1}+4,\quad a_j=6N_j+6,\quad
+ L_j=m(1000n^4+20a_j+20)\quad(1\le j\le k_0).
+\]
+Set $H=2^{k_0+2}L_{k_0}$ and $B_0=2048(H+1)\, 2^{k_0+3}$. Use \eqref{final} for this $F$ and every $1\le M<2^{B_0}$, with all centered residue tuples $b$ for which $F(b)\equiv0\bmod M$. Include every output permutation and the zero and opposite-pair maps. There are
+\[
+ k(n+9)+k(k-1)/2+2n+5
+\]
+free integers including $g$ in each principal map. Neither $M$ nor the residue tuple belongs to the free inputs. The extra short lengths and unused indices simplify implementation.
+
+\subsection{Why three coefficients disappear}\label{dropwhy}
+
+Let $A,Z$ be polynomial zeros of $C_n$ and $d$ a free variable. Suppose $Z=sA+dR$ with $s$ nonzero modulo $d$ as a polynomial. Put $b=B(A,R),\,h=B(R,A)$. Expansion and cancellation of $d$ give
+\[
+ 3s^2b+3sdh+d^2 C_n(R)=0.
+\]
+Reducing modulo $d$ in an integral domain of characteristic zero gives $b=db_1$. Cancelling again gives $d\mid sb_1+h$. Thus
+\[
+ T_A(Z)=d^2 bR-d(sb+dh)A
+\]
+is divisible by $d^3$ coefficient by coefficient. Its quotient is again a polynomial zero of the cubic.
+
+Fix $i$ and put $d_i=0$, leaving the other variables indeterminate. Every $A_j$ for $j>i$ becomes a nonzero scalar multiple of $L(A_i)$ by \eqref{ctrnew}. In \eqref{terminal}, $v$ and $R$ become scalar multiples of $w_i$ and $A_i$. Since $B(V(w_i),A_i)=0$, $X$ and $G(X,v)$ become scalar multiples of $A_i$. All scalars here are nonzero in the fraction field: $B(A_i,V(w_i))$ and $\delta(A_i)$ are nonzero generically. Indeed $t_i$ varies freely over that field via $t_i^0$, and the dominance and nonvanishing for $\Psi$ are verified below. Each intervening reversed secant preserves this direction with nonzero scalar, since $\delta(A_i)\ne0$ and the other $d_j$ are invertible in that field. Descending induction now justifies every drop. No nonvanishing condition is imposed at evaluation.
+
+An alternative evaluation is to replace all $d_i$ by $d_i+T$, using one extra indeterminate. Compute the raw reverse chain without drops. Its exact monic divisor is $\prod_i(T+d_i)^{3\cdot 2^{i-1}}$, meaning the quotient is $F$ with the same shifted inputs. Read the constant coefficient after monic long division, which only uses additions, subtractions and multiplications. This also works in the ring of pairs in \eqref{final}.
+
+\subsection{Avoiding common prime divisors}\label{newavoid}
+
+For a current point $P$ over $\Q$ of support at least three, assume some $s_i(P)\ne0$ and at least one nonzero coordinate beyond the first four. Put
+\[
+ A=\Psi(t),\quad D=B(A,P),\quad h=B(P,A),\quad Y=T_A(P).
+\]
+We need the following pairs of polynomials in $t$ to be relatively prime over $\C$:
+\begin{enumerate}
+\item $D$ with each of $h,\delta(A),B(A,V(v))$;
+\item when $P$ is in general position, any two of the eight $s_i(Y),u_i(Y)$.
+\end{enumerate}
+
+First let $A$ vary on the whole cubic cone. Its hyperplane sections through the origin are geometrically integral: the singular points of a projective section satisfy $(A_j^2)_j$ proportional to its normal and so are finite. Reducibility or a repeated component would give a positive dimensional singular set. On $h=0$ the restriction of $D$ has rank at least $\#\operatorname{supp}(P)-2\ge1$, and cannot vanish on that cubic section. For $\delta(A)=0$ project to the first four entries. Over each fixed choice the cubic and $D$ on the remaining $n-4$ slots have coprime leading parts. Indeed the diagonal cubic is irreducible and the quadratic is nonzero. The fiber has dimension at most $n-6$, giving total dimension at most $n-3$. For two distinct tests $f,g$ in (2), common vanishing when $h\ne0$ requires
+\[
+ f(P)g(A)-g(P)f(A)=0,\qquad f(P)D-hf(A)=0.
+\]
+The first is a hyperplane. The second quadratic has rank at least $n-2$ and is still nonzero on it. This gives codimension at least two on the cone in each case.
+
+Here are the details of the pullback. Put $\beta=B(X,V(v))$ in the center chart. On $\beta\ne0$ change coordinates to
+\[
+ A'=X-\lambda V(v),\quad \lambda=C_n(X)/(3\beta).
+\]
+Conversely $A'$ varies on the cone with $q_{A'}(v)=\sum s_i(A')v_i^2=0$, $B(A',V(v))\ne0$, $\lambda$ is free, $X=A'+\lambda V(v)$ and $K(v_i^2)_i=s(A')$. Then $\beta=B(A',V(v))$ and $A=3\beta A'$. For every such $A'$ the $v$ equation has nonzero gradient at the allowed $v$, and $K$ ranges over an affine space of dimension three. Thus the fibers over $A'$ have dimension seven. For a general $A'$ the nonsingular isotropic cone over the algebraic closure spans the four-space, so such $v$ exist. These arguments also give projective dominance in characteristic $p\ge5$. In particular $B(A,V(v))=9\beta^3$. The codimension bounds persist on this open set.
+
+Finally, the only possible divisorial exception is $\beta=0$. For $v_i$ all nonzero, $s=K(v_i^2)_i$ ranges over a hyperplane. Off $s=0$, the equation $\sum s_i v_i u_i(X)=0$ is one nonzero linear equation in the differences. This gives a single irreducible divisor, with $v$ unrestricted generically. The set $s=0$ here has codimension three. No hyperplane $v_i=0$ is a component, as the other three weights suffice for a nonzero linear equation. Generically on the divisor $C_n(X)\ne0$, since the quadratic part in the differences has rank four before restricting to that hyperplane for general $s$. Thus $A$ is a nonzero multiple of $V(v)$. Now $D$ is generically nonzero by $q_P\not\equiv0$. In (2) every sum test becomes $D s_i(P)$, and each difference test is generically nonzero as well, by setting the corresponding $v_i=0$ in the expression with center $V(v)$ and using the other three weights. This proves both assertions.
+
+
+\subsection{Local choices and explicit bounds}\label{newloc}
+In the inverse we will take $k=k_0$. The forward list of moves on the \emph{target} is
+\[
+ Y_0=P,\quad D_j=B(A_j,Y_{j-1}),\quad h_j=B(Y_{j-1},A_j),
+ \qquad Y_j=T_{A_j}(Y_{j-1}).
+\]
+The centers for now have independent inputs. Write $Y=Y_k$, $s_i=s_i(Y)$, $u_i=u_i(Y)$ and
+\[
+ q(v)=\sum s_i v_i^2,\quad \ell(v)=\sum s_i u_i v_i,\qquad
+ J=\sum s_i u_i^2=-(\sum s_i^3+4\sum_{j>8}Y_j^{\,3})/3
+\]
+where in this last sum the subscript denotes a coordinate of $Y$.
+
+\paragraph{Real place.}
+Our open requirement is that $q$ have three signs of one kind and one of the other, with $J$ of the majority sign. Start by moving into general position by projective dominance and the birational involution described in Section~\ref{onesec}. We can approximate any transposition: a center supported on two opposite entries in distinct pairs is attained up to scale using just those two weights of magnitude one, with signs giving $B(X,V)=2$ for entries of magnitude one. In any other case add a small opposite pair across two unused pairs, using those weights instead. Such a transposition acts up to the sum of the two entries. We can therefore arrange, writing $P'$ for the current point, that $P'_1+P'_3$ and $P'_2+P'_4$ have opposite signs. Use same-sign pairs if possible. A unique entry of its sign has magnitude exceeding every other magnitude. Avoid equality of the two absolute sums by general position in the open choice (also avoid the corresponding linear equation).
+
+Consider a limiting center $U=(a,b,-a,-b,0,\ldots)$ with
+\[
+ a^2(P'_1+P'_3)+b^2(P'_2+P'_4)=0 .
+\]
+Then $ab(a^2-b^2)\ne0$, and the signs can give $B(P',U)\ne0$ and $a+b>0$. It is attained in direction with $v=(1,1,0,0)$. On $C_n(A)=B(A,P')=0$ we can vary the four sums and the singletons near $U$ independently. Indeed on variations fixing these entries the cubic differential contains $3(a^2-b^2)$ along $(1,-1,0,0,\ldots)$, and the other differential is nonzero along $(1,0,-1,0,\ldots)$ where the cubic differential vanishes. Keep the first sum $a+b$, decrease the second to $-a-b-\epsilon$, give the other two sums value $\epsilon>0$ and keep the singletons zero. For small $\epsilon$ this gives $J>0$ for the center. The image is proportional to the center. Nearby centers with $D\ne0$ preserve the desired signs up to simultaneous reversal. They are attainable in direction, since two opposite-sign sums give a binary real zero with $\ell\ne0$ by a sign choice. Padding by first-pair swaps preserves the open requirement. As in Section~\ref{onesec} we can keep general position at each step by small perturbations.
+
+\paragraph{Small primes.}
+At each $p\le200$ start from a primitive $p$-adic input. We require a primitive local zero of $q$, with nonzero $\ell$ of controlled valuation. We detail the bounds so no compactness constant needs to be computed.
+
+For any primitive current $P'$ over $\Z_p$ the following $m$ polynomials in the center inputs have product of Gauss valuation at most $1000mn^4$:
+\[
+ D=B(A,P'),\qquad f(T_A(P'))\quad (f=X_i\pm X_j,\ i<j).
+\]
+Here Gauss valuation means the minimum valuation of the coefficients. Before substitution these are quadratics in $A$, each with some unit coefficient. For a test with $f(P')=0$ modulo $p$ use the product of nonzero linear forms. Otherwise use a square outside the two slots when possible. With both slots units the square coefficient on the first is $\pm P'_j$, and with only one active slot a cross term suffices.
+
+For a uniform bound take the matrix of all quadratic monomials in $\Psi$ evaluated on the integer grid $0,\ldots,20$ in each input. It has column rank $r=n(n+1)/2$ by dominance, absence of quadratic relations on the cubic, and the degree bound twenty. On this grid $|X_i|\le24020$ and $|\Psi_i|\le 2^{55}n$. A nonzero maximal minor has absolute value at most $r!(2^{110}n^2)^r<2^{1000 n^4}$. The adjugate identity bounds the Gauss valuation of each substituted quadratic by $1000n^4$. Gauss valuations add under multiplication.
+
+In any prescribed input ball $t=t_0+p^{a_j}x$ with integral $t_0$, translation preserves Gauss valuation and the dilation increases it by at most $20ma_j$. Some integral $x$ evaluates the product at valuation at most $L_j$. Indeed, expansion in products of binomial polynomials uses integral finite differences of the values, with monomial denominators of valuation at most the total degree $20m$. Consequently each test, including $D$, has valuation at most $L_j$. After primitive normalization every new pair sum and difference still has valuation at most $L_j$.
+
+Use an unrestricted initial move with this estimate. Subsequent moves need only control the primitive direction modulo $p^3$, up to a unit. In a desired swap the pair sum has valuation at most $L_{j-1}$. The preceding construction gives a center $6U$ for a sparse opposite pair $U$ in distinct pairs, or $6p^{2N_j}(U+p^{N_j}U')$ using an extra disjoint opposite pair $U'$ in two unused pairs. All the inputs are integral by the skew construction of Lemma~\ref{tangent}. The extra perturbation costs at most $L_{j-1}$ digits after normalizing the swap. Even in the second case the output content valuation is at most $4N_j+2+L_{j-1}$. Thus the whole input ball of precision $a_j$ preserves the required primitive residues.
+
+Now follow the parity and unit moves of Section~\ref{onesec}, using a fourth weight zero. For odd $p$ two units give a lifting binary zero as there, and at least three units give three pairs of unit sum since $n\ge8$. At $2$ the all-odd move has the same center with $v=(1,2,0,0)$, multiplied by $3(-56)$, and the primitive output before this scalar costs just one digit. For the four-entry parity flip replace $(1,1,-1,-1)$ by $(1,1+2^{N_j},-1,-1-2^{N_j})$. The center scalar $6(1-(1+2^{N_j})^2)$ has valuation $N_j+2$. Both moves therefore also work throughout the prescribed balls. With two odds at least six evens remain, so the exceptional six-entry case never occurs. After placing the selected entries pad by swaps within the first pair. The step count is at most $k_0$ before padding. The local zero of the primitive form depends only on these residues: a simple unit zero lifts for odd $p$, and at two the selected sum is zero modulo eight with a unit coefficient of weight one.
+
+Returning to unnormalized points, content valuations are at most $(2^j-1)L_{k_0}$ by quadratic homogeneity in the current point. Hence every $D_j$ has valuation at most $2^{k_0}L_{k_0}$. Every final sum and difference has valuation at most $2^{k_0}L_{k_0}$. Flipping a unit coordinate of the primitive local zero changes $\ell$ by twice a product of a sum, a difference and a unit. We may therefore achieve valuation at most $H$ for $\ell$. The residue and valuation conditions persist in open neighborhoods of these choices.
+
+\subsection{Choosing the integral centers}\label{newint}
+
+Normalize a nonzero target by its positive content. Support two is immediate and support one is impossible. Order the coordinates with some $s_i(P)\ne0$ and a nonzero entry beyond the first four. This is possible already with three nonzero entries by placing two of the same sign together. Choose integral center inputs in succession. At every step retain the previously prescribed small-prime balls and real conditions by taking product neighborhoods for the entire list in advance. We require general position over $\Q$ after each step. At primes $p>200$ we maintain the following:
+\begin{enumerate}
+\item The current point is primitive. The $D_i$ already chosen have disjoint prime supports outside the small primes.
+\item If $p\mid D_i$, then $h_i,\delta(A_i),B(A_i,V(w_i))$ are units at $p$. All later center inputs equal $I(A_i)$ modulo the full $p$-part of $D_i$.
+\item At the final step, away from every $D_i$, at most one of the eight final sums and differences vanishes modulo $p$.
+\end{enumerate}
+Indeed, when $p\mid D_i$, the new point is $-h_i A_i$ modulo that prime power. At each later step it remains a unit multiple of $A_i$, with a unit new $D_j$, by the definition of $\delta$. These prescriptions are therefore consistent and need no further avoidance at those primes.
+
+At a fresh large prime use the coprime pairs of Section~\ref{newavoid}, including (2) only in the last step. They exclude exactly the simultaneous events we need to avoid, possibly more. For any finite list of fresh primes we can simply require $D$ and, at the last step, all eight tests to be units. They are nonzero polynomials modulo $p$ by primitivity, the quadratic coefficient check above and dominance. Their total degree is at most $180<p$.
+
+For clarity, apply the argument of Lemma~\ref{line} only to the indicated pairs. Choose an integer real direction in the open set with all test polynomials nonzero, including those expressing general position over $\Q$. Use weighted scaling of the inputs, under which each test is homogeneous. The real conditions are invariant under these scalings, since the projective direction at each subsequent step is unchanged. Include all fresh large primes dividing the directional values of $D$ or the eight required tests in the preceding finite list. On a translate $u+[T]t$ of this weighted direction, a generic $u$ in the prescribed lattice makes the resultants for the indicated pairs nonzero. Indeed the bad translates are contained in a set of dimension at most the input dimension minus one, by adjoining one parameter to the common zero set. At the remaining finitely many prime divisors of the resultants, avoid roots of $D$ and the required tests using their unit leading coefficients and the same weighted total degree bound $180$. Take $T$ sufficiently large and positive with these residues and divisible by the previously prescribed prime powers. This proves the three requirements by induction: at a fresh divisor of $D$, nonzero $B(A,V(v))$ ensures the new point is primitive, and elsewhere use $B(A,Y)=D^2$.
+
+Write $D_i=f_i d_i$ with $f_i>0$ supported on primes at most $200$ and $d_i$ a signed integer prime to those primes. The $d_i$ are pairwise coprime. We can now realize the actual chosen $t_j$ by \eqref{ctrnew}. Take $z_{ji}E_{ji}\equiv1\bmod d_i$ for $i<j$. The residual tuple is divisible by $E_j$ componentwise, giving integral $t_j^0$. Congruences modulo $\pm1$ are vacuous.
+
+
+\subsection{The last integral point and recovery}\label{recovery}
+Put $c_*=\prod_{p\le200}p^H$, the product being over primes. We solve
+\[
+ q(v)=0,\qquad \ell(v)=c_* .
+\]
+At small primes scale the local zeros just constructed. At a large prime away from all $D_i$ at least three sums are units, with at least one corresponding unit difference. The finite-field argument of Section~8.6 gives a smooth solution, hence an integral local lift. At a prime power $p^e\Vert d_i$, the final point $Y$ is a unit multiple of $A_i$ modulo $p^e$. Thus $q(w_i)=0\bmod p^e$ and $\ell(w_i)$ is a unit. Scale $w_i$ to the desired linear value modulo $p^e$. The gradient of $q$ is nonzero modulo $p$ because $\ell$ is a unit there. Pairing both gradients with the vector gives $0,c_*$, so they are independent. Hensel lifting preserves the congruence to a scalar multiple of $w_i$.
+
+Let $S=\operatorname{diag}(s_i)$ and $b=(s_i u_i)_i$. Translating by $(c_*/J)S^{-1}b$ reduces the problem to the ternary form $q'$ on $\ker\ell$ with value $a=-c_*^2/J$. This form is indefinite since the removed line has the majority sign. In square classes
+\[
+ -a\det q' \ \sim\ c_*^2\det(S)/J^2<0 .
+\]
+Section~\ref{arith} gives a global integral solution preserving the indicated congruences. To see the lattice condition explicitly, first take any integral solution of the linear equation alone (the gcd divides $c_*$ locally at every prime) and an integral basis of its kernel. In these three coordinates translate to the rational center of the quadric, clear denominators with a common integer and impose the resulting congruences at its prime divisors. The ternary approximation statement then applies with the same real sign. Dividing $v$ by its positive content leaves a primitive vector, with $c=\ell(v)$ a positive divisor of $c_*$. This division is by units at every prime of $E$.
+
+Use \eqref{terminal} with $R=Y$. The two scalar congruences $v\equiv E^{(i)}\xi_i w_i$ and $Y\equiv E^{(i)}\eta_i A_i$ modulo $d_i$ have solutions by the preceding construction and the Chinese remainder theorem. Subtract the sums in \eqref{terminal} and divide by $E$ to get the remaining integral inputs. Primitivity gives $l$ with $r(v)^tl=1$, so $X=Y$ and $Z_{k+1}=3cY$. By \eqref{inv} and \eqref{drop} the output on these inputs is $MP$, with
+\begin{equation}\label{newM}
+ M=(3c)^{2^k}\prod_{i=1}^k f_i^{3\cdot2^{i-1}} .
+\end{equation}
+Every $f_i$ and $c$ is at most $c_*<2^{2048 H}$, whence $M<2^{B_0}$. Apply \eqref{final} and restore content and order. This proves Theorem~\ref{eight}.
+
+One terminating inverse needs no local arithmetic at run time. Enumerate lengths, orders and raw inputs by increasing simultaneous height, compare $F$ with the primitive target, and keep any nonzero integral multiple of absolute value below the stated bound. The sign is absorbed into $g$. An alternative is to enumerate independent center inputs, primitive $v$ and nonzero divisors $d_i$ of the $D_i$, test the congruences above and use the constructive recovery. The preceding proof guarantees a witness. Neither procedure has a practical running time bound. In six and seven variables the same three-coefficient cancellation is available with three pairs, but prescribing $\ell$ then leaves a binary equation. The ternary strong approximation argument does not apply.
+
+
+
+\subsection{An eight-variable computation}\label{newex}
+Take
+\[
+ P=(1,12,-2,-11,5,8,-3,-10),\qquad w=(1,1,0,0).
+\]
+Use one center, with $K_{12}=3,\ K_{13}=-4$ and the other upper entries zero. Choose the first entries $(1,3,4,0)$. Thus
+\[
+ \begin{aligned}
+ X_1&=(1,2,3,-6,4,0,0,0),& A&=(26,-296,-154,424,-360,0,0,0),\\
+ D&=-324900,& h&=-910.
+ \end{aligned}
+\]
+Set $d_1=D$, $\xi_1=1$, $\eta_1=-h$, $v^0=0$, $R^0=P$ and $l=(1,0,\ldots,0)$. This gives $v=w$ and
+\[
+ X=Y=(-301240,-4168160,509660,3959740,-1952100,-2599200,974700,3249000).
+\]
+Here $c=-32702599800000$ and $F=(3c)^2P$ exactly. Take
+\[
+ M=9\,625\,140\,303\,110\,640\,360\,000\,000\,000
+\]
+with the specified inputs as centered residues. At the raw polynomial level, changing only $d_1$ to zero gives a nonzero zero-sum vector with first coordinate $410841525688776000000000$. The corresponding raw input need not belong to the preceding fixed residue class. This illustrates cancellation. The first four coordinates of $P$ already sum to zero, so a direct tangent also works.
+
+The accompanying script checks both this example and $P=(4,14,-3,-15,6,8,-1,-2,-5)$ with the same center extended by zero. It also recovers both targets with two steps, using $I(A)$ for the second center. These are short checks of the polynomial operations, not a test of all local or approximation arguments.
+
+\clearpage
+\section{One paired secant in six or more variables}\label{graphsec}
+
+Here both the secant center and the terminal tangent direction consist of opposite pairs, with any unused slots zero. Their matchings may differ. We remove the entire secant cost, including when the two directions specialize to a line on the cubic. The remaining tangent cost is a separate question.
+
+\begin{thm}\label{graphth}
+Fix $n\ge6$ and the two matchings. There is an explicit finite list of unrestricted integer polynomial maps into $\cX_n$ with the following property. Suppose
+\[
+ C_n(P)=0,\quad D=B(A,P)\ne0,\quad Y=T_A(P),\quad
+ B(V,Y)=0,\quad c=B(Y,V)\ne0
+\]
+for integral paired $A,V$ in those matchings, with the weights of $V$ primitive. Then some value of the list is $(3c)^2P$, with no dependence of the multiplier on $D$ except through $c$. Recovery from this witness requires no prime factorization. Consequently for any fixed positive bound on $|c|$, all targets admitting such a witness are covered exactly by a finite list of polynomial maps into $\cX_n$, without bounding $D$.
+\end{thm}
+
+\subsection{A divisibility calculation for differences of squares}\label{graphdiv}
+
+Use a finite graph with vertices $0,\ldots,m$, loops and repeated oriented edges allowed, and $v_0=0$. Define $\theta_e(v)=v_i^2-v_j^2$ on edge $e=(i,j)$. We first give polynomial tuples satisfying
+\begin{equation}\label{graphrel}
+ d u=h\,\theta(v)^t a
+\end{equation}
+identically and attaining every integral solution with $d\ne0$. We need no assertion of completeness on $d=0$.
+
+\paragraph{An auxiliary monomial.}
+Write $C$ for a connected component, and use all sign patterns $\sigma$ on the nonzero vertices, setting $\sigma_0=1$. For every $\sigma$ take fresh variables $b_\sigma$ and $b_{\sigma,S}$, one for every subset $S$ of the set of components, including the empty set. Put
+\[
+ G_\sigma=b_\sigma\prod_S b_{\sigma,S}^2,\quad
+ L_{\sigma C}=\prod_{S\ni C} b_{\sigma,S},\quad
+ N_{\sigma C}=b_\sigma\prod_{S\not\ni C} b_{\sigma,S}^2,\quad
+ G=\prod_\sigma G_\sigma .
+\]
+Thus $L_{\sigma C}^2 N_{\sigma C}=G_\sigma$. With fresh $z_{\sigma C},x_{\sigma i}$ set
+\[
+ W_{\sigma i}=L_{\sigma C}(\sigma_i z_{\sigma C}+N_{\sigma C}x_{\sigma i})
+ \quad(i\in C).
+\]
+Fix $z_{\sigma C}=0$ in the component containing $0$, and $x_{\sigma 0}=0$. Each edge difference of squares for $W_\sigma$ has factor $G_\sigma$, with quotient
+\[
+ 2z_{\sigma C}(\sigma_i x_{\sigma i}-\sigma_j x_{\sigma j})
+       +N_{\sigma C}(x_{\sigma i}^2-x_{\sigma j}^2).
+\]
+With fresh $y$ ($y_0=0$) take
+\[
+ v'=G y+\sum_\sigma \Big(\prod_{\tau\ne\sigma}G_\tau\Big)W_\sigma .
+\]
+Then $\theta(v')=G\Theta$ with $\Theta$ integral polynomial. In the square expansion the diagonal quotients use the displayed expression and each mixed product already contains $G$. Delete the indicated monomial factors before evaluation.
+
+We claim this realizes $G=g,\ v'=2v$ for every positive $g$ dividing all $\theta_e(v)$. To see this without factoring, start with $2,g$, the absolute vertex entries and all absolute sums and differences between vertices, dropping zeros, ones and duplicates. Repeatedly replace two distinct bases sharing a gcd $b>1$ by $b$ and their quotients by $b$, again discarding ones and duplicates. The product of the distinct bases decreases strictly. Every original nonzero number remains a product of the final pairwise coprime bases. One base is $2$ and the others are odd. For a base $p$ write $\nu$ for its exponent in such products, with $\nu(0)=\infty$. On the numbers so represented divisibility by powers of $p$ is measured by this exponent, even for composite $p$.
+
+Consider a base with $e=\nu(g)>0$. Entries in each component have congruent squares modulo $p^e$ by following paths. Put
+\[
+ r_C=\min\big(\lfloor e/2\rfloor,\min_{i\in C}\nu(v_i)\big).
+\]
+If all entries have order at least $\lceil e/2\rceil$, take common value zero. This case includes the component of $0$. Otherwise choose an entry $v_j$ of order $r_C<e/2$. For each $i$ the product $(v_i-v_j)(v_i+v_j)$ is divisible by $p^e$. The two orders sum to at least $e$, and the smaller is at most $r_C+\nu(2)$ because their difference is $2v_j$. Hence for a suitable sign
+\[
+ 2v_i\equiv \sigma_i\,2v_j\pmod {p^{e-r_C}}.
+\]
+The factor two includes the dyadic case. The use of both sums and differences in the original list ensures this argument for a composite base as well.
+
+Assign $p^e$ to the resulting pattern $\sigma$. Starting all monomial inputs at one, multiply $b_\sigma$ by $p^{e\bmod 2}$ and, for each $1\le l\le\lfloor e/2\rfloor$, multiply $b_{\sigma,S_l}$ by $p$ for $S_l=\{C:r_C\ge l\}$. Thus $L_{\sigma C}$ has order $r_C$, and $L_{\sigma C}N_{\sigma C}$ has order $e-r_C$. The displayed congruence allows $W_{\sigma i}$ to realize $2v_i$ modulo $p^e$, or this vector times any common unit. First match the common signed value with $L_{\sigma C}z_{\sigma C}$ modulo $p^{e-r_C}$ and then correct each entry separately. Take the common unit inverse to $\prod_{\tau\ne\sigma}G_\tau$. Combine all bases by the Chinese remainder theorem. The remaining difference is divisible by $G=g$, so $y$ completes the claim.
+
+\paragraph{The remaining linear equation.}
+Take new scalars $t,h_0,q$, a skew matrix $K$ on the edges and a fresh edge vector $x$. Form
+\[
+ d'=tGq,\quad h'=th_0,\quad a'=K\Theta+qx,\qquad u'=h_0\Theta^t x .
+\]
+Then $d'u'=h'\theta(v')^ta'$. At a target of \eqref{graphrel}, put $t=\gcd(d,h)$, $h_0=h/t$, $g=\gcd(d/t,(\theta_e(v))_e)$ and $q=d/(tg)$. For $\theta_0=\theta(v)/g$ we have $\gcd(q,(\theta_{0e})_e)=1$ and $q\mid\theta_0^t a$. Take $w$ with $w^t\theta_0\equiv1\bmod q$ and $K=aw^t-wa^t$. By the claim, $\Theta=4\theta_0$. Thus $K\Theta\equiv4a\bmod q$ and we can take $a'=4a$. The resulting $u'$ equals $16u$.
+
+The polynomial tuple $(16d',16h',8v',4a',u')$ has therefore attained $16(d,h,v,a,u)$. Divide it by the \emph{fixed} 16 using all permitted input residues as in \eqref{final}, with no multiplier $g$ from that formula. The output satisfies \eqref{graphrel} identically by the displayed scaling and the identity for the primed tuple. This proves the divisibility assertion.
+
+\subsection{A formula valid also on the exceptional line}\label{graphdrop}
+
+Write $V$ with weights $v_i$ on its pairs and zeros elsewhere. Each pair of $A$ with weight $a_e$ gives an edge from the vertex of its first slot to that of its second slot in the matching of $V$, using vertex zero for unused slots. Then $B(V,A)=\theta(v)^ta$. Take the polynomial tuples of \eqref{graphrel}. With two new free vectors $l,P_0$ put
+\[
+ e=B(V,l),\quad t=eh,\qquad U=eP_0-(u+B(V,P_0))l,\qquad X=tA+dU .
+\]
+Here $B(V,X)=0$ identically. In particular $tB(V,A)=-dB(V,U)$. Use
+\[
+ \begin{aligned}
+ b&=B(A,V),& a_*&=B(V,A), & \gamma&=\sum_i A_iU_iV_i,\\
+ \alpha&=B(A,U),&\beta&=B(U,A), & r&=B(U,V),\quad f=C_n(U),\\
+ p&=t^2b+2td\gamma+d^2r,& Q&=3t^2\alpha+3td\beta+d^2 f .
+ \end{aligned}
+\]
+Set
+\begin{equation}\label{shortdrop}
+ \begin{aligned}
+ R&=3p U-QV,\qquad s=3pt,\\
+ L&=6t\gamma\alpha+3d r\alpha-3t\beta b-d f b,\\
+ W&=3p(3t r\alpha-t b f+3d r\beta-2d f\gamma)
+          +Q\big((3t\beta+d f)a_*-3t\alpha B(V,U)\big),\\
+ F&=LR-WA .
+ \end{aligned}
+\end{equation}
+Indeed $Z=3B(X,V)X-C_n(X)V=sA+dR$ and $B(A,R)=dL$. Expanding $sL+B(R,A)$ gives $3pd(3t r\alpha-t b f+3d r\beta-2d f\gamma)+Q^2a_*$. Since $Qa_*=d((3t\beta+d f)a_*-3t\alpha B(V,U))$, the sum is $dW$. Consequently
+\[
+ T_A(Z)=d^3 F .
+\]
+No assumption on $s$ modulo $d$ is needed. Each residue substitution has nonzero polynomial $d$ since $tGq$ in the preceding construction is nonzero as a polynomial and the input substitutions are full rank. Cancelling in the polynomial ring gives $C_n(F)=0$, including at inputs with $d=0$.
+
+In Theorem~\ref{graphth} take $d=D$, $h=-B(P,A)$, $P_0=P$. From $B(V,Y)=0$ we have $u=-B(V,P)$ in \eqref{graphrel}. Choose $l$ with $B(V,l)=1$ by primitivity. Then $U=P$, $X=Y$, $Z=3cY$. Equation~\eqref{inv} gives $F=(3c)^2P$. Apply \eqref{final} with $M=(3|c|)^2$ for the bounded assertion.
+
+\paragraph{Scope and a check.}
+For the six-variable example on page~\pageref{sixcheck} we have $B(A,V)=0$, $D=-9$ and $c=792$. The last fixed divisor drops from $4\,115\,479\,104$ to $5\,645\,376$. The input residue step modulo $16$ above is separate. In particular no bound on $D$ is needed in this one-step family. Neither existence of the required one-step witness for every target nor uniform boundedness of $c$ is proved. The absence of factoring concerns the conversion of a given witness. Finding its tangent weights may still require solving a conic.
+
+
+\paragraph{Research process and status.}
+This preprint grew out of the author's work on integer polynomial parametrizations of the four-cube equation. OpenAI ChatGPT and Codex were used extensively in developing the arguments, including the specialization, seven-variable norm, direct integral construction, paired-center obstruction, residue lifting, secant cancellation and graph divisibility arguments, as well as for literature searches, symbolic checks and drafting. The proofs in this version are presented for scrutiny. No formal verification or independent verification of the full external preprint \cite{gre} is claimed. Theorems~\ref{direction}, \ref{directthm}, \ref{shortthm} and \ref{eight} do not require that preprint. The direct construction, obstruction and residue lifting arguments have not undergone independent verification.
+
+\clearpage
+\begingroup
+\small
+\begin{thebibliography}{99}
+\bibitem{cx1} J.-L. Colliot-Th\'el\`ene and F. Xu,
+Brauer--Manin obstruction for integral points of homogeneous spaces and representation by integral quadratic forms,
+\emph{Compos. Math.} \textbf{145} (2009), 309--363, Theorem 6.3, pp.~335--336.
+\href{https://doi.org/10.1112/S0010437X0800376X}{doi:10.1112/S0010437X0800376X}.
+\bibitem{cx2} J.-L. Colliot-Th\'el\`ene and F. Xu, Strong approximation for the total space of certain quadric fibrations, \href{https://arxiv.org/abs/1112.2991v1}{arXiv:1112.2991v1}, Proposition 3.2, p.~7.
+\bibitem{ct1} J.-L. Colliot-Th\'el\`ene, J.-J. Sansuc and P. Swinnerton-Dyer,
+Intersections of two quadrics and Ch\^atelet surfaces. I,
+\emph{J. Reine Angew. Math.} \textbf{373} (1987), 37--107.
+\bibitem{ct2} J.-L. Colliot-Th\'el\`ene, J.-J. Sansuc and P. Swinnerton-Dyer,
+Intersections of two quadrics and Ch\^atelet surfaces. II,
+\emph{J. Reine Angew. Math.} \textbf{374} (1987), 72--168.
+\bibitem{meyer} H. Davenport, Indefinite quadratic forms in many variables,
+\emph{Mathematika} \textbf{3} (1956), 81--101, introductory paragraph.
+\href{https://doi.org/10.1112/S0025579300001741}{doi:10.1112/S0025579300001741}.
+\bibitem{elk} N. D. Elkies, Complete cubic parametrization of the Fermat cubic surface
+$w^3+x^3+y^3+z^3=0$. \href{https://people.math.harvard.edu/~elkies/4cubes.html}{Author's webpage}.
+\bibitem{survey} B. Grechuk, A systematic approach to Diophantine equations: open problems,
+\href{https://arxiv.org/abs/2404.08518v12}{arXiv:2404.08518v12}, 7 December 2026.
+\bibitem{gre} B. Grechuk, Polynomial parametrizations for two classes of Diophantine equations,
+\href{https://hexagonmath.org/2610.00569v3}{Hexagon 2610.00569v3}, 14 December 2026,
+especially \href{https://hexagonmath.org/pdf/2610.00569v3\#page=15}{Theorem 6.1}.
+\bibitem{kol} J. Koll\'ar, Unirationality of cubic hypersurfaces,
+\href{https://arxiv.org/abs/math/0005146}{arXiv:math/0005146}.
+\bibitem{weil} S. Kopparty, Elementary bounds on character sums with polynomial arguments, \emph{Topics in Finite Fields}, University of Toronto, 17 October 2023, \href{https://www.math.toronto.edu/swastik/courses/finitefields-F23/polycharsum.pdf}{Theorem 4 (Weil bound)}.
+\bibitem{man} L. Manivel, A four-dimensional cousin of the Segre cubic, \emph{Rev. Mat. Iberoam.} \textbf{40} (2024), 1089--1114. \href{https://doi.org/10.4171/RMI/1448}{doi:10.4171/RMI/1448}.
+\bibitem{mass} A. Massarenti, Rational points on even dimensional Fermat cubics,
+\href{https://arxiv.org/abs/2406.07223}{arXiv:2406.07223}.
+\bibitem{nr} M. Nakahara and S. Roven, Weak approximation on Ch\^atelet surfaces,
+\href{https://arxiv.org/abs/2206.10556v1}{arXiv:2206.10556v1}, pp.~1, 3.
+\bibitem{sch} R. Schulze-Pillot, \emph{Lecture Notes on Quadratic Forms and their Arithmetic},
+\href{https://www.math.uni-sb.de/ag/schulze/rsp_lecturenotes_quadraticforms.pdf}{author's manuscript}, \S6.1.
+\bibitem{vas} L. Vaserstein, Polynomial parametrization for the solutions of Diophantine equations and arithmetic groups, \emph{Ann. of Math.} \textbf{171} (2010), 979--1009.
+\href{https://doi.org/10.4007/annals.2010.171.979}{doi:10.4007/annals.2010.171.979}.
+\bibitem{cass} J. W. S. Cassels, Bounds for the least solutions of homogeneous quadratic equations, \emph{Proc. Cambridge Philos. Soc.} \textbf{51} (1955), 262--264.
+\href{https://www.cambridge.org/core/journals/mathematical-proceedings-of-the-cambridge-philosophical-society/article/abs/bounds-for-the-least-solutions-of-homogeneous-quadratic-equations/9C3C57BC5549819DF3DBF5F3BC42DCE8}{Publisher's record}.
+\bibitem{wang} Wang Mite, A complete integer polynomial parametrization of the four-cube equation,
+preprint v1.2, \href{https://hexagonmath.org/2612.00824v1}{Hexagon 2612.00824v1}, 2026.
+\end{thebibliography}
+\endgroup
+\end{document}
