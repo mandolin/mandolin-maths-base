@@ -230,7 +230,169 @@ function search(P){
    return recover(P,o,z);
   }
  }
+ const ids=seq(n).sort((i,j)=>Number(!!y[j])-Number(!!y[i]));
+ const pools=[ids.slice(0,14)];
+ if(n>14)pools.push(seq(14).map(j=>ids[Math.floor(j*(n-1)/13)]),ids.slice(-14));
+ for(const pick of pools){const r=conic(P,y,thin,z,b,pick);if(r)return r}
  return null;
 }
+// A second inverse path, following Cremona & Rusin, Efficient Solution of
+// Rational Conics, §2 (https://johncremona.github.io/papers/conics.pdf).
+// Only fully checked diagonal zeros and parameter reconstructions are accepted.
+// Trial division and residue testing have work limits. Failure is inconclusive.
+const mod=(a,m)=>(a%m+m)%m;
+function powmod(x,b,p){
+ let r=1n;x=mod(x,p);
+ while(b){if(b&1n)r=r*x%p;x=x*x%p;b>>=1n}return r;
+}
+function inverseMod(x,p){
+ let a=mod(x,p),b=p,u=1n,v=0n;
+ while(b){const k=a/b;[a,b]=[b,a-k*b];[u,v]=[v,u-k*v]}
+ return a===1n?mod(u,p):null;
+}
+function root(n,p){
+ n=mod(n,p);if(p===2n||!n)return n;
+ if(powmod(n,(p-1n)/2n,p)!==1n)return null;
+ if(p%4n===3n){const w=powmod(n,(p+1n)/4n,p);return w*w%p===n?w:null}
+ let q=p-1n,m=0n;while(!(q&1n)){q>>=1n;m++}
+ let h=2n;while(h<65n&&powmod(h,(p-1n)/2n,p)!==p-1n)h++;
+ if(h===65n)return null;
+ let x=powmod(n,(q+1n)/2n,p),c=powmod(h,q,p),t=powmod(n,q,p);
+ while(t!==1n){
+  let i=0n,r=t;while(r!==1n&&i<m){i++;r=r*r%p}
+  if(i>=m)return null;
+  const b=powmod(c,1n<<(m-i-1n),p);
+  x=x*b%p;c=b*b%p;t=t*c%p;m=i;
+ }
+ return x*x%p===n?x:null;
+}
+const smallPrimes=(()=>{const a=new Uint8Array(65537),p=[];for(let i=2;i<a.length;i++)if(!a[i]){p.push(BigInt(i));for(let j=i*i;j<a.length;j+=i)a[j]=1}return p})();
+function factors(x,heavy,fuel){
+ let q=abs(x);const fs=new Map();
+ function push(p){fs.set(p,(fs.get(p)||0)+1)}
+ for(const p of smallPrimes){if(p*p>q)break;while(q%p===0n){push(p);q/=p}}
+ function tail(r){
+  if(r===1n)return true;
+  if(powmod(2n,r-1n,r)===1n&&powmod(3n,r-1n,r)===1n){push(r);return true}
+  if(!heavy||fuel.left<=0)return false;
+  for(const a of [1n,3n,5n]){
+   let x=2n,y=2n,z=1n;
+   for(let k=0;k<12500&&fuel.left>0;k++){
+    fuel.left--;x=(x*x+a)%r;y=(y*y+a)%r;y=(y*y+a)%r;z=z*(x-y)%r;
+    if(k%32===31){let g=gcd(r,z);if(g===r)break;if(g!==1n)return tail(g)&&tail(r/g);z=1n}
+   }
+  }
+  return false;
+ }
+ return tail(q)?fs:null;
+}
+function diagonal3(terms){
+ const a=terms.map(t=>t.s>0n?1n:-1n),f=[1n,1n,1n],pr=[[],[],[]];
+ const primes=new Set(terms.flatMap(t=>[...t.factor.keys()]));
+ for(const p of primes){
+  const e=terms.map(t=>t.factor.get(p)||0),lo=Math.min(...e);
+  const r=e.map(x=>x-lo);const bump=r.filter(x=>x%2).length===2?1:0;
+  for(let i=0;i<3;i++){
+   const h=r[i]+bump;
+   if(h%2){a[i]*=p;pr[i].push(p)}
+   f[i]*=p**BigInt(Math.floor(h/2));
+  }
+ }
+ let L=[[1n,0n,0n],[0n,1n,0n],[0n,0n,1n]];
+ // Intersect a row basis with one congruence. All lattice arithmetic is exact.
+ function impose(c,p){
+  const m=c.findIndex(v=>gcd(v,p)===1n);
+  if(m<0)return c.every(t=>t%p===0n);
+  const h=inverseMod(c[m],p),pivot=L[m];
+  L=L.map((v,j)=>j===m?v.map(x=>p*x):v.map((x,i)=>x-mod(c[j]*h,p)*pivot[i]));
+  return true;
+ }
+ for(let i=0;i<3;i++){
+  const j=(i+1)%3,k=(i+2)%3;
+  for(const p of pr[i]){
+   const w=root(-a[k]*a[j],p);
+   if(w===null||!impose(L.map(u=>a[j]*u[j]-w*u[k]),p))return null;
+  }
+ }
+ const Q=x=>x.reduce((r,v,i)=>r+a[i]*v*v,0n),M=abs(a[0]*a[1]*a[2]);
+ if(L.some(v=>Q(v)%M))return null;
+ if(!impose(L.map(v=>Q(v)/M),2n))return null;
+ const g=(i,j)=>L[i].reduce((r,x,h)=>r+abs(a[h])*x*L[j][h],0n);
+ const round=(x,y)=>x>=0n?(2n*x+y)/(2n*y):-((y-2n*x)/(2n*y));
+ const proj=(i,j)=>g(i,j)*g(0,0)-g(i,0)*g(j,0);
+ let k=1;
+ for(let loop=0;k<3&&loop<1400;loop++){
+  for(let j=k-1;j>=0;j--){
+   const b=j===0?round(g(k,0),g(0,0)):round(proj(k,j),proj(j,j));
+   if(b)L[k]=L[k].map((x,i)=>x-b*L[j][i]);
+  }
+  if(k===1?4n*g(1,1)>=3n*g(0,0):4n*proj(2,2)>=3n*proj(1,1))k++;
+  else{[L[k],L[k-1]]=[L[k-1],L[k]];k=Math.max(1,k-1)}
+ }
+ const F=f[0]*f[1]*f[2];
+ for(let i=-1n;i<=1n;i++)for(let j=-1n;j<=1n;j++)for(let k=-1n;k<=1n;k++){
+  if(!i&&!j&&!k)continue;
+  const v=L[0].map((x,h)=>x*i+L[1][h]*j+L[2][h]*k);
+  if(Q(v))continue;
+  const yz=v.map((x,k)=>x*(F/f[k])),d=content(yz);if(!d)continue;
+  const b=yz.map(x=>x/d);
+  if(b.reduce((q,x,h)=>q+x*x*terms[h].s,0n)===0n)return b;
+ }
+ return null;
+}
+// Search triples of disjoint pairs. The normal form sends the two transpositions
+// back to the original slots, then builds an index using the ordinary inverse.
+function conic(P,y,thin,baseZ,offset,ids){
+ const n=P.length;if(y.some(x=>abs(x)>1n<<200n))return null;
+
+ const pairs=[];
+ for(let i=0;i<ids.length;i++)for(let j=i+1;j<ids.length;j++){
+  const u=ids[i],v=ids[j],s=y[u]+y[v],d=y[u]-y[v];
+  if(s&&d)pairs.push({u,v,s,d,mask:1<<i|1<<j});
+ }
+ const fuel={left:125000},memo=new Map();
+ for(let pass=0;pass<2;pass++){
+  for(const t of pairs){
+   let id=abs(t.s);
+   if(!memo.has(id)||pass&&!memo.get(id))memo.set(id,factors(id,pass,fuel));
+   t.factor=memo.get(id);
+  }
+  const all=pairs.filter(t=>t.factor);
+  let visits=0;
+  for(let i=0;i<all.length;i++)for(let j=i+1;j<all.length;j++){
+   const a=all[i],b=all[j];if(a.mask&b.mask)continue;
+   for(let k=j+1;k<all.length;k++){
+    const c=all[k];if(c.mask&(a.mask|b.mask)||a.s*b.s>0n&&b.s*c.s>0n)continue;
+    if(++visits>11000)break;
+    const triples=[a,b,c],v=diagonal3(triples);if(!v)continue;
+    const rest=seq(n).filter(i=>!triples.some(t=>t.u===i||t.v===i));
+    const z=baseZ.map((x,i)=>i<offset?x:0n),o=seq(n).map(()=>-1);
+    let terms=triples;
+    if(thin){
+     // Choose a cross pair and an endpoint in another pair so D2 is positive.
+     let found=false;
+     for(let h=0;h<3&&!found;h++)for(let j=0;j<3&&!found;j++){
+      if(h===j)continue;
+      const p=triples[h],q=triples[j],r=triples[3-h-j];
+      for(const u of [p.u,p.v])for(const w of [q.u,q.v]){
+       if((y[u]+y[w])*p.s<=0n)continue;
+       o[1]=u;o[6]=p.u+p.v-u;o[0]=w;o[7]=q.u+q.v-w;o[2]=r.u;o[8]=r.v;
+       terms=[p,q,r];found=true;
+      }
+     }
+     if(!found)continue;
+    }else for(let h=0;h<3;h++){o[2*h]=triples[h].u;o[2*h+1]=triples[h].v}
+    let rr=0;for(let h=0;h<n;h++)if(o[h]===-1)o[h]=rest[rr++];
+    const active=terms.map(t=>v[triples.indexOf(t)]);
+    for(let flip=-1;flip<3;flip++){
+     for(let h=0;h<3;h++)z[offset+h]=h===flip?-active[h]:active[h];
+     const hit=recover(P,o,z);if(hit){Object.defineProperty(hit,"viaLattice",{value:true});return hit}
+    }
+   }
+  }
+ }
+ return null;
+}
+
 globalThis.CubeGeneral={run,preset,search,inside,recover,groups:(n,k)=>names(n,k).groups,label:(n,k,i)=>names(n,k).labels[i]};
 })();

@@ -46,7 +46,8 @@ ${termSwitch}
 <details><summary>${l('验收标准与编号核验','Acceptance and index verification')}</summary>
 <p>${l('验收须支持所有参数编辑，从任意有序整数解自动反推出统一有限族中的编号和参数，逐项还原原值并重放。单次命中只说明当前例子成立。','Acceptance requires editing every input, recovering a uniform-family index and inputs from any ordered solution, checking the original coordinates and replaying the certificate. One match verifies only the current example.')}</p>
 <p>${l('令 B 为 997 以内的素数之积。第 8、9 节均有 L₁、L₂、c* ≥ B。本页检查 0 < |D₁| ≤ 42B²、0 < D₂ ≤ B²、0 < |c| ≤ B、e > 0、e 整除 c，进而核对 M、余类范围和 F(b) 的整除性。这是充分条件。','Let B be the product of primes through 997. Sections 8 and 9 give L₁, L₂, c* ≥ B. We check 0 < |D₁| ≤ 42B², 0 < D₂ ≤ B², 0 < |c| ≤ B and e a positive divisor of c, then verify M, the centered residue range and divisibility of F(b). These checks are sufficient.')}</p>
-<p>${l('独立反推跳过已知答案。尝试至多 72 种顺序，使用两次换位型割线，并在绝对值不超过 9 的系数中求配对和的加权平方和为零。只尝试部分中心。','Independent recovery skips stored solutions and tries up to 72 orders, two transposition secants and small weights of magnitude at most 9 for the diagonal equation. This covers only some centers.')}</p></details>
+<p>${l('独立反推跳过预设。先试至多 72 种顺序与小权重，再选三对，用模平方根和三维格约化求大整数权重。三对法最多考察三个各含 14 个坐标的子集，本原坐标绝对值限 2²⁰⁰。两次割线、分解和搜索均有限制，未命中不排除其他原像。','Independent recovery skips the presets. It tries up to 72 permutations with small weights, then modular square roots and three-dimensional lattice reduction on three disjoint pairs. This second stage uses up to three sets of at most 14 positions and primitive entries of magnitude at most 2²⁰⁰. The secants, factorization and search are restricted. A miss is inconclusive.')} <a href="https://johncremona.github.io/papers/conics.pdf">Cremona &amp; Rusin (2003)</a></p>
+<p>${l('挑战样例取从 0 起算的 uᵢ = (i+1)⁵ + 222i² − 23，用小整数模式生成目标。独立反推只接收目标坐标，不读取生成时的参数。','Challenge uses uᵢ = (i+1)⁵ + 222i² − 23 starting at i = 0 in the small-input family. Only the target coordinates are passed to independent recovery.')}</p></details>
 <details><summary>${l('公式和反推范围','Formulas and inverse scope')}</summary>
 <p>${l('记 C(X) = Σxᵢ³，B(X,Y) = Σxᵢ²yᵢ。十二项取三组、四组、五组中心，依次记作 A、A′、V。用斜对称矩阵 K 取 X = K(Vᵢ²)，再算 G = 3B(X,V)X − C(X)V。','Write C(X) = Σxᵢ³ and B(X,Y) = Σxᵢ²yᵢ. In twelve variables, A, A′, V use three, four and five blocks respectively. With K skew-symmetric, set X = K(Vᵢ²), then G = 3B(X,V)X − C(X)V.')}</p>
 <p class="eq">T<sub>A</sub>(X) = B(A,X)X − B(X,A)A<br>F = T<sub>A</sub>(T<sub>A′</sub>(G)) &nbsp; · &nbsp; P = g F(b + M u) / M</p>
@@ -483,7 +484,7 @@ function verify(){
   if(blind){
    if(!math.content(y)){render(y,{...CubeGeneral.preset(n),g:0n},l('零解属于论文单列的零映射，附 g = 0 的重放参数。','The zero map is explicitly included. The replay uses g = 0.'));return}
    const d2=CubeGeneral.search(y);
-   render(y,d2,d2?l('独立反推命中，原顺序逐坐标一致。','Independent recovery matched every coordinate in order.'):l('有限搜索未命中。仅完成验算，其他编号仍有可能。','Bounded search missed. Only the sum was verified. Other indices may work.'));return
+   render(y,d2,d2?((d2.viaLattice?l('三对格约化','Three-pair lattice reduction'):l('小权重搜索','Small weights'))+l(' · 独立反推命中，原顺序逐坐标一致。',' · Independent recovery matched every coordinate in order.')):l('有限搜索未命中。仅完成验算，其他编号仍有可能。','Bounded search missed. Only the sum was verified. Other indices may work.'));return
   }
   if(n===12&&math.content(y)&&y.every(a=>String(a).length<=1000)){
    const w=math.twelveBack(y,JSON.parse($('layout').value),list($('centers').value,36,100));
@@ -500,7 +501,7 @@ function verify(){
   }
   if(n>=10&&n<=120&&math.content(y)){
    const got=CubeGeneral.search(y);
-   if(got){render(y,got,l('自动搜索命中，逐坐标还原原值。','Search recovered every original coordinate.'));return}
+   if(got){render(y,got,(got.viaLattice?l('三对格约化 · ','Lattice reduction · '):'')+l('自动搜索命中，逐坐标还原原值。','Search recovered every original coordinate.'));return}
   }
   const w=math.inverse(y);
   if(!w){render(y,null,l('立方和为零。当前快捷反推未命中，不能由此判断没有其他原像。','The sum is zero. This shortcut found no preimage. Other preimages may exist.'));return}
@@ -567,7 +568,7 @@ function status(x,ok){
  if(!ok)return '';
  const q=x?.kind;
  const reg=(q==='atlas'||q==='block'&&x.reg)?x.reg:null;
- if(reg)return '<div class="proof good"><b>'+l('论文有限族 · 本编号已核验','Paper family · index verified')+'</b><div>D₁ = '+short(reg[0])+' · D₂ = '+short(reg[1])+' · e = '+short(reg[3])+' · c = '+short(reg[2])+'</div><small>'+l('仅核验本编号，通用反推待验收。','This index only. General recovery remains open in the app.')+'</small></div>';
+ if(reg)return '<div class="proof good"><b>'+l('论文有限族 · 本编号已核验','Paper family · index verified')+'</b><div>D₁ = '+short(reg[0])+' · D₂ = '+short(reg[1])+' · e = '+short(reg[3])+' · c = '+short(reg[2])+'</div><small>'+l('仅核验本编号，通用反推待验收。','This index only. General recovery remains open in the app.')+'</small><details><summary>'+l('查看编号常量','Index constants')+'</summary><div>D₁ = '+reg[0]+'<br>D₂ = '+reg[1]+'<br>e = '+reg[3]+'<br>c = '+reg[2]+'<br>M = '+x.M+'</div></details></div>';
  const t=!x?l('仅验算立方和 · 尚无反推证书','Sum checked only · no recovered inputs'):
  q==='R'||q==='S'?l('目标专用余类 · 未核统一编号','Target-specific class · no uniform index check'):
  q==='block'&&x.M!==1n?l('给定分组 · 未核统一编号','Specified layout · uniform index unchecked'):
