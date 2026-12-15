@@ -18,15 +18,24 @@
   <main class="shell">
     <article class="reading">
       <h1>Polynomial parametrizations of zero sums of cubes in six or more variables</h1>
-      <p class="meta">Wang Mite · Preprint v1.19 · <time datetime="2026-12-15">15 December 2026</time></p>
+      <p class="meta">Wang Mite · Preprint v1.20 · <time datetime="2026-12-15">15 December 2026</time></p>
       <p class="equation">x₁³ + ⋯ + xₙ³ = 0 &nbsp; (n ≥ 6)</p>
       <ul class="resources">
-        <li><a href="multicubes-v1.19-en.pdf">Paper · PDF</a></li>
-        <li><a href="multicubes-v1.19-en.tex">LaTeX source</a></li>
-        <li><a href="multicubes-v1.19.bib">BibTeX</a></li>
+        <li><a href="multicubes-v1.20-en.pdf">Paper · PDF</a></li>
+        <li><a href="multicubes-v1.20-en.tex">LaTeX source</a></li>
+        <li><a href="multicubes-v1.20.bib">BibTeX</a></li>
         <li><a href="multicubes-verify-v1.5.py">Section 12 · Python verifier</a></li>
         <li><a href="multicubes-checks-v1.5.txt">Run log</a></li>
       </ul>
+      <section>
+        <h2>v1.20 · A sextic for six cubes and a growing multiplier for seven</h2>
+        <p><strong>The independent full polynomial construction starts at eight entries.</strong> The general existence result in six and seven entries still uses Theorem 6.1 of Grechuk’s preprint v3. The two constructions below have partial coverage.</p>
+        <p><a href="multicubes-v1.20-en.pdf#page=107">Theorem 56</a> reduces six cubes to one polynomial in three variables. Write N = x² + 3y². The remaining task is to generate a specified positive modulus m together with prescribed residues a, x, y with gcd(a,m) = 1 and m dividing the following value.</p>
+        <p class="equation">f(a,x,y) = 8a²(2 + 6a² + xN) + 3y²N²</p>
+        <p>At most six such calls suffice for each target. We lack an independent general generator. <a href="six-seven/?lang=en">A 39-input example in Proposition 58</a> recovers (7, −3, −15, 20, −13, −14) in order, a point missed in all orders by the family of Theorem 50. A second fixed formula realizes simultaneous primitive residues at moduli coprime to six. <a href="multicubes-v1.20-en.pdf#page=110">Proposition 59</a> explains its restrictions at two and three.</p>
+        <p><a href="six-seven/?case=2&amp;lang=en">The eleven-input formula for seven cubes</a> cancels a growing tangent multiplier. Select “Exclude 104 matchings” to check all 105 matchings at 24 primes. <a href="multicubes-v1.20-en.pdf#page=112">Theorem 61</a> gives an arithmetic progression on which the only remaining matching has minimum |ℓ| exactly 6l, tending to infinity. The bound concerns direct paired tangents.</p>
+        <p><a href="six-seven/section30-31-v1.20.zip">Reproduction files and offline page</a> · <a href="six-seven/checks.txt">Checks</a> · <a href="six-seven/six.py">Six cubes</a> · <a href="six-seven/seven.py">Seven cubes</a>. This preprint awaits independent review.</p>
+      </section>
       <section>
         <h2>v1.19 · How many maps are needed?</h2>
         <p>For each fixed n ≥ 8 the integer polynomials in Section 12 cover every ordered solution together. <a href="multicubes-v1.19-en.pdf#page=98">Theorem 51</a> requires at least 4 original positive-length maps for eight entries, 5 for nine and 6 for ten, even with permutations free. <a href="weights/?lang=en">Check all 105 matchings for four witnesses</a>.</p>
@@ -201,6 +210,7 @@
         <h2>Status and checks</h2>
         <p>The five-variable case remains open here. This version is a preprint for scrutiny. It has no full formal verification. The v1.5 Python script checks Section 12 arithmetic, inverse examples and vanishing parameters using the standard library. It does not establish strong approximation or completeness. The new argument awaits independent review.</p>
         <p>This work continues the study of the <a href="../four-cubes/index.html">four-cube equation</a>. OpenAI ChatGPT and Codex were used extensively in developing arguments, especially the specialization and seven-variable norm arguments, and in literature searches, checks and drafting. This collaboration also covered the direct construction in Section 8.</p>
+        <p>Archive v1.19 · <a href="multicubes-v1.19-en.pdf">Paper</a> · <a href="multicubes-v1.19-en.tex">Source</a> · <a href="multicubes-v1.19.bib">BibTeX</a></p>
         <p>Archive v1.18 · <a href="multicubes-v1.18-en.pdf">Paper</a> · <a href="multicubes-v1.18-en.tex">Source</a> · <a href="multicubes-v1.18.bib">BibTeX</a></p>
         <p>Archive v1.17 · <a href="multicubes-v1.17-en.pdf">Paper</a> · <a href="multicubes-v1.17-en.tex">Source</a> · <a href="multicubes-v1.17.bib">BibTeX</a></p>
         <p>Archive v1.16 · <a href="multicubes-v1.16-en.pdf">Paper</a> · <a href="multicubes-v1.16-en.tex">Source</a> · <a href="multicubes-v1.16.bib">BibTeX</a></p>
