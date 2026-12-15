@@ -1,5 +1,5 @@
 'use strict';
-importScripts('../cubes-core.js?v=20261215-w2','../cubes-general.js?v=20261215-w2');
+importScripts('../cubes-core.js?v=20261215-w3','../cubes-general.js?v=20261215-w3');
 async function loadEngine(progress){
  const {createEngine}=await import('./engine.mjs?v=1');
  const response=await fetch('./rusqsieve.wasm?v=050');

@@ -34,19 +34,19 @@ const termSwitch=only?'':'<div id="chooser"><label for="size">'+l('项数','Term
 $('app').innerHTML=`
 <header><div class="wide"><a class="brand" href="${en?'../../index.html':'../../zh/index.html'}">Mandolin Maths Base</a><nav><a href="${route}">${l('论文','Paper')} ↗</a><a href="${h(alt.href)}" id="lang" lang="${en?'zh-CN':'en'}">${l('English','中文')}</a></nav></div></header>
 <main class="wide">
-<div class="intro"><div><p class="eyebrow">NUMBER THEORY &nbsp; / &nbsp; MULTICUBES &nbsp; · &nbsp; v1.3</p>
+<div class="intro"><div><p class="eyebrow">NUMBER THEORY &nbsp; / &nbsp; MULTICUBES &nbsp; · &nbsp; v1.4</p>
 <h1>${title}</h1><p>${about} ${big}</p></div><a class="other" href="${other}">${only?l('多立方统一计算器','All term counts'):l('十二项专页','Twelve-cube page')} →</a></div>
 ${termSwitch}
 <div class="tabs"><div role="group" aria-label="${l('计算模式','Mode')}">
-<button id="make">${l('生成整数解','Generate')}</button><button id="check">${l('验算与反推','Check & recover')}</button><button id="replay">${l('重放证书','Replay')}</button></div>
+<button id="make">${l('生成整数解','Generate')}</button><button id="check">${l('验算与反推','Check & recover')}</button><button id="lift">${l('同余提升','Residues')}</button><button id="replay">${l('重放证书','Replay')}</button></div>
 <span id="formula"></span></div>
 <div class="workspace">
 <section id="controls" class="panel"></section>
 <section class="panel results"><div id="result"></div></section>
 </div>
 <section class="foot"><h2>${l('如何理解结果','How to read the result')}</h2>
-<p>${l('绿色校验表示当前向量的立方和精确等于零。下方提供整数运算的重放数据。有限次计算无法证明全覆盖。','A green check means the displayed vector has zero cube sum exactly. A certificate records inputs for replay. A finite test cannot prove coverage.')}</p>
-<p>${l('论文 v1.3 的定理 3 与 14 分别处理 n ≥ 12 和 n = 10、11。网页能核验部分统一编号，尚未实现任意目标的通用反推。十项的旧固定编号和十六项的单割线编号是补充例子。','Theorems 3 and 14 in v1.3 cover n ≥ 12 and n = 10, 11 respectively. This tool verifies individual indices. General recovery remains in progress. The older 10-term and one-secant 16-term presets are separate examples.')}</p>
+<p>${l('生成、验算和重放页的绿色校验表示立方和精确等于零。同余提升页只判断余数。下方提供整数运算的重放数据。有限次计算无法证明全覆盖。','On the generation, verification and replay tabs a green check means the displayed vector has zero cube sum exactly. A certificate records inputs for replay. A finite test cannot prove coverage.')}</p>
+<p>${l('论文 v1.4 的定理 3 与 14 分别处理 n ≥ 12 和 n = 10、11。网页能核验部分统一编号，尚未实现任意目标的通用反推。十项的旧固定编号和十六项的单割线编号是补充例子。','Theorems 3 and 14 in v1.4 cover n ≥ 12 and n = 10, 11 respectively. This tool verifies individual indices. General recovery remains in progress. The older 10-term and one-secant 16-term presets are separate examples.')}</p>
 <details><summary>${l('验收标准与编号核验','Acceptance and index verification')}</summary>
 <p>${l('验收须支持所有参数编辑，从任意有序整数解自动反推出统一有限族中的编号和参数，逐项还原原值并重放。单次命中只说明当前例子成立。','Acceptance requires editing every input, recovering a uniform-family index and inputs from any ordered solution, checking the original coordinates and replaying the certificate. One match verifies only the current example.')}</p>
 <p>${l('令 B 为 997 以内的素数之积。第 8、9 节均有 L₁、L₂、c* ≥ B。本页检查 0 < |D₁| ≤ 42B²、0 < D₂ ≤ B²、0 < |c| ≤ B、e > 0、e 整除 c，进而核对 M、余类范围和 F(b) 的整除性。这是充分条件。','Let B be the product of primes through 997. Sections 8 and 9 give L₁, L₂, c* ≥ B. We check 0 < |D₁| ≤ 42B², 0 < D₂ ≤ B², 0 < |c| ≤ B and e a positive divisor of c, then verify M, the centered residue range and divisibility of F(b). These checks are sufficient.')}</p>
@@ -65,7 +65,7 @@ ${termSwitch}
 <p>${l('“全部”包含组内参数和最后的倍率 g。批量编辑和复制作用于所选组中全部匹配项，跨越分页。随机参数更改所有组。改动记录以当前分支初值为准，切换公式、项数或语言会在本页暂留编辑记录。刷新、重放或离开本页前请保存证书。','All includes the final scale g. Bulk edit and copy use the entire filtered selection across pages. Randomize affects every group. Changes refer to the initial inputs of this branch. Switching formulas, term counts or language keeps edits in this tab. Save a certificate before refreshing, replaying or leaving the page.')}</p>
 <p>${l('参数名称及矩阵下标从 1 开始。A、A′、V 分别是两组割线中心和切线中心，K[i,j] 表示斜对称矩阵的上三角元素。编号常量 M、b 及分组顺序另列，改动自由参数时保持不变。','Input numbers and matrix indices start at 1. A and A′ are the secant centers, V is the tangent center and K[i,j] is an upper entry of a skew matrix. Branch constants M, b and the layout stay fixed when the free inputs change.')}</p>
 </details>
-<a href="../multicubes-v1.3-en.pdf#page=11">${l('第 11 页 · 分层公式','Page 11 · Formula')}</a> &nbsp; · &nbsp; <a href="../multicubes-v1.3-en.pdf#page=18">${l('第 18 页 · 算例','Page 18 · Example')}</a> &nbsp; · &nbsp; <a href="../multicubes-v1.3-en.pdf#page=19">${l('第 19 页 · 十项与十一项','Page 19 · 10 and 11 terms')}</a> &nbsp; · &nbsp; <a href="${route}">${l('论文与源稿','Paper and source')} →</a></section>
+<a href="../multicubes-v1.4-en.pdf#page=11">${l('第 11 页 · 分层公式','Page 11 · Formula')}</a> &nbsp; · &nbsp; <a href="../multicubes-v1.4-en.pdf#page=18">${l('第 18 页 · 算例','Page 18 · Example')}</a> &nbsp; · &nbsp; <a href="../multicubes-v1.4-en.pdf#page=19">${l('第 19 页 · 十项与十一项','Page 19 · 10 and 11 terms')}</a> &nbsp; · &nbsp; <a href="${route}">${l('论文与源稿','Paper and source')} →</a></section>
 <div role="status" id="toast"></div>
 </main>`;
 function msg(s){$('toast').textContent=s;$('toast').classList.add('on');clearTimeout(timer);timer=setTimeout(()=>$('toast').classList.remove('on'),3000)}
@@ -135,7 +135,7 @@ let drafts=new Map(),fields={},imported=false;
 function stash(){
  clearTimeout(timer);clearTimeout(calcTimer);
  fields={};
- for(const id of ['target','layout','centers','json','locate'])if($(id))fields[id]=$(id).value;
+ for(const id of ['target','layout','centers','json','locate','modN','modZ'])if($(id))fields[id]=$(id).value;
  // A tab-local cache keeps edits through count and language switches.
  // Avoid retaining large untouched presets as the user explores term counts.
  if(imported||drafts.size||edit?.changed.size||edit?.past.length||edit?.future.length||mode!=='make'||edit?.section||edit?.filter!=='all'||edit?.per!==8||edit?.live===false||fields.locate||edit?.page)
@@ -496,7 +496,7 @@ function deepSearch(){guard(()=>{
  if(typeof Worker!=='function'||typeof WebAssembly!=='object')fail(l('当前环境不支持后台 WebAssembly。仍可使用独立反推。','WebAssembly workers are unavailable. Independent recovery remains available.'));
  const info=$('deepInfo'),start=Date.now();
  render(y,null,l('立方和已核对。搜索进度见输入区。','Sum verified. See the input panel for progress.'));
- const worker=new Worker('../solver/worker.js?v=20261215-w2');
+ const worker=new Worker('../solver/worker.js?v=20261215-w3');
  running=worker;
  $('deep').disabled=true;$('halt').disabled=false;
  info.textContent=l('正在载入本地计算模块…','Loading the computation module…');
@@ -581,6 +581,81 @@ function pairChecks(y){
  const fmt=x=>'<tr><td>'+x.order.map((a,i)=>i<2*(n>>1)?(i%2?'':(a+1)+'·'+(x.order[i+1]+1)):'['+(a+1)+']').filter(Boolean).join(' ')+'</td><td>'+x.s.map(z=>short(z,12)).join(', ')+'</td><td>'+(x.why==='R'?l('同号','Definite'):x.why?'p = '+x.why:'—')+'</td></tr>';
  out.innerHTML='<div class="proof"><b>'+l('已排除直接配对 ','Pairings excluded ')+k+' / '+rows.length+'</b><p>'+desc+'</p><details '+(n===6?'open':'')+'><summary>'+l('展开配对与阻塞素数','Show pairings and obstructing primes')+'</summary><p class="hint">'+l('位置从 1 起算，[ ] 为单项。表内对和已除去公因数。检查实数符号和 997 以内的奇素数。横线只表示未判定。','Slots start at 1. Brackets mark an unpaired slot. Pair sums use the primitive tuple. Signs and odd primes up to 997 are tested. A dash means undecided.')+'</p><div class="ledger"><table><thead><tr><th>'+l('配对','Pairs')+'</th><th>'+l('对和','Pair sums')+'</th><th>'+l('障碍','Place')+'</th></tr></thead><tbody>'+rows.map(fmt).join('')+'</tbody></table></div></details></div>';
 }
+// Theorem 19. This is a decision about a congruence class, separate from
+// recovering a polynomial index for an exactly specified ordered vector.
+function residueDecision(z,N){
+ if(N<1n||z.length<6)fail(l('模数必须是正整数，项数至少为 6。','Use a positive modulus and at least six terms.'));
+ let d=N;for(const x of z)d=math.gcd(d,x);
+ const L=N/d,m=L*math.gcd(L,3n);
+ const rem=(x,y)=>(x%y+y)%y;
+ const r=z.reduce((a,x)=>{const y=(x/d)%m;return (a+y*y*y)%m},0n);
+ const residue=rem(r,m);
+ return {d,L,m,residue,raw:rem(((d*d)%N)*d*residue,N),ok:residue===0n};
+}
+// Table for six terms only. Keys use the modulus and six sorted residues.
+// The decision above applies without the table.
+function liftExample(z,N){
+ const n=z.length;
+ if(n===6&&N>=2n&&N<=10n&&globalThis.sixLifts){
+  const entries=z.map((x,i)=>({i,r:Number((x%N+N)%N)})).sort((a,b)=>a.r-b.r);
+  const row=globalThis.sixLifts[String(N)+':'+entries.map(t=>t.r).join('')];
+  if(!row)return null;
+  const y=Array(n).fill(0n);
+  entries.forEach(({i},k)=>y[i]=BigInt(row[k]));
+  if(math.C(y)||y.some((x,i)=>(x-z[i])%N))throw Error('invalid');
+  return y;
+ }
+ const simple=[6n,-4n,-3n,-5n].concat(Array(n-4).fill(0n));
+ if(simple.every((x,i)=>(x-z[i])%N===0n))return simple;
+ return math.C(z)===0n?z:null;
+}
+
+function liftPanel(){
+ const sample=(...a)=>a.concat(Array(n-a.length).fill(0));
+ const brief=l('输入各位置的余数，判断能否同时来自一组立方和为零的整数。允许负数、零和重复项。','Can these residues occur together in an integer zero sum of cubes? Negative, zero and repeated entries are allowed.');
+ const html='<h2>'+l('同余提升','Lifting residues')+'</h2><p class="hint">'+brief+'</p>'+
+  '<label for="modN">'+l('模数 N','Modulus N')+'</label><input type="text" id="modN" inputmode="numeric" value="5" maxlength="4096" autocomplete="off">'+
+  '<label for="modZ">'+l(n+' 个余数 z，空格或逗号分隔',n+' entries of z, separated by spaces or commas')+'</label><textarea id="modZ" spellcheck="false" rows="4"></textarea>'+
+  '<div class="actions"><button class="primary" id="liftTest">'+l('判断能否提升','Check liftability')+'</button><button id="modCurrent">'+l('带入当前向量','Use current vector')+'</button></div>'+
+  '<p class="hint">'+l('切换例子可对照两种容易判错的情况。','Compare the two obstructions with a class that lifts.')+'</p><div class="actions">'+
+  '<button id="modYes">'+l('模 5 · 可提升','Mod 5 · lifts')+'</button><button id="modTwo">'+l('模 4 · 公因数','Mod 4 · content')+'</button><button id="modThree">'+l('模 3 · 缺一位','Mod 3 · extra digit')+'</button></div>'+
+  '<p id="err" role="alert" class="error"></p><p class="hint">'+l('无需分解因数。模数和每项限 4,096 位。','No factoring. Up to 4,096 digits per input.')+'</p>';
+ $('controls').innerHTML=html;
+ const stale=()=>{
+  fields.modN=$('modN').value;fields.modZ=$('modZ').value;
+  $('err').textContent='';$('result').innerHTML='<p class="hint">'+l('输入已改变，点击“判断能否提升”重算。','The inputs changed. Check liftability again.')+'</p>';
+ };
+ const run=()=>{stale();guard(()=>{
+  const N=number($('modN').value,4096),z=list($('modZ').value,n,4096);
+  const {d,L,m,residue,raw,ok}=residueDecision(z,N);
+  const heading=ok?l('存在同余的整数解','An integral lift exists'):l('不存在同余的整数解','No integral lift exists');
+  const comment=raw!==0n?l('立方和在模 N 下已经非零。','The original cube sum is nonzero modulo N.'):
+   residue%L!==0n?l('原立方和在模 N 下为零。除去公因数后，立方和未通过模 L 的检验。','The original congruence holds. After division by the common factor, the cube sum fails modulo L.'):
+   !ok?l('通过了模 L 的检验。由于 3 整除 L，立方和还必须被 3L 整除。','The test modulo L passed. Since 3 divides L, divisibility by 3L is also required.'):
+   l('至少有一组整数解逐项满足这些余数。这个结论允许坐标改变 N 的整数倍。','At least one zero sum has these residues. Each coordinate can change by an integer multiple of N.');
+  const witness=ok?liftExample(z,N):null;
+  const shown=witness&&witness.length<=120&&witness.every(x=>String(x).length<=500);
+  const formula=shown&&n===6?witness.map(x=>'('+x+')³').join(' + ')+' = 0':'';
+  const label=l('余数判定','Residue test');
+  const line=(x,y)=>'<div><dt>'+x+'</dt><dd>'+y+'</dd></div>';
+  $('result').innerHTML='<div class="row"><h2>'+label+'</h2><span class="state '+(ok?'pass':'bad')+'">'+heading+'</span></div>'+
+   '<p class="hint">'+comment+'</p><dl class="liftSteps">'+
+   line('C(z) mod N',raw)+line('d = gcd(N, z₁, …, zₙ)',d)+line('L = N / d',L)+line('m = L × gcd(L, 3)',m)+line('C(z / d) mod m',residue)+'</dl>'+
+   (shown?'<div class="proof good"><b>'+l('一组已核验的整数解','One checked integral lift')+'</b><p><code>'+witness.join(', ')+'</code></p><p>'+formula+'</p><span>'+l('立方和为零，所有位置的余数逐项相符。','Exact zero sum. Every coordinate has the prescribed residue.')+'</span><div class="actions"><button id="liftUse">'+l('带入验算与反推','Use in recovery')+'</button></div></div>':'')+
+   (n===6?'<p class="hint">'+l('模 2 至 10 的六项示例由独立搜索预先生成，按输入顺序还原。判定本身不使用查表。','For six terms and moduli 2 to 10, examples come from an independent search and are restored to input order. The test is independent of this table.')+'</p>':'')+
+   '<p class="hint">'+l('C 表示立方和。最后一行余数为零时恰好可以提升。这里只判定存在性，不对指定整数向量反推参数。','C denotes the cube sum. A lift exists exactly when the last remainder is zero. This test does not recover parameters for a specified integer tuple.')+'</p>'+
+   '<a target="_blank" rel="noopener" href="../multicubes-v1.4-en.pdf#page=30">'+l('论文第 30 页 · 定理 19','Page 30 · Theorem 19')+'</a>';
+  if(shown)$('liftUse').onclick=()=>{current=witness;panel('check')};
+ })};
+ function loadExample(mod,z){$('modN').value=String(mod);$('modZ').value=z.join(' ');run()}
+ $('modN').oninput=stale;$('modZ').oninput=stale;$('liftTest').onclick=run;
+ $('modYes').onclick=()=>loadExample(5,sample(1,1,2));
+ $('modTwo').onclick=()=>loadExample(4,sample(2));
+ $('modThree').onclick=()=>loadExample(3,sample(1,1,1));
+ $('modCurrent').onclick=()=>loadExample($('modN').value,current?.length===n?current:math.run(d));
+ if('modZ' in fields){$('modZ').value=fields.modZ;$('modN').value=fields.modN;run()}else $('modYes').click();
+}
+
 function verify(){
  const p=current?.length===n?current:math.run(d);
  $('controls').innerHTML=`<div class="row"><h2>${l('输入目标','Target vector')}</h2>${n>=6&&n<=120?'<button id="challenge" class="text">'+l('挑战样例','Challenge')+'</button>':''}<button id="demo" class="text">${l('载入样例','Example')}</button></div>
@@ -658,14 +733,14 @@ function verify(){
 
 function blank(){ $('result').innerHTML='<div class="empty">'+l('选择 JSON 证书后，将在本地重算并逐项比较。','Load a JSON certificate to recompute and compare every entry locally.')+'</div>'}
 function replay(){
- $('controls').innerHTML=`<h2>${l('重放证书','Replay a certificate')}</h2><p class="hint">${l('选择本页导出的 v1.1 至 v1.3 JSON 文件，或粘贴证书内容。只读取声明的数字字段，不执行导入代码。','Choose a v1.1 to v1.3 JSON export from this tool or paste its contents. No executable code is imported.')}</p>
+ $('controls').innerHTML=`<h2>${l('重放证书','Replay a certificate')}</h2><p class="hint">${l('选择本页导出的 v1.1 至 v1.4 JSON 文件，或粘贴证书内容。只读取声明的数字字段，不执行导入代码。','Choose a v1.1 to v1.4 JSON export from this tool or paste its contents. No executable code is imported.')}</p>
  <input id="upload" type="file" accept=".json,application/json"><label for="json">JSON</label><textarea spellcheck="false" id="json" rows="8"></textarea>
  <div class="actions"><button class="primary" id="runfile">${l('重放并比较','Replay & compare')}</button><button id="example">${l('载入样例','Example')}</button></div><p class="error" role="alert" id="err"></p>`;
  $('controls').oninput=dirty;blank();
  const read=()=>guard(()=>{blank();
   const body=$('json').value;if(body.length>12000000)fail(l('文件过大。','File too large.'));
   const data=JSON.parse(body),o=data.inputs,k=o.n;
-  if(!['multicubes-1.1','multicubes-1.2','multicubes-1.3'].includes(data.format)||!Number.isInteger(k)||k<4||k>2000||only&&k!==12||!Array.isArray(o.u)||!Array.isArray(data.vector)||data.vector.length!==k||(groupedType(o.kind)?(!canUse(o.kind,k)||o.u.length!==CubeGeneral.groups(k,o.kind).reduce((sum,v)=>sum+v[1],0)):o.u.length>2200))fail(l('证书版本或项数不符。','Wrong certificate version or term count.'));
+  if(!['multicubes-1.1','multicubes-1.2','multicubes-1.3','multicubes-1.4'].includes(data.format)||!Number.isInteger(k)||k<4||k>2000||only&&k!==12||!Array.isArray(o.u)||!Array.isArray(data.vector)||data.vector.length!==k||(groupedType(o.kind)?(!canUse(o.kind,k)||o.u.length!==CubeGeneral.groups(k,o.kind).reduce((sum,v)=>sum+v[1],0)):o.u.length>2200))fail(l('证书版本或项数不符。','Wrong certificate version or term count.'));
   const a=x=>{if(typeof x!=='string')fail('invalid');return number(x,600000)};
   if(groupedType(o.kind)&&(o.u.some(x=>typeof x!=='string'||x.length>256)||typeof o.g!=='string'||o.g.length>512))fail('invalid');
   const r={kind:o.kind,n:k,g:a(o.g),u:o.u.map(a)};
@@ -699,7 +774,7 @@ function replay(){
  const t=await f.text();if(!$('json'))return;$('json').value=t;read()};
  $('runfile').onclick=read;$('example').onclick=()=>{const x=startPreset(n);$('json').value=certificate(x,math.run(x));read()};
 }
-function certificate(x,v){return json({format:'multicubes-1.3',inputs:x,vector:v})}
+function certificate(x,v){return json({format:'multicubes-1.4',inputs:x,vector:v})}
 function save(filename,s){
  const link=document.createElement('a');link.download=filename;link.href=URL.createObjectURL(new Blob([s],{type:'application/json'}));link.click();setTimeout(()=>URL.revokeObjectURL(link.href),4000);
 }
@@ -769,7 +844,7 @@ function render(v,x,note='',computed=false){
  if(x){
   const data=certificate(x,v);$('data').value=data;
   if(data.length>12000000)$('save').insertAdjacentText('afterend',l('证书超过本页重放上限，可下载留存。','Certificate exceeds the replay limit. You can still save it.'));
-  $('save').onclick=()=>save('multicubes-'+n+'-v1.3.json',data);
+  $('save').onclick=()=>save('multicubes-'+n+'-v1.4.json',data);
   if($('send'))$('send').onclick=()=>{if(edit)drafts.set(formulaFor(edit.source),edit);d=x;imported=true;edit=null;panel('make')};
  }
 }
@@ -786,16 +861,19 @@ function panel(k){cancelScan();
     if(!current||current.length!==n)current=math.run(startPreset(n));
   }
  }
+ $('lift').hidden=n<6;
+ if(k==='lift'&&n<6)k='make';
+ if(mode==='lift'&&k!=='lift')$('result').innerHTML='';
  mode=k;heading();
- for(const t of ['make','check','replay'])$(t).setAttribute('aria-pressed',t===mode);
+ for(const t of ['make','check','lift','replay'])$(t).setAttribute('aria-pressed',t===mode);
  $('controls').oninput=null;
- if(mode==='make')make();else if(mode==='check')verify();else replay();
+ if(mode==='make')make();else if(mode==='check')verify();else if(mode==='lift')liftPanel();else replay();
 }
 if(!only){
  $('apply').onclick=()=>setSize(Number($('size').value));$('size').onkeydown=e=>{if(e.key==='Enter')$('apply').click()};
  document.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>setSize(Number(b.dataset.n)));
 }
-for(const t of ['make','check','replay'])$(t).onclick=()=>panel(t);
+for(const t of ['make','check','lift','replay'])$(t).onclick=()=>panel(t);
 $('lang').onclick=event=>{
  if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey||event.button>0)return;
  event.preventDefault();stash();
@@ -807,6 +885,7 @@ $('lang').onclick=event=>{
 };
 if(cache.has(n))restore();
 mode=initialMode;panel(initialMode);restoreForm();
+if(n>=6&&url.searchParams.get('example')==='lift'&&initialMode==='make'&&!cache.size)panel('lift');
 if(n===6&&url.searchParams.get('example')==='factor'&&initialMode==='make'&&!cache.size){
  panel('check');$('hard6').click();
 }

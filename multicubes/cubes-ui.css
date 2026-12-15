@@ -199,3 +199,10 @@ button:disabled:hover{background:inherit;color:inherit}
 #matchFactors summary{cursor:pointer;font-weight:650;color:#106457}
 #matchFactors code{display:block;max-width:100%;overflow-wrap:anywhere;white-space:normal;line-height:1.55;padding:7px 0;font-size:.85rem}
 #matchFactors p{line-height:1.65;color:var(--muted,#47605b);margin:7px 0;font-size:.86rem}
+
+#modN{width:100%;font-family:var(--mono)}
+.liftSteps{margin:20px 0;min-width:0}
+.liftSteps>div{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 18px;padding:12px 0;border-top:1px solid var(--rule)}
+.liftSteps>div:last-child{border-bottom:1px solid var(--rule);font-weight:700}
+.liftSteps dd{margin:0;max-width:100%;overflow-wrap:anywhere;font:600 .94rem var(--mono)}
+#lift[hidden]{display:none}
