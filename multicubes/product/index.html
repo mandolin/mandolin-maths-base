@@ -25,12 +25,12 @@ input,textarea,.mono,pre{font:15px/1.53 ui-monospace,"Cascadia Code",Consolas,mo
 </style></head><body>
 <nav><a href="../../">Mandolin Maths Base</a><a id="paper" href="../multicubes-v1.11-en.pdf#page=61">PDF · §17</a><a id="calc" href="../calculator/"></a><a id="language"></a></nav>
 <main>
-<header><div class="cap">v1.11　 /　 THEOREM 33　 /　 n ≥ 6</div><h1 id="title"></h1><p id="intro" class="muted"></p></header>
+<header><div class="cap">v1.11　 /　 THEOREM 33 + SUPPLEMENT　 /　 n ≥ 6</div><h1 id="title"></h1><p id="intro" class="muted"></p></header>
 <div class="cols"><section>
 <h2 id="heading"></h2><div id="sets" class="row"></div>
 <label for="x" id="xl"></label><textarea id="x" rows="2" spellcheck="false"></textarea>
 <div id="targets"><label>M<input id="m" spellcheck="false"></label><label>N<input id="n" spellcheck="false"></label></div>
-<div class="row"><button id="run" class="main"></button><button id="stop" hidden></button><button id="new"></button></div>
+<div class="row"><button id="run" class="main"></button><button id="stop" hidden></button><button id="long"></button><button id="new"></button></div>
 <div id="status" role="status"></div><div id="error" role="alert"></div>
 <details><summary id="time"></summary><div class="muted" id="runtime"></div></details>
 </section>
@@ -48,7 +48,7 @@ input,textarea,.mono,pre{font:15px/1.53 ui-monospace,"Cascadia Code",Consolas,mo
 <details><summary id="bulk"></summary><textarea id="list" rows="6" spellcheck="false"></textarea><div class="row"><button id="load"></button><button id="refresh"></button></div></details>
 <details><summary id="chart"></summary><pre id="meta" class="tiny"></pre></details>
 </section>
-<section><h2 id="boundary"></h2><p id="reason"></p><div class="row"><a href="../multicubes-v1.11-en.pdf#page=59" id="proof"></a> · <a href="section17-v1.11.zip" id="pack"></a> · <a href="../slice/" id="slice"></a></div></section>
+<section><h2 id="boundary"></h2><p id="reason"></p><div class="row"><a href="../multicubes-v1.11-en.pdf#page=59" id="proof"></a> · <a href="bezout-v1.11-en.pdf">Bézout · PDF</a> · <a href="section17-v1.11.zip" id="pack"></a> · <a href="../slice/" id="slice"></a></div></section>
 </main><footer id="foot"></footer>
 <script>
 // §17 · 三对切线、一次割线与指定因子。浏览器和 Node 共用。
@@ -83,8 +83,46 @@ function lift(chart,params){
  mul:([a,x],[b,y])=>[a*b,a*y+b*x+m*x*y],lit:x=>[x,0n]};
  return J(b.map((v,i)=>[v,params[i+1]]),pair).map(([a,x])=>{assert(a%m===0n,'Index residue');return params[0]*(a/m+x)});
 }
+// v1.11, supplementary chart. An unrestricted product map with 2n+1 parameters.
+function bezoutEval(n,sign,s,swap,p){
+ assert(p.length===2*n+1&&[1,-1].includes(sign)&&[1,3].includes(s)&&typeof swap==='boolean'&&Number.isSafeInteger(n)&&n>=6,'Index');
+ const a=p[0],Y=p.slice(1,n+1),w=p.slice(n+1),k=BigInt(sign);
+ let F;
+ if(s===3){
+  const t=Y[n-1];Y[n-1]=3n*t-sum(Y.slice(0,-1));let u=0n;
+  F=9n*t**3n;
+  for(const y of Y){F-=u*y*(u+y);u+=y}
+ }else F=C(Y);
+ let X=Y.map((v,i)=>a*(v+F*w[i])),M=k*a**3n*F,N=k*(BigInt(s)+3n*B(Y,w)+3n*F*B(w,Y)+F*F*C(w));
+ if(swap)[M,N]=[N,M];
+ assert(M*N===C(X));
+ return {X,M,N,a,Y,w,F,L:B(Y,w),kind:0};
+}
+function dotOne(Y){
+ let g=0n,w=Y.map(()=>0n);
+ for(let i=0;i<Y.length&&g!==1n;i++){
+  let u=g,v=Y[i]**2n,b=1n,c=0n,d=0n,e=1n;
+  while(v){let q=u/v;[u,v]=[v,u-q*v];[b,c]=[c,b-q*c];[d,e]=[e,d-q*e]}
+  g=u;for(let j=0;j<i;j++)w[j]*=b;w[i]=d;
+ }
+ assert(B(Y,w)===1n);return w;
+}
+function fast(X,M,N){
+ const n=X.length;assert(n>=6&&C(X)===0n&&M*N===0n,'Zero factor required');
+ let swap=M!==0n,b=swap?M:N,a=X.reduce(gcd,0n),Y=a?X.map(x=>x/a):[1n,-1n,...Array(n-2).fill(0n)];
+ let s=b%3n===0n?3:1,sign=mod(b,3n)===2n?-1:1;
+ let r=(BigInt(sign)*b-BigInt(s))/3n,w=dotOne(Y).map(v=>r*v);
+ if(s===3)Y[n-1]=sum(Y)/3n;
+ let o={chart:{n,kind:0,sign,s,swap},params:[a,...Y,...w],log:[]};
+ let z=evaluate(o);assert(z.M===M&&z.N===N&&z.X.every((x,i)=>x===X[i]));
+ return o;
+}
+function recover(X,M,N,info=()=>{}){return M*N===0n?fast(X,M,N):general(X,M,N,info)}
+
+
 function evaluate(o) {
  const {n,kind,swap,step}=o.chart,t=o.params.map(BigInt);
+ if(kind===0)return bezoutEval(n,o.chart.sign,o.chart.s,swap,t);
  assert(Number.isSafeInteger(n)&&n>=6&&t.length===3*n+12&&[1,3,9].includes(kind)&&[true,false].includes(swap)&&Number.isInteger(step)&&step>=-1&&step<n,'Chart');
  let U=lift(o.chart,t),[b0,b1,b2,b3,H,...w]=t.slice(2*n+7);
  const a=b0*b1*b2*b3,r=b1*b2**2n*b3**3n,q=b0**3n*b1**2n*b2;
@@ -104,7 +142,8 @@ function evaluate(o) {
  assert(C(U)===0n&&C(X)===M*N);
  return {X,M,N,U,h,a,r,kind};
 }
-function names(n){
+function names(n,kind=1){
+ if(kind===0)return ['a',...Array.from({length:n},(_,i)=>'t'+(i+1)),...Array.from({length:n},(_,i)=>'w'+(i+1))];
  let s=['v1','v2','v3','K12','K13','K23','x1','x2','x3',...Array.from({length:n-6},(_,i)=>'X'+(i+7))];
  return ['g',...s.map(x=>'A·'+x),...s.map(x=>'Z·'+x),'b0','b1','b2','b3','H',...Array.from({length:n},(_,i)=>'w'+(i+1))];
 }
@@ -261,7 +300,7 @@ function recoverU(Q,h,info=()=>{}){
  let U=lift(chart,params);assert(C(U)===0n&&U.every((x,i)=>(x-Q[i])%L===0n));
  return {U,chart,params,log:parts.map(({p,f,l})=>[p,f,l])};
 }
-function recover(X,M,N,info=()=>{}){
+function general(X,M,N,info=()=>{}){
  let n=X.length;assert(n>=6&&C(X)===M*N,'Invalid target');
  let A=M,B0=N,swap=false,step=-1,Y=X.slice();
  if(!A&&!B0){
@@ -279,7 +318,7 @@ function recover(X,M,N,info=()=>{}){
  let v=evaluate(o);assert(v.X.every((x,i)=>x===X[i])&&v.M===M&&v.N===N,'Replay');
  return o;
 }
-return {recover,evaluate,names,J,C,gcd,local,recoverU,phi};
+return {recover,fast,general,evaluate,names,J,C,gcd,local,recoverU,phi};
 }
 if(typeof module!=='undefined')module.exports=CubesProduct;
 
@@ -295,11 +334,11 @@ put('language','English','中文');args.set('lang',en?'zh':'en');$('language').h
 put('title','多立方和与指定乘积','Sums of cubes with prescribed factors');
 put('intro','x₁³ + ⋯ + xₙ³ = MN　·　输入有序整数解反推参数，也可直接改参数生成新解。','x₁³ + ⋯ + xₙ³ = MN　·　Recover parameters from an ordered solution or edit them to generate a new one.');
 put('heading','输入目标解','Target solution');put('xl','坐标 X · 空格、逗号或换行分隔','Coordinates X · spaces, commas or newlines');
-put('run','反推全部参数','Recover parameters');put('stop','停止计算','Stop');put('new','从小参数开始','Small parameters');
+put('run','反推全部参数','Recover parameters');put('long','对照通用反推','Use general method');put('stop','停止计算','Stop');put('new','从小参数开始','Small parameters');
 put('rh','正向重放','Forward replay');put('use','用结果填入目标','Use as target');put('save','导出 JSON','Export JSON');put('open','导入 JSON','Import JSON');
 put('time','为什么有时要等待？','Why can recovery take time?');
-put('runtime','程序会先用最大公因数约去能直接分配的部分，再尝试拆分剩余模数 |h|，逐个素数幂反推。超过 64 位的素数和大合数可能耗时很长。计算在本地后台线程运行，可以停止。回放已有参数无需分解。','We remove common factors by gcd and split the residual modulus |h| into prime powers. Large composites and primes over 64 bits can take a long time. You can stop the local worker. Replaying existing inputs needs no factorization.');
-put('how','查看中间量和零和向量 U','Inspect intermediate values and U');
+put('runtime','零因子默认用扩展欧几里得算法。通用程序会先用最大公因数约去能直接分配的部分，再尝试拆分剩余模数 |h|，逐个素数幂反推。超过 64 位的素数和大合数可能耗时很长。计算在本地后台线程运行，可以停止。回放已有参数无需分解。','Zero factors use the extended Euclidean algorithm by default. The general method removes common factors by gcd and splits the residual modulus |h| into prime powers. Large composites and primes over 64 bits can take a long time. You can stop the local worker. Replaying existing inputs needs no factorization.');
+put('how','查看公式与中间量','Inspect intermediate values');
 put('reset','恢复本组初值','Reset');put('undo','撤销改动','Undo');
 put('help','整数改完按回车或移出输入框即可重算。点 ↗ 可展开长整数。绿色表示已编辑。','Press Enter or leave a field to recalculate. Use ↗ for long integers. Edited fields turn green.');
 $('filter').placeholder=L('搜索名称或序号','Name or index');$('filter').setAttribute('aria-label',$('filter').placeholder);
@@ -308,7 +347,7 @@ $('group').setAttribute('aria-label',L('按参数分组','Input group'));
 put('bulk','批量编辑全部参数','Bulk editor');put('chart','固定公式编号和余数','Fixed chart and residues');
 put('load','应用整列','Apply all');put('refresh','重新读入当前值','Read current inputs');put('apply','应用','Apply');put('close','关闭','Close');
 put('boundary','为什么可以重放两个零因子？','Why can both factors be zero?');
-put('reason','当 M = N = 0 且 X 非零，选取 xᵢ ≠ 0，先反推 (X, 0, −3xᵢ²)，再用恒等变换还原。任意改动参数后，乘积等式始终成立，M 和 N 可能改变。六、七项的独立零和全覆盖仍待完成。','If M = N = 0 and X is nonzero, pick xᵢ ≠ 0, recover (X, 0, −3xᵢ²), then undo the shift. Every edit preserves the product identity. It may change both factors. Independent exact zero-sum covers for six and seven terms remain open here.');
+put('reason','只要至少一个因子为零，默认用 2n + 1 个输入的补充公式，靠平方项的最大公因数找参数。点「对照通用反推」可改用定理 33 的 3n + 12 个输入。任意改动参数后，乘积等式始终成立，M 和 N 可能改变。六、七项的独立零和全覆盖仍待完成。','If either factor is zero the supplementary formula recovers 2n + 1 inputs by a gcd calculation on squares. Select the general method to compare the 3n + 12 inputs of Theorem 33. Every edit preserves the product identity. It may change both factors. Independent exact zero-sum covers for six and seven terms remain open here.');
 put('proof','第 17 节证明','Proof in §17');put('pack','复算包','Reproduction files');put('slice','八项置零','Eight to seven');
 put('foot','整数运算在本机进行。网页接受 6 到 120 项，每个数字请使用十进制整数。','All arithmetic is local. This page accepts 6–120 entries in decimal notation.');
 const err=x=>$('error').textContent=String(x||''),status=x=>$('status').textContent=x;
@@ -338,14 +377,14 @@ function show(){
  $('val').textContent='X = ('+out.X.join(', ')+')\nM = '+out.M+'\nN = '+out.N+'\nΣ xᵢ³ = MN = '+s;
  $('tip').textContent=s===0n?L('本次立方和为 0。改参数后，乘积仍成立，立方和可能改变。','The cube sum is zero for these inputs. Changing them may change that sum.'):L('本次立方和非零。两因子和每个坐标都参与校验。','Nonzero cube sum. Both factors and every coordinate are checked.');
  let ch=cur.chart;
- $('aux').textContent='a = '+out.a+'   r = '+out.r+'   h = '+out.h+'\nU = ('+out.U.join(', ')+')\nΣ Uᵢ³ = 0\n'+(ch.step>=0?L('还原坐标','Shift at slot')+' '+(ch.step+1):'');
+ $('aux').textContent=ch.kind===0?'a = '+out.a+'   s = '+ch.s+'   ε = '+ch.sign+'\nY = ('+out.Y.join(', ')+')\nF = C(Y)/s = '+out.F+'\nB(Y,w) = '+out.L+'\nX = a(Y + Fw)\nM₀ = ε a³ F\nN₀ = ε (s + 3B(Y,w) + 3F B(w,Y) + F² C(w))\n'+(ch.swap?L('再交换 M 与 N','Then exchange M and N'):''):'a = '+out.a+'   r = '+out.r+'   h = '+out.h+'\nU = ('+out.U.join(', ')+')\nΣ Uᵢ³ = 0\n'+(ch.step>=0?L('还原坐标','Shift at slot')+' '+(ch.step+1):'');
  $('meta').textContent=big(ch,2);
  $('save').disabled=$('use').disabled=false;
 }
-function edit(i){at=i;$('inspect').hidden=false;$('detail').value=cur.params[i];$('which').textContent='#'+(i+1)+' · '+core.names(cur.chart.n)[i];$('detail').focus()}
+function edit(i){at=i;$('inspect').hidden=false;$('detail').value=cur.params[i];$('which').textContent='#'+(i+1)+' · '+core.names(cur.chart.n,cur.chart.kind)[i];$('detail').focus()}
 function grid(){
- let n=cur.chart.n,labels=core.names(n),q=$('filter').value.trim().toLowerCase(),j=+$('group').value;
- let ids=labels.map((v,i)=>i).filter(i=>(!q||(labels[i]+' #'+(i+1)).toLowerCase().includes(q))&&[true,cur.params[i]!==base[i],i===0,i>=1&&i<=n+3,i>n+3&&i<=2*n+6,i>2*n+6&&i<2*n+12,i>=2*n+12][j]);
+ let n=cur.chart.n,fast=cur.chart.kind===0,labels=core.names(n,cur.chart.kind),q=$('filter').value.trim().toLowerCase(),j=+$('group').value;
+ let ids=labels.map((v,i)=>i).filter(i=>(!q||(labels[i]+' #'+(i+1)).toLowerCase().includes(q))&&[true,cur.params[i]!==base[i],i===0,i>=1&&i<=(fast?n:n+3),!fast&&i>n+3&&i<=2*n+6,!fast&&i>2*n+6&&i<2*n+12,i>=(fast?n+1:2*n+12)][j]);
  let pages=Math.max(1,Math.ceil(ids.length/12));page=Math.max(0,Math.min(page,pages-1));
  $('page').textContent=(page+1)+' / '+pages+'　·　'+ids.length;$('prev').disabled=!page;$('next').disabled=page===pages-1;$('undo').disabled=!history.length;
  $('count').textContent=L('自由整数参数','Free integer parameters')+' · '+labels.length;
@@ -367,21 +406,24 @@ function grid(){
 function update(i,v){if(v===cur.params[i])return;let p=cur.params.slice();p[i]=v;change(p)}
 function change(p){halt();history.push(cur.params);if(history.length>30)history.shift();cur.params=p;err('');status(L('已更新正向结果。','Forward result updated.'));$('inspect').hidden=true;show();grid()}
 function set(o,copy=false){
- bounded(o.chart.n);o.params=o.params.map(x=>integer(x));o.chart.b=o.chart.b.map(x=>integer(x));o.chart.m=integer(o.chart.m);
+ bounded(o.chart.n);o.params=o.params.map(x=>integer(x));if(o.chart.kind!==0){o.chart.b=o.chart.b.map(x=>integer(x));o.chart.m=integer(o.chart.m)}
  let v=core.evaluate(o);if(copy)fill(v);cur=o;base=o.params.slice();history=[];stale=false;
- $('filter').value='';$('group').value='0';page=0;$('inspect').hidden=true;err('');show();grid()
+ $('filter').value='';$('group').value='0';page=0;$('inspect').hidden=true;err('');
+ const fast=o.chart.kind===0,ops=$('group').children;
+ ops[2].textContent=fast?L('整体尺度 a','Scale a'):L('整体尺度 g','Scale g');ops[3].textContent=fast?L('输入 t','Input t'):L('中心 A','Center A');ops[4].hidden=ops[5].hidden=fast;
+ show();grid()
 }
-function run(){
+function run(general=false){
  halt();err('');stale=true;if(cur)show();
  try{
-  let t=input();if(core.C(t.X)!==t.M*t.N)throw Error(L('目标不满足等式。立方和为 ','Not a solution. Cube sum is ')+core.C(t.X)+L('，乘积为 ','. Product is ')+t.M*t.N);
-  const code=CubesProduct.toString()+'\nonmessage=({data:{t,table}})=>{try{postMessage({o:CubesProduct(table).recover(t.X,t.M,t.N,m=>postMessage({m}))})}catch(e){postMessage({error:e.message})}}';
+  let t=input();t.general=general===true;if(core.C(t.X)!==t.M*t.N)throw Error(L('目标不满足等式。立方和为 ','Not a solution. Cube sum is ')+core.C(t.X)+L('，乘积为 ','. Product is ')+t.M*t.N);
+  const code=CubesProduct.toString()+'\nonmessage=({data:{t,table}})=>{try{postMessage({o:CubesProduct(table)[t.general?"general":"recover"](t.X,t.M,t.N,m=>postMessage({m}))})}catch(e){postMessage({error:e.message})}}';
   url=URL.createObjectURL(new Blob([code],{type:'text/javascript'}));const w=new Worker(url);job=w;
   let began=performance.now();$('run').disabled=true;$('stop').hidden=false;status(L('正在反推…','Recovering…'));
   w.onmessage=({data:d})=>{if(w!==job)return;
    if(d.error)return fail(d.error);
    if(d.m){status(d.m.stage==='factor'?L('正在分解剩余模数，位数 ','Factoring residual modulus, digits ')+d.m.digits:L('正在反推素数幂 ','Solving locally at ')+d.m.p+'^'+d.m.f);return}
-   halt();try{set(d.o);status(L('反推完成','Recovered')+' · '+Math.round(performance.now()-began)+' ms'+(d.o.log.length?' · |h| = '+d.o.log.map(([p,f])=>p+(f===1?'':'^'+f)).join(' × '):L(' · 无需分解',' · no factorization')))}catch(e){fail(e)}
+   halt();try{set(d.o);status((cur.chart.kind===0?L('零因子 · Bézout 反推完成','Zero factor · Bézout recovery'):L('通用反推完成','General recovery'))+' · '+Math.round(performance.now()-began)+' ms'+(d.o.log.length?' · |h| = '+d.o.log.map(([p,f])=>p+(f===1?'':'^'+f)).join(' × '):L(' · 无需分解',' · no factorization')))}catch(e){fail(e)}
   };
   w.onerror=e=>fail(e.message||L('后台线程无法启动。','Worker unavailable.'));w.postMessage({t,table});
  }catch(e){fail(e)}
@@ -390,7 +432,7 @@ function preset(i){let [x,m,n]=presets[i];$('x').value=x;$('m').value=m;$('n').v
  Array.from($('sets').children).forEach((c,j)=>c.setAttribute('aria-pressed',String(j===i)));run()}
 presets.forEach((a,i)=>{let b=document.createElement('button');b.textContent=L(a[3],a[4]);b.onclick=()=>preset(i);$('sets').append(b)});
 for(let s of ['x','m','n'])$(s).oninput=mark;
-$('run').onclick=run;$('stop').onclick=()=>{halt();status(L('计算已停止。未得到反推结论。','Stopped. No conclusion about recovery.'))};
+$('run').onclick=()=>run();$('long').onclick=()=>run(true);$('stop').onclick=()=>{halt();status(L('计算已停止。未得到反推结论。','Stopped. No conclusion about recovery.'))};
 $('new').onclick=()=>{try{halt();let n=parse($('x').value).length;bounded(n);
  let params=Array(3*n+12).fill(1n);params.splice(1,9,-1n,0n,1n,0n,-1n,1n,-1n,1n,0n);params.splice(n+4,9,1n,0n,0n,0n,-1n,0n,1n,-1n,1n);
  set({chart:{n,b:Array(2*n+6).fill(0n),m:1n,kind:1,swap:false,step:-1},params},true);status(L('已载入小参数示例。','Small inputs loaded.'))}catch(e){fail(e)}};

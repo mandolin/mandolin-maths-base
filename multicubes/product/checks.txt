@@ -1,4 +1,4 @@
-v1.11 · Section 17 · finite checks, 15 December 2026
+v1.11 · Section 17 and Bézout supplement · 15 December 2026
 p=2 precision=16 normal=420100 extra=8436 centers=43 PASS
 p=3 precision=27 normal=9057045 extra=16215 centers=56 PASS
 p=5 precision=5 normal=679 extra=0 centers=13 PASS
@@ -47,5 +47,14 @@ All 49272716 representative tests passed.
     '2305843009213693951': 0
   }
 }
-PASS zh 6 presets, worker code, edits, reset, undo, bulk, export/import, 372 inputs, invalid target
-PASS en 6 presets, worker code, edits, reset, undo, bulk, export/import, 372 inputs, invalid target
+Supplement: 946 exact recoveries, 224 double zero, 7551 parameter changes, 236 targets with a coordinate of at least 1000 digits, largest dimension 120.
+{
+  '3/1/false': 308,
+  '3/1/true': 121,
+  '1/1/false': 199,
+  '1/1/true': 150,
+  '1/-1/false': 84,
+  '1/-1/true': 84
+}
+PASS zh 6 presets, worker code, edits, reset, undo, bulk, export/import, 241 and 372 inputs, invalid target
+PASS en 6 presets, worker code, edits, reset, undo, bulk, export/import, 241 and 372 inputs, invalid target

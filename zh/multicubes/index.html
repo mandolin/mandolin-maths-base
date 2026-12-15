@@ -30,6 +30,7 @@
       <section>
         <h2>v1.11 · 指定两个因子的完整公式</h2>
         <p><strong>从六项起，乘积方程有了可直接计算的正反推。</strong> 对 x₁³ + ⋯ + xₙ³ = MN，<a href="../../multicubes/multicubes-v1.11-en.pdf#page=61">第 17.1 节定理 33</a> 用有限套整系数多项式，每套 3n + 12 个自由整数，精确覆盖全部有序解。Grechuk 的<a href="https://hexagonmath.org/pdf/2610.00569v3#page=3">推论 1.2</a> 已包含该覆盖结论。这里给出独立的短公式、参数数目和反推。</p>
+        <p><strong>零因子不用分解。</strong> 新增 <a href="../../multicubes/product/bezout-v1.11-en.pdf">Bézout 补充证明</a>。只要一个因子为零，另一个可以是任意整数。计算器默认用 2n + 1 个输入反推，六项 13 个，七项 15 个。点「对照通用反推」可切换到定理 33。<a href="../../multicubes/product/zero-factor.json">核对示例参数</a>。两种方法都允许因子随输入变化。</p>
         <p><a href="../../multicubes/product/">打开指定乘积计算器</a> · <a href="../../multicubes/product/?case=1">六项双零</a> · <a href="../../multicubes/product/?case=2">七项双零</a>。可以输入两个零因子并重放原坐标。改参数后因子可能改变。对立方和恒为零的独立全覆盖，<a href="../../multicubes/multicubes-v1.11-en.pdf#page=35">定理 20</a> 仍从八项开始。六、七项缺少独立的一般构造和计算器全覆盖。</p>
         <p><a href="../../multicubes/multicubes-v1.11-en.pdf#page=59">定理 32</a> 将局部反推缩短到一次割线，固定除数可取 6¹⁴ 的正因子。<a href="../../multicubes/multicubes-v1.11-en.pdf#page=63">定理 34</a> 覆盖任意模数下所有可提升的本原余类，允许 2 和 3 的幂。命中余类仍可能与给定整数解相差很大。</p>
         <p><strong>有限步终止的含义。</strong> 八项及以上的零和通用反推可以逐层枚举整数参数，无需分解，但耗时可能很长。乘积计算器的加速程序会分解去公因数后的剩余模数。直接重放参数均不需要分解。</p>
