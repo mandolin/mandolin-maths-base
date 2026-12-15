@@ -467,7 +467,26 @@ function haltDeep(){
  if($('deep'))$('deep').disabled=false;
  if($('halt'))$('halt').disabled=true;
  if($('deepInfo'))$('deepInfo').textContent='';
+ if($('matchFactors'))$('matchFactors').textContent='';
 }
+function factorDetails(a){
+ const box=$('matchFactors');
+ if(!box||!Array.isArray(a)||a.length!==3)return;
+ const rows=a.map(({s,values})=>{
+  if(!s||!values.every(([p,e])=>p>1n&&e>0&&Number.isInteger(e)))return '';
+  const prod=values.reduce((v,[p,e])=>v*(p**BigInt(e)),1n);
+  if(prod!==math.abs(s))return '';
+  return String(s)+' = '+(s<0n?'−':'')+(values.map(([p,e])=>String(p)+(e===1?'':'^'+e)).join(' × ')||'1');
+ });
+ if(rows.some(v=>!v))return;
+ const add=(el,tag,text)=>{const v=document.createElement(tag);v.textContent=text;el.appendChild(v);return v};
+ const t=add(box,'details','');
+ add(t,'summary',l('查看命中方程的三个系数','Inspect the three coefficients used'));
+ add(t,'p',l('求解 aX² + bY² + cZ² = 0 时用到的系数，按 a、b、c 排列。每行已乘回核对。','Coefficients a, b, c used in aX² + bY² + cZ² = 0. Each product was rechecked.'));
+ rows.forEach(s=>add(t,'code',s));
+ add(t,'p',l('这是辅助方程的分解。大因子仅做概率素性检验。原解另按顺序逐项用整数复算。','These are auxiliary coefficients. Large factors are tested for probable primality. The ordered answer is checked separately with exact integers.'));
+}
+
 function deepSearch(){guard(()=>{
  cancelScan();
  const y=list($('target').value,n,520);
@@ -477,7 +496,7 @@ function deepSearch(){guard(()=>{
  if(typeof Worker!=='function'||typeof WebAssembly!=='object')fail(l('当前环境不支持后台 WebAssembly。仍可使用独立反推。','WebAssembly workers are unavailable. Independent recovery remains available.'));
  const info=$('deepInfo'),start=Date.now();
  render(y,null,l('立方和已核对。搜索进度见输入区。','Sum verified. See the input panel for progress.'));
- const worker=new Worker('../solver/worker.js?v=20261215-w1');
+ const worker=new Worker('../solver/worker.js?v=20261215-w2');
  running=worker;
  $('deep').disabled=true;$('halt').disabled=false;
  info.textContent=l('正在载入本地计算模块…','Loading the computation module…');
@@ -504,6 +523,7 @@ function deepSearch(){guard(()=>{
    if(d.n!==n||!(d.kind==='atlas'||CubePair.accepts(d.kind))||String(math.run(d))!==String(y))fail('invalid');
    render(y,d,l('后台独立反推命中。主页面复算了编号和全部原始坐标。','Background recovery succeeded. The page rechecked the index and all original coordinates.'));
    if(n===6)pairChecks(y);
+   factorDetails(stats.matched);
   });
  };
  worker.postMessage(y);
@@ -568,7 +588,7 @@ function verify(){
  <textarea spellcheck="false" id="target" rows="6"></textarea>
  <div class="actions"><button class="primary" id="verify">${l('验算立方和','Check sum')}</button><button id="back">${l('反推参数','Recover')}</button>${n>=6&&n<=120?'<button id="blind">'+l('独立反推 · 不用预设','Recover without presets')+'</button>':''}</div>
  ${n>=6&&n<=9?'<div class="actions"><button id="audit">'+l('检查全部直接配对','Audit direct pairings')+'</button>'+(n===6?'<button id="case6">'+l('六项障碍实例','Six-term obstruction')+'</button>':'')+'</div><div id="pairReport" aria-live="polite"></div>':''}
- ${n>=6&&n<=120?'<div class="deepbox"><div class="actions"><button id="deep">'+l('深度反推 · Wasm','Deep recovery · Wasm')+'</button><button id="halt" disabled>'+l('停止深度反推','Stop deep search')+'</button>'+(n===6?'<button id="hard6">'+l('载入分解难例','Load factoring challenge')+'</button>':'')+'</div><p class="hint" id="deepInfo" role="status"></p><small>'+l('本机单线程后台运行，限时 60 秒。仅在需要时分解系数。可随时停止。','One local worker, 60 seconds. Factors coefficients as needed. Stop at any time.')+' <a href="../solver/NOTICE.txt" target="_blank" rel="noopener">rusqsieve 0.5.0</a></small></div>':''}
+ ${n>=6&&n<=120?'<div class="deepbox"><div class="actions"><button id="deep">'+l('深度反推 · Wasm','Deep recovery · Wasm')+'</button><button id="halt" disabled>'+l('停止深度反推','Stop deep search')+'</button>'+(n===6?'<button id="hard6">'+l('载入分解难例','Load factoring challenge')+'</button>':'')+'</div><p class="hint" id="deepInfo" role="status"></p><div id="matchFactors"></div><small>'+l('本机单线程后台运行，限时 60 秒。仅在需要时分解系数。可随时停止。','One local worker, 60 seconds. Factors coefficients as needed. Stop at any time.')+' <a href="../solver/NOTICE.txt" target="_blank" rel="noopener">rusqsieve 0.5.0</a></small></div>':''}
  ${n>=6&&n<=120?'<details><summary>'+l('直接配对的有界检验 · 推论 18','Bounded direct-pair test · Corollary 18')+'</summary><p class="hint">'+l('限无零项、绝对值互异、本原高度 ≤ 10⁸⁰ 的解。六至九项检查全部配对，十项起选五对。按证明给出的有限界搜索，可能耗时极长，建议先试独立反推。可中止。','Requires nonzero distinct magnitudes and primitive height ≤ 10⁸⁰. Tests every pairing for 6–9 terms or selects five pairs from 10 on. The finite bound can be enormous. Try independent recovery first. You can stop this check.')+'</p><div class="actions"><button id="sweep">'+l('开始有界检验','Start bounded test')+'</button><button id="stopSweep" disabled>'+l('停止','Stop')+'</button></div><p id="scanProgress" class="hint" aria-live="polite"></p></details>':''}
  <p class="hint">${l('反推后可逐坐标比较、保存证书，或把参数送回生成页。','After recovery, compare coordinates, save the certificate or send the inputs to the generator.')}</p>
  ${n===12?`<details><summary>${l('指定中心与分组','Specify centers and layout')}</summary>

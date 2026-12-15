@@ -194,3 +194,8 @@ button:disabled:hover{background:inherit;color:inherit}
 .deepbox .actions{margin:0 0 6px;display:flex;gap:7px;flex-wrap:wrap}
 .deepbox small{line-height:1.5;color:#52655f}.deepbox small a{color:#106457}.deepbox p:empty{display:none}
 #deep{background:#e4f5ef;color:#115c50;border-color:#95cabb}#deepInfo{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+
+#matchFactors details{margin:8px 0 12px;color:var(--ink,#173c36);font-size:.91rem}
+#matchFactors summary{cursor:pointer;font-weight:650;color:#106457}
+#matchFactors code{display:block;max-width:100%;overflow-wrap:anywhere;white-space:normal;line-height:1.55;padding:7px 0;font-size:.85rem}
+#matchFactors p{line-height:1.65;color:var(--muted,#47605b);margin:7px 0;font-size:.86rem}

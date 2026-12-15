@@ -322,6 +322,47 @@ function factors(x,heavy,fuel){
  }
  return tail(q)?fs:null;
 }
+// Necessary conditions for rational isotropy. No call to a factorizer.
+// They are applied only to nonzero ternary coefficients.
+function oddSymbol(a,n) {
+ let sign=1;
+ a=((a%n)+n)%n;
+ while(a){
+  while(!(a&1n)){a>>=1n;const r=n&7n;if(r===3n||r===5n)sign=-sign}
+  if((a&n&3n)===3n)sign=-sign;
+  [a,n]=[n%a,a];
+ }
+ return n===1n?sign:0;
+}
+const ok8=(()=>{
+ const r=new Uint8Array(512);
+ for(let a=0;a<8;a++)for(let b=0;b<8;b++)for(let c=0;c<8;c++)
+  for(const u of [0,1,4])for(const v of [0,1,4])for(const w of [0,1,4])
+   if((u===1||v===1||w===1)&&!((a*u+b*v+c*w)&7))r[64*a+8*b+c]=1;
+ return r;
+})();
+function ternaryPossible(a) {
+ let idx=0;
+ for(let x of a){
+  if(!x)return true;
+  while(!(x&3n))x>>=2n;
+  idx=8*idx+Number(x&7n);
+ }
+ if(!ok8[idx])return false;
+ for(let i=0;i<3;i++){
+  const t=-a[(i+1)%3]*a[(i+2)%3];
+  let n=abs(a[i]);
+  while(!(n&1n))n>>=1n;
+  while(n>1n){const d=gcd(n,t);if(d===1n)break;n/=d}
+  if(n>1n&&oddSymbol(t,n)<0)return false;
+ }
+ return true;
+}
+
+function recordConic(terms){
+ const stats=globalThis.CubeSplitter?.stats;
+ if(stats)stats.matched=terms.map(({s,factor})=>({s,values:[...factor]}));
+}
 function diagonal3(terms){
  const a=terms.map(t=>t.s>0n?1n:-1n),f=[1n,1n,1n],pr=[[],[],[]];
  const primes=new Set(terms.flatMap(t=>[...t.factor.keys()]));
@@ -422,7 +463,7 @@ function conic(P,y,thin,baseZ,offset,ids){
     const active=terms.map(t=>v[triples.indexOf(t)]);
     for(let flip=-1;flip<3;flip++){
      for(let h=0;h<3;h++)z[offset+h]=h===flip?-active[h]:active[h];
-     const hit=recover(P,o,z);if(hit){Object.defineProperty(hit,"viaLattice",{value:true});return hit}
+     const hit=recover(P,o,z);if(hit){recordConic(terms);Object.defineProperty(hit,"viaLattice",{value:true});return hit}
     }
    }
   }
@@ -581,6 +622,7 @@ function pairSearch(P,depth=1){
    if(++checks>29000)return null;
    const a=groups.map(t=>t.s);
    if(a.some(x=>!x)||a.every(v=>v>0n)||a.every(v=>v<0n))return null;
+   if(n===6&&A&&!ternaryPossible(a))return null;
    if(n===6&&A)for(const p of smallPrimes){
     if(p>997n)break;
     if(p>2n&&a.some(x=>x%p===0n)&&localObstruction(a,p))return null;
@@ -591,7 +633,7 @@ function pairSearch(P,depth=1){
    const x=diagonal3(terms);if(!x)return null;
    const v=zero(m);
    groups.forEach((t,i)=>{for(const [k,b] of t.loc)v[k]=x[i]*b});
-   return pairedInverse(P,Q,Y,order,v,A);
+   const answer=pairedInverse(P,Q,Y,order,v,A);if(answer)recordConic(terms);return answer;
   }
   const unit=(s,i)=>({s:s[i],loc:[[i,1n]]});
   for(let pass=0;pass<(stage>1?2:1);pass++)for(const {s,order} of rows){
