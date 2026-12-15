@@ -10,4 +10,9 @@ Local residue check p = 13 admissible base triples 61776
 Seven: all matchings 105 eliminated by row [21, 4, 6, 4, 9, 8, 19, 4, 1, 2, 6, 1, 2, 2, 2, 2, 1, 1, 3, 2, 1, 1, 1, 1] survivor {((0, 1), (2, 3), (4, 5))}
 Progression 658224522439283219931696264308675964867309776987975532900043280889854122751 mod 3396699139793372986123544256970655977720721568572964739272908362389929508050
 Independent matching enumeration and square-set check passed.
-Node + simulated DOM vs Python: 190 matches including 89 individual input edits per language, zero modulus and CRT
+Symbolic seed and two-parameter identity verified. Fixed label (1, 2, 0, 0, 0, -1, 0, 0, 1, 3, -4, 0)
+Independent checks of all 105 matchings passed. New removals (21, 16, 11, 9, 23, 8, 4, 2, 2, 3, 2, 2, 1)
+l = 46182801386828669675479828560636709 mod 63014907455287038992311229940631350
+Exact moving preimages and inverse passed. Small example (-11282, 11283, -22719, 22775, -56870, 56861, -6)
+500 unrestricted edits, 500 raw and 40 fixed-label d=0 checks passed.
+Node + simulated DOM vs Python: 222 matches including 101 individual input edits per language, zero modulus and CRT

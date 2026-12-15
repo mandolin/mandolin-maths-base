@@ -12,12 +12,12 @@ h1{margin:24px 0 6px;font-size:clamp(1.65rem,4vw,2.45rem);line-height:1.3}p{marg
 .status{padding:9px 12px;color:#005645;background:var(--mint);border-radius:7px;font-weight:600}.err{background:#ffeadd;color:#8a3220}.math{font:1.08rem/1.65 Georgia,serif;overflow-wrap:anywhere;border-left:3px solid #96b7ac;padding:4px 12px;margin:8px 0 14px}.param{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px 12px;margin-top:12px}.param input{display:block;width:100%;padding:6px 8px;font-size:15px}.param label{color:var(--mute);font-size:13px}.param input{color:var(--ink)}.param input[aria-invalid=true]{background:#fff3ea;border-color:#bf694c}
 summary{color:var(--pine);font-weight:600;cursor:pointer}details{padding:11px 0 0;margin-top:12px;border-top:1px solid var(--line)}textarea{resize:vertical;display:block;width:100%;min-height:90px;margin:10px 0}.bar{justify-content:space-between}.bar h2{margin:0}#odd{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}#odd[hidden]{display:none}#odd input{width:130px;flex:1;min-width:90px}#helper{padding-top:12px}#message{font-size:.92rem;color:var(--mute);overflow-wrap:anywhere}#caption{max-width:78ch}#claim{margin:10px 0 0;color:var(--pine);overflow-wrap:anywhere}
 @media(min-width:960px){.panel:first-child{position:sticky;top:10px}}
-@media(max-width:780px){.grid{grid-template-columns:1fr;gap:14px}.panel{padding:14px}.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.tabs button{font-size:14px;padding:8px 4px}header{padding:12px 0}nav{gap:12px;font-size:14px}.param{gap:7px}main,header,footer{width:93%}}
+@media(max-width:780px){.grid{grid-template-columns:1fr;gap:14px}.panel{padding:14px}.tabs{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}.tabs button{font-size:14px;padding:8px 4px}header{padding:12px 0}nav{gap:12px;font-size:14px}.param{gap:7px}main,header,footer{width:93%}}
 </style></head>
 <body>
-<header><a href="../../" id="home">Mandolin Maths Base</a><nav><a id="article" href="../../zh/multicubes/">研究文章</a><a id="pdf" href="../multicubes-v1.20-en.pdf">论文 PDF</a><a id="lang" href="?lang=en">English</a></nav></header>
+<header><a href="../../" id="home">Mandolin Maths Base</a><nav><a id="article" href="../../zh/multicubes/">研究文章</a><a id="pdf" href="../multicubes-v1.21-en.pdf">论文 PDF</a><a id="lang" href="?lang=en">English</a></nav></header>
 <main><h1 id="title">六项与七项的公式验算</h1><p id="caption" class="muted"></p>
-<div class="tabs row" id="tabs"><button id="b0"></button><button id="b1"></button><button id="b2"></button></div>
+<div class="tabs row" id="tabs"><button id="b0"></button><button id="b1"></button><button id="b2"></button><button id="b3"></button></div>
 <div class="grid">
 <section class="panel">
 <div class="row bar"><h2 id="heading"></h2><a id="theorem" href=""></a></div><p id="intro"></p>
@@ -28,12 +28,12 @@ summary{color:var(--pine);font-weight:600;cursor:pointer}details{padding:11px 0 
 <details><summary id="show"></summary><p id="exp"></p><div id="formula" class="math"></div><pre id="const"></pre></details>
 </section>
 <section class="panel"><div class="row bar"><h2 id="edit"></h2><button id="reset"></button></div>
-<div id="odd" hidden><input id="ell" value="1" aria-label="l"><button id="load"></button><button id="crt"></button></div>
+<div id="odd" hidden><input id="ell" value="1" aria-label="l"><button id="load"></button><button id="crt"></button><button id="next" hidden></button></div>
 <p id="helper" class="muted"></p><details id="bulk"><summary id="import"></summary><textarea id="data" aria-label="Input list"></textarea><div class="row"><button id="apply"></button><button id="all"></button></div></details>
 <p id="message" role="status"></p><div id="params" class="param"></div></section>
 </div>
 </main>
-<footer><span>Wang Mite · v1.20 · 2026-12-15</span><nav><a id="zip" href="section30-31-v1.20.zip"></a><a id="calc" href="../calculator/"></a></nav></footer>
+<footer><span>Wang Mite · v1.21 · 2026-12-15</span><nav><a id="zip" href="section30-32-v1.21.zip"></a><a id="calc" href="../calculator/"></a></nav></footer>
 <script>'use strict';
 const demo={"labels": [[64, [1, 0, 0]], [-47, [2, -4, -1]], [48, [1, 1, -1]], [64, [1, 0, 0]], [64, [1, 0, 0]], [-7, [-2, -3, -1]]], "M": -3, "b": [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, -1, 0, -1, 1, 0, 0, 1, 0], "u": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -5, -1, 5, 5, 16, 6, -10, -9], "perm": [4, 2, 0, 5, 3, 1], "raw": [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, 4, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 14, 3, -16, -14, -48, -18, 31, 27], "ms": [1, 1, 11, 3, 1, 1, 43], "X": [-15, -14, -3, -13, 7, 20], "W_over_m": [-1, 1], "P": [7, -3, -15, 20, -13, -14]},rows=[[5, 1], [7, 1], [11, 1], [13, 1], [17, 3], [19, 1], [23, 3], [29, 1], [31, 1], [37, 1], [41, 3], [43, 5], [47, 17], [53, 7], [59, 29], [61, 17], [67, 9], [71, 35], [73, 17], [79, 11], [83, 45], [89, 11], [101, 103], [103, 13]];
 const sum=t=>t.reduce((x,y)=>x+y,0n),prod=t=>t.reduce((x,y)=>x*y,1n);
@@ -80,9 +80,22 @@ function fromOdd(l){
  let d=6n*l;
  return [d,0n,0n,0n,-1n,0n,0n,1n,-265n-490n*d,-189n-350n*d,36n].map((v,i)=>fixed(v-sevenBase[i],12n))
 }
-function seven(q){
- const w=add(sevenBase,sc(12n,q)),d=w[0],pack=(x,i)=>x.map((a,j)=>[BigInt(a),w[i+j]]);
- const V=pack([1,7,5],1),K=pack([0,2,1],4),U=pack([0,-10,-7],7),z=[0n,w[10]];
+const marks=[[5, 9], [7, 11], [11, 7], [13, 3], [17, 9], [19, 23], [23, 3], [29, 31], [31, 45], [37, 65], [41, 19], [43, 77], [47, 5]],movingBase=[1, 2, 0, 0, 0, -1, 0, 0, 1, 3, -4, 0].map(BigInt);
+function fromMoving(t,l){
+ const d=2n*l,j=1n+4n*t,A=2n*t+4n*t*t;
+ const vals=[t,d,0n,0n,0n,-1n,0n,0n,1n,-j*(1n+4n*A+4n*d),-2n*(A*(1n+j*j)+j*j*d),0n];
+ return vals.map((v,i)=>fixed(v-movingBase[i],12n))
+}
+function witness(n){
+ const [x,D]=progression(marks,6n);
+ const t=1n+2n*D*n,A=2n*t+4n*t*t;
+ return fromMoving(t,x+D*A*A)
+}
+function seven(q,moving=false){
+ const raw=add(moving?movingBase:sevenBase,sc(12n,q)),w=moving?raw.slice(1):raw,d=w[0],pack=(x,i)=>x.map((a,j)=>[BigInt(a),w[i+j]]);
+ const t=moving?raw[0]:0n,j=1n+4n*t,A=2n*t+4n*t*t;
+ const V=pack(moving?[1n,2n,j]:[1,7,5],1),K=pack(moving?[0n,1n,A]:[0,2,1],4);
+ const U=pack(moving?[0n,-j*A,-2n*A*A]:[0,-10,-7],7),z=[-A,w[10]];
  const mult=([a,b],[c,e])=>[a*c,a*e+b*c+d*b*e],square=a=>mult(a,a),val=([a,b])=>a+d*b;
  const R=V.map(square),S=[0,1,2].map(i=>{
    let j=(i+1)%3,k=(i+2)%3;return add(mult(K[j],R[k]),sc(-1n,mult(K[k],R[j])))
@@ -92,25 +105,25 @@ function seven(q){
  if(l0||t0)throw Error('base');
  const s=S.map(val),u=U.map(val),v=V.map(val);
  const P=[...s.flatMap((x,i)=>[1n,-1n].map(j=>fixed(6n*L*(x+j*u[i])-j*T*v[i],12n))),L*val(z)];
- return {P,w,d,L,T,v,s,u,z:val(z)}
+ return {P,w:raw,d,L,T,v,s,u,z:val(z),t,A}
 }
-function progression(){
- let x=1n,D=2n;
- for(let [p,r] of rows){
+function progression(table=rows,D=2n){
+ let x=1n;
+ for(let [p,r] of table){
   const m=BigInt(p*p);
   for(let j=0n;j<m;j++){if(x%m===BigInt(r))break;x+=D}
   if(x%m!==BigInt(r))throw Error('CRT');D*=m
  }
  return [x,D]
 }
-function matchingTest(P){
+function matchingTest(P,table=rows){
  function group(ids){
   if(!ids.length)return [[]];
   return ids.slice(1).flatMap(j=>group(ids.slice(1).filter(k=>k!==j)).map(v=>[[ids[0],j],...v]))
  }
  const I=[0,1,2,3,4,5,6];
  let list=I.flatMap(i=>group(I.filter(k=>k!==i)));
- const counts=rows.map(([p0])=>{
+ const counts=table.map(([p0])=>{
    const p=BigInt(p0),n=list.length;
    list=list.filter(m=>{
     let v=m.map(([i,j])=>P[i]+P[j]),a=v.filter(x=>x%p);
@@ -123,31 +136,34 @@ function matchingTest(P){
 }
 </script><script>const $=id=>document.getElementById(id),url=new URL(location.href),en=url.searchParams.get('lang')==='en',tr=(a,b)=>en?b:a;
 const link=$('pdf').getAttribute('href');
-const basic=[1n,0n,0n,...Array(30).fill(0n),1n,0n,0n,0n,0n,0n],samples=[demo.u.map(BigInt),basic,fromOdd(1n)];
-const stringify=x=>JSON.stringify(x,(_,a)=>typeof a==='bigint'?String(a):a,2),names=[tr('六项 · 漏解','Six · recovery'),tr('六项 · 定标签','Six · fixed map'),tr('七项 · 等差数列','Seven · progression')];
+const basic=[1n,0n,0n,...Array(30).fill(0n),1n,0n,0n,0n,0n,0n],samples=[demo.u.map(BigInt),basic,fromOdd(1n),fromMoving(1n,1n)];
+const stringify=x=>JSON.stringify(x,(_,a)=>typeof a==='bigint'?String(a):a,2),names=[tr('六项 · 漏解','Six · recovery'),tr('六项 · 定标签','Six · fixed map'),tr('七项 · 等差数列','Seven · progression'),tr('七项 · 可变起点','Seven · varying seed')];
 let idx=0,last=null;
 document.documentElement.lang=en?'en':'zh-CN';
 const fill=(id,text)=>$(id).textContent=text;
 fill('title',tr('六项与七项的公式验算','Checking the six- and seven-cube formulas'));document.title=$('title').textContent;
 fill('caption',tr('每个参数都可独立取任意整数，页面用大整数逐项重算。以下公式各覆盖部分整数解。一般六、七项的独立全覆盖仍待完成。','Each input is an arbitrary integer. All computations use exact integers. These families give partial coverage. Independent full constructions in six and seven variables remain open here.'));
-if(en){fill('article','Article');$('article').href=link.replace('multicubes-v1.20-en.pdf','index.html');fill('pdf','Paper PDF');fill('lang','中文')}
+if(en){fill('article','Article');$('article').href=link.replace('multicubes-v1.21-en.pdf','index.html');fill('pdf','Paper PDF');fill('lang','中文')}
 fill('copy',tr('复制坐标','Copy coordinates'));fill('save',tr('导出证书','Save certificate'));fill('process',tr('展开中间量与核验','Intermediate values and checks'));fill('show',tr('公式和固定标签','Formula and fixed labels'));fill('reset',tr('恢复示例','Reset sample'));fill('load',tr('代入奇数 l','Load odd l'));fill('crt',tr('载入 104 种排除','Exclude 104 matchings'));fill('import',tr('批量粘贴或复制参数','Paste or copy inputs'));fill('apply',tr('使用这组参数','Apply inputs'));fill('all',tr('复制参数','Copy inputs'));fill('zip',tr('复算包','Reproduction files'));fill('calc',tr('统一计算器','Main calculator'));if(en)$('calc').href+='?lang=en';
 let controls=[];
 function loadInputs(u){
  controls.forEach((x,i)=>x.value=String(u[i]));render()
 }
 function choose(n){
- idx=n;let odd=n===2;const v=samples[n];let langURL=new URL(location.href);langURL.searchParams.set('lang',en?'zh':'en');langURL.searchParams.set('case',String(n));$('lang').href=langURL;
+ idx=n;let odd=n>=2,moving=n===3;const v=samples[n];let langURL=new URL(location.href);langURL.searchParams.set('lang',en?'zh':'en');langURL.searchParams.set('case',String(n));$('lang').href=langURL;
  names.forEach((s,i)=>{$('b'+i).setAttribute('aria-pressed',String(n===i));fill('b'+i,s)});
- fill('heading',[tr('旧公式漏掉的整数解','An old missed solution'),tr('固定的 39 参数公式','A fixed 39-input map'),tr('可消去无界倍率的公式','Removing a growing multiplier')][n]);
- fill('theorem',odd?tr('定理 60–61','Theorems 60–61'):tr('命题 58–59','Propositions 58–59'));$('theorem').href=link+'#page='+(odd?111:109);
- fill('intro',[tr('示例用三个模数 3、11 和 43，精确重建定理 50 的有序六元组。修改参数可生成同一公式的其他解。','The example uses moduli 3, 11 and 43 to recover the ordered tuple in Theorem 50. Edit any input to generate another solution.'),tr('六个分支都固定在 (64, 1, 0, 0)。这张图能同时实现与 6 互素的模数下的本原同余目标。它会漏掉部分整数解。','All six labels are fixed at (64, 1, 0, 0). This map realizes simultaneous primitive residues at moduli coprime to six. It misses some integral points.'),tr('载入等差数列的首项，可复核 24 个素数对 105 种配对的排除。示例 l = 1 只用来演示公式。','Load the progression to check all 105 matchings at 24 primes. The initial l = 1 illustrates the formula only.')][n]);
- $('odd').hidden=!odd;$('ell').value='1';
- fill('helper',odd?tr('l 只用于载入样本。下方 11 个自由整数可直接编辑，不受奇偶限制。','The odd l only selects examples. The 11 inputs below have no parity restriction.'):tr('前 3 项控制附加模数与乘数，接下来每 5 项为一组，最后 6 项是坐标偏移。','The first 3 inputs control the extra modulus and multiplier. Six groups of 5 follow, then 6 shifts.'));
+ fill('heading',[tr('旧公式漏掉的整数解','An old missed solution'),tr('固定的 39 参数公式','A fixed 39-input map'),tr('可消去无界倍率的公式','Removing a growing multiplier'),tr('突破固定起点的限制','Varying the initial singleton')][n]);
+ fill('theorem',moving?tr('命题 62 · 定理 63','Proposition 62 · Theorem 63'):odd?tr('定理 60–61','Theorems 60–61'):tr('命题 58–59','Propositions 58–59'));$('theorem').href=link+'#page='+(moving?114:odd?111:109);
+ fill('intro',[tr('示例用三个模数 3、11 和 43，精确重建定理 50 的有序六元组。修改参数可生成同一公式的其他解。','The example uses moduli 3, 11 and 43 to recover the ordered tuple in Theorem 50. Edit any input to generate another solution.'),tr('六个分支都固定在 (64, 1, 0, 0)。这张图能同时实现与 6 互素的模数下的本原同余目标。它会漏掉部分整数解。','All six labels are fixed at (64, 1, 0, 0). This map realizes simultaneous primitive residues at moduli coprime to six. It misses some integral points.'),tr('载入等差数列的首项，可复核 24 个素数对 105 种配对的排除。示例 l = 1 只用来演示公式。','Load the progression to check all 105 matchings at 24 primes. The initial l = 1 illustrates the formula only.'),tr('新公式让单项初值 z₀ 随自由整数 t 变化。载入定理 63 的样本，核验 105 种配对，再切换下一例看初值下界增大。','The initial singleton now varies with t. Load a witness from Theorem 63, check all 105 matchings, then move to the next example to see the lower bound grow.')][n]);
+ $('odd').hidden=!odd;$('ell').value=moving?'0':'1';$('ell').setAttribute('aria-label',moving?'n':'l');
+ $('next').hidden=!moving; fill('next',tr('下一例','Next example'));
+ fill('load',moving?tr('代入序号 n','Load index n'):tr('代入奇数 l','Load odd l'));
+ fill('crt',moving?tr('载入定理 63 首例','Load first witness'):tr('载入 104 种排除','Exclude 104 matchings'));
+ fill('helper',moving?tr('默认显示短例。取序号 n ≥ 0 可载入证明中的大整数样本。下方 12 个自由整数都可任意修改。','The default is a short example. Use n ≥ 0 for the sequence in the proof. All 12 inputs below are unrestricted.'):odd?tr('l 只用于载入样本。下方 11 个自由整数可直接编辑，不受奇偶限制。','The odd l only selects examples. The 11 inputs below have no parity restriction.'):tr('前 3 项控制附加模数与乘数，接下来每 5 项为一组，最后 6 项是坐标偏移。','The first 3 inputs control the extra modulus and multiplier. Six groups of 5 follow, then 6 shifts.'));
  fill('edit',tr(v.length+' 个自由整数',v.length+' free integers'));
  fill('exp',odd?tr('先代入 b + 12t。在 d 的展开式中删去常数项，其余项次数各降一，得到 L、T。最后的固定因子 12 已由标签保证。','Start with b + 12t. Removing the constant in d and lowering all other exponents by one gives L and T. The fixed label accounts for the final factor 12.'):tr('用六次式产生六个模数，按式 (68) 逐项展开，计算中不除以可变模数。常数除法由标签保证整除。','The sextic supplies six moduli. Expanding (68) avoids division by any variable modulus. Fixed labels guarantee exact constant divisions.'));
- fill('formula',odd?'Y₂ᵢ₋₁ = 6L(sᵢ + uᵢ) − Tvᵢ\nY₂ᵢ = 6L(sᵢ − uᵢ) + Tvᵢ\nY₇ = 12Lz\nP = Y / 12':'N = x² + 3y²\nf = 8a²(2 + 6a² + xN) + 3y²N²');$('formula').style.whiteSpace='pre-line';
- fill('const',odd?'b = '+sevenBase.join(', '):n===0?'(c, b) = '+JSON.stringify(demo.labels)+'\nM = -3\nb* = '+demo.b.join(', ')+'\nπ = '+demo.perm.map(i=>i+1).join(', '):'(c, b) = (64, (1,0,0))\nM = 1');
+ fill('formula',(moving?'j = 1 + 4t, A = 2t + 4t², z₀ = −A\n':'')+(odd?'Y₂ᵢ₋₁ = 6L(sᵢ + uᵢ) − Tvᵢ\nY₂ᵢ = 6L(sᵢ − uᵢ) + Tvᵢ\nY₇ = 12Lz\nP = Y / 12':'N = x² + 3y²\nf = 8a²(2 + 6a² + xN) + 3y²N²'));$('formula').style.whiteSpace='pre-line';
+ fill('const',odd?'b = '+(moving?movingBase:sevenBase).join(', '):n===0?'(c, b) = '+JSON.stringify(demo.labels)+'\nM = -3\nb* = '+demo.b.join(', ')+'\nπ = '+demo.perm.map(i=>i+1).join(', '):'(c, b) = (64, (1,0,0))\nM = 1');
  $('bulk').open=false;$('params').replaceChildren();controls=v.map((a,i)=>{
  const l=document.createElement('label'),x=document.createElement('input');l.textContent='t'+(i+1);x.type='text';x.value=String(a);x.autocomplete='off';x.spellcheck=false;x.id='q'+i;x.addEventListener('input',render);l.append(x);$('params').append(l);return x
  });render()
@@ -159,22 +175,25 @@ function render(){
  controls.forEach((x,i)=>x.setAttribute('aria-invalid',String(!legal(vals[i]))));
  $('data').value=vals.join(' ');
  if(!vals.every(legal)){fill('status',tr('请输入完整的十进制整数。','Enter complete decimal integers.'));$('status').className='status err';return}
- const u=vals.map(BigInt),o=idx===2?seven(u):six(u,idx===1),P=o.P,s=cubes(P);
- const checked=idx===2?matchingTest(P):null;
+ const u=vals.map(BigInt),o=idx>=2?seven(u,idx===3):six(u,idx===1),P=o.P,s=cubes(P);
+ const table=idx===3?marks:rows,checked=idx>=2?matchingTest(P,table):null;
  P.forEach((x,i)=>{const row=document.createElement('div'),lab=document.createElement('b'),num=document.createElement('span');lab.textContent='x'+(i+1);num.textContent=String(x);row.append(lab,num);$('out').append(row)});
  fill('status',(s===0n?tr('验证通过','Verified'):tr('校验失败','Failed'))+'    ∑ xᵢ³ = '+s);$('status').className=s===0n?'status':'status err';
- if(idx===2){
+ if(idx>=2){
   const n=checked.list.length;
-  fill('claim',tr('这 24 个素数排除了 '+(105-n)+' 种配对，剩余 '+n+' 种待判定。','The 24 primes rule out '+(105-n)+' matchings. '+n+' remain after the test.'));
+  fill('claim',tr('这 '+table.length+' 个素数排除了 '+(105-n)+' 种配对，剩余 '+n+' 种待判定。','The '+table.length+' primes rule out '+(105-n)+' matchings. '+n+' remain after the test.'));
   const l=o.d/6n;
-  if(l>0n&&l%2n===1n&&o.d===6n*l&&fromOdd(l).every((x,j)=>x===u[j])&&n===1){
+  if(idx===2&&l>0n&&l%2n===1n&&o.d===6n*l&&fromOdd(l).every((x,j)=>x===u[j])&&n===1){
    fill('claim',tr('排除 104 种。唯一可用配对为 (1,2) (3,4) (5,6)，由定理 61 的不等式可得最小 |ℓ| = ','104 excluded. Only (1,2) (3,4) (5,6) remains. The inequality in Theorem 61 gives min |ℓ| = ')+o.d)
   }
-  fill('steps','d = '+o.d+'\nL = '+o.L+'\nT = '+o.T+'\nv = '+o.v.join(', ')+'\ns = '+o.s.join(', ')+'\nu = '+o.u.join(', ')+'\nz = '+o.z+'\n\n'+tr('素数与新排除数','Primes and new exclusions')+'\n'+rows.map(([p],i)=>p+'   '+checked.counts[i]).join('\n'))
+  if(idx===3&&n===1&&o.t>=1n&&o.d>o.A*o.A&&fromMoving(o.t,o.d/2n).every((x,j)=>x===u[j])){
+   fill('claim',tr('排除 104 种配对。按定理 63，固定除数 12 时，直接切线公式所需的最小 |z₀| = ','104 matchings excluded. Theorem 63 gives the least |z₀| for this direct formula with divisor 12 as ')+o.A)
+  }
+  fill('steps',(idx===3?'t = '+o.t+'\nz₀ = '+(-o.A)+'\n':'')+'d = '+o.d+'\nL = '+o.L+'\nT = '+o.T+'\nv = '+o.v.join(', ')+'\ns = '+o.s.join(', ')+'\nu = '+o.u.join(', ')+'\nz = '+o.z+'\n\n'+tr('素数与新排除数','Primes and new exclusions')+'\n'+table.map(([p],i)=>p+'   '+checked.counts[i]).join('\n'))
  }else{
   fill('claim','m = '+prod(o.m)+'  ·  '+tr('模数共 7 项','7 moduli'));fill('steps','mᵢ = '+o.m.join(', ')+'\nX = '+o.X.join(', ')+'\nWₘ = '+o.Z.join(', ')+'\n\n'+tr('原始输入','Raw inputs')+'\n'+o.w.join(' '))
  }
- last={version:'1.20',mode:['six-example','six-fixed','seven'][idx],inputs:u,coordinates:P,cube_sum:s,raw:o,checks:checked};
+ last={version:'1.21',mode:['six-example','six-fixed','seven','moving'][idx],inputs:u,coordinates:P,cube_sum:s,raw:o,checks:checked};
  $('copy').disabled=$('save').disabled=false
 }
 function error(s){fill('message',s)}
@@ -182,9 +201,16 @@ async function copy(v){
  try{await navigator.clipboard.writeText(v);error(tr('已复制。','Copied.'))}catch{const x=document.createElement('textarea');x.value=v;$('message').replaceChildren(x);x.focus();x.select()}
 }
 $('copy').onclick=()=>last&&copy(last.coordinates.join(' '));$('all').onclick=()=>copy(controls.map(x=>x.value).join(' '));
-$('save').onclick=()=>{if(!last)return;const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([stringify(last)],{type:'application/json'}));a.download=last.mode+'-v1.20.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)};
+$('save').onclick=()=>{if(!last)return;const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([stringify(last)],{type:'application/json'}));a.download=last.mode+'-v1.21.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)};
 $('apply').onclick=()=>{const a=$('data').value.trim().split(/[\s,，;；]+/);if(a.length!==controls.length||!a.every(legal)){error(tr('需输入 '+controls.length+' 个十进制整数。','Enter '+controls.length+' decimal integers.'));return}loadInputs(a)};
-$('load').onclick=()=>{try{if(!legal($('ell').value))throw Error();loadInputs(fromOdd(BigInt($('ell').value)))}catch{error(tr('样本编号 l 需要正奇数。','Use a positive odd l for this sample.'))}};
-$('crt').onclick=()=>{let l=progression()[0];$('ell').value=String(l);loadInputs(fromOdd(l))};$('reset').onclick=()=>choose(idx);
-names.forEach((_,i)=>$('b'+i).onclick=()=>choose(i));choose([1,2].includes(+url.searchParams.get('case'))?+url.searchParams.get('case'):0);
+function useWitness(delta){
+ try{
+  let x=$('ell').value;if(!legal(x)||BigInt(x)<0n)throw Error();
+  let n=BigInt(x)+delta;$('ell').value=String(n);loadInputs(witness(n))
+ }catch{error(tr('样本序号 n 需要非负整数。','Use a nonnegative sample index.'))}
+}
+$('next').onclick=()=>useWitness(1n);
+$('load').onclick=()=>{if(idx===3)return useWitness(0n);try{if(!legal($('ell').value))throw Error();loadInputs(fromOdd(BigInt($('ell').value)))}catch{error(tr('样本编号 l 需要正奇数。','Use a positive odd l for this sample.'))}};
+$('crt').onclick=()=>{if(idx===3){$('ell').value='0';return useWitness(0n)}let l=progression()[0];$('ell').value=String(l);loadInputs(fromOdd(l))};$('reset').onclick=()=>choose(idx);
+names.forEach((_,i)=>$('b'+i).onclick=()=>choose(i));choose([1,2,3].includes(+url.searchParams.get('case'))?+url.searchParams.get('case'):0);
 </script></body></html>

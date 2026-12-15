@@ -18,15 +18,22 @@
   <main class="shell">
     <article class="reading">
       <h1>六项及以上立方和为零的多项式参数化</h1>
-      <p class="meta">Wang Mite · 预印本 v1.20 · <time datetime="2026-12-15">2026 年 12 月 15 日</time></p>
+      <p class="meta">Wang Mite · 预印本 v1.21 · <time datetime="2026-12-15">2026 年 12 月 15 日</time></p>
       <p class="equation">x₁³ + ⋯ + xₙ³ = 0 &nbsp; (n ≥ 6)</p>
       <ul class="resources">
-        <li><a href="../../multicubes/multicubes-v1.20-en.pdf">英文论文 · PDF</a></li>
-        <li><a href="../../multicubes/multicubes-v1.20-en.tex">LaTeX 源稿</a></li>
-        <li><a href="../../multicubes/multicubes-v1.20.bib">BibTeX</a></li>
+        <li><a href="../../multicubes/multicubes-v1.21-en.pdf">英文论文 · PDF</a></li>
+        <li><a href="../../multicubes/multicubes-v1.21-en.tex">LaTeX 源稿</a></li>
+        <li><a href="../../multicubes/multicubes-v1.21.bib">BibTeX</a></li>
         <li><a href="../../multicubes/multicubes-verify-v1.5.py">第 12 节复算与证书验证 · Python</a></li>
         <li><a href="../../multicubes/multicubes-checks-v1.5.txt">复算记录</a></li>
       </ul>
+      <section>
+        <h2>v1.21 · 七项为什么需要改变起点</h2>
+        <p>将七个数分成三对，剩余一项。在第 31 节的直接切线公式中，剩余一项用 z = z₀ + dr 构造。若预先选定有限个整数 z₀，能否覆盖全部解？<a href="../../multicubes/multicubes-v1.21-en.pdf#page=114">定理 63</a> 给出否定答案。只要最终除数有界，即使允许全部换序、其他起点任意变化，这类公式仍会漏掉无穷多个本原解。</p>
+        <p><a href="../../multicubes/six-seven/?case=3">命题 62 的 12 参数公式</a> 让 z₀ = −2t − 4t²。一个固定余类就能精确生成上述整列漏解。在验算页选择「载入定理 63 首例」，再点「下一例」，可复核 13 个素数对 105 种配对的排除，以及固定除数 12 时所需的最小 |z₀|。默认短例只演示正向代入。</p>
+        <p><strong>独立有限套全覆盖仍从八项开始。</strong> 上述下界仅适用于第 32 节指定的直接切线构造。六、七项的一般公式仍在研究中。预印本尚待独立复核。</p>
+        <p><a href="../../multicubes/six-seven/section30-32-v1.21.zip">第 30–32 节复算包与离线页</a> · <a href="../../multicubes/six-seven/moving.py">新增公式与证明复算</a> · <a href="../../multicubes/six-seven/checks.txt">检查记录</a></p>
+      </section>
       <section>
         <h2>v1.20 · 六项的六次式与七项的无界倍率</h2>
         <p><strong>独立的有限套整数全覆盖目前从八项开始。</strong> 六、七项的一般存在性仍引用 Grechuk 预印本 v3 的定理 6.1。以下两组新公式各覆盖部分整数解。</p>
@@ -210,6 +217,7 @@
         <h2>版本与核验范围</h2>
         <p>五项仍未解决。此版是供同行核查的预印本，尚无全篇形式化验证。v1.5 的 Python 脚本用标准库检查第 12 节的整系数运算、反推算例和零参数，无法代替对强逼近步骤及完整性的证明。新增论证尚待独立复核。</p>
         <p>研究延续自<a href="../four-cubes/index.html">四立方和为零的参数化</a>。OpenAI ChatGPT 与 Codex 深度参与了论证探索、文献检索、复算与写作，特别是参数特化及七项的范数论证。第 8、9 节的直接构造也延续了这一协作方式。</p>
+        <p>旧版 v1.20 · <a href="../../multicubes/multicubes-v1.20-en.pdf">论文</a> · <a href="../../multicubes/multicubes-v1.20-en.tex">源稿</a> · <a href="../../multicubes/multicubes-v1.20.bib">BibTeX</a></p>
         <p>旧版 v1.19 · <a href="../../multicubes/multicubes-v1.19-en.pdf">论文</a> · <a href="../../multicubes/multicubes-v1.19-en.tex">源稿</a> · <a href="../../multicubes/multicubes-v1.19.bib">BibTeX</a></p>
         <p>旧版 v1.18 · <a href="../../multicubes/multicubes-v1.18-en.pdf">论文</a> · <a href="../../multicubes/multicubes-v1.18-en.tex">源稿</a> · <a href="../../multicubes/multicubes-v1.18.bib">BibTeX</a></p>
         <p>旧版 v1.17 · <a href="../../multicubes/multicubes-v1.17-en.pdf">论文</a> · <a href="../../multicubes/multicubes-v1.17-en.tex">源稿</a> · <a href="../../multicubes/multicubes-v1.17.bib">BibTeX</a></p>

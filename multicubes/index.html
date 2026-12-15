@@ -18,15 +18,22 @@
   <main class="shell">
     <article class="reading">
       <h1>Polynomial parametrizations of zero sums of cubes in six or more variables</h1>
-      <p class="meta">Wang Mite · Preprint v1.20 · <time datetime="2026-12-15">15 December 2026</time></p>
+      <p class="meta">Wang Mite · Preprint v1.21 · <time datetime="2026-12-15">15 December 2026</time></p>
       <p class="equation">x₁³ + ⋯ + xₙ³ = 0 &nbsp; (n ≥ 6)</p>
       <ul class="resources">
-        <li><a href="multicubes-v1.20-en.pdf">Paper · PDF</a></li>
-        <li><a href="multicubes-v1.20-en.tex">LaTeX source</a></li>
-        <li><a href="multicubes-v1.20.bib">BibTeX</a></li>
+        <li><a href="multicubes-v1.21-en.pdf">Paper · PDF</a></li>
+        <li><a href="multicubes-v1.21-en.tex">LaTeX source</a></li>
+        <li><a href="multicubes-v1.21.bib">BibTeX</a></li>
         <li><a href="multicubes-verify-v1.5.py">Section 12 · Python verifier</a></li>
         <li><a href="multicubes-checks-v1.5.txt">Run log</a></li>
       </ul>
+      <section>
+        <h2>v1.21 · Varying the initial singleton in seven variables</h2>
+        <p>The direct tangent in Section 31 uses three pairs and a single entry of the form z = z₀ + dr. Can finitely many choices of z₀ suffice? <a href="multicubes-v1.21-en.pdf#page=114">Theorem 63</a> exhibits infinitely many primitive points missed with bounded final divisors, even allowing every order and arbitrary initial triples.</p>
+        <p><a href="six-seven/?lang=en&amp;case=3">The twelve-input map of Proposition 62</a> uses z₀ = −2t − 4t². One fixed residue label recovers this entire sequence. Select “Load first witness” and “Next example” to check all 105 matchings at 13 primes and see the minimum absolute initial value with fixed divisor 12. The shorter default example illustrates the formula only.</p>
+        <p><strong>The independent full polynomial construction still starts at eight entries.</strong> The lower bound is limited to the direct operation defined in Section 32. Our constructions for six and seven entries remain partial. This preprint awaits independent review.</p>
+        <p><a href="six-seven/section30-32-v1.21.zip">Sections 30–32 and offline page</a> · <a href="six-seven/moving.py">New formulas and checks</a> · <a href="six-seven/checks.txt">Test log</a></p>
+      </section>
       <section>
         <h2>v1.20 · A sextic for six cubes and a growing multiplier for seven</h2>
         <p><strong>The independent full polynomial construction starts at eight entries.</strong> The general existence result in six and seven entries still uses Theorem 6.1 of Grechuk’s preprint v3. The two constructions below have partial coverage.</p>
@@ -210,6 +217,7 @@
         <h2>Status and checks</h2>
         <p>The five-variable case remains open here. This version is a preprint for scrutiny. It has no full formal verification. The v1.5 Python script checks Section 12 arithmetic, inverse examples and vanishing parameters using the standard library. It does not establish strong approximation or completeness. The new argument awaits independent review.</p>
         <p>This work continues the study of the <a href="../four-cubes/index.html">four-cube equation</a>. OpenAI ChatGPT and Codex were used extensively in developing arguments, especially the specialization and seven-variable norm arguments, and in literature searches, checks and drafting. This collaboration also covered the direct construction in Section 8.</p>
+        <p>Archive v1.20 · <a href="multicubes-v1.20-en.pdf">Paper</a> · <a href="multicubes-v1.20-en.tex">Source</a> · <a href="multicubes-v1.20.bib">BibTeX</a></p>
         <p>Archive v1.19 · <a href="multicubes-v1.19-en.pdf">Paper</a> · <a href="multicubes-v1.19-en.tex">Source</a> · <a href="multicubes-v1.19.bib">BibTeX</a></p>
         <p>Archive v1.18 · <a href="multicubes-v1.18-en.pdf">Paper</a> · <a href="multicubes-v1.18-en.tex">Source</a> · <a href="multicubes-v1.18.bib">BibTeX</a></p>
         <p>Archive v1.17 · <a href="multicubes-v1.17-en.pdf">Paper</a> · <a href="multicubes-v1.17-en.tex">Source</a> · <a href="multicubes-v1.17.bib">BibTeX</a></p>
