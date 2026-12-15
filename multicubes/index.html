@@ -18,15 +18,23 @@
   <main class="shell">
     <article class="reading">
       <h1>Polynomial parametrizations of zero sums of cubes in six or more variables</h1>
-      <p class="meta">Wang Mite · Preprint v1.21 · <time datetime="2026-12-15">15 December 2026</time></p>
+      <p class="meta">Wang Mite · Preprint v1.22 · <time datetime="2026-12-15">15 December 2026</time></p>
       <p class="equation">x₁³ + ⋯ + xₙ³ = 0 &nbsp; (n ≥ 6)</p>
       <ul class="resources">
-        <li><a href="multicubes-v1.21-en.pdf">Paper · PDF</a></li>
-        <li><a href="multicubes-v1.21-en.tex">LaTeX source</a></li>
-        <li><a href="multicubes-v1.21.bib">BibTeX</a></li>
+        <li><a href="multicubes-v1.22-en.pdf">Paper · PDF</a></li>
+        <li><a href="multicubes-v1.22-en.tex">LaTeX source</a></li>
+        <li><a href="multicubes-v1.22.bib">BibTeX</a></li>
         <li><a href="multicubes-verify-v1.5.py">Section 12 · Python verifier</a></li>
         <li><a href="multicubes-checks-v1.5.txt">Run log</a></li>
       </ul>
+      <section>
+        <h2>v1.22 · Prime values for six cubes and missed primitive points for seven</h2>
+        <p><strong>Seven cubes.</strong> The <a href="norm/?lang=en&amp;n=7">new seventeen-input map</a> produces (32350757, −32350756, −64701522, 64701523, −32350763, 32350758, 579). Neither family of Sections 31–32 with fixed final divisor 12 reaches this point, even after arbitrary permutations. The calculator lists the exclusion test for each of the 105 matchings.</p>
+        <p><a href="multicubes-v1.22-en.pdf#page=122">Theorem 68</a> proves that the primitive points obtained by the new map and missed by both earlier families are Zariski dense. Any polynomial vanishing on all of them vanishes on the full cubic. This leaves the question of covering every integer point open for these formulas.</p>
+        <p><strong>Six cubes.</strong> <a href="multicubes-v1.22-en.pdf#page=116">Theorem 64</a> reduces the required auxiliary construction to large primes with prescribed projective residues on one surface. Each nontrivial coprime block uses one corrective prime. The full list generating the required primes is not supplied. <a href="norm/?lang=en&amp;n=6">The 27-input map of Proposition 65</a> illustrates the correction for moduli which cannot be signed norms in the specified order.</p>
+        <p><strong>Independent finite polynomial coverage still starts at eight variables.</strong> Both new formulas give partial families. This preprint awaits independent review.</p>
+        <p><a href="norm/section33-34-v1.22.zip">Sections 33–34 and offline calculator</a> · <a href="norm/checks.txt">Test log</a> · <a href="six-seven/?lang=en">Sections 30–32</a></p>
+      </section>
       <section>
         <h2>v1.21 · Varying the initial singleton in seven variables</h2>
         <p>The direct tangent in Section 31 uses three pairs and a single entry of the form z = z₀ + dr. Can finitely many choices of z₀ suffice? <a href="multicubes-v1.21-en.pdf#page=114">Theorem 63</a> exhibits infinitely many primitive points missed with bounded final divisors, even allowing every order and arbitrary initial triples.</p>
@@ -217,6 +225,7 @@
         <h2>Status and checks</h2>
         <p>The five-variable case remains open here. This version is a preprint for scrutiny. It has no full formal verification. The v1.5 Python script checks Section 12 arithmetic, inverse examples and vanishing parameters using the standard library. It does not establish strong approximation or completeness. The new argument awaits independent review.</p>
         <p>This work continues the study of the <a href="../four-cubes/index.html">four-cube equation</a>. OpenAI ChatGPT and Codex were used extensively in developing arguments, especially the specialization and seven-variable norm arguments, and in literature searches, checks and drafting. This collaboration also covered the direct construction in Section 8.</p>
+        <p>Archive v1.21 · <a href="multicubes-v1.21-en.pdf">Paper</a> · <a href="multicubes-v1.21-en.tex">Source</a> · <a href="multicubes-v1.21.bib">BibTeX</a></p>
         <p>Archive v1.20 · <a href="multicubes-v1.20-en.pdf">Paper</a> · <a href="multicubes-v1.20-en.tex">Source</a> · <a href="multicubes-v1.20.bib">BibTeX</a></p>
         <p>Archive v1.19 · <a href="multicubes-v1.19-en.pdf">Paper</a> · <a href="multicubes-v1.19-en.tex">Source</a> · <a href="multicubes-v1.19.bib">BibTeX</a></p>
         <p>Archive v1.18 · <a href="multicubes-v1.18-en.pdf">Paper</a> · <a href="multicubes-v1.18-en.tex">Source</a> · <a href="multicubes-v1.18.bib">BibTeX</a></p>

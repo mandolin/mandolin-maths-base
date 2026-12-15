@@ -1,0 +1,14 @@
+Sextic, six homogeneous seeds, dilation identity, gradient and rescaling verified symbolically.
+108 valuation checks. Corrected norms through exponent 20, non-norm residues, adjusted rows and demo verified.
+150 trials of each general formula, q=0, D=0, 15 independent SymPy matrix checks and all 44 input perturbations passed.
+Gram identity, ten numerical reductions, 1000 free tests, 500 fixed labels evaluations and d=0 tests passed.
+The numerical reductions do not give a full list of polynomial scalar generators.
+201 members of a fixed 17-input map with odd singleton, including the all-zero input.
+Odd singleton obstruction: 60 parity exclusions, 44 single valuation exclusions, 1 double valuation exclusion.
+Witness (32350757, -32350756, -64701522, 64701523, -32350763, 32350758, 579) 
+Period 219198746234203593833262633926846184251306602596563663974586492807395761644143803204075
+21 examples on the primitive slice with both weights and pair sums varying. All congruences and gcds passed.
+zh 6 47 Python/JS exact vector checks, presets and error recovery passed.
+zh 7 37 Python/JS exact vector checks, presets and error recovery passed.
+en 6 47 Python/JS exact vector checks, presets and error recovery passed.
+en 7 37 Python/JS exact vector checks, presets and error recovery passed.
