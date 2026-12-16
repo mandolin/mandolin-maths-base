@@ -1,0 +1,219 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=24mm,bottom=24mm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,xcolor,fancyhdr,microtype}
+\definecolor{ink}{HTML}{163D46}\definecolor{sea}{HTML}{006B61}
+\usepackage[colorlinks=true,linkcolor=sea,urlcolor=sea,citecolor=sea,pdftitle={Sums of cubes with two prescribed factors},pdfauthor={Wang Mite}]{hyperref}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{ink}Wang Mite \quad / \quad Ordered factors}
+\fancyhead[R]{\small\color{sea}Site preprint v1.0 \quad 16 December 2026}
+\fancyfoot[C]{\small\thepage}
+\newcommand{\Z}{\mathbb Z}\newcommand{\F}{\mathbb F}
+\newcommand{\ord}{\operatorname{ord}}\newcommand{\ds}{\displaystyle}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newcommand{\sect}[1]{\section*{\color{ink}#1}}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries\color{ink} Sums of cubes with two prescribed factors}\\[7pt]
+{\large Wang Mite}\\[5pt]
+{\small\color{sea}Companion preprint \quad $\cdot$ \quad Explicit maps and inverse algorithms}
+\end{center}
+\textbf{Abstract.} The general finite-cover theorem is due to Bogdan Grechuk
+\cite[Theorem B and Corollary 1.2]{g}. We specialize it to sums of cubes and give concrete polynomial maps, recovery algorithms and a calculator. Our finite constructions use $4,10,19,18$ free integers for $1,2,4,5$ cubes respectively, and $3n+11$ for $n\ge6$. For three cubes our implementation has an unbounded residue index in general. We isolate a subcase where only finitely many indices are needed. All claims concern ordered integer outputs. The five-entry proof uses a finite computation.
+
+\sect{1 \quad Which assertion is already known?}
+Grechuk's result applies to $\kappa z\prod_i x_i^{e_i}=F(\mathbf t)$ in independent variables, with $\kappa$ a fixed nonzero integer. When all $e_i=1$, it allows every fixed integer polynomial $F$. The following substitution is ours. Take $\kappa=r=e_1=1$, $z=M$, $x_1=N$ and $F=C_n$ with
+\[
+ C_n(X)=\sum_{i=1}^n X_i^3,\qquad B(U,V)=\sum_i U_i^2 V_i.
+\]
+Thus the existence of a finite union of integer polynomial families for \emph{every fixed} $n$ already follows, including $n=3$. The contribution here is the explicit specialization, its inverse and an implementation. The construction for $n\ge6$ uses the local theorem of \cite[\S17]{m}. The four-entry seed uses the cubic map of \cite{w}. We make no minimality claim.
+
+\textbf{Convention.} A chart has fixed indices and free integer inputs. All forward divisions below are exact divisions of fixed coefficients or are removed in the polynomial ring. Computations on a target, including factorization, are allowed in the inverse. The calculator uses a numerical size limit $n\le120$ only for its interface.
+
+\textbf{A reversible move.} Write $\mathbf1$ for the vector of ones. At the end choose a fixed $j\in\{0,1\}$ and send $(Y,A,N)$ to
+\[
+ X=Y+jN\mathbf1,\qquad M=A+j\sum_i(Y_i^2+Y_iX_i+X_i^2),\qquad N=N.
+\]
+Telescoping gives $C(X)=MN$ whenever $C(Y)=AN$. The inverse uses $-j$. Take $j=0$ when $M\ne0$. When $M=0$ and $(X,N)\ne0$, take $j=1$. Then $A$ is strictly negative since $s^2+st+t^2$ is positive definite. This covers even $M=N=0$, $X\ne0$, without exchanging the factors. The all-zero tuple is immediate from the maps below.
+
+For example $(3,4,5,-6)$ with two zero factors gives $Y=X$, $A=-258$ and $N=0$. Reversing the move restores both zeros. Requiring two output polynomials to vanish would impose additional constraints. This inverse therefore gives no general free parametrization of the zero section.
+
+\newpage
+\sect{2 \quad Three content parameters and a common formula}
+Assume $A\ne0$, $Y\ne0$. Write $d=\gcd_i Y_i>0$. Prepare
+\[
+ r=\gcd(A,d^3),\quad d_1=\gcd(d,r),\quad d_2=\gcd(d,r/d_1),\quad d_3=r/(d_1d_2).
+\]
+At each prime distribute the order of $r$ successively into three slots of capacity $\ord_p d$. Thus $d_3\mid d_2\mid d_1\mid d$. Take $b=d_1/d_2$, $c=d_2/d_3$, $D=d_3$. In the forward direction these are three free inputs, with
+\[
+ a=bcD,\qquad r=bc^2D^3,\qquad q=b^2c,\qquad a^3=rq.
+\]
+In recovery $a=d_1$. Put $Z=Y/a$, $m=A/r$. Then $q C(Z)=mN$. If $p\mid m$ all three slots for $p$ are full, so $p\nmid q$ and at least one $Z_i$ is a unit at $p$. Thus $m\mid C(Z)$ and $\gcd(m,Z_1,\ldots,Z_n)=1$. This local primitivity saves one input compared with extracting all of $d$. Once a map hits $(Z,m)$ with $C(Z)=mJ$, use
+\[
+                 (Y,A,N)=(aZ,rm,qJ).
+\]
+Equality of $Y,A$ forces the prescribed $N$ because $A\ne0$. Zero $Y$ with nonzero $A$ forces $N=0$ and can use $a=r=q=1$, $m=A$, $Z=0$.
+
+\textbf{Seed condition for $n\ge4$.} Suppose a finite collection of polynomial maps $U$ has $C(U)=0$ identically and attains every class $P\bmod L$ with
+\[
+ L\ge1,\qquad \gcd(L,P_1,\ldots,P_n)=1,\quad L\gcd(3,L)\mid C(P). \tag{1}
+\]
+Take $H$ and $n$ integers $w_i$ freely. For $V$ in the table write $E=B(U,V)+hB(V,U)$.
+\[
+ \begin{array}{c|c|c|c|c}
+ \text{row}& m& h& V & J\\\hline
+ 1&H&H&w&3E+h^2 C(V)\\
+ 3&3H&H&(w_1,\ldots,w_{n-1},3w_n-\sum_{i<n}w_i)&E+h^2 C(V)/3\\
+ 9&9H&3H&w&E+3H^2 C(V)
+ \end{array}
+\]
+Set $Z=U+hV$. Expansion gives $C(Z)=mJ$. In row 3 compute $C(V)/3=9w_n^3-\sum_i s_iV_i(s_i+V_i)$ with $s_i=\sum_{k<i}V_k$. This is coefficientwise integral. All rows allow $H=0$ in the forward direction.
+
+\textbf{Inverse.} Use rows 1, 3, 9 according as $3\nmid m$, $3\parallel m$, $9\mid m$. With $h=m/\gcd(3,m)$ the vector $Z$ meets (1) at $L=|h|$. Choose a seed and recover $V=(Z-U)/h$. In row 3, $3\nmid h$ and $C(Z)\equiv C(U)\equiv0\bmod3$ force $3\mid\sum V_i$. Hence $w_n=\sum V_i/3$ is integral. For $Y=0$ use row 1, $U=w=0$, $H=A$. The seed count increases by $n+4$. All shifts, row numbers and permutations are fixed indices.
+
+\newpage
+\sect{3 \quad Four entries, including bad reductions}
+For $T=(a,b,c)$ put $P=a^2+ab+b^2$, $Q=P-3c(a+b-c)$ and
+\[
+ F(T)=Q(a,c,-b,-c)+P(c,c-a,-c,b-c).
+\]
+Direct expansion gives $C_4(F)=0$. We use the cubic form underlying \cite{w}. Take three free pairs $(r_i,s_i)$ with $d_i=r_i^2+r_i s_i+s_i^2$, write $D=d_1d_2d_3$, $E_i=\prod_{j\ne i}d_j$, and form
+\[
+ L_1=(r_1,s_1,0),\quad L_2=(r_2,s_2,r_2+s_2),\quad L_3=(r_3,r_3,-s_3),\quad W=\sum E_iL_i.
+\]
+With three further inputs $Z'$ and two scalars $t,k$, take $U=k F(DZ'+tW)/D$ and undo a cyclic ordering of the last three coordinates. This is polynomial. Indeed $F(L_i)=d_i K_i$ where the three $K_i$ are, in the corresponding pair,
+\[
+ (r,-r,-s,s),\quad(2r+s,r+2s,-r-2s,-2r-s),\quad 3(r,-r-s,-r,r+s).
+\]
+Remove $D$ before evaluation. Pure terms use $E_i^3d_i/D=E_i^2$, mixed terms use $E_i^2E_j/D=E_i d_l$ for distinct $i,j,l$, and $E_1E_2E_3/D=D$. Terms involving $Z'$ already contain $D$. The identity persists even when $D=0$.
+
+\textbf{Local recovery.} Given (1), work at each $p^e\parallel L$. When $3\mid L$ order $(x,y,z,w)$ so $3\mid x+y$ and $3\nmid x+z$. This is possible cyclically since the cubes modulo 9 are $0,\pm1$ and the signs balance. Keep this same order at every prime. A unit coordinate lifts the point to an exact $p$-adic zero by successive corrections at precision $p^i$. The change divided by $p^i$ has linear coefficient $3x_j^2$ modulo $p$, using $3p^i$ and $x_j^2$ at $p=3$.
+
+Set $u=x+z$, $v=-y-w$, $H=u^2+uv+v^2$, $A=(u+v)x-vy$, $G=vx+uy$, $T_0=(A,A-H,G)$. Direct multiplication gives $uP(T_0)=vQ(T_0)$ on the cubic when $H\ne0$: the vector $u(a,c,-b,-c)+v(c,c-a,-c,b-c)$ at $T_0$ is $H(x,y,z,w)$, and its cube sum is $H(a-b)(uP-vQ)$. Thus $F(T_0)$ points along the target wherever nonzero. One can demand $H F_j(T_0)\ne0$ for the chosen unit slot $j$. These are nonzero functions on the irreducible cubic (test $(3,4,5,-6)$). Projecting away the unit slot, the product over the three possible roots of its cubic is a nonzero polynomial in the three free coordinates. Thus it cannot vanish on an entire open box. Enumerating lifts to increasing precision suffices. In particular the product has degree at most 24, so 25 successive translates by $p^e$ per free coordinate suffice in characteristic zero.
+
+Divide $T_0$ by its common $p$-power to get primitive $T=(a,b,c)$, and let $p^s$ be the content of $F(T)$. At 3, $u\equiv v\not\equiv0\bmod3$ gives $\ord_3 H=1$, $3\mid A,G$. Hence $a-b$ and $P$ are units, so $s=0$.
+
+\newpage
+\sect{4 \quad Removing the local content}
+If $s=0$, use $d_i=1$ from pairs $(1,0)$, $t=0$, $Z'=T$ and scale by a unit $k$. Otherwise $p\ne3$. The two pair sums of $F$ are $(a-b)Q$ and $-(a-b)P$. We show $T\equiv L_i\bmod p^s$ for some $i$, with $p^s\mid d_i$.
+
+If $a-b$ is a unit then $P,Q\equiv0\bmod p^s$. Thus $p^s\mid c(a+b-c)$. Both factors cannot vanish modulo $p$, since that would force $a=b=c=0$ there. Take the first or second pair $(a,b)$ accordingly. Otherwise at least one of $P,Q$ is a unit, by reduction at $a=b$ and primitivity. Then $p^s\mid a-b$. Setting $b=a$ gives the first two entries $3(a^2-ac+c^2)(a,c-a)$. One of $a,c-a$ is a unit. Use pair three $(a,-c)$.
+
+In each case $2r_i+s_i$ is a unit, since a primitive zero of the norm modulo $p\ne3$ cannot have $2r_i+s_i=0$ there. Add $p^s$ to $r_i$ if necessary to make $\ord_p d_i=s$. Use $(1,0)$ in the other two slots, so $W\equiv T\bmod D$ locally. Put $t=1$, $Z'=(T-W)/D$. The primitive vector $F(T)/D$ is a unit multiple of the lifted point. Choose $k$ to undo this unit. Reduction of all eleven inputs and the Chinese remainder theorem now give (1). In the algorithm one retains at least $e$ digits after both content divisions. Nonvanishing on the open box proves termination. A faster attempt with fewer digits may always be accepted after checking the output directly.
+
+\textbf{Six or more entries.} We specify the dependency on the existing local theorem. Using weights $v=(v_1,v_2,v_3)$, a skew $3$-by-$3$ matrix $K$, three first entries and $n-6$ singletons, set the three pair sums of $X$ to $K(v_1^2,v_2^2,v_3^2)^t$. Put
+\[
+ V=(v_1,-v_1,v_2,-v_2,v_3,-v_3,0,\ldots,0),\qquad
+ \Phi=3B(X,V)X-C(X)V.
+\]
+Since $B(V,X)=C(V)=0$, this gives $C(\Phi)=0$. Define $T_A X=B(A,X)X-B(X,A)A$. For $C(A)=0$,
+\[
+ C(T_A X)=B(A,X)^3C(X),\qquad T_A(T_A X)=B(A,X)^3X.
+\]
+With two independent blocks take $J=T_{\Phi_1}\Phi_2$. Theorem 32 of \cite[\S17]{m} gives a local multiple of every primitive zero with valuation at most 14 at 2 and 3 and zero elsewhere. Thus use
+\[
+ U=g\{J(b)/d+[J(b+dz)-J(b)]/d\},\quad d\mid 6^{14},\ d>0.
+\]
+Here $b$ is a fixed centered residue vector modulo $d$ with $d\mid J(b)$ componentwise. The second quotient is expanded by multiplication of pairs $(a,x)(b,y)=(ab,ay+bx+dxy)$. Use $d$ equal to the product of local content powers at the primes of $L$. Match the raw inputs modulo $p^{e+\ord_p d}$, then choose $g$ to undo the unit in $J/d$ at each prime. This proves (1) by the cited theorem. The $2n+7$ inputs give $3n+11$ after Section 2. The calculator reuses the existing local tables and inverse from the \href{https://mandolin.github.io/mandolin-maths-base/multicubes/product/}{earlier product calculator}.
+
+\newpage
+\sect{5 \quad A five-entry seed}
+Here the coordinates are numbered $0$ to $4$. For a permutation $I$ write $X[I]=(X_{I_i})_i$. Set
+\[
+\begin{aligned}
+ x&=1+2u,\quad y=36x^2v^3,\quad Z=(6xv,u+y,u+1-y,-u-1-y,-u+y),\\
+ A_b&=(0,1,-1,b,-b),\qquad H_k=(1,0,k,-1,-k),\\
+ f(u,v,b,k)&=T_{A_b}T_{H_k} Z,\quad \pi=(2,0,3,4,1),\\
+ J(\alpha,\beta)&=T_{f(\alpha)[\pi]} f(\beta),\quad e=(0,0,0,0,0,0,0,-1),\quad
+ \nu(z,t)=J(e+tz)/t .
+\end{aligned}
+\]
+The last four entries of $Z$ have sum zero and their three sums on pairs $(1,2),(1,4),(2,4)$ are $x,2y,1$. Hence $C(Z)=0$. Since $J(e)=0$, remove $t$ by pair multiplication as in Section 4, including at $t=0$. Then $C(\nu)=0$. Return $U$ with $U[I]=\nu$ for one of
+\[
+ (0,4,3,1,2),\quad(1,3,0,2,4),\quad(2,0,4,1,3),\quad(3,2,4,0,1),\quad(4,1,3,2,0).
+\]
+
+\textbf{Local test.} Lift as in Section 3. Denote the permuted point by $P$. Seek $\alpha,b$ such that, with $A=f(\alpha)[\pi]$, $Q=T_A P$ and $U'=T_{A_b}Q$, the two factors $B(A,P)$ and $B(A_b,Q)$ are units. Write $U'$ as $U$ temporarily, and put
+\[
+ S=\sum U_i,\quad a=U_0+U_3,\quad c=U_2+U_4,\quad j=S-U_0,\quad W=2(S-a)-c .
+\]
+Require $cj$ to be a unit and the following quadratic to have a nonzero simple root modulo $p$ with $a+ck^2$ a unit:
+\[
+ X^2-WX+S^3/(3c)=0,\qquad k=(X-U_1-U_2)/j. \tag{2}
+\]
+At $p=2,3$, $p\mid S$, so use $X=W$ modulo $p$. Lift by the simple-root rule.
+Then $Z'=U+jH_k=(S,U_1,X-U_1,a-S,c-X+U_1)$ has last four entries of sum zero and sums $X,W-X,c$ on those same pairs. Equation (2) gives $C(Z')=0$, hence $T_{H_k}U=(a+ck^2)Z'$ by expansion and $j$ a unit. The three pair sums give
+\[
+ Z'=cZ\left((X/c-1)/2,S/(6X)\right).
+\]
+Both inputs are integral locally, also at 2 and 3. Applying the identity for $T^2$ twice shows that with these inputs and $b,k$ in $\beta$, $J(\alpha,\beta)=\lambda P$ for a unit $\lambda$. Take $t=\lambda$, $z=((\alpha,\beta)-e)/\lambda$ and combine by Chinese remaindering.
+
+\textbf{Finite part.} At 2 and 3 normalize the first nonzero coordinate to one and impose $C=0$ modulo 2 and 9 respectively. These yield 15 and 25 projective classes. The supplied \texttt{verify5.py} tests all 375 pairs for a common permutation, then tests every projective zero for each prime from 5 to 71 in fixed order. All $1\,651\,446$ latter tests pass. For each point at primes above 3 try $\alpha$ in $(0,1,-1,2,-2)^4$ and all $b$ modulo $p$, testing both roots. For 2 and 3 use all field inputs. Scaling preserves the test. The numerical proof stops here.
+
+\newpage
+\sect{6 \quad Five entries at primes at least 73}
+On the smooth projective cubic $C=0$ take the open $\Omega$ where the total sum is nonzero, normalize it to one and write the point as $Y=(x,y,z,u,v)$. Put
+\[
+ a=y+z,\quad b=u+v,\quad J_0=a(y-z)^2+b(u-v)^2=-(4x^3+a^3+b^3)/3 .
+\]
+Require $ab(a+b)J_0(J_0-ab(a+b))\ne0$.
+
+\textbf{The second center.} For any $Q$ in this open use its normalized representative $Y$. Vary the intermediate point on the smooth conic
+\[
+ ad^2+bg^2=J_0,\qquad U=(x,(a+d)/2,(a-d)/2,(b+g)/2,(b-g)/2).
+\]
+When $d\ne y-z$, $U-Y$ is a nonzero multiple of $A_\ell$ for some $\ell$. Then $B(U-Y,Y)\ne0$. Otherwise the change in the two differences is isotropic for $\langle a,b\rangle$ and orthogonal to a vector of nonzero norm, which is impossible in dimension two. Hence $T_{A_\ell}Y$ is proportional to $U$ with nonzero multiplier. The remaining tests are unchanged under scaling.
+
+Here $S=1$, $j=a+b$, $2c=a+b-d-g$. Use the discriminant $\Delta=W^2-4/(3c)$ of (2). At $c=0$ one has $(a+b)(d-b)^2+ab(a+b)=J_0$, giving two distinct simple zeros of $c$, thus simple poles of $\Delta$. At the two geometric points at infinity $c$ has simple poles since $a+b\ne0$ and $W$ has at most simple poles. Any poles of $\Delta$ there are double. Its pole degree is at most six. Its simple poles show that the double cover $q^2=\Delta$ is geometrically irreducible. There are at most eight branch points, so Riemann--Hurwitz bounds the genus of its smooth model by three.
+
+The Hasse--Weil bound \cite[Theorem 3.12]{s} gives at least $p+1-6\sqrt p>20$ rational points. At most $4,2,6,4,4$ points respectively lie at infinity, over $c=0$, over $\Delta=0$ (counting multiplicities downstairs), or on $d=y-z$, $U_2=U_4$. At a remaining point the two roots $X_\pm=(W\pm q)/2$ are distinct and nonzero. For the corresponding $k_\pm$ the difference of the two tests $a_0+ck_\pm^2$, $a_0=U_0+U_3$, is $cq(U_4-U_2)/j^2\ne0$. This proves the second-center test, and in particular $f$ attains every direction in $\Omega$.
+
+\textbf{The first center.} Excluding the zeros of the defining product of degree at most nine in $(a,b)$ leaves at least $p^2-9p$ pairs. Each conic has at least $p-1$ affine points. Seek $A$ in the permuted open $\Omega[\pi]$ with $B(A,P)B(P,A)\ne0$ and $T_A P\in\Omega$. A nonidentically zero degree-$r$ form on the cubic cuts out at most $3rp^3/(p-1)$ projective points by the affine cone degree bound. Indeed an affine variety of dimension $d$ and degree $D$ has at most $Dp^d$ points, by slicing each geometric component by a nonconstant coordinate and induction. The two polar conditions cost degree three. On $B(P,A)\ne0$ the map $[A]\mapsto[T_A P]=[T_P A]$ is injective by $T_P^2$, and the complement of $\Omega$ costs degree ten. The inequality $(p^2-9p)(p-1)>39p^3/(p-1)$ leaves an admissible center. This finishes (1).
+
+\newpage
+\sect{7 \quad One, two and three entries}
+\textbf{One.} With Section 2's $a,r,q$ and a free $t$ return $(at,r,qt^3)$. For $X\ne0$ use $d=|X|$, $A=M$ in the content split. Here $M/r=\pm1$. Multiply $b$ by this sign and take $t=X/a$ with the resulting signed $a$. For $X=0$ use $(b,c,D,t)=(M,1,1,0)$ when $M\ne0$ and $(1,N,0,1)$ otherwise.
+
+\textbf{Two.} Use $Q(x,y)=x^2-xy+y^2$, $E=(r',s')$, $d=Q(E)$, $\epsilon=1$ or 3, $v=\epsilon v_0$, $K=tE+dW$. Take
+\[
+ m=\epsilon dv,\qquad Z=d(l,-l)+vK,\qquad
+ J=(K_1+K_2)\left[\frac{3}{\epsilon}(dl^2+vl(K_1-K_2))+\epsilon v_0^2 R\right],
+\]
+where $R=t^2+t(Q(E+W)-Q(E)-Q(W))+dQ(W)$. Since $Q(K)=dR$, multiplication gives $C_2(Z)=mJ$. This uses seven inputs beyond the content parameters.
+
+Given $(Z,m)$ from Section 2, take $\epsilon=3$ if $9\mid m$ and 1 otherwise. Set $h=m/\epsilon$, $v=\operatorname{sgn}(h)\gcd(h,Z_1+Z_2)$, $d=h/v$. At a prime dividing $m$ the sum and $Q$ cannot both vanish except at 3. There, when $3\mid m$, the sum is divisible by 3 and $Q=(Z_1+Z_2)^2-3Z_1Z_2$ has order exactly one. Consequently $\epsilon\mid v$, $\gcd(v,d)=1$, $d\mid Q(Z)$, $3\nmid d$.
+
+Choose $E$ of norm $d$ parallel to $Z$ modulo $d$. For $d=1$ take $(1,0)$. Otherwise $Z_2$ is invertible modulo $d$. The lattice $x\equiv Z_1Z_2^{-1}y\bmod d$ has determinant $d$ and all norms divisible by $d$. Reduce its basis $E,F$ by subtracting nearest multiples and swapping until $Q(E)\le Q(F)$ and the absolute polar product is at most $Q(E)$. Strict decreases of the sum of the norms give termination. The discriminant identity gives $3d^2\ge3Q(E)^2$, so $Q(E)=d$. Also $E_2$ is invertible modulo $d$: if a prime of $d$ divides both entries of $E$, then in the basis of the lattice given by $E$ and its rotation $( -E_2,E_1-E_2)$ every vector would be divisible by it. Their determinant is $d$. Solve $dl\equiv Z_1\bmod v$, $vt E_2\equiv Z_2\bmod d$. The residual vector is divisible by $dv$, yielding $W$. At $Z=0$ use $E=(1,0),v_0=m$, $\epsilon=1$ and all other pair inputs zero.
+
+\textbf{Three, a general indexed construction.} Fix a nonzero signed modulus $m$ and a centered primitive residue $R$ with $m\mid C_3(R)$. With $t,w$ free put
+\[
+ Z=tR+mw,\qquad J=t^3[C_3(R)/m]+3t^2B(R,w)+3tm B(w,R)+m^2 C_3(w).
+\]
+For each prime power of $|m|$ take $t$ congruent to the first unit coordinate of $Z$, combine, and center $R=t^{-1}Z\bmod |m|$. Then recover $w$. At $|m|=1$ take $R=0$. When $Y=0$ use $t=w=0$ with the centered residue of $(1,-1,0)$, and for the all-zero target take $m=1$ and $b=0$. This is an effective cover with seven free integers per chart and an unbounded index.
+
+\newpage
+\sect{8 \quad Three entries with a smaller residue index}
+Each full prime power $p^e$ of $|m|$ dividing at least one $Z_i$ is assigned to one such slot $i$. Let $d_1,d_2,d_3$ be the three products and $d_0$ the remaining factor. Assign the sign of $m$ to $d_1$ if any prime power is assigned, otherwise use Section 7 directly. Only $d_0$ will remain a modulus index.
+
+For each $i>0$ take the two-entry formula for the other coordinates with $W=0$, inserting a zero at $i$. It outputs $(U_i,d_i,Q_i)$ with $C(U_i)=d_i Q_i$. For slot zero take $U_0=tR$, $Q_0=t^3[C(R)/d_0]$ as in Section 7. Combine two blocks by
+\[
+ (A,D,Q),(V,d,J)\ \longmapsto\
+ (dA+DV,\ Dd,\ d^2Q+D^2J+3dB(A,V)+3DB(V,A)).
+\]
+Cube expansion verifies this identity even at zero factors. After all four blocks write the result $(A,m,Q)$. Normally return $Z=A+mw$, $J=Q+3B(A,w)+3mB(w,A)+m^2C(w)$. If a pair uses $\epsilon=3$, then $m=9T$ identically, with $T$ obtained by dropping that fixed 9 from the corresponding factor. Put $h=3T$ and return
+\[
+ Z=A+hw,\qquad J=Q+B(A,w)+hB(w,A)+3T^2 C(w).
+\]
+
+\textbf{Recovery.} In each block use the target scaled by $(m/d_i)^{-1}\bmod |d_i|$. The pair inverse without $W$ achieves those coordinates modulo $|d_i|/\epsilon_i$. The inserted zero is valid even modulo $|d_i|$. At most one block requires $\epsilon_i=3$. The indexed block achieves the required residues modulo $|d_0|$. Pairwise coprimality gives exactly the precision needed for the final correction $w$. This uses $3+3\cdot5+1+3=22$ free integers. The subcase $d_0=1$ has a fixed finite list of indices. For example $4^3+21^3+5^3=30\cdot315$ assigns $2,3,5$ to distinct positions. If no slot can absorb a prime power, it stays in $d_0$. We have no uniform bound on that index for the full three-entry procedure.
+
+\textbf{Verification and status.} This is a site preprint, pending independent review. The calculator checks the cube identity and every ordered output after inversion. The companion program \texttt{check.js} includes zero and negative factors and prime powers. Its bounded tests are separate from the finite verification in Section 5. ChatGPT and Codex assisted in the derivations, drafting and tests.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\bibitem{g} B. Grechuk, \href{https://hexagonmath.org/pdf/2610.00569v3\#page=3}{Polynomial parametrizations for two classes of Diophantine equations}, 2610.00569v3, p. 3.
+\bibitem{w} W. Mite, \href{https://hexagonmath.org/pdf/2612.00824v1}{A complete integer polynomial parametrization of the four-cube equation}, 2612.00824v1.
+\bibitem{m} W. Mite, \href{https://mandolin.github.io/mandolin-maths-base/multicubes/multicubes-v1.27-en.pdf}{Polynomial parametrizations of zero sums of cubes in six or more variables}, v1.27, \S17 and \href{https://mandolin.github.io/mandolin-maths-base/multicubes/product/section17-v1.11.zip}{local verification files}.
+\bibitem{s} M. Stoll, \href{https://www.mathe2.uni-bayreuth.de/stoll/teaching/ArithHypKurven-SS2019/Skript-ArithHypCurves-pub-screen.pdf\#page=15}{Arithmetic of hyperelliptic curves}, 2019, Theorem 3.12.
+\end{thebibliography}
+\endgroup
+\end{document}
