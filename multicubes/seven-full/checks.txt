@@ -1,0 +1,42 @@
+Fixed divisor 331776 primitive ordered point (-9196, 11642, -1682, -10724, -3757, 7885, 852) sum 0
+Arithmetic circuit length 1893
+0 G i j m 1 1 1 1 d H signs 1 1 1 1 max digits 10
+1 G i j m 0 0 0 0 d H signs 0 0 1 1 max digits 1
+2 G i j m 5 3 7 -11 d H signs -1 8 -1 1 max digits 785
+3 G i j m 5 3 7 -11 d H signs 1 -8 1 -1 max digits 380
+4 G i j m 5 3 7 -11 d H signs -1 -8 -1 -1 max digits 686
+5 G i j m 5 3 7 -11 d H signs 8 8 1 1 max digits 791
+6 G i j m 5 3 7 -11 d H signs -1 -8 -1 -1 max digits 740
+7 G i j m 5 3 7 -11 d H signs 1 -8 1 -1 max digits 808
+8 G i j m 5 3 7 -11 d H signs -1 8 -1 1 max digits 695
+9 G i j m 5 3 7 -11 d H signs 1 -8 1 -1 max digits 1
+10 G i j m 5 3 7 -11 d H signs -1 -8 -1 -1 max digits 746
+11 G i j m 5 3 7 -11 d H signs 8 8 1 1 max digits 486
+12 G i j m 5 3 7 -11 d H signs -2 -8 -1 -1 max digits 773
+13 G i j m 5 3 7 -11 d H signs 1 -8 1 -1 max digits 1
+14 G i j m 0 1 1 1 d H signs 1 1 1 1 max digits 83
+15 G i j m 1 0 1 1 d H signs 1 1 1 1 max digits 73
+16 G i j m 1 1 0 1 d H signs 1 1 1 1 max digits 69
+17 G i j m 1 1 1 0 d H signs 1 1 1 1 max digits 89
+18 G i j m 1 1 1 1 d H signs 1 0 1 1 max digits 133
+19 G i j m 1 1 1 1 d H signs 0 1 1 1 max digits 30
+20 G i j m 2 -1 2 1 d H signs -4294836225 1 1 1 max digits 678
+21 G i j m 2 -1 2 1 d H signs 51408895 -1 1 1 max digits 1060
+22 cases, 16 checked against integer quotients, 6 singular (at least one of G,i,j,m,H is zero), 19 nonzero outputs.
+All monic remainders, determinant identities, cubic identities and the fixed-label replay passed.
+Finite checks of the implementation only. They do not verify the global recovery argument.
+
+zh OK, simulated DOM. 411 fields, scale, invalid label, JSON replay, list of 105 exclusions, pair and zero.
+en OK, simulated DOM. 411 fields, scale, invalid label, JSON replay, list of 105 exclusions, pair and zero.
+Python and JavaScript agree on 22 raw cases including singular cases.
+
+Explicit prime exponents in B* {2: 9717, 3: 9671, 5: 149, 7: 140, 11: 131, 13: 130, 17: 128, 19: 127, 23: 126, 29: 125, 31: 124, 37: 124, 41: 123, 43: 123, 47: 123, 53: 123, 59: 123, 61: 122, 67: 122, 71: 122, 73: 122, 79: 122, 83: 122, 89: 122, 97: 122, 101: 122, 103: 122, 107: 122, 109: 122, 113: 122, 127: 121, 131: 121, 137: 121, 139: 121, 149: 121, 151: 121, 157: 121, 163: 121, 167: 121, 173: 121, 179: 121, 181: 121, 191: 121, 193: 121, 197: 121, 199: 121}
+Hard example. New exclusions per prime [(5, 28), (7, 25), (11, 10), (13, 7), (17, 2), (19, 7), (31, 2), (41, 3), (59, 4), (97, 4), (131, 1), (173, 2), (269, 4), (293, 1), (347, 1), (757, 1), (9343, 2), (10639, 1)]
+105/105 matchings excluded by the local test of Section 38.
+Replay full 331776 (-9196, 11642, -1682, -10724, -3757, 7885, 852)
+Replay full 5700557764332504 (-6823, -901097, 598227, -947427, -365542, 1143630, -428888)
+Replay full 5700557764332504 (5575544, -14867190, 4752046, 12316551, -7776951, 11714261, 88699)
+Replay pair None (0, 0, 57, 0, 0, -57, 0)
+Replay pair None (0, 0, 0, 0, 0, 0, 0)
+Additional supplied raw witness replay OK.
+Tests exercise supplied hints and the first unhinted raw tuple. General termination depends on the proof.

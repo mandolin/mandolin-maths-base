@@ -18,18 +18,28 @@
   <main class="shell">
     <article class="reading">
       <h1>Polynomial parametrizations of zero sums of cubes in six or more variables</h1>
-      <p class="meta">Wang Mite · Preprint v1.26 · <time datetime="2026-12-16">16 December 2026</time></p>
+      <p class="meta">Wang Mite · Preprint v1.27 · <time datetime="2026-12-16">16 December 2026</time></p>
       <p class="equation">x₁³ + ⋯ + xₙ³ = 0 &nbsp; (n ≥ 6)</p>
       <ul class="resources">
-        <li><a href="multicubes-v1.26-en.pdf">Paper · PDF</a></li>
-        <li><a href="multicubes-v1.26-en.tex">LaTeX source</a></li>
-        <li><a href="multicubes-v1.26.bib">BibTeX</a></li>
+        <li><a href="multicubes-v1.27-en.pdf">Paper · PDF</a></li>
+        <li><a href="multicubes-v1.27-en.tex">LaTeX source</a></li>
+        <li><a href="multicubes-v1.27.bib">BibTeX</a></li>
         <li><a href="multicubes-verify-v1.5.py">Section 12 · Python verifier</a></li>
         <li><a href="multicubes-checks-v1.5.txt">Run log</a></li>
       </ul>
       <section>
+        <h2>v1.27 · Seven cubes with two pairings</h2>
+        <p><strong>This version proposes a full cover for seven cubes.</strong> <a href="multicubes-v1.27-en.pdf#page=139">Section 39, Theorem 80</a> gives a finite family of integer polynomial maps with at most 411 free integers each. Once the index is fixed, all integer inputs are allowed. The recovery argument for arbitrary integral solutions awaits independent review.</p>
+        <p><a href="seven-full/?lang=en"><strong>Seven cubes · Edit all 411 inputs</strong></a> · <a href="seven-full/section39-v1.27.zip">Source, exhaustive inverse and offline calculator</a> · <a href="seven-full/checks.txt">Checks</a></p>
+        <p>A target may lack any suitable pairing. The construction uses different pairings on intermediate points. Two secants return to the original point after separate treatment of denominator and common factors. <a href="multicubes-v1.27-en.pdf#page=145">Section 39.6</a> covers local choices and <a href="multicubes-v1.27-en.pdf#page=148">Section 39.8</a> recovers the parameters and removes the bounded multiplier.</p>
+        <p>Select 105 / 105 to reproduce the primitive solution (−6823, −901097, 598227, −947427, −365542, 1143630, −428888). The 18 primes on <a href="multicubes-v1.27-en.pdf#page=150">p. 150</a> rule out all 105 pairings required by the maps of Section 37. This illustrates the difference in scope. General coverage relies on the proof.</p>
+        <p>The page evaluates forward. The Python download includes an exhaustive inverse whose termination depends on Theorem 80, with no practical time bound. The two demonstrations use known starting tuples.</p>
+        <p>Together with <a href="multicubes-v1.27-en.pdf#page=125">Theorem 72 for six</a> and <a href="multicubes-v1.27-en.pdf#page=35">Theorem 20 for n ≥ 8</a>, the paper now proposes full constructions for each fixed n ≥ 6. The five-variable problem remains open here.</p>
+      </section>
+      <h2>Version history</h2><p>The entries below describe the scope and open questions at each release. See v1.27 above for current claims.</p>
+      <section>
         <h2>v1.26 · Seven cubes by a secant construction</h2>
-        <p><strong>The preprint gives explicit finite covers for six and each fixed n ≥ 8. General explicit coverage for seven remains open.</strong> For six, <a href="multicubes-v1.26-en.pdf#page=125">Theorem 72</a> uses at most 937 integers per map. The <a href="six-full/?lang=en">six-cube calculator</a> exposes all of them. The proofs await independent review.</p>
+        <p><strong>The preprint gives explicit finite covers for six and each fixed n ≥ 8. General explicit coverage for seven remained open in v1.26.</strong> For six, <a href="multicubes-v1.26-en.pdf#page=125">Theorem 72</a> uses at most 937 integers per map. The <a href="six-full/?lang=en">six-cube calculator</a> exposes all of them. The proofs await independent review.</p>
         <p><a href="marked/?lang=en"><strong>Seven-cube calculator · 189 inputs and a one-parameter curve</strong></a> · <a href="marked/section38-v1.26.zip">Source and offline page</a> · <a href="marked/checks.txt">Checks</a></p>
         <p>Every nonzero output in Section 37 admits pair sums Sᵢ and nonzero integral weights v with Σ Sᵢvᵢ² = 0. <a href="multicubes-v1.26-en.pdf#page=135">Section 38, Theorem 78</a> puts this pairing on an intermediate point. A secant then yields the final point. The factor e³ removed from the secant can be arbitrarily large. Dropping three zero coefficients gives a polynomial even at e = 0.</p>
         <p><a href="multicubes-v1.26-en.pdf#page=137">Proposition 79</a> exhibits a polynomial curve with infinitely many primitive points missed by every family of Section 37. On a progression, primes up to 71 rule out all 105 pairings. A separate 20-prime check handles the example t = 13.</p>
@@ -49,7 +59,7 @@
         <p><a href="six-full/?lang=en"><strong>Six-cube calculator · Edit all 937 inputs</strong></a> · <a href="six-full/section36-v1.24.zip">Source and offline version</a> · <a href="six-full/checks.txt">Checks</a></p>
         <p>In the sextic reduction of Section 33 we can restrict prime generation to sufficiently large primes congruent to 1 modulo 3 on a specified open set. Adapting Grechuk’s <a href="https://hexagonmath.org/pdf/2610.00569v3#page=34">ideal correction</a> and <a href="https://hexagonmath.org/pdf/2610.00569v3#page=52">multiplication argument</a>, we exhibit a chart by a family of elliptic curves and compute a polynomial cofactor using an integer matrix of size 48. This proof does not invoke his general simultaneous divisibility theorem.</p>
         <p>In the paper example, the modulus is 3024. A fixed divisor of 7776 yields the primitive tuple (3934205, −3937679, 396153, 424665, 283110, 19008). A second example gives a nonzero point with zero modulus. The page replays inputs. Exhaustive inversion terminates, with no practical time bound.</p>
-        <p><strong>Current scope.</strong> Explicit covers are given for six and each fixed n ≥ 8. Seven still needs explicit inner maps. Earlier version notes describe the position at the time of each release. For six see Section 36.</p>
+        <p><strong>Scope in v1.24.</strong> Explicit covers are given for six and each fixed n ≥ 8. Seven still needs explicit inner maps. Earlier version notes describe the position at the time of each release. For six see Section 36.</p>
       </section>
       <section>
         <h2>Version history · v1.23 · Unavoidable row content for seven cubes</h2>
@@ -205,6 +215,7 @@
       <section>
         <h2>Online calculators</h2>
         <ul class="resources">
+          <li><a href="seven-full/?lang=en">Seven cubes · Theorem 80 · 411 free integers</a></li>
           <li><a href="marked/?lang=en">Seven cubes · Secants in Theorem 78</a></li>
           <li><a href="bounded-row/?lang=en">Seven cubes · Bounded case of Theorem 77</a></li>
           <li><a href="six-full/?lang=en">Six cubes · All inputs of Theorem 72</a></li>
@@ -259,6 +270,7 @@
         <h2>Status and checks</h2>
         <p>The five-variable case remains open here. This version is a preprint for scrutiny. It has no full formal verification. The v1.5 Python script checks Section 12 arithmetic, inverse examples and vanishing parameters using the standard library. It does not establish strong approximation or completeness. The new argument awaits independent review.</p>
         <p>This work continues the study of the <a href="../four-cubes/index.html">four-cube equation</a>. OpenAI ChatGPT and Codex were used extensively in developing arguments, especially the specialization and seven-variable norm arguments, and in literature searches, checks and drafting. This collaboration also covered the direct construction in Section 8.</p>
+        <p>Archive v1.26 · <a href="multicubes-v1.26-en.pdf">Paper</a> · <a href="multicubes-v1.26-en.tex">Source</a> · <a href="multicubes-v1.26.bib">BibTeX</a></p>
         <p>Archive v1.25 · <a href="multicubes-v1.25-en.pdf">Paper</a> · <a href="multicubes-v1.25-en.tex">Source</a> · <a href="multicubes-v1.25.bib">BibTeX</a></p>
         <p>Archive v1.24 · <a href="multicubes-v1.24-en.pdf">Paper</a> · <a href="multicubes-v1.24-en.tex">Source</a> · <a href="multicubes-v1.24.bib">BibTeX</a></p>
         <p>Archive v1.23 · <a href="multicubes-v1.23-en.pdf">Paper</a> · <a href="multicubes-v1.23-en.tex">Source</a> · <a href="multicubes-v1.23.bib">BibTeX</a></p>
