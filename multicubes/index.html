@@ -18,17 +18,25 @@
   <main class="shell">
     <article class="reading">
       <h1>Polynomial parametrizations of zero sums of cubes in six or more variables</h1>
-      <p class="meta">Wang Mite · Preprint v1.23 · <time datetime="2026-12-15">15 December 2026</time></p>
+      <p class="meta">Wang Mite · Preprint v1.24 · <time datetime="2026-12-16">16 December 2026</time></p>
       <p class="equation">x₁³ + ⋯ + xₙ³ = 0 &nbsp; (n ≥ 6)</p>
       <ul class="resources">
-        <li><a href="multicubes-v1.23-en.pdf">Paper · PDF</a></li>
-        <li><a href="multicubes-v1.23-en.tex">LaTeX source</a></li>
-        <li><a href="multicubes-v1.23.bib">BibTeX</a></li>
+        <li><a href="multicubes-v1.24-en.pdf">Paper · PDF</a></li>
+        <li><a href="multicubes-v1.24-en.tex">LaTeX source</a></li>
+        <li><a href="multicubes-v1.24.bib">BibTeX</a></li>
         <li><a href="multicubes-verify-v1.5.py">Section 12 · Python verifier</a></li>
         <li><a href="multicubes-checks-v1.5.txt">Run log</a></li>
       </ul>
       <section>
-        <h2>v1.23 · Unavoidable row content for seven cubes</h2>
+        <h2>v1.24 · An explicit polynomial cover for six cubes</h2>
+        <p><a href="multicubes-v1.24-en.pdf#page=125">Section 36, Theorem 72</a> gives a finite family of integer polynomial maps covering every ordered integral six-tuple with zero sum of cubes. Each fixed map takes up to 937 independent integers. Evaluation needs no primality tests, factoring or filtering of inputs. The preprint awaits independent review.</p>
+        <p><a href="six-full/?lang=en"><strong>Six-cube calculator · Edit all 937 inputs</strong></a> · <a href="six-full/section36-v1.24.zip">Source and offline version</a> · <a href="six-full/checks.txt">Checks</a></p>
+        <p>In the sextic reduction of Section 33 we can restrict prime generation to sufficiently large primes congruent to 1 modulo 3 on a specified open set. Adapting Grechuk’s <a href="https://hexagonmath.org/pdf/2610.00569v3#page=34">ideal correction</a> and <a href="https://hexagonmath.org/pdf/2610.00569v3#page=52">multiplication argument</a>, we exhibit a chart by a family of elliptic curves and compute a polynomial cofactor using an integer matrix of size 48. This proof does not invoke his general simultaneous divisibility theorem.</p>
+        <p>In the paper example, the modulus is 3024. A fixed divisor of 7776 yields the primitive tuple (3934205, −3937679, 396153, 424665, 283110, 19008). A second example gives a nonzero point with zero modulus. The page replays inputs. Exhaustive inversion terminates, with no practical time bound.</p>
+        <p><strong>Current scope.</strong> Explicit covers are given for six and each fixed n ≥ 8. Seven still needs explicit inner maps. Earlier version notes describe the position at the time of each release. For six see Section 36.</p>
+      </section>
+      <section>
+        <h2>Version history · v1.23 · Unavoidable row content for seven cubes</h2>
         <p>Pair six entries, leaving one singleton, and write S₁, S₂, S₃ for the pair sums. For a nonzero integer vector v with Σ Sᵢvᵢ² = 0, can a different pairing or choice of weights always make the gcd of the three products Sᵢvᵢ equal to one?</p>
         <p><a href="multicubes-v1.23-en.pdf#page=124">Theorem 71</a> gives one polynomial curve with infinitely many primitive points for each j ≥ 1 on which the minimum valuation at 79 of this gcd is exactly j, allowing all pairings. <a href="rows/?lang=en">Evaluate equation (82)</a> at any integer t or select an exponent j to check all 105 matchings.</p>
         <p><a href="multicubes-v1.23-en.pdf#page=123">Lemma 69 and Proposition 70</a> split off the common factor in polynomial form and recover data given suitable weights. The new construction attains the entire curve. Generating all the required data in (81) and handling points without suitable pairings remain separate problems. Independent full coverage starts at eight.</p>
@@ -181,6 +189,7 @@
       <section>
         <h2>Online calculators</h2>
         <ul class="resources">
+          <li><a href="six-full/?lang=en">Six cubes · All inputs of Theorem 72</a></li>
           <li><a href="twelve/?lang=en">Twelve cubes</a></li>
           <li><a href="calculator/?lang=en">All term counts</a></li>
           <li><a href="calculator/?n=6&amp;example=obstruction&amp;lang=en">Six terms · test all 15 pairings</a></li>
@@ -220,7 +229,7 @@
         <h2>From a direction to an integral point</h2>
         <p>Given a nonzero integral solution P, can a finite list of integer polynomial maps attain some nonzero multiple of P? Can such a list attain P itself? We treat these questions separately. For each fixed n the list is finite, and every input parameter ranges independently over the integers.</p>
         <p><strong>Theorem 1 gives direction coverage.</strong> For every n ≥ 6 all outputs solve the equation, and some nonzero integer multiple of every nonzero solution occurs. This result is independent of Grechuk’s simultaneous divisibility theorem.</p>
-        <p><strong>Theorem 2 gives conditional exact coverage.</strong> Using the exponent-one, nonzero-target-modulus case of <a href="https://hexagonmath.org/pdf/2610.00569v3#page=15">Theorem 6.1 in Bogdan Grechuk’s preprint v3</a>, we obtain every ordered integral solution, including nonprimitive points and zero. Evaluation requires no filtering or division by a variable quantity. For six and seven variables this remains conditional here. See Theorem 20 for a direct formula starting at eight.</p>
+        <p><strong>Theorem 2 gives conditional exact coverage.</strong> Using the exponent-one, nonzero-target-modulus case of <a href="https://hexagonmath.org/pdf/2610.00569v3#page=15">Theorem 6.1 in Bogdan Grechuk’s preprint v3</a>, we obtain every ordered integral solution, including nonprimitive points and zero. Evaluation requires no filtering or division by a variable quantity. For seven variables our general result still uses this external theorem. For six see Theorem 72. See Theorem 20 for a direct formula starting at eight.</p>
       </section>
       <section>
         <h2>Why seven variables need a separate argument</h2>
@@ -232,6 +241,7 @@
         <h2>Status and checks</h2>
         <p>The five-variable case remains open here. This version is a preprint for scrutiny. It has no full formal verification. The v1.5 Python script checks Section 12 arithmetic, inverse examples and vanishing parameters using the standard library. It does not establish strong approximation or completeness. The new argument awaits independent review.</p>
         <p>This work continues the study of the <a href="../four-cubes/index.html">four-cube equation</a>. OpenAI ChatGPT and Codex were used extensively in developing arguments, especially the specialization and seven-variable norm arguments, and in literature searches, checks and drafting. This collaboration also covered the direct construction in Section 8.</p>
+        <p>Archive v1.23 · <a href="multicubes-v1.23-en.pdf">Paper</a> · <a href="multicubes-v1.23-en.tex">Source</a> · <a href="multicubes-v1.23.bib">BibTeX</a></p>
         <p>Archive v1.22 · <a href="multicubes-v1.22-en.pdf">Paper</a> · <a href="multicubes-v1.22-en.tex">Source</a> · <a href="multicubes-v1.22.bib">BibTeX</a></p>
         <p>Archive v1.21 · <a href="multicubes-v1.21-en.pdf">Paper</a> · <a href="multicubes-v1.21-en.tex">Source</a> · <a href="multicubes-v1.21.bib">BibTeX</a></p>
         <p>Archive v1.20 · <a href="multicubes-v1.20-en.pdf">Paper</a> · <a href="multicubes-v1.20-en.tex">Source</a> · <a href="multicubes-v1.20.bib">BibTeX</a></p>

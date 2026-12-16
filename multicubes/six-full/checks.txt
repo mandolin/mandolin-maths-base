@@ -1,0 +1,21 @@
+OK: both column identities, normalized projection, sextic.
+97 26 (28, 5, 44, 64)
+97 71 (53, 28, 37, 31)
+p, common open count 7 12
+p, common open count 13 36
+p, common open count 19 168
+p, common open count 31 480
+p, common open count 37 816
+p, common open count 43 1104
+Independent determinants OK. Rank 48
+Independent determinants OK. Rank 48
+Independent determinants OK. Rank 48
+Independent determinants OK. Rank 0
+24 more checks of ring, characteristic polynomial, 35 product steps and sextic identity
+primitive (3934205, -3937679, 396153, 424665, 283110, 19008) gcd 1 sum of cubes 0 M 3024
+Rejected invalid fixed label at 139
+M=0, nonzero output (52256396832192, 64924627916736, -52902021424896, -64506374061696, 8847861180480, -8401564721088)
+15 complete evaluations. Largest output length 14 digits in the M=0 example.
+Python and JavaScript agree on the two hashes for each of 15 cases. Maximum digits per output coordinate: 78251
+zh OK, simulated DOM. 937 parameters, 936 residues, six slots, M=0, scale, invalid label, JSON round trip, d=1.
+en OK, simulated DOM. 937 parameters, 936 residues, six slots, M=0, scale, invalid label, JSON round trip, d=1.

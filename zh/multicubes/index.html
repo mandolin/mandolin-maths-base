@@ -18,17 +18,25 @@
   <main class="shell">
     <article class="reading">
       <h1>六项及以上立方和为零的多项式参数化</h1>
-      <p class="meta">Wang Mite · 预印本 v1.23 · <time datetime="2026-12-15">2026 年 12 月 15 日</time></p>
+      <p class="meta">Wang Mite · 预印本 v1.24 · <time datetime="2026-12-16">2026 年 12 月 16 日</time></p>
       <p class="equation">x₁³ + ⋯ + xₙ³ = 0 &nbsp; (n ≥ 6)</p>
       <ul class="resources">
-        <li><a href="../../multicubes/multicubes-v1.23-en.pdf">英文论文 · PDF</a></li>
-        <li><a href="../../multicubes/multicubes-v1.23-en.tex">LaTeX 源稿</a></li>
-        <li><a href="../../multicubes/multicubes-v1.23.bib">BibTeX</a></li>
+        <li><a href="../../multicubes/multicubes-v1.24-en.pdf">英文论文 · PDF</a></li>
+        <li><a href="../../multicubes/multicubes-v1.24-en.tex">LaTeX 源稿</a></li>
+        <li><a href="../../multicubes/multicubes-v1.24.bib">BibTeX</a></li>
         <li><a href="../../multicubes/multicubes-verify-v1.5.py">第 12 节复算与证书验证 · Python</a></li>
         <li><a href="../../multicubes/multicubes-checks-v1.5.txt">复算记录</a></li>
       </ul>
       <section>
-        <h2>v1.23 · 七项换序后仍无法避开的公因数</h2>
+        <h2>v1.24 · 六立方和为零的有限套完整参数公式</h2>
+        <p><a href="../../multicubes/multicubes-v1.24-en.pdf#page=125">第 36 节，定理 72</a> 给出有限套整系数多项式，覆盖每个有序六元整数解。固定公式编号后，最多 937 个整数可以独立取值。正向计算不要求判素、分解或按参数筛选。预印本的覆盖证明尚待独立复核。</p>
+        <p><a href="../../multicubes/six-full/"><strong>六项计算器 · 编辑全部 937 个整数</strong></a>　<a href="../../multicubes/six-full/section36-v1.24.zip">源码与离线版</a>　<a href="../../multicubes/six-full/checks.txt">复算记录</a></p>
+        <p>第 33 节把问题归约到六次曲面。新证明只需为模 3 余 1 的充分大素数生成指定开集内的射影余类。借鉴 <a href="https://hexagonmath.org/pdf/2610.00569v3#page=34">Grechuk 的理想校正</a>和<a href="https://hexagonmath.org/pdf/2610.00569v3#page=52">倍点方法</a>，我们把这张曲面与椭圆曲线族联系起来，写出 48 阶整数矩阵和多项式余因子。此处无须调用其一般同时整除定理。</p>
+        <p>论文算例先得到模数 3024。固定除数 7776 对应的编号直接给出本原解 (3934205, −3937679, 396153, 424665, 283110, 19008)。另一个算例在模数为零时也能得到非零解。网页可重放参数。对任意目标，枚举反推有终止保证，尚无实用耗时保证。</p>
+        <p><strong>当前范围。</strong> 六项和每个固定的 n ≥ 8 已写出全覆盖构造。七项仍需把一般存在性结论落实为具体整系数公式。以下各版记录反映当时进度，六项的最新结论以第 36 节为准。</p>
+      </section>
+      <section>
+        <h2>历次进展 · v1.23 · 七项换序后仍无法避开的公因数</h2>
         <p>把七个坐标分成三对和一个单项，记三对的和为 S₁、S₂、S₃。给定非零整数权 v，若 Σ Sᵢvᵢ² = 0，就要处理三个乘积 Sᵢvᵢ 的最大公因数。能否总靠改变配对或权把它变成 1？</p>
         <p><a href="../../multicubes/multicubes-v1.23-en.pdf#page=124">定理 71</a> 给出一条单参数曲线。对任意 j ≥ 1，都有无穷多个本原解，使每种可用配对的上述公因数都含有 79ʲ，且最低指数恰为 j。<a href="../../multicubes/rows/">在线验算公式 (82)</a> 可以修改 t，也可以按 j 生成例子，逐项检查 105 种配对。</p>
         <p><a href="../../multicubes/multicubes-v1.23-en.pdf#page=123">引理 69 和命题 70</a> 把公因数写进参数，给出已知可用权时的反推。新公式精确生成整条曲线。要覆盖全部七项解，还需给出满足式 (81) 的一般自由参数构造，并处理没有可用配对的情形。独立的有限套整数全覆盖仍从八项开始。</p>
@@ -181,6 +189,7 @@
       <section>
         <h2>在线计算与反推</h2>
         <ul class="resources">
+          <li><a href="../../multicubes/six-full/">六项 · 定理 72 全部参数</a></li>
           <li><a href="../../multicubes/twelve/">十二立方和计算器</a></li>
           <li><a href="../../multicubes/calculator/">多立方统一计算器</a></li>
           <li><a href="../../multicubes/calculator/?n=6&amp;example=obstruction">六项实例 · 检查全部 15 种配对</a></li>
@@ -220,7 +229,7 @@
         <h2>从解的方向到原整数解</h2>
         <p>给定一个非零整数解 P，能否用有限套整系数多项式，先生成它的某个非零整数倍，再精确生成 P 本身？这两个问题在文中分开处理。对每个固定的 n，公式的数量有限，每个参数都可独立取任意整数。</p>
         <p><strong>定理 1 给出方向覆盖。</strong> 对每个 n ≥ 6，所有输出都满足方程，而且每个非零解 P 都有某个非零整数倍能被命中。这一步不依赖 Grechuk 的同时整除定理。</p>
-        <p><strong>定理 2 给出覆盖六项起全范围的条件性结论。</strong> 采用 <a href="https://hexagonmath.org/pdf/2610.00569v3#page=15">Bogdan Grechuk 预印本 v3 的定理 6.1</a> 中指数为 1、目标模数非零的情形，便能命中每个有序整数解，包括非本原解和零解。正向代入无需筛选或可变除法。目前六、七项的精确覆盖仍依赖这一外部结果。八项起另见定理 20。</p>
+        <p><strong>定理 2 给出覆盖六项起全范围的条件性结论。</strong> 采用 <a href="https://hexagonmath.org/pdf/2610.00569v3#page=15">Bogdan Grechuk 预印本 v3 的定理 6.1</a> 中指数为 1、目标模数非零的情形，便能命中每个有序整数解，包括非本原解和零解。正向代入无需筛选或可变除法。七项的一般精确覆盖仍依赖这一外部结果。六项另见定理 72。八项起另见定理 20。</p>
       </section>
       <section>
         <h2>七项为什么需要单独处理</h2>
@@ -232,6 +241,7 @@
         <h2>版本与核验范围</h2>
         <p>五项仍未解决。此版是供同行核查的预印本，尚无全篇形式化验证。v1.5 的 Python 脚本用标准库检查第 12 节的整系数运算、反推算例和零参数，无法代替对强逼近步骤及完整性的证明。新增论证尚待独立复核。</p>
         <p>研究延续自<a href="../four-cubes/index.html">四立方和为零的参数化</a>。OpenAI ChatGPT 与 Codex 深度参与了论证探索、文献检索、复算与写作，特别是参数特化及七项的范数论证。第 8、9 节的直接构造也延续了这一协作方式。</p>
+        <p>旧版 v1.23 · <a href="../../multicubes/multicubes-v1.23-en.pdf">论文</a> · <a href="../../multicubes/multicubes-v1.23-en.tex">源稿</a> · <a href="../../multicubes/multicubes-v1.23.bib">BibTeX</a></p>
         <p>旧版 v1.22 · <a href="../../multicubes/multicubes-v1.22-en.pdf">论文</a> · <a href="../../multicubes/multicubes-v1.22-en.tex">源稿</a> · <a href="../../multicubes/multicubes-v1.22.bib">BibTeX</a></p>
         <p>旧版 v1.21 · <a href="../../multicubes/multicubes-v1.21-en.pdf">论文</a> · <a href="../../multicubes/multicubes-v1.21-en.tex">源稿</a> · <a href="../../multicubes/multicubes-v1.21.bib">BibTeX</a></p>
         <p>旧版 v1.20 · <a href="../../multicubes/multicubes-v1.20-en.pdf">论文</a> · <a href="../../multicubes/multicubes-v1.20-en.tex">源稿</a> · <a href="../../multicubes/multicubes-v1.20.bib">BibTeX</a></p>
