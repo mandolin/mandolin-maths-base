@@ -1,0 +1,9 @@
+P (-8349, 8348, 3, 1, 8377, -8376, -112) D 56 Q -200700
+Target reduction and final assembly for 7 row-content examples including t=79^12.
+These checks of recovery use the intermediate scalar data, not a numerical prime search.
+28 full polynomial evaluations including singular inputs. Nonzero outputs 25
+Derivative bound checks 1720
+Six further perturbations of the compiled c=4 example. OK.
+zh OK, simulated DOM. 176 fields, scale, invalid label, JSON replay.
+en OK, simulated DOM. 176 fields, scale, invalid label, JSON replay.
+Python and JavaScript agree on 10 raw cases including singular cases.

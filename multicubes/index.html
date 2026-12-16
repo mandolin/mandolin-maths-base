@@ -18,15 +18,23 @@
   <main class="shell">
     <article class="reading">
       <h1>Polynomial parametrizations of zero sums of cubes in six or more variables</h1>
-      <p class="meta">Wang Mite · Preprint v1.24 · <time datetime="2026-12-16">16 December 2026</time></p>
+      <p class="meta">Wang Mite · Preprint v1.25 · <time datetime="2026-12-16">16 December 2026</time></p>
       <p class="equation">x₁³ + ⋯ + xₙ³ = 0 &nbsp; (n ≥ 6)</p>
       <ul class="resources">
-        <li><a href="multicubes-v1.24-en.pdf">Paper · PDF</a></li>
-        <li><a href="multicubes-v1.24-en.tex">LaTeX source</a></li>
-        <li><a href="multicubes-v1.24.bib">BibTeX</a></li>
+        <li><a href="multicubes-v1.25-en.pdf">Paper · PDF</a></li>
+        <li><a href="multicubes-v1.25-en.tex">LaTeX source</a></li>
+        <li><a href="multicubes-v1.25.bib">BibTeX</a></li>
         <li><a href="multicubes-verify-v1.5.py">Section 12 · Python verifier</a></li>
         <li><a href="multicubes-checks-v1.5.txt">Run log</a></li>
       </ul>
+      <section>
+        <h2>v1.25 · Seven cubes with bounded row content</h2>
+        <p><a href="multicubes-v1.25-en.pdf#page=131">Section 37, Theorem 77</a> constructs the divisibility data for Section 34 and extends the result to each prescribed positive content bound B. Each map has 176 free integers. <strong>Full explicit coverage for seven remains open.</strong> See Theorem 72 below for six.</p>
+        <p><a href="bounded-row/?lang=en"><strong>Seven-cube calculator · 176 inputs</strong></a> · <a href="bounded-row/section37-v1.25.zip">Source and offline version</a> · <a href="bounded-row/checks.txt">Checks</a></p>
+        <p>Pair six entries with sums Sᵢ and differences Uᵢ. Suppose some pairing admits primitive integral weights v with Σ Sᵢvᵢ² = 0, Σ SᵢvᵢUᵢ ≠ 0 and 1 ≤ gcd(Sᵢvᵢ) ≤ B. For each fixed B a finite family covers every such primitive target and all its multiples. The weights themselves need no bound.</p>
+        <p>The construction reuses the elliptic and matrix methods for six cubes and absorbs the local correction in the fixed label. The example gives (−8349, 8348, 3, 1, 8377, −8376, −112).</p>
+        <p>Theorem 71 shows that reordering cannot always enforce a fixed bound. Every nonzero output also has an isotropic pairing. Even the union over all B therefore misses infinitely many targets by Theorem 15. This limitation concerns this particular construction. The proof awaits independent review.</p>
+      </section>
       <section>
         <h2>v1.24 · An explicit polynomial cover for six cubes</h2>
         <p><a href="multicubes-v1.24-en.pdf#page=125">Section 36, Theorem 72</a> gives a finite family of integer polynomial maps covering every ordered integral six-tuple with zero sum of cubes. Each fixed map takes up to 937 independent integers. Evaluation needs no primality tests, factoring or filtering of inputs. The preprint awaits independent review.</p>
@@ -189,6 +197,7 @@
       <section>
         <h2>Online calculators</h2>
         <ul class="resources">
+          <li><a href="bounded-row/?lang=en">Seven cubes · Bounded case of Theorem 77</a></li>
           <li><a href="six-full/?lang=en">Six cubes · All inputs of Theorem 72</a></li>
           <li><a href="twelve/?lang=en">Twelve cubes</a></li>
           <li><a href="calculator/?lang=en">All term counts</a></li>
@@ -241,6 +250,7 @@
         <h2>Status and checks</h2>
         <p>The five-variable case remains open here. This version is a preprint for scrutiny. It has no full formal verification. The v1.5 Python script checks Section 12 arithmetic, inverse examples and vanishing parameters using the standard library. It does not establish strong approximation or completeness. The new argument awaits independent review.</p>
         <p>This work continues the study of the <a href="../four-cubes/index.html">four-cube equation</a>. OpenAI ChatGPT and Codex were used extensively in developing arguments, especially the specialization and seven-variable norm arguments, and in literature searches, checks and drafting. This collaboration also covered the direct construction in Section 8.</p>
+        <p>Archive v1.24 · <a href="multicubes-v1.24-en.pdf">Paper</a> · <a href="multicubes-v1.24-en.tex">Source</a> · <a href="multicubes-v1.24.bib">BibTeX</a></p>
         <p>Archive v1.23 · <a href="multicubes-v1.23-en.pdf">Paper</a> · <a href="multicubes-v1.23-en.tex">Source</a> · <a href="multicubes-v1.23.bib">BibTeX</a></p>
         <p>Archive v1.22 · <a href="multicubes-v1.22-en.pdf">Paper</a> · <a href="multicubes-v1.22-en.tex">Source</a> · <a href="multicubes-v1.22.bib">BibTeX</a></p>
         <p>Archive v1.21 · <a href="multicubes-v1.21-en.pdf">Paper</a> · <a href="multicubes-v1.21-en.tex">Source</a> · <a href="multicubes-v1.21.bib">BibTeX</a></p>
