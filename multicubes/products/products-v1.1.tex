@@ -1,0 +1,285 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=24mm,bottom=24mm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,xcolor,fancyhdr,microtype}
+\definecolor{ink}{HTML}{163D46}\definecolor{sea}{HTML}{006B61}
+\usepackage[colorlinks=true,linkcolor=sea,urlcolor=sea,citecolor=sea,pdftitle={Three cubes with two ordered factors},pdfauthor={Wang Mite}]{hyperref}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{ink}Wang Mite \quad / \quad Ordered factors}
+\fancyhead[R]{\small\color{sea}Site preprint v1.1 \quad 16 December 2026}
+\fancyfoot[C]{\small\thepage}
+\newcommand{\Z}{\mathbb Z}\newcommand{\F}{\mathbb F}
+\newcommand{\ord}{\operatorname{ord}}\newcommand{\ds}{\displaystyle}
+\linespread{1.13}\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newcommand{\sect}[1]{\section*{\color{ink}#1}}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries\color{ink} Three cubes with two ordered factors}\\[7pt]
+{\large Wang Mite}\\[4pt]
+{\small\color{sea} A supplement to \emph{Sums of cubes with two prescribed factors}}
+\end{center}
+\textbf{Abstract.} Bogdan Grechuk's general theorem already gives finite polynomial coverage for each fixed number of cubes \cite[Theorem B and Corollary 1.2]{g}. In the three-entry case the algorithm in \cite[\S\S7--8]{v} used a residue index of unbounded size. We propose an explicit replacement. Two multiplication matrices of order $24$ suffice, one for each part of a coprime splitting. A prime used to correct an ideal class is absorbed by a flex of the Fermat cubic. We give the circuit and an inverse by search. No practical upper bound on recovery time is asserted.
+
+\sect{1 \quad Statement and conventions}
+\textbf{Theorem.} The union of the images of the three integer polynomial maps
+$\Z^{165}\to\Z^5$ specified in Sections 2--4 is exactly
+\[
+ \{(x_1,x_2,x_3,M,N)\in\Z^5:x_1^3+x_2^3+x_3^3=MN\}.
+\]
+The coordinates and the factors retain their order, including zero and negative values. Inputs to each forward map run independently through all integers.
+
+Use $C(U)=\sum_i U_i^3$, $B(U,V)=\sum_i U_i^2V_i$ and $\rho$ for left cyclic rotation. Write $[U,d,J]$ when $C(U)=dJ$. The operation
+\[
+ [U,d,J]*[V,h,K]=
+ [hU+dV,dh,h^2J+d^2K+3hB(U,V)+3dB(V,U)]
+\]
+follows by expansion. For $d>1$ call $W=(x,y,z)$ admissible at $d$ if
+\[
+ \gcd(x,y,z,d)=1,\qquad d\gcd(3,d)\mid C(W).
+\]
+Call it regular if in addition $(x+y)(x-y)$ is a unit at every $p\mid d$, $p\ne3$, and $3\mid z$ whenever $3\mid d$.
+
+\textbf{Block lemma.} A fixed map with 79 free integers returns $[U,d',J]$. For every regular admissible $W$ at $d$ there are inputs with $|d'|=d$ and $U\equiv W\bmod d$. Any unit multiple of $W$ can then be obtained by scaling the last row of inputs, keeping $d'$ fixed. The map also returns $[0,1,0]$.
+
+Sections 3--4 give the map. Sections 5--8 prove the lemma. Section 9 explains the inverse used in the calculator. The ideal correction, finite algebra and movement to a special point draw on Grechuk \cite[\S\S10--11,16--20]{g} and the six-cube construction \cite[\S\S33,36]{m}. The substitution of a sum of cubes into Grechuk's general theorem and the explicit three-entry circuit are distinguished throughout. This site preprint awaits independent mathematical review.
+
+\newpage
+\sect{2 \quad Assembly and recovery}
+Fix the label $i\in\{0,1,2\}$. Combine the two blocks, rotating the vector of the second by $\rho^2$ before applying $*$. Write the resulting triple as $[U,D,J]$. The last seven inputs in order are $b,c,l,w_1,w_2,w_3,j$. Set
+\[
+ a=bcl,\quad r=bc^2l^3,\quad s=b^2c,\qquad a^3=rs,
+\]
+\[
+ U'=U+Dw,\quad J'=J+3B(U,w)+3DB(w,U)+D^2C(w).
+\]
+Return
+\[
+ \begin{split}
+ Y&=\rho^{-i}(aU'),\quad A=rD,\quad N=sJ',\quad v=(j,j(j-1),j(j-1)),\\
+ X&=Y+Nv,\qquad M=A+\sum_k v_k(X_k^2+X_kY_k+Y_k^2).
+ \end{split}
+\]
+Then $C(Y)=AN$ and $C(X)=MN$. There are $2\cdot79+7=165$ inputs.
+
+\textbf{Undo the last shift.} Given a target, take $j=2$ if $M=N=0$. Otherwise take $j=1$ if $M=0$ or if $3\mid M$ and $3\nmid N$, and $j=0$ in all other cases. Subtract to obtain $Y,A$. When $M=0$ the subtracted sum is positive except at the all-zero target, by positive definiteness. For $j=1$ and $3\nmid N$ we have $A\equiv-N^2\bmod3$. Thus $3\mid A$ implies $3\mid N$. If $Y=0$ then $N=0$ by these choices. Use both inactive blocks, $b=A,c=l=1,w=0$. Otherwise $A\ne0$.
+
+\textbf{Extract content.} Put $g=\gcd_kY_k$, $r=\gcd(A,g^3)$, $u=\gcd(r,g)$, $v_0=\gcd(r/u,g)$, $l=r/(uv_0)$. Valuations give $l\mid v_0\mid u$. Initially take $b=u/v_0$, $c=v_0/l$, so $a=u$. Write $Z=Y/u$, $m=A/r$. At $p\mid m$ we have extracted exactly $3\ord_p(g)$ from $A$, so $Z$ is primitive there and $p\nmid s$. Now $sC(Z)=mN$, giving admissibility at $|m|$ if $|m|>1$.
+
+\textbf{Split and join.} If $3\mid m$, cubes modulo 9 show that precisely one coordinate is divisible by 3. Rotate to put it last in $W=\rho^i Z$. Otherwise any $i$ works. At $p\ne3$ at most one cyclic pair fails the unit test. Indeed two failures would force all three entries equal up to signs, impossible for a primitive zero of $C$ modulo $p\ne3$. Write $|m|=he$ assigning the entire 3-part and every passing prime power to $h$ and all others to $e$. Thus $W,\rho W$ work at $h,e$ respectively.
+
+Take signed block factors $d_1=\pm h,d_2=\pm e$ using inactive blocks at modulus 1. Set $f=m/(d_1d_2)=\pm1$. Scale to $fW/d_2\bmod h$ and $f\rho W/d_1\bmod e$. Hence $U\equiv fW\bmod |m|$. Take $w=(fW-U)/D$ and replace $b$ by $fb$. Indeed $f^2=1$, and the new $a,r$ are $fu,fr$. This restores $Y,A$ exactly. Since $A\ne0$, $N$ is forced, completing recovery.
+
+\textbf{Example.} At $(1,1,3,29,1)$ take $i=0$, $h=1$, $e=29$. The first pair fails because $1-1=0$. The second block therefore has to hit $(1,3,1)$ modulo 29. In the supplied certificate it gives factor 29 and vector
+\[
+ (99866005279724439168,-68757144950285116755,82956960878504842107).
+\]
+Rotate this vector back by $\rho^2$ to get $U$. With $b=c=l=1,j=0$, taking $w=((1,1,3)-U)/29$ recovers the target. This illustrates the gap between the size of a target and that of its parameters.
+
+\newpage
+\sect{3 \quad A block with a marked point}
+Use projective coordinates $X,Y,Z$ and the following forms
+\[
+ \begin{split}
+ F&=Y^2 Z+YZ^2+7Z^3-X^3,\quad L=(5Z+Y,4Z-Y,-3X),\\
+ H(x,y,z)&=(-3z,4x-5y,x+y).
+ \end{split}
+\]
+Directly $LH=HL=9I$, $C(L)=27F$ and $F(H)=27C$. Write $E$ for the elliptic curve $F=0$ with origin $[0:1:0]$. Its discriminant is $-3^9$.
+
+\textbf{Inputs 1--13.} Take three groups $(r,s,v,l)$ and then $\eta$. In group $i=0,1,2$ put $D=r^2-rs+s^2$ and use the triple
+\[
+ [\rho^i(Dl+vr,-Dl+vs,0),Dv,(r+s)(3Dl^2+3vl(r-s)+v^2)].
+\]
+The identity follows by factoring the sum of two cubes. Combine the groups in order using $*$, starting at $[0,1,0]$, to get $[P,q,Q]$. Mark
+\[
+ (\chi X,\chi Y,\chi Z)=\eta H(P),\qquad F(\chi X,\chi Y,\chi Z)=qK,\quad K=27\eta^3 Q.
+\]
+Section 5 explains how to prescribe this mark at a flex modulo an auxiliary prime.
+
+\textbf{Inputs 14--31.} Use $t_0,k$ to define
+\[
+ c=t_0-t_0^2+qk,\qquad S=\Z[t]/(t^2-t+c),\qquad \chi t=t_0.
+\]
+On expressions before reduction, $\chi$ denotes literal substitution. Next use two groups of eight inputs. In group $j=1,2$ the first six are the coefficients of $\ell_j$ in the order $X,tX,Y,tY,Z,tZ$. Use the last two $d_j,e_j$ and $V_1=Y,V_2=Z$ to set
+\[
+ F_j=V_j^2+\ell_j-\chi(V_j^2+\ell_j)+qd_j+(t-t_0)e_j,\qquad
+ \mathcal R=S[X,Y,Z]/(-F,F_1,F_2).
+\]
+The algebra is free over $S$ with standard monomials $X^aY^bZ^v$ for $a<3$, $b,v<2$. Indeed weights $3,2,2$ give pairwise coprime monic leading powers. Reductions terminate and commute at disjoint leading powers, proving uniqueness also over a coefficient ring. Use the $\Z$-basis
+\[
+ E_i=t^jX^aY^bZ^v,\quad i=j+2a+6b+12v,\quad 0\le j<2.
+\]
+In this basis write $\chi$ for the row of literal values. Its reduction modulo $q$ is a ring map, by the four defining relations.
+
+\textbf{Inputs 32--55.} With integers $b_0,\ldots,b_{23}$ put
+\[
+ \beta=qb_0+\sum_{i=1}^{23}b_i(E_i-\chi E_i),\qquad M=M_\beta,
+\]
+where $M_f$ denotes multiplication by $f$ on columns. The mark makes the row $\chi M$ coefficientwise divisible by $q$. We spell out the quotient on the next page.
+
+\newpage
+\sect{4 \quad Output without variable division}
+For a monomial $m$ define $\delta(m)$ by the following recursion. Set it to zero on the basis. For a reduction $m=m' A$, $A\mapsto\sum a_jm_j$, put
+\[
+ \delta(m)=\chi(m')\epsilon_A+\sum a_j\delta(m'm_j).
+\]
+Here $a_j$ are integer scalars after expanding the replacement. In order $A=t^2,X^3,Y^2,Z^2$ take $\epsilon_A=-k,K,-d_1,-d_2$. These values give exactly the difference of replacement and literal values multiplied out as
+$\sum a_j\chi(m_j)-\chi(A)=q\epsilon_A$. Consequently $\chi(\operatorname{red}m)-\chi(m)=q\delta(m)$. This is a bounded polynomial computation since only products of basis terms are needed.
+
+Replace row zero of $M$ by the row with entries
+\[
+ b_0\chi E_j+\sum_{i=1}^{23}b_i\delta(E_iE_j).
+\]
+Let $d'$ be the determinant of the resulting matrix. Multiplying the new row by $q$ yields $\chi M$, and $\chi E_0=1$. Thus $\det M=qd'$ as a polynomial identity.
+
+\textbf{Inputs 56--79.} With a free row $w$ of length 24 put $\lambda(f)=w\operatorname{adj}(M)f$. For columns $f,g$ write
+\[
+ J(f,g)=\det\begin{pmatrix}M&g&1\\w&0&0\\wM_f&0&0\end{pmatrix}.
+\]
+Here $1$ as a column denotes $E_0$. Taking the Schur complement gives
+\[
+ \lambda(f)\lambda(g)-\lambda(1)\lambda(fg)=\det(M)J(f,g),
+\]
+since multiplication commutes. Replacing $M$ temporarily by $M+TI$ proves the identity at singular matrices as well. Set
+\[
+ U_i=\lambda(L_i),\qquad
+ J_* = q\sum_{i=1}^3\big(U_iJ(L_i,L_i)+\lambda(1)J(L_i^2,L_i)\big).
+\]
+The identity twice gives $C(U)=d'J_*$ because $\sum L_i^3=0$ in $\mathcal R$. Return $[U,d',J_*]$. To get $[0,1,0]$, use $(1,0,1,0)$ in all three groups of Section 3, $b_0=1$, and zeros elsewhere. Then $q=1,M=I$.
+
+\textbf{Equivalent evaluation.} The implementation computes the characteristic polynomial $\Delta(T)=\det(TI-M)$ by the division-free Berkowitz recursion. For $R_f=\sum_{j\ge0}w M^j f\,T^{-1-j}$, $\lambda(f)$ is minus the constant coefficient of $\Delta R_f$ and $J(f,g)$ is the constant coefficient of
+$\Delta(R_fR_g-R_1R_{fg})$. These follow by the same bordering identity at $TI-M$, since the size 24 is even. Powers through 23 suffice. Thus even $q=0$ requires no exception.
+
+\newpage
+\sect{5 \quad Prescribing a flex and local data}
+\textbf{Flex input.} At a prime $q>3$ where all cube roots of unity are rational, the nine points of $C=0$ with a zero entry are precisely its flexes. Indeed the tangent there has contact three by substitution, and with a flex as origin such points are exactly the kernel of multiplication by three, of size nine. The isomorphism $L$ takes the origin of $E$ to such a point.
+
+For a representative $P_*$ of a flex on $E$ write $L(P_*)$ after rotation as $(x,y,0)$. Activate the corresponding group in Section 3, leaving the other two at $(1,0,1,0)$. If $x+y=0$ in $\F_q$ choose $r=1,s=0,v=q,l=x$. Otherwise $x^2-xy+y^2=0$ in $\F_q$. Choose $r,s$ of norm $q$ parallel to $(x,y)$ modulo $q$, and $v=1,l=0$. In both cases the product modulus equals $q$. Choose $\eta$ to correct the unit scale and the factor 9. Thus the mark equals the prescribed representative modulo $q$.
+
+Here is the norm argument, also valid at a composite norm modulus $D$ prime to 3 when $y$ is a unit and the norm vanishes modulo $D$. The lattice $r\equiv xy^{-1}s\bmod D$ has determinant $D$. Reduce a basis by nearest multiples in the norm $Q(r,s)=r^2-rs+s^2$ until the shorter norm $a$ bounds the absolute polar product $b$ with the longer vector of norm $c$. Strict norm decreases suffice. Then $3D^2=4ac-b^2\ge3a^2$, and $D\mid a$ gives $a=D$. The vector $(r,s)$ and $(-s,r-s)$ lie in the lattice and form a basis by their determinant. Hence $s$ is a unit modulo $D$.
+
+\textbf{Local lifts.} Fix a regular admissible $W=(x,y,z)$ at $d>1$. Work at each $p^e\parallel d$. Lift $W$ to an exact primitive zero of $C$ over $\Z_p$, retaining its residue. At $p\ne3$ use a unit coordinate. At 3, $x,y$ are opposite units. Changing $x$ by $3^i u$ for $i\ge1$ changes $C$ by $3^{i+1}x^2u\bmod 3^{i+2}$, so the extra factor of 3 suffices. Keep $z$ fixed unless $3^e\mid z$ at 3, when we first put $z=3^{e+1}$. This preserves the required divisibility.
+
+Use the lifted entries in the affine coordinates
+\[
+ X=-3z/(x+y),\quad Y=(4x-5y)/(x+y),\quad 2Y+1=9(x-y)/(x+y).
+\]
+Away from 3 they are integral with $2Y+1$ a unit. At 2, $X$ is odd. At 3 write $\ord_3 z=k+1$. Since $Q(x,y)$ has valuation one, $\ord_3(x+y)=3k+2$. Hence $X=3Q(x,y)/z^2$ and
+\[
+ \ord_3 X=-2k,\quad 3^{2k}X\equiv1\bmod3,\quad
+ \ord_3(2Y+1)=-3k.
+\]
+The representative $3^{3k}(X,Y,1)$ maps by $L$ to $W$ up to a local unit, since $3^{3k}9/(x+y)$ is a unit.
+
+\newpage
+\sect{6 \quad A quadratic point and a correcting prime}
+We now construct arithmetic witnesses for the inverse. Put $b_0=3^k$ if $3\mid d$, and $b_0=1$ otherwise. For any missing prime among 2 and 3 prescribe an affine point with $X=1$. Such points exist since $-23$ is a square locally there. At each $p\mid 6d$ choose a sufficiently small open neighborhood of the chosen point, on which $b_0^2 X$ is integral, $b_0^3(2Y+1)$ a unit, and $L(b_0^3 X,b_0^3Y,b_0^3)$ retains the required residues up to units. At 2 and 3 keep $b_0^2X$ a unit. We may impose any further fixed precision in $X$.
+
+Take an even integer $n$ such that every $[u]$ with $u\equiv1\bmod n$ preserves these neighborhoods after shrinking them to cosets. Indeed $E(\mathbb Q_p)$ is compact with arbitrarily small open subgroups. For example the stabilizer under translation of a clopen neighborhood of the identity is open by compactness and lies inside it. Take exponents of the finite quotients.
+
+Choose a large positive integer $a_0$ such that
+\[
+ D=4a_0^3-27b_0^6,\qquad
+ P=\left(a_0/b_0^2,\ (-1+\sqrt D/b_0^3)/2\right)
+\]
+give a point in all prescribed neighborhoods with suitable local signs. This uses continuity of a local square root at a nonzero square. In particular $D$ is a unit square locally at $6d$, and $D\equiv1\bmod8$. Require it to be a unit square also at the remaining primes $\ell\mid n$. For $\ell\ge11$ the Hasse bound gives more than four points, so some affine point has $2Y+1\ne0$. At 5 and 7 the counts are 6 and 9. Lift the resulting residue of $a_0$.
+
+Finally impose valuation one on $D$ at a fresh prime outside $6nd$. Such a prime divisor of a value of $4A^3-27b_0^6$ exists by Schur's theorem (or take $A$ a multiple of the constant and all excluded primes and divide out the constant). The root is simple, so prescribe a lift modulo the prime squared. All requirements combine by the Chinese remainder theorem.
+
+Thus $K=\mathbb Q(\sqrt D)$ is real quadratic and split at $6nd$. Set $\theta=(1+\sqrt D)/2$ and $S=\Z[\theta]$ so $D\mathcal O_K\subseteq S$. Let $I$ be the product, for $p^e\parallel d$, of the chosen primes above $p$ to powers $e$, using the embeddings chosen for $P$.
+
+We require a prime $\mathfrak q$ of absolute degree one above a rational $q\nmid6ndD$ such that
+\[
+ I\mathfrak q=(\alpha),\quad \alpha\equiv1\bmod D\mathcal O_K,\quad
+ q\equiv1\bmod3,\quad \#E(\F_q)=9H_0,\quad \gcd(H_0,3n)=1.
+\]
+The next page supplies these simultaneous conditions. The two requirements have different roles. The ideal relation builds an element of prescribed absolute norm $dq$. The point count permits the removal of the unwanted factor $q$ through the mark. This is the only use of prime distribution in the proof.
+
+\newpage
+\sect{7 \quad Simultaneous conditions on the prime}
+Use the ordinary ray class field $H_K$ of $K$ of modulus $D\mathcal O_K$ and the ray class field $R$ of $\mathbb Q(\omega)$, $\omega^2+\omega+1=0$, of modulus
+\[
+ 9\prod_{\ell\mid n,\,\ell\ne3}\ell .
+\]
+The latter is Galois over $\mathbb Q$ by invariance of the modulus, unramified away from $3n$. Prescribe in $R/\mathbb Q(\omega)$ the arithmetic Artin symbol of $(\pi_0)$ with
+\[
+ \pi_0\equiv1+3\omega\pmod9,\quad
+ \pi_0\equiv1+3\omega\pmod\ell\quad(\ell\mid n,\ \ell\ne3,7),
+ \qquad \pi_0\equiv2\pmod7\quad(7\mid n).
+\]
+Indeed $N(1+3\omega)=7$, $N(3\omega)=9$. These choices ensure invertibility and $\gcd(N(\pi_0-1)/9,3n)=1$.
+
+The fresh ramified prime gives $K\cap R=\mathbb Q$. Moreover $H_K\cap KR=K$. In fact the intersection is $KR'$ for some subfield $R'$ of $R$. At every possible ramified prime of $R'/\mathbb Q$, the field $K$ splits and $H_K/K$ is unramified, so $R'/\mathbb Q$ is unramified there too. Minkowski's discriminant bound gives $R'=\mathbb Q$.
+
+Apply Chebotarev over $K$ in $H_KR$, prescribing the inverse ray class of $I$ and the indicated symbol up to conjugacy on $R$. Absolute degree-one primes suffice since the others have density zero. Exclude the finitely many bad primes. Ray reciprocity gives $I\mathfrak q=(\alpha)$ with the asserted congruence. In particular $\alpha\in S$, $|N\alpha|=dq$. The rational prime $q$ splits in $\mathbb Q(\omega)$ and has a generator $\pi$ congruent to $\pi_0$ or its conjugate modulo the stated modulus. See \cite{cft} for the ray class and density theorems.
+
+\textbf{Point count.} Take a nontrivial cubic character $\psi$ of $\F_q$, extended by zero, and $J=\sum_a\psi(a)\psi(1-a)$. Then $J\overline J=q$. Indeed for the additive character $e(x)=\exp(2\pi ix/q)$ the Gauss sum $G(\chi)=\sum_x\chi(x)e(x)$ has squared modulus $q$ for nontrivial $\chi$, by writing $x=ty$ in the double sum and summing over $y\ne0$. Grouping by $x+y$ yields $G(\psi)^2=JG(\psi^2)$.
+
+Modulo $(1-\omega)^2$ one has $J\equiv-1$. Expand $\omega^r$ to first order. The sum of the exponents is zero modulo 3 because $\prod_{a\ne0,1}a(1-a)=1$. The constant is $q-2$. The six units are distinct modulo 3, so $-J=\pi$ or $\bar\pi$. Counting $x^3+y^3=1$ by multiplying the two counts $1+\psi+\bar\psi$ gives $q+J+\bar J-2$ (each mixed sum is $-1$ by $a/(1-a)$). Add three points at infinity. Thus $\#E(\F_q)=N(1+J)=N(1-\pi)$ as required.
+
+\newpage
+\sect{8 \quad From the point to the 79 inputs}
+Choose $u\equiv1\bmod n$ divisible by $H_0$, possible by coprimality. Then $P'=[u]P$ retains the local conditions of Section 6 and reduces to a flex at $\mathfrak q$, since the 3-primary subgroup has order 9 and contains the nine flexes. It is affine over $K$ by the neighborhood at 2. Conjugation sends $P'$ to $-P'$, so $X'$ and $(2Y'+1)/\sqrt D$ are rational.
+
+\textbf{Denominators.} At primes outside $D$, any negative valuation of $X'$ is even by $4X'^3-27=D((2Y'+1)/\sqrt D)^2$. At $\ell\mid D$ the curve has good reduction and $P$ reduces to a nonzero point of order two. Since $u$ is odd, $P'$ has that same reduction. Moreover $2Y'+1$ is divisible locally by $\sqrt D$ even for nonsquarefree $D$. Indeed on the affine model the involution is $Y\mapsto-1-Y$. Its fixed subscheme has equation $2Y+1=0$. Multiplication by $u$ commutes with it, hence pulls that ideal into itself near the reduction of $P$ where both points are affine. Evaluate at $P$ and use $2Y+1=\sqrt D/b_0^3$.
+
+Thus $X'=a/b^2$ in lowest terms, $b>0$ odd, and $T=b^3(2Y'+1)/\sqrt D$ is integral at every prime by the equation and the preceding divisibility. We have
+\[
+ 4a^3-27b^6=T^2D,\qquad
+ P_*=(ab,T\theta-(T+b^3)/2,b^3).
+\]
+Here $3\nmid a$, $T$ is odd and coprime to $d$, by the local choices. In detail $b/b_0$ is a unit at $6d$ by the prescribed valuations, and $T$ is a unit there because both $b_0^3(2Y'+1)$ and $\sqrt D$ are units there. Conjugate the choice of generator $\theta$ if needed to use $T>0$. The triple $P_*=(x_*,y_*,z_*)$ represents $P'$ and is primitive over $S$ since at primes of $b$ the relation makes $T\sqrt D$ a unit. Write $\alpha=A+L_0\theta$, changing its sign to get $L_0>0$. Then $\gcd(L_0,dq)=1$ since over each prime dividing $dq$ exactly one prime occurs in $(\alpha)$.
+
+\textbf{Realize the algebra.} Use Section 5 to mark $P_*\bmod\mathfrak q$, let $t_0$ lift $\theta\bmod\mathfrak q$ and set $k=((1-D)/4-t_0+t_0^2)/q$. Thus $t$ identifies with $\theta$. Write $(G,H_1,I_1)$ for the gradient of $-F$ at $P_*$. Here $G=3(ab)^2$, $H_1=-T\sqrt D\,b^3$, $I_1=-y_*^2-2y_*z_*-21z_*^2$.
+
+Take $\tau$ equal to $3a$ with all prime factors of $b$ stripped off. Then $W_0=H_1+\tau I_1$ has norm coprime to $G$. At primes dividing $b$, $I_1$ is a unit and $H_1$ vanishes modulo the prime. At the other primes of $3a$, $H_1$ is a unit by the displayed equation and the local choice at 3. Choose $vG+wN(W_0)=1$. The rows $(-w\overline W_0,v,0)$ and $(0,-\tau,1)$ complete the gradient to determinant one.
+
+\newpage
+\sect{9 \quad Splitting the algebra and searching}
+Choose $\ell_j$ so that the gradients of $F_j$ at $P_*$ are these two rows. Choose the constants so $F_j(P_*)=0$. Indeed the needed adjustment vanishes at the mark modulo $q$, and the kernel in $S$ consists of $\Z q+\Z(\theta-t_0)$.
+
+Write the column $(-F,F_1,F_2)^t$ as a matrix times $(X-x_*,Y-y_*,Z-z_*)^t$ by telescoping one variable at a time. The determinant $e$ of this matrix in $\mathcal R$ specializes to 1 at $P_*$ and kills each difference by the adjugate identity. Thus $ef=f(P_*)e$ and $e^2=e$. In particular $e\mathcal R\simeq S$. Take $\beta=1+(\alpha-1)e$. It is zero at the mark modulo $q$, hence has exactly the form in Section 3. Multiplication acts by $\alpha$ on the first summand and by 1 on the complement. Thus $\det M=N(\alpha)=\pm dq$.
+
+For the branches at $d$ let $E_*$ denote evaluation at $P_*$ followed by the chosen reductions of $S$ modulo $d$. Then
+\[
+ E_* M=\alpha_* E_*,\qquad E_*\operatorname{adj}(M)=(\overline\alpha)_* E_*.
+\]
+For the latter identity use the characteristic polynomial $(T-1)^{22}(T-\alpha)(T-\bar\alpha)$, or first take the evaluation row over $S$ before reducing. The scalar $(\bar\alpha)_*$ is a unit because the opposite primes do not divide $(\alpha)$. Since $L(P_*)$ gives the required projective residues, a multiple of $E_*$ for the final row gives $U\equiv W\bmod d$, with any further unit rescaling allowed. This proves the lemma and theorem.
+
+\textbf{Effective search.} A slow universal inverse simply enumerates integer inputs by increasing height. The supplied program searches for witnesses instead. Write $d=3^e h$ with $3\nmid h$. Enumerate $b=3^k s$ with $s>0$ coprime to $6h$, and $a\equiv X b^2\bmod h$ using Section 5. If $e>0$ and $3^e\nmid z$ use
+\[
+ a\equiv (Q(x,y)/3)s^2/(z/3^{k+1})^2\pmod{3^{e-k}}.
+\]
+Indeed the lift changes $Q$ by a multiple of $3^{e+1}$ since $2x-y\equiv0\bmod3$. When $3^e\mid z$ use $k=e$ and $a\equiv s^2\bmod3$. The neighborhoods of Section 6 can enforce these precisions in $X$. If $e=0$ take $k=0$.
+
+Enumerate odd $T>0$ with $T^2\mid4a^3-27b^6$, testing both branches at 3. Elsewhere the desired $Y$ fixes the branch. Enumerate $L_0>0$ and all $A$ with $A+L_0\theta\equiv0$ on those branches. Set $q=|N(\alpha)|/d$. For the prime witness one has $q\mid 3ab$ or $q\mid27b^6-a^3$ by multiplying the first two coordinates of $L(P_*)$. Increasing all search bounds eventually includes such a witness.
+
+\newpage
+\sect{10 \quad Implementation and checks}
+The inverse accepts extra witnesses when they meet the same algebraic tests. It can use $q=1$ with $\eta=0$. For composite $q$ prime to $6dDL_0$, it requires one common zero coordinate modulo $q$ and primitive residues. For the remaining pair $(x,y)$ take $v=\gcd(q,x+y)$ and $D_1=q/v$. These parts are coprime because a primitive pair cannot have both factors of $x^3+y^3$ zero at a prime other than 3. Take $(r,s)$ of norm $D_1$ as in Section 5, using $(1,0)$ if $D_1=1$. Choose a unit scale $h_0$ equal to 1 modulo $v$ with $h_0vs\equiv y\bmod D_1$ and solve $D_1l\equiv x\bmod v$. Set $\eta\equiv h_0/9\bmod q$. The resulting mark is correct on both factors.
+
+For residues $(x,-x,0)$ one can also use the origin $(0,1,0)$ of $E$ directly. Use $q=1$, $S=\Z[t]/(t^2-t)$, $\alpha=1+(d-1)t$, and evaluate at $t=1$. The norm is $d$ and the opposite value is 1. The gradient at the origin is $(0,0,-1)$, completed as in Section 8 with $\tau=1$. The same splitting works. For every shortcut the inverse replays the forward formula and checks all five outputs.
+
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Target triple & $M$ & $N$ & label $i$ & $q_1$ & $q_2$\\
+\midrule
+$(1,1,3)$ &29&1&0&1&7\\
+$(1,14,15)$ &30&204&0&7&7\\
+$(1,14,19)$ &49&196&2&13&1\\
+$(1,14,19)$ &343&28&2&3547&1\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here $q_1,q_2$ are intermediate values computed from the inputs. Only $i$ labels the chart. The package contains 109 ordered test cases and their full input vectors. A second implementation reconstructs the 218 nonsingular witness matrices and replays the outputs with exact arithmetic. A further 150 unrestricted forward tests include singular cases. These are software checks only. ChatGPT and Codex assisted with derivation, drafting and tests. No minimality or priority claim is made.
+
+\begingroup\small
+\begin{thebibliography}{9}\setlength{\itemsep}{1pt}
+\bibitem{g} B. Grechuk, \href{https://hexagonmath.org/pdf/2610.00569v3}{Polynomial parametrizations for two classes of Diophantine equations}, Hexagon 2610.00569v3.
+\bibitem{v} W. Mite, \href{https://mandolin.github.io/mandolin-maths-base/multicubes/products/products-v1.0.pdf}{Sums of cubes with two prescribed factors}, site preprint v1.0.
+\bibitem{m} W. Mite, \href{https://mandolin.github.io/mandolin-maths-base/multicubes/multicubes-v1.27-en.pdf}{Polynomial parametrizations of zero sums of cubes in six or more variables}, v1.27.
+\bibitem{cft} J. S. Milne, \href{https://www.jmilne.org/math/CourseNotes/CFT.pdf}{Class Field Theory}, Chs. V and VII.
+\bibitem{ec} J. H. Silverman, \emph{The Arithmetic of Elliptic Curves}, 2nd ed., Springer, 2009, Chs. III, V and VII.
+\end{thebibliography}
+\endgroup
+\end{document}
