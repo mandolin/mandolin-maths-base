@@ -18,15 +18,23 @@
   <main class="shell">
     <article class="reading">
       <h1>六项及以上立方和为零的多项式参数化</h1>
-      <p class="meta">Wang Mite · 预印本 v1.25 · <time datetime="2026-12-16">2026 年 12 月 16 日</time></p>
+      <p class="meta">Wang Mite · 预印本 v1.26 · <time datetime="2026-12-16">2026 年 12 月 16 日</time></p>
       <p class="equation">x₁³ + ⋯ + xₙ³ = 0 &nbsp; (n ≥ 6)</p>
       <ul class="resources">
-        <li><a href="../../multicubes/multicubes-v1.25-en.pdf">英文论文 · PDF</a></li>
-        <li><a href="../../multicubes/multicubes-v1.25-en.tex">LaTeX 源稿</a></li>
-        <li><a href="../../multicubes/multicubes-v1.25.bib">BibTeX</a></li>
+        <li><a href="../../multicubes/multicubes-v1.26-en.pdf">英文论文 · PDF</a></li>
+        <li><a href="../../multicubes/multicubes-v1.26-en.tex">LaTeX 源稿</a></li>
+        <li><a href="../../multicubes/multicubes-v1.26.bib">BibTeX</a></li>
         <li><a href="../../multicubes/multicubes-verify-v1.5.py">第 12 节复算与证书验证 · Python</a></li>
         <li><a href="../../multicubes/multicubes-checks-v1.5.txt">复算记录</a></li>
       </ul>
+      <section>
+        <h2>v1.26 · 七立方和的割线构造</h2>
+        <p><strong>六项和每个固定的 n ≥ 8 已有有限套完整参数公式。七项仍缺显式全覆盖。</strong> 六项见<a href="../../multicubes/multicubes-v1.26-en.pdf#page=125">定理 72</a>。其中 937 是当前构造每套的参数上界。<a href="../../multicubes/six-full/">六项计算器</a>可以编辑全部自由参数。预印本尚待独立复核。</p>
+        <p><a href="../../multicubes/marked/"><strong>七项计算器 · 189 个参数与单参数试算</strong></a>　<a href="../../multicubes/marked/section38-v1.26.zip">源码与离线版</a>　<a href="../../multicubes/marked/checks.txt">复算记录</a></p>
+        <p>旧公式的每个非零输出都保留某种配对，使三个配对和 Sᵢ 满足 Σ Sᵢvᵢ² = 0，整数权 v 不全为零。<a href="../../multicubes/multicubes-v1.26-en.pdf#page=135">第 38 节，定理 78</a> 把配对放在一个中间解上，用割线生成最终解。割线中需要消去的因子 e³ 可以任意大。公式在多项式中直接消去前三个系数，e = 0 时也能计算。</p>
+        <p><a href="../../multicubes/multicubes-v1.26-en.pdf#page=137">命题 79</a> 给出一条整系数多项式曲线。沿其中一条等差数列，得到无穷多个本原七元组，全部 105 种配对都能用不超过 71 的素数排除。另一个算例 t = 13 用 20 个素数复核。两者均超出第 37 节所有公式的覆盖范围。</p>
+        <p>定理 78 需要对中间解的行公因数 g 和剩余倍数 f 预先指定上界，还要求相应的同余条件。尚未证明任意七元组都能满足这些要求。计算器的 t = 13 算例按第 138 页选取较大的固定 f，便于直接复算。</p>
+      </section>
       <section>
         <h2>v1.25 · 七项中，行公因数有界的一类解</h2>
         <p><a href="../../multicubes/multicubes-v1.25-en.pdf#page=131">第 37 节，定理 77</a> 把第 34 节所需的整除数据写成了具体公式，并允许预先指定任意正整数上界 B。每套公式有 176 个自由整数。<strong>七项全覆盖仍待解决。</strong> 六项全覆盖构造见下方定理 72。</p>
@@ -197,6 +205,7 @@
       <section>
         <h2>在线计算与反推</h2>
         <ul class="resources">
+          <li><a href="../../multicubes/marked/">七项 · 定理 78 割线构造</a></li>
           <li><a href="../../multicubes/bounded-row/">七项 · 定理 77 有界情形</a></li>
           <li><a href="../../multicubes/six-full/">六项 · 定理 72 全部参数</a></li>
           <li><a href="../../multicubes/twelve/">十二立方和计算器</a></li>
@@ -250,6 +259,7 @@
         <h2>版本与核验范围</h2>
         <p>五项仍未解决。此版是供同行核查的预印本，尚无全篇形式化验证。v1.5 的 Python 脚本用标准库检查第 12 节的整系数运算、反推算例和零参数，无法代替对强逼近步骤及完整性的证明。新增论证尚待独立复核。</p>
         <p>研究延续自<a href="../four-cubes/index.html">四立方和为零的参数化</a>。OpenAI ChatGPT 与 Codex 深度参与了论证探索、文献检索、复算与写作，特别是参数特化及七项的范数论证。第 8、9 节的直接构造也延续了这一协作方式。</p>
+        <p>旧版 v1.25 · <a href="../../multicubes/multicubes-v1.25-en.pdf">论文</a> · <a href="../../multicubes/multicubes-v1.25-en.tex">源稿</a> · <a href="../../multicubes/multicubes-v1.25.bib">BibTeX</a></p>
         <p>旧版 v1.24 · <a href="../../multicubes/multicubes-v1.24-en.pdf">论文</a> · <a href="../../multicubes/multicubes-v1.24-en.tex">源稿</a> · <a href="../../multicubes/multicubes-v1.24.bib">BibTeX</a></p>
         <p>旧版 v1.23 · <a href="../../multicubes/multicubes-v1.23-en.pdf">论文</a> · <a href="../../multicubes/multicubes-v1.23-en.tex">源稿</a> · <a href="../../multicubes/multicubes-v1.23.bib">BibTeX</a></p>
         <p>旧版 v1.22 · <a href="../../multicubes/multicubes-v1.22-en.pdf">论文</a> · <a href="../../multicubes/multicubes-v1.22-en.tex">源稿</a> · <a href="../../multicubes/multicubes-v1.22.bib">BibTeX</a></p>

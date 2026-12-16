@@ -18,15 +18,23 @@
   <main class="shell">
     <article class="reading">
       <h1>Polynomial parametrizations of zero sums of cubes in six or more variables</h1>
-      <p class="meta">Wang Mite · Preprint v1.25 · <time datetime="2026-12-16">16 December 2026</time></p>
+      <p class="meta">Wang Mite · Preprint v1.26 · <time datetime="2026-12-16">16 December 2026</time></p>
       <p class="equation">x₁³ + ⋯ + xₙ³ = 0 &nbsp; (n ≥ 6)</p>
       <ul class="resources">
-        <li><a href="multicubes-v1.25-en.pdf">Paper · PDF</a></li>
-        <li><a href="multicubes-v1.25-en.tex">LaTeX source</a></li>
-        <li><a href="multicubes-v1.25.bib">BibTeX</a></li>
+        <li><a href="multicubes-v1.26-en.pdf">Paper · PDF</a></li>
+        <li><a href="multicubes-v1.26-en.tex">LaTeX source</a></li>
+        <li><a href="multicubes-v1.26.bib">BibTeX</a></li>
         <li><a href="multicubes-verify-v1.5.py">Section 12 · Python verifier</a></li>
         <li><a href="multicubes-checks-v1.5.txt">Run log</a></li>
       </ul>
+      <section>
+        <h2>v1.26 · Seven cubes by a secant construction</h2>
+        <p><strong>The preprint gives explicit finite covers for six and each fixed n ≥ 8. General explicit coverage for seven remains open.</strong> For six, <a href="multicubes-v1.26-en.pdf#page=125">Theorem 72</a> uses at most 937 integers per map. The <a href="six-full/?lang=en">six-cube calculator</a> exposes all of them. The proofs await independent review.</p>
+        <p><a href="marked/?lang=en"><strong>Seven-cube calculator · 189 inputs and a one-parameter curve</strong></a> · <a href="marked/section38-v1.26.zip">Source and offline page</a> · <a href="marked/checks.txt">Checks</a></p>
+        <p>Every nonzero output in Section 37 admits pair sums Sᵢ and nonzero integral weights v with Σ Sᵢvᵢ² = 0. <a href="multicubes-v1.26-en.pdf#page=135">Section 38, Theorem 78</a> puts this pairing on an intermediate point. A secant then yields the final point. The factor e³ removed from the secant can be arbitrarily large. Dropping three zero coefficients gives a polynomial even at e = 0.</p>
+        <p><a href="multicubes-v1.26-en.pdf#page=137">Proposition 79</a> exhibits a polynomial curve with infinitely many primitive points missed by every family of Section 37. On a progression, primes up to 71 rule out all 105 pairings. A separate 20-prime check handles the example t = 13.</p>
+        <p>The construction still requires bounds on row content g and the remaining factor f, together with congruence conditions. It remains open here whether suitable data exist for every target. The calculator uses the larger fixed f of p. 138 for direct evaluation at t = 13.</p>
+      </section>
       <section>
         <h2>v1.25 · Seven cubes with bounded row content</h2>
         <p><a href="multicubes-v1.25-en.pdf#page=131">Section 37, Theorem 77</a> constructs the divisibility data for Section 34 and extends the result to each prescribed positive content bound B. Each map has 176 free integers. <strong>Full explicit coverage for seven remains open.</strong> See Theorem 72 below for six.</p>
@@ -197,6 +205,7 @@
       <section>
         <h2>Online calculators</h2>
         <ul class="resources">
+          <li><a href="marked/?lang=en">Seven cubes · Secants in Theorem 78</a></li>
           <li><a href="bounded-row/?lang=en">Seven cubes · Bounded case of Theorem 77</a></li>
           <li><a href="six-full/?lang=en">Six cubes · All inputs of Theorem 72</a></li>
           <li><a href="twelve/?lang=en">Twelve cubes</a></li>
@@ -250,6 +259,7 @@
         <h2>Status and checks</h2>
         <p>The five-variable case remains open here. This version is a preprint for scrutiny. It has no full formal verification. The v1.5 Python script checks Section 12 arithmetic, inverse examples and vanishing parameters using the standard library. It does not establish strong approximation or completeness. The new argument awaits independent review.</p>
         <p>This work continues the study of the <a href="../four-cubes/index.html">four-cube equation</a>. OpenAI ChatGPT and Codex were used extensively in developing arguments, especially the specialization and seven-variable norm arguments, and in literature searches, checks and drafting. This collaboration also covered the direct construction in Section 8.</p>
+        <p>Archive v1.25 · <a href="multicubes-v1.25-en.pdf">Paper</a> · <a href="multicubes-v1.25-en.tex">Source</a> · <a href="multicubes-v1.25.bib">BibTeX</a></p>
         <p>Archive v1.24 · <a href="multicubes-v1.24-en.pdf">Paper</a> · <a href="multicubes-v1.24-en.tex">Source</a> · <a href="multicubes-v1.24.bib">BibTeX</a></p>
         <p>Archive v1.23 · <a href="multicubes-v1.23-en.pdf">Paper</a> · <a href="multicubes-v1.23-en.tex">Source</a> · <a href="multicubes-v1.23.bib">BibTeX</a></p>
         <p>Archive v1.22 · <a href="multicubes-v1.22-en.pdf">Paper</a> · <a href="multicubes-v1.22-en.tex">Source</a> · <a href="multicubes-v1.22.bib">BibTeX</a></p>

@@ -1,0 +1,373 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,"><title>七立方和 · 189 | Mandolin Maths Base</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f6f3;color:#172d39;font:15px/1.58 system-ui,sans-serif}main{max-width:1160px;margin:auto;padding:0 24px 48px}header,nav,.row,.chips,.sub{display:flex;gap:10px;flex-wrap:wrap;align-items:center}header{justify-content:space-between;border-bottom:1px solid #ccd9d6;padding:18px 0}header b{font: bold 20px Georgia,serif}a{color:#00685f;text-decoration-thickness:1px;text-underline-offset:3px}section,.card{min-width:0;background:white;border:1px solid #d8e1df;border-radius:14px;padding:18px;margin:14px 0}h1{font:600 clamp(1.65rem,4vw,2.2rem)/1.2 Georgia,serif;margin:6px 0 10px}h2{font-size:1.1rem;margin:0 0 12px}p{margin:7px 0}small,.muted,label{color:#48616c;font-size:.85rem}.tag{font:bold .74rem monospace;letter-spacing:.13em;margin:24px 0 8px;color:#076a62}.sheet{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);align-items:start;gap:18px}.sheet>div{min-width:0}button,select,input,textarea{font:inherit;color:inherit;border-radius:7px;border:1px solid #bbcfc9;background:white;min-width:0;max-width:100%}button,select{cursor:pointer;padding:7px 11px}button:hover,button.active{background:#e0f2ed;border-color:#34816e;color:#005b4b}button.main{background:#096b5d;color:#fff;font-weight:600;border-color:#096b5d}button.main:hover{background:#004e44}button:disabled{cursor:default;opacity:.55}input,textarea{padding:7px;width:100%;font:15px/1.4 ui-monospace,monospace;color:#172d39}input:focus,textarea:focus,select:focus,button:focus-visible{outline:2px solid #168670;outline-offset:1px}label{display:block}label>span{display:block;font-size:.76rem;margin-bottom:4px;font-family:ui-monospace,monospace}input.edited{background:#eff9f4;border-color:#80ac9d}input.bad{background:#fff0ec;border-color:#bf4d3b}.fields{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(117px,100%),1fr));margin:12px 0}.chips{gap:5px;margin:10px 0}.chips button,.sub button{font-size:.84rem;padding:6px 9px}.sub{gap:5px;margin:10px 0}.sub button.active{background:#184256;color:white;border-color:#184256}.row.wrap{justify-content:space-between}.row>label{flex:1 0 72px}.row>label.long{flex:3 0 146px}.result{position:sticky;top:8px;border-top:4px solid #086f64}#status{background:#e5f4ec;color:#06594d;padding:9px 12px;border-radius:7px;margin:12px 0;font-weight:600}#status.warn{background:#fff1dc;color:#82401b}details{border-top:1px solid #dce3e3;padding-top:10px;margin-top:12px}summary{cursor:pointer;color:#175c65}pre{white-space:pre-wrap;word-break:break-all;overflow:auto;max-height:300px;font-size:.85rem}#ans div{display:grid;grid-template-columns:24px 1fr;gap:5px;padding:6px 0;border-bottom:1px solid #e1e7e7}#ans span{font:500 1.02rem/1.5 ui-monospace,monospace;overflow-wrap:anywhere}#ans b{color:#65817e;font:italic 1rem Georgia,serif}#ans small{display:block}#bar{padding:8px 0}#pick{max-width:110px}#seed{min-height:90px}.soft{background:#eef4f4;border-radius:8px;padding:10px 13px;margin:10px 0}.tight{margin:0}.row>input{max-width:115px}#error{color:#9d3217;overflow-wrap:anywhere}#all{max-height:285px;overflow:auto}footer{border-top:1px solid #c9d7d6;margin-top:15px;padding-top:15px}#ans{max-height:430px;overflow:auto}
+@media(max-width:800px){main{padding:0 12px 30px}.sheet{display:flex;flex-direction:column;gap:0}.sheet>div,.result{width:100%}.sheet .result{order:-1;position:static;margin-bottom:0}section,.card{padding:14px}.fields{grid-template-columns:repeat(2,minmax(0,1fr))}#ans div{padding:3px 0}#ans{max-height:230px}}
+
+#tans,#rows{max-height:260px;white-space:pre-wrap;overflow-wrap:anywhere;overflow:auto}#mid,#leave{overflow-wrap:anywhere}.result{max-height:calc(100vh - 42px);overflow:auto}@media(max-width:800px){.result{max-height:none;overflow:visible}}
+</style></head><body><main>
+<header><b>Mandolin Maths Base</b><nav><a id="link"></a><a href="?lang=zh">中文</a><a href="?lang=en">English</a></nav></header>
+<div class="tag">PREPRINT V1.26 &nbsp; / &nbsp; § 38 &nbsp; / &nbsp; THEOREM 78</div>
+<h1 id="title"></h1><p id="about"></p>
+<details class="soft"><summary id="simple"></summary>
+<p class="muted" id="curveInfo"></p>
+<div class="row"><label>t<input id="arg" value="13"></label><button id="tryT"></button><button id="prog"></button></div>
+<p id="counter" class="muted"></p><pre id="tans"></pre></details>
+<div class="sheet"><div><section>
+<div class="row wrap"><h2 id="params" class="tight"></h2><button id="reset"></button></div>
+<div class="sub" id="tabs"></div><p class="muted" id="note"></p>
+<div class="fields" id="fields"></div>
+<details><summary id="map"></summary><p id="explain" class="muted"></p>
+<div class="row"><label>g<input id="g"></label><label class="long">f<input id="f"></label><label>c<input id="c"></label><label>ε<input id="sign"></label><label class="long">τ · 1–7<input id="order"></label></div>
+<p id="res" class="muted"></p><textarea id="b" rows="6"></textarea>
+</details></section><section>
+<h2 id="replay"></h2><div class="row"><button id="exp"></button><button id="imp"></button></div><p class="muted" id="io"></p><textarea id="json" rows="5" spellcheck="false"></textarea></section></div>
+<section class="result"><div class="row wrap"><h2 id="head" class="tight"></h2><button class="main" id="run"></button></div>
+<div id="status" role="status"></div><div id="ans"></div><div class="muted" id="mid"></div>
+<details class="soft"><summary id="leave"></summary><p id="hint" class="muted"></p><pre id="rows"></pre></details><details><summary id="full"></summary><pre id="all"></pre></details></section></div>
+<footer><p id="scope"></p><nav><a id="zip"></a><a id="checks"></a><a id="six"></a></nav></footer>
+</main>
+<script>'use strict';
+const sum=t=>t.reduce((x,y)=>x+y,0n),prod=t=>t.reduce((x,y)=>x*y,1n);
+const sc=(m,x)=>x.map(v=>v*m),add=(x,y)=>x.map((v,i)=>v+y[i]);
+const plus=x=>x.reduce(add),cube=x=>x*x*x,cubes=x=>sum(x.map(cube));
+const mul=([a,b],[c,d])=>[a*c-b*d,a*d+b*c-b*d],bar=([a,b])=>[a-b,-b],N=([a,b])=>a*a-a*b+b*b;
+const split=x=>[x.slice(0,2),x.slice(2,4),x.slice(4,6)];
+const rot=(r,y)=>split(y).flatMap(z=>mul(r,z));
+function fixed(x,c){if(x%c!==0n)throw Error('Fixed divisor');return x/c}
+
+const dot=(x,y)=>sum(x.map((v,i)=>v*y[i])),had=(x,y)=>x.map((v,i)=>v*y[i]),indices=[0,1,2,3,4,5];
+const cross=([a,b,c],[d,e,f])=>[b*f-c*e,c*d-a*f,a*e-b*d];
+const gd=(a,b)=>{while(b)[a,b]=[b,a%b];return a<0n?-a:a};
+const mod=(a,m)=>(a%m+m)%m;
+const W=x=>plus(split(x).map(z=>sc(N(z),z)));
+const terms=[[1n,3,3,3,3,3,3],[6n,1,1,3,3,3,3],[9n,1,1,1,1,3,3],[432n,0,0,2,2,2,2],[1296n,0,0,0,0,2,2],[216n,0,0,2,1,1,1],[72n,0,0,2,1,3,3]];
+function Gdelta(y,d,q){
+ let a=0n,b=0n;
+ for(const [c,...ix] of terms){
+  let t=c,j=0n;
+  for(const i of ix){j=j*(y[i]+q*d[i])+t*d[i];t*=y[i]}
+  a+=t;b+=j
+ }
+ return [a,b]
+}
+const G=y=>Gdelta(y,[0n,0n,0n,0n],0n)[0];
+function det(A){
+ const n=A.length,lim=1<<n;
+ let dp=new Array(lim).fill(0n);dp[0]=1n;
+ for(let mask=0;mask<lim-1;mask++){
+  if(!dp[mask])continue;
+  let i=0;for(let k=mask;k;k>>=1)i+=k&1;
+  let parity=1n;
+  for(let j=n-1;j>=0;j--){
+   if(mask&(1<<j))parity=-parity;
+   else dp[mask|(1<<j)]+=dp[mask]*A[i][j]*parity;
+  }
+ }
+ return dp[lim-1]
+}
+// Section 36. All variable arithmetic uses BigInt. Number indexes fixed arrays only.
+const tab=(n,f)=>Array.from({length:n},(_,i)=>f(i)),o=[0n,0n],one=[1n,0n],neg=z=>[-z[0],-z[1]],nz=z=>z[0]!==0n||z[1]!==0n;
+const pairAt=(a,i)=>[a[i],a[i+1]],oSum=v=>v.reduce(add,o);
+function char24(M){
+ let a=[one];
+ for(let j=23;j>=0;j--){
+  let v=M[j].slice(j+1),n=v.length,b=[one,neg(M[j][j])];
+  for(let l=0;l<n;l++){
+   b.push(neg(oSum(v.map((z,i)=>mul(z,M[j+1+i][j])))));
+   if(l+1<n)v=tab(n,d=>oSum(v.map((z,i)=>mul(z,M[j+1+i][j+1+d]))))
+  }
+  a=tab(n+2,i=>oSum(a.slice(0,i+1).map((z,d)=>mul(z,b[i-d]))))
+ }
+ return a
+}
+const powers=[1,32,1024,32768];
+const codes=tab(24,i=>i%2+(Math.floor(i/2)%3)*32+(Math.floor(i/6)%2)*1024+Math.floor(i/12)*32768);
+const remexp=(m,i)=>Math.floor(m/powers[i])%32;
+function inc(h,i,z){
+ let v=add(h[i]||o,z);
+ if(nz(v))h[i]=v;else delete h[i];
+}
+const elt=i=>({[i]:one});
+function merge(...xs){const y={};for(let x of xs)for(let i in x)inc(y,i,x[i]);return y}
+function km(z,x){let v={};if(nz(z))for(let i in x)inc(v,i,mul(z,x[i]));return v}
+const kn=(a,x)=>km([a,0n],x);
+function ring(v,A,C){
+ const b=v[0],pi=pairAt(v,1),t0=pairAt(v,3),delta=pairAt(v,5),eta=pairAt(v,7);
+ const c=-b*(1n+b**3n),B=432n*A**3n*C;
+ function chi(m){
+  if(remexp(m,1)||remexp(m,3))return o;
+  let a=one;
+  for(let j=0;j<remexp(m,0);j++)a=mul(a,t0);
+  for(let j=0;j<remexp(m,2);j++)a=mul(a,eta);
+  return a
+ }
+ const ev=codes.map(chi);
+ const rules=[[2,[[1,one],[0,neg(oSum([t0,neg(mul(t0,t0)),mul(pi,delta)]))]],neg(delta)],
+   [3,[[2*1024+32768,one],[3*32768,[-B,0n]]],o]];
+ for(let j=0;j<2;j++){
+  let w=tab(8,i=>pairAt(v,9+16*j+2*i)),li=[2,3,6,7,12,13];
+  let e=add(j?o:mul(eta,eta),oSum(li.map((r,i)=>mul(w[i],ev[r]))));
+  let repl=li.map((l,i)=>[codes[l],neg(w[i])]);
+  repl.push([0,oSum([e,neg(mul(pi,w[6])),mul(t0,w[7])])],[1,neg(w[7])]);
+  rules.push([2,repl,neg(w[6])])
+ }
+ const cache=new Map(codes.map((x,i)=>[x,[elt(i),o]]));
+ function red(m){
+  if(cache.has(m))return cache.get(m);
+  for(let j=0;j<4;j++){
+   const [n,terms,d]=rules[j];if(remexp(m,j)<n)continue;
+   const s=m-n*powers[j];let y={},err=mul(chi(s),d);
+   for(const [a,z] of terms)if(nz(z)){
+    const [r,e]=red(s+a);err=add(err,mul(z,e));
+    for(let l in r)inc(y,l,mul(r[l],z))
+   }
+   const ans=[y,err];cache.set(m,ans);return ans
+  }
+  throw Error('basis')
+ }
+ function times(...vs){
+  return vs.reduce((x,y)=>{
+   let g={};
+   for(const i in x)for(const j in y){
+    let z=mul(x[i],y[j]),[v]=red(codes[i]+codes[j]);
+    for(let u in v)inc(g,u,mul(z,v[u]))
+   }
+   return g
+  })
+ }
+ const coords=[kn(6n*A,elt(2)),kn(36n*A*A,elt(12)),elt(6)];
+ const beta=tab(24,i=>pairAt(v,41+2*i)),db=beta[0];
+ beta[0]=add(mul(pi,db),neg(oSum(beta.slice(1).map((z,i)=>mul(z,ev[i+1])))));
+ let cols=[],replace=[];
+ for(let j=0;j<24;j++){
+  let col={},a=mul(db,ev[j]);
+  for(let i=0;i<24;i++)if(nz(beta[i])){
+   const [r,e]=red(codes[i]+codes[j]);a=add(a,mul(e,beta[i]));
+   for(let l in r)inc(col,l,mul(beta[i],r[l]))
+  }
+  cols.push(col);replace.push(a)
+ }
+ let M=tab(24,j=>cols.map(x=>x[j]||o));
+ return {pi,coords,times,M,replace}
+}
+function provider(v,A,C){
+ const {pi,coords,times,M,replace}=ring(v,A,C),a=char24(M),d=char24([replace,...M.slice(1)])[24],q=N(d);
+ if(String(a[24])!==String(mul(pi,d)))throw Error('det M');
+ const c=tab(49,j=>oSum(a.map((z,i)=>j<i||j-i>24?o:mul(z,bar(a[j-i]))))[0]);
+ const rows=[v.slice(89,137)];
+ for(let l=1;l<48;l++){
+  let w=rows[l-1],y=[];
+  for(let j=0;j<24;j++){
+   let p=0n,q=0n;
+   for(let i=0;i<24;i++){
+    const [a,b]=M[i][j],r=w[2*i],s=w[2*i+1];
+    p+=r*a+s*b;q+=-r*b+s*(a-b)
+   }
+   y.push(p,q)
+  }
+  rows.push(y)
+ }
+ const f={'':elt(0),0:coords[0],1:coords[1],2:coords[2],3:coords[3]},cache={};
+ function ww(s){
+   if(cache[s])return cache[s];
+   if(!f[s])f[s]=times(f[s.slice(0,-1)],f[s.at(-1)]);
+   return cache[s]=rows.map(w=>{let z=0n;for(let i in f[s])z+=w[2*i]*f[s][i][0]+w[2*i+1]*f[s][i][1];return z})
+ }
+ const rho=s=>-sum(ww(s).map((x,i)=>x*c[47-i])),L=rho(''),out=tab(3,i=>rho(String(i)));
+ function J(f,h){
+  let u=ww(h),v=ww(f),r=ww(''),s=ww(f+h),t=0n;
+  for(let i=0;i<47;i++)for(let j=0;j<47-i;j++)t+=c[46-i-j]*(u[i]*v[j]-r[i]*s[j]);
+  return t
+ }
+ let E=0n;
+ for(let [a,...seq] of [[1n,0,0,0],[2n*C,1,1,1],[-6n*A,2,2,1]]){
+  let z=0n,t=seq.join('');
+  for(let j=1;j<=2;j++)z=z*out[t[j]]+L**BigInt(j-1)*J(t.slice(0,j),t[j]);
+  E+=a*z
+ }
+ let Q=N(pi)*E;
+ if(out[0]**3n+2n*C*out[1]**3n-6n*A*out[2]**2n*out[1]!==q*Q)throw Error('G');
+ return [q,...out,Q]
+}
+// Section 37. [f(x), divided difference], also at a zero step.
+function delta7(x,u,d){
+ let w=x.map((v,i)=>[v,u[i]]);
+ const times=(a,b)=>[a[0]*b[0],a[0]*b[1]+a[1]*b[0]+d*a[1]*b[1]];
+ const p=(...z)=>z.reduce(times),a=w.slice(0,3).map(z=>p(z,z)),K=w.slice(3,6);
+ let s=tab(3,i=>{let j=(i+1)%3,k=(i+2)%3;return add(p(K[j],a[k]),sc(-1n,p(K[k],a[j])))});
+ let [r,h,l]=w.slice(6),A=p(...s),C=plus(s.map(z=>p(z,z,z)));
+ return plus([p(l,l,l),sc(2n,p(C,r,r,r)),sc(-6n,p(A,h,h,r))])[1]
+}
+const sq=y=>had(y,y),sv=x=>cross(x.slice(3,6),sq(x.slice(0,3)));
+function form(x){
+ const s=sv(x),[r,h,l]=x.slice(6);
+ return cube(l)+2n*cubes(s)*cube(r)-6n*prod(s)*h*h*r
+}
+function prefix(a,c,sign){
+ let s=sv(a),A=prod(s),C=cubes(s);
+ let [q,l0,r0,h0,Q0]=provider([0n,...a.slice(6,142)],A,C),k=a[142];
+ let y=[...a.slice(0,6),k*r0,k*h0,k*l0],e=[...a.slice(143,151),0n],x=add(y,sc(q,e));
+ let t=x[8],z=cube(k)*Q0+delta7(y,e,q);
+ if(form(x)!==q*z)throw Error('lift');
+ let f=form([...x.slice(0,8),0n]),[b,c1,c2]=a.slice(151,154),w=a.slice(154,157),p0=q*b-c1*t-c2*t*t;
+ let B=[[p0,-f*c2,-f*c1],[c1,p0,-f*c2],[c2,c1,p0]],z1=t*b-z*c2;
+ let D=sign*det([[b,z1,t*z1-z*c1],...B.slice(1)]);
+ let wc=[w[1],w[2],-w[0]*f];
+ const I=[0,1,2],minor=(u,v)=>det(B.filter((_,i)=>!u.includes(i)).map(r=>r.filter((_,j)=>!v.includes(j))));
+ let [R,L]=[0,1].map(i=>sum(I.map(j=>((i+j)%2?-1n:1n)*w[j]*minor([i],[j]))));
+ let E=0n;
+ for(let i=1;i<3;i++){
+  let d=0n;
+  for(let j=0;j<3;j++)for(let h=j+1;h<3;h++)d+=((i+j+h)%2?-1n:1n)*(w[j]*wc[h]-w[h]*wc[j])*minor([0,i],[j,h]);
+  E=L*E+R**BigInt(i-1)*d
+ }
+ let D1=fixed(D,c);
+ return {q,D,D1,y:[...x.slice(0,6),x[6]*R,x[7]*R,L],Q0:-c*sign*q*E}
+}
+const center50=t=>{
+ const a=t.slice(0,3),K=t.slice(3,6),s=cross(K,sq(a)),X=[...s.flatMap((v,i)=>[t[6+i],v-t[6+i]]),t[9]],V=[...a.flatMap(h=>[h,-h]),0n];
+ const m=3n*dot(sq(X),V),A=add(sc(m,X),sc(-cubes(X),V));
+ if(cubes(A))throw Error('center');
+ return {A,a,K:sc(m,K),U:tab(3,i=>A[2*i]-A[2*i+1])}
+};
+function raw50(z,c,sign){
+ const {q,D,D1:d,y,Q0}=prefix(z,c,sign),{A,a,K,U}=center50(z.slice(157,167));
+ const [t,l,k]=z.slice(167,170),b=z.slice(170,179),E=z.slice(179,182),R=z.slice(182,185),T0=z.slice(185);
+ // Compute the four coefficients modulo X^3(X-t) by convolution.
+ const j=x=>typeof x==='bigint'?[x,0n,0n,0n]:x;
+ const S=(...z)=>z.map(j).reduce(add), M=(...z)=>z.map(j).reduce((x,y)=>{
+   let r=Array(7).fill(0n);
+   for(let i=0;i<4;i++)for(let h=0;h<4;h++)r[i+h]+=x[i]*y[h];
+   for(let i=6;i>3;i--)r[i-1]+=r[i]*t;
+   return r.slice(0,4)
+ });
+ const X=[0n,1n,0n,0n],val=([a,b,c,d])=>a+t*(b+t*(c+t*d)),power=(a,n)=>M(...Array(n).fill(a));
+ const cr=(x,y,p=M,s=S,n=-1n)=>tab(3,i=>{let j=(i+1)%3,k=(i+2)%3;return s(p(x[j],y[k]),p(n,x[k],y[j]))});
+ const dt=(x,y)=>S(...x.map((v,i)=>M(v,y[i]))),sg=cube(d)*l*l*k;
+ const h=[...a.map((u,i)=>S(l*u,M(X,b[i]))),...K.map((u,i)=>S(k*u,M(X,b[3+i]))),j(b[6]),M(X,b[7]),S(2n*b[6]*sg*A[6],M(X,b[8]))];
+ const base=y.map((v,i)=>M(v,i===8?power(X,4):X)),x=base.map((v,i)=>S(v,M(d,h[i])));
+ // A divided difference pair over the ring just constructed. No division by d or t.
+ const w=base.map((v,i)=>[v,h[i]]),C=u=>[j(u),j(0n)];
+ const P=(...z)=>z.reduce((a,b)=>[M(a[0],b[0]),S(M(a[0],b[1]),M(a[1],b[0]),M(d,a[1],b[1]))]);
+ const H=(...z)=>[S(...z.map(r=>r[0])),S(...z.map(r=>r[1]))];
+ const s0=cr(w.slice(3,6),w.slice(0,3).map(u=>P(u,u)),P,H,C(-1n)),[r0,h0,l0]=w.slice(6);
+ const diff=H(P(l0,l0,l0),P(C(2n),H(...s0.map(r=>P(r,r,r))),r0,r0,r0),P(C(-6n),...s0,h0,h0,r0))[1];
+ const Q=S(M(power(X,12),Q0),diff),v=x.slice(0,3),[r,hh,ll]=x.slice(6),tau=dt(v,E);
+ const T=U.map((u,i)=>S(M(tau,b[6]*sg*u),M(X,T0[i]))),s=cr(x.slice(3,6),v.map(u=>M(u,u))),W=s.map((u,i)=>M(u,v[i]));
+ const J=cr(v,R).map((u,i)=>S(u,M(hh,E[i]))),u0=cr(W,J),u=u0.map((r,i)=>S(r,M(d,T[i]))),L=M(2n,r,tau,dt(W,T));
+ const G=S(M(tau,tau,tau,Q),M(12n,r,tau,dt(s,u0.map((a,i)=>M(a,T[i])))),M(6n,r,tau,d,dt(s,T.map(v=>M(v,v)))));
+ const Z=[...s.flatMap((w,i)=>[1n,-1n].map(a=>S(M(6n,L,S(M(tau,r,w),M(a,u[i]))),M(-a,G,v[i])))),M(6n,L,tau,ll)];
+ const r1=dt(sq(A),Z),r2=dt(Z.map(u=>M(u,u)),A),sec=Z.map((u,i)=>S(M(r1,u),M(-A[i],r2)));
+ if(sec.some(w=>w.slice(0,3).some(Boolean)))throw Error('drop');
+ const F=sec.map(u=>u[3]);if(cubes(F)||cubes(Z.map(val))||form(x.map(val))!==d*val(Q))throw Error('identity');
+ return {Y:F,q,D,D1:d,Q:val(Q),t}
+}
+function solve50({g,f,c,sign,order,b,u,scale}){
+ if(g<1n||f<1n||c<1n||144n*g**12n%c!==0n||sign**2n!==1n||order.some(i=>!Number.isInteger(i))||String([...order].sort())!=='0,1,2,3,4,5,6'||u.length!==188||b.length!==188)throw Error('label');
+ let m=(24n*cube(g))**2n*f;
+ if(b.some(x=>x<0n||x>=c*m)||raw50(b,c,sign).Y.some(y=>y%m))throw Error('label');
+ let h=raw50(add(b,sc(c*m,u)),c,sign),out=order.map(i=>scale*fixed(h.Y[i],m));
+ if(cubes(out))throw Error('identity');
+ return {...h,m,out}
+}
+function preset50(){
+ return {u:[0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,-1n,0n,0n,0n,0n,0n,0n,0n,0n,-1n,-1n,0n,0n,-1n,0n,0n,0n,0n,0n,0n,-1n,0n,0n],scale:1n,b:[0n,0n,0n,0n,0n,0n,1n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,1n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,0n,1n,0n,0n,0n,0n,0n,1n,0n,1n,0n,12n,12n,20n,6n,96393146170962823191345246083481578n,12n,13n,1n,7n,0n,1n,0n,0n,96393146170962823191345246083467800n,96393146170962823191345246083467644n,12n,0n,96393146170962823191345246083146656n,1n,0n,0n,0n,0n,0n,96393146170962823191345246055880376n,353735544n,27657048n],g:12n,f:56044912532138823411302400n,c:1n,sign:1n,order:tab(7,i=>i)}
+}
+const certPrimes=[5n,7n,22551422837n,10079n,1493741n,2535369127n,17n,941n,211n,4831n,24179n,11n,10193n,19718723n,967286863n,23n,569n,617n,17443390087n,220004335778741n,13n,19n,29n,31n,37n,41n,43n,47n,53n,59n,61n,71n];
+function obstructions(x){
+ const remaining=[];
+ function pairs(left,y){
+  if(!left.length){remaining.push(y);return}
+  for(let i=1;i<left.length;i++)pairs(left.filter((v,k)=>k!==0&&k!==i),[...y,[left[0],left[i]]])
+ }
+ for(let i=0;i<7;i++)pairs(tab(7,k=>k).filter(j=>j!==i),[]);
+ const rows=[];
+ function excluded(s,p){
+  const u=s.filter(h=>h%p);
+  if(u.length!==2||s.some(h=>!(h%(p*p))))return false;
+  let a=mod(-u[0]*u[1],p),z=1n;
+  for(let n=(p-1n)/2n;n;n>>=1n){if(n&1n)z=z*a%p;a=a*a%p}
+  return z===p-1n
+ }
+ let left=remaining;
+ for(let p of certPrimes){
+  let next=left.filter(m=>!excluded(m.map(([i,j])=>x[i]+x[j]),p));
+  if(left.length>next.length)rows.push([p,left.length-next.length]);
+  left=next
+ }
+ return {rows,count:105-left.length}
+}
+
+</script>
+<script>'use strict';
+const en=new URL(location.href).searchParams.get('lang')==='en',tr=(a,b)=>en?b:a,$=id=>document.getElementById(id),txt=(k,t)=>$(k).textContent=t;
+document.documentElement.lang=tr('zh-CN','en');document.title=tr('七立方和 · 189','Seven cubes · 189')+' | Mandolin Maths Base';
+const root='https://mandolin.github.io/mandolin-maths-base/multicubes/';
+$('link').href=root+'multicubes-v1.26-en.pdf#page=135';$('zip').href=root+'marked/section38-v1.26.zip';$('six').href=root+'six-full/?lang='+tr('zh','en');$('checks').href=root+'marked/checks.txt';
+const words={link:['论文第 135 页','Paper p. 135'],title:['七立方和 · 割线构造','Seven cubes by a secant construction'],about:['定理 78 给出一类七项解的公式。配对条件落在中间解上。默认算例 P(13) 取自命题 79 的曲线，最终解的 105 种配对全部可排除。七项的一般全覆盖仍待解决。','Theorem 78 pairs an intermediate point. The example P(13) on the curve of Proposition 79 has no isotropic pairing. Full explicit coverage for seven cubes remains open.'],params:['189 个自由整数','189 free integers'],reset:['恢复算例','Paper example'],map:['固定公式编号','Fixed label'],explain:['g、f 均为固定正整数。c 取 144g¹² 的正因子，ε 取 ±1。排列由 1 至 7 各用一次。算例采用论文第 138 页较大的固定 f 以便直接复算。','Use positive g and f, a positive divisor c of 144g¹², sign ±1 and a permutation of 1 through 7. This example uses the larger fixed f of p. 138.'],res:['固定余数 b 共 188 个，范围 0 到 cm − 1，其中 m = (24g³)²f。整除条件只检查公式编号。','188 fixed residues b from 0 to cm − 1, with m = (24g³)²f. Divisibility tests concern only this label.'],replay:['保存与重放','Save and replay'],exp:['生成 JSON','Export JSON'],imp:['读取 JSON','Read JSON'],io:['复制下方文本保存。重放时粘贴后点击读取。','Copy the text to save. Paste it and select Read JSON to replay.'],head:['七个坐标','Seven coordinates'],run:['计算','Evaluate'],full:['完整整数','Full output'],scope:['可以先改总尺度 #189，再试中心与平移。e = 0 时按多项式系数求值。没有实现一般反推。证明尚待独立复核。','Try scale #189, then the center and shifts. The polynomial is evaluated by its coefficients even at e = 0. No general inverse is implemented. The proof awaits independent review.'],zip:['源程序与离线版','Code and offline page'],checks:['复算记录','Checks'],six:['六项全参数','Six-cube cover']};
+for(let k in words)txt(k,tr(...words[k]));
+const groups=[[179,189,tr('组装与尺度','Assembly & scale')],[157,170,tr('中心与割线','Center & secant')],[170,179,tr('平移','Shifts')],[142,157,tr('三阶行列式','Cubic')],[94,142,tr('投影行','Projection')],[46,94,'β'],[14,46,tr('辅助方程','Relations')],[0,14,tr('曲线','Curve')]];
+const names=[...tab(3,i=>'v'+(i+1)),...tab(3,i=>'K'+(i+1)),...['π','t₀','δ','η'].flatMap(x=>[x,x+'ω']),...tab(32,i=>'F'+(i<16?1:2)+'·'+(1+i%16)),...tab(48,i=>(i<2?'dβ':'β'+Math.floor(i/2))+(i%2?'ω':'')),...tab(48,i=>'r'+i),'k',...tab(8,i=>'u'+(i+1)),'b₀','c₁','c₂',"w'₀","w'₁","w'₂",'a₁','a₂','a₃','K⁰₁','K⁰₂','K⁰₃','X₁','X₃','X₅','X₇','e','λ','κ',...['v₁','v₂','v₃','K₁','K₂','K₃','r','h','l'].map(t=>'Δ'+t),...['E','R','T'].flatMap(x=>[x+'₁',x+'₂',x+'₃']),'×'];
+const number=s=>{if(!/^[+-]?\d+$/.test(String(s).trim()))throw Error('integer');return BigInt(s)},list=s=>s.trim().split(/[\s,，]+/).map(number);
+const small=x=>String(x).length<60?String(x):String(x).slice(0,22)+'…'+String(x).slice(-16)+' ('+(String(x).length-(x<0n?1:0))+tr(' 位',' digits')+')';
+let all,group=0;
+function status(t,w=true){txt('status',t);$('status').className=w?'warn':''}
+function clear7(){for(let k of ['ans','mid','all','leave','rows','hint'])txt(k,'');status(tr('修改后请点击计算。','Edited. Select Evaluate.'))}
+function draw(){
+ txt('tabs','');txt('fields','');groups.forEach(([a,b,t],j)=>{let h=document.createElement('button');h.textContent=t;h.className=j===group?'active':'';h.onclick=()=>{group=j;draw()};$('tabs').append(h)});
+ let [a,b]=groups[group];txt('note','#'+(a+1)+' – #'+b+tr('　原始输入 = b + cm × u，总尺度单列。','   Raw inputs = b + cm × u, scale separate.'));
+ for(let i=a;i<b;i++){
+  let l=document.createElement('label'),v=document.createElement('input'),n=document.createElement('span');
+  n.textContent='#'+(i+1)+'  '+names[i];v.value=all[i];v.id='p'+(i+1);v.className=v.value==='0'?'':'edited';
+  v.oninput=()=>{all[i]=v.value;clear7();v.className=/^[+-]?\d+$/.test(v.value.trim())?'edited':'bad'};v.onkeydown=e=>{if(e.key==='Enter')run7()};
+  l.append(n,v);$('fields').append(l)
+ }
+}
+function read7(){
+ return {f:number($('f').value),g:number($('g').value),c:number($('c').value),sign:number($('sign').value),order:list($('order').value).map(q=>Number(q)-1),u:all.slice(0,188).map(number),b:list($('b').value),scale:number(all[188])}
+}
+function fail7(e){clear7();status(e.message==='integer'?tr('输入须为整数。','Use integer inputs.'):tr('请核对编号、顺序与固定余数的整除条件。','Check label, order and divisibility of the fixed residues.'))}
+function showObs(x){
+ const {rows,count}=obstructions(x);
+ txt('leave',tr('已排除的配对　','Pairings excluded   ')+count+' / 105');
+ txt('hint',tr('下列素数依次排除的新增配对数。未被排除的配对仍需判定。','Each line gives the prime and the additional pairings excluded. Any other pairings are undecided.'));
+ txt('rows',rows.map(([p,n])=>p+'  →  '+n).join('\n'))
+}
+function run7(){
+ clear7();
+ try{
+  let x=read7(),p=solve50(x);
+  status(tr('精确验算通过　Σ xᵢ³ = 0','Verified exactly   Σ xᵢ³ = 0'),false);
+  p.out.forEach((n,i)=>{let d=document.createElement('div'),l=document.createElement('b'),s=document.createElement('span');l.textContent='x'+(i+1);s.textContent=small(n);d.append(l,s);$('ans').append(d)});
+  showObs(p.out);txt('mid','e = '+small(p.t)+' · q₀ = '+small(p.q)+' · D = '+small(p.D)+' · D/c = '+small(p.D1)+' · m = '+small(p.m));txt('all',p.out.join('\n\n'))
+ }catch(e){fail7(e)}
+}
+function set7(x){
+ if(!Array.isArray(x.u)||x.u.length!==188||!Array.isArray(x.b)||x.b.length!==188||!Array.isArray(x.order)||x.order.length!==7)throw Error('label');
+ all=[...x.u,x.scale].map(n=>String(number(n)));
+ for(let id of ['g','f','c','sign'])$(id).value=String(number(x[id]));
+ $('order').value=x.order.map(i=>Number(i)+1).join(' ');$('b').value=x.b.map(number).join(' ');group=0;draw();run7()
+}
+for(let id of ['g','f','c','sign','order','b'])$(id).oninput=clear7;
+$('run').onclick=run7;$('reset').onclick=()=>set7(preset50());
+$('exp').onclick=()=>{try{$('json').value=JSON.stringify(read7(),(k,x)=>typeof x==='bigint'?String(x):x,2)}catch(e){fail7(e)}};
+$('imp').onclick=()=>{try{let x=JSON.parse($('json').value,(k,n)=>{if(typeof n==='number'&&!Number.isSafeInteger(n))throw Error('integer');return n});set7(x)}catch(e){fail7(e)}};
+set7(preset50());
+txt('simple',tr('单参数试算 · 命题 79 的曲线','One-parameter example · Proposition 79'));
+txt('curveInfo',tr('这里直接代入第 137 页的七个整数多项式，任取整数 t。奇数 t 给出本原解。选“等差数列首例”可验算小素数表。这块独立试算不会覆盖下面的 189 个输入。','Evaluate the seven polynomials on p. 137 at any integer t. Odd t gives a primitive point. Use the progression example to test the small primes. The 189 inputs below remain unchanged.'));
+txt('tryT',tr('计算 P(t)','Evaluate P(t)'));txt('prog',tr('等差数列首例','Progression example'));
+const coef=[[-90, 0, -558, 0, -1458, 0, -1452, 0, 60, 0, 1152, 0], [36, 0, 234, 0, 648, 0, 480, 0, -618, 0, -1152, 0], [-27, 18, -162, 108, -405, -168, -486, -1086, -279, -1440, 0, 2048], [-27, -18, -162, -108, -405, 168, -486, 1086, -279, 1440, 0, -2048], [99, 0, 612, 0, 1593, 0, 1578, 0, -75, 0, -384, 0], [-45, 0, -288, 0, -783, 0, -678, 0, 417, 0, 1920, 0], [-54, 0, -324, 0, -810, 0, -972, 0, -558, 0, 0, 0]];
+function curveEval(){
+ try{
+  const t=number($('arg').value),x=coef.map(r=>r.reduce((a,b)=>a*t+BigInt(b),0n)),obs=obstructions(x);
+  if(cubes(x))throw Error('identity');
+  txt('counter','Σ xᵢ³ = 0 · gcd = '+x.reduce(gd)+' · '+tr('已排除 ','Excluded ')+obs.count+' / 105');
+  txt('tans',x.join('\n'))
+ }catch(e){txt('counter',tr('请检查输入的整数。','Check the integer input.'));txt('tans','')}
+}
+$('tryT').onclick=curveEval;$('arg').oninput=()=>{txt('counter','');txt('tans','')};
+$('arg').onkeydown=e=>{if(e.key==='Enter')curveEval()};
+$('prog').onclick=()=>{$('arg').value='7590699865896591451935965429535729255211102744879';curveEval()};
+curveEval();
+</script></body></html>

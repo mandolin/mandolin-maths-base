@@ -1,0 +1,10 @@
+Symbolic identities, polynomial coefficients, common-divisor test and paired data OK.
+105/105 excluded. New eliminations: [21, 11, 10, 8, 7, 7, 6, 5, 4, 4, 4, 3, 3, 3, 3, 2, 1, 1, 1, 1]
+105/105 excluded. New eliminations: [21, 12, 14, 8, 6, 9, 5, 4, 5, 4, 4, 4, 1, 1, 4, 2, 1]
+Small-prime progression: (7590699865896591451935965429535729255211102744879, 11557806858337786697135491126938815197812480018150)
+7 complete fixed-label evaluations for t=7,11,13,17,19,23,31 with the redundant f(t).
+P(13) = (-167303772421890, 67040064925548, -47563144139491, -52700563356851, 184014376744107, -83750696435445, -100263707496342)
+26 tests with raw inputs, 12 nonzero outputs, 2 zero determinant steps. Includes e=0 and c=4.
+zh OK, simulated DOM. 189 fields, scale, invalid label, JSON replay.
+en OK, simulated DOM. 189 fields, scale, invalid label, JSON replay.
+Python and JavaScript agree on 26 raw cases including singular cases.
