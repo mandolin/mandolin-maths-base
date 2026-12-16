@@ -26,8 +26,8 @@ Arithmetic circuit length 1893
 All monic remainders, determinant identities, cubic identities and the fixed-label replay passed.
 Finite checks of the implementation only. They do not verify the global recovery argument.
 
-zh OK, simulated DOM. 411 fields, scale, invalid label, JSON replay, list of 105 exclusions, pair and zero.
-en OK, simulated DOM. 411 fields, scale, invalid label, JSON replay, list of 105 exclusions, pair and zero.
+zh OK, simulated DOM. 411 fields, scale, invalid label, JSON replay, four non-unit factors, list of 105 exclusions, pair and zero.
+en OK, simulated DOM. 411 fields, scale, invalid label, JSON replay, four non-unit factors, list of 105 exclusions, pair and zero.
 Python and JavaScript agree on 22 raw cases including singular cases.
 
 Explicit prime exponents in B* {2: 9717, 3: 9671, 5: 149, 7: 140, 11: 131, 13: 130, 17: 128, 19: 127, 23: 126, 29: 125, 31: 124, 37: 124, 41: 123, 43: 123, 47: 123, 53: 123, 59: 123, 61: 122, 67: 122, 71: 122, 73: 122, 79: 122, 83: 122, 89: 122, 97: 122, 101: 122, 103: 122, 107: 122, 109: 122, 113: 122, 127: 121, 131: 121, 137: 121, 139: 121, 149: 121, 151: 121, 157: 121, 163: 121, 167: 121, 173: 121, 179: 121, 181: 121, 191: 121, 193: 121, 197: 121, 199: 121}
@@ -40,3 +40,28 @@ Replay pair None (0, 0, 57, 0, 0, -57, 0)
 Replay pair None (0, 0, 0, 0, 0, 0, 0)
 Additional supplied raw witness replay OK.
 Tests exercise supplied hints and the first unhinted raw tuple. General termination depends on the proof.
+
+P0 (-8, -3, 4, 7, -1, 2, 5)
+A (12672, 4752, -6336, -11088, -7920, 1584, -3168)
+D -338722560
+G -5
+f0 67744512
+P (1083912192, 406467072, -541956096, -948423168, 1354890240, -880678656, -1287145728)
+Dp -14154335103744
+hp -28522617001524264960
+e -1849
+w -3725948160
+f1 283523328
+H 27
+Y (-2291051651328, -464659607808, 536333301504, 2219377957632, -2598340757760, 1721523538944, 2379932451072)
+i -1
+j 43
+m 31
+b (3439, 2735, -1232)
+v (106609, 84785, 52976)
+W (220392814422528, -175276053342720, -162999799345152)
+d -205737220690060201426944
+R 1490379264
+L 1784259374628449835971899381689773411282625252607196949205318450900359996828746246375543689097362621593353229191790162688288751711109563969412200884325687386642435638772418586247289446232091741170929793346224246110207344963545054385387698072775032832
+All four non-unit interpolation congruences, two secants, output scale, admissibility and full 411-input replay OK.
+This example absorbs d by a fixed scale and uses H on common content. It does not test generic determinant recovery.

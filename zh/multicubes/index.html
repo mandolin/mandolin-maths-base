@@ -33,6 +33,7 @@
         <p><a href="../../multicubes/seven-full/"><strong>七项计算器 · 编辑 411 个参数</strong></a>　<a href="../../multicubes/seven-full/section39-v1.27.zip">源码、枚举反推与离线版</a>　<a href="../../multicubes/seven-full/checks.txt">复算记录</a></p>
         <p>七项的难处在于，最终解可能没有一种可用的配对。新构造在两个中间解上使用不同的配对。它把换元时出现的分母和公因数分开处理，再用两次割线回到原解。<a href="../../multicubes/multicubes-v1.27-en.pdf#page=145">第 39.6 节</a> 处理局部条件，<a href="../../multicubes/multicubes-v1.27-en.pdf#page=148">第 39.8 节</a> 说明如何恢复参数并消去有界倍数。</p>
         <p>在计算器里选择「105 / 105」，可以复算本原解 (−6823, −901097, 598227, −947427, −365542, 1143630, −428888)。<a href="../../multicubes/multicubes-v1.27-en.pdf#page=150">第 150 页</a> 列出 18 个素数，能排除第 37 节所需的全部 105 种配对。这个算例能检验新旧公式的差异。一般全覆盖仍依赖证明。</p>
+        <p>「四因子反推例」从 (−8, −3, 4, 7, −1, 2, 5) 出发，在给定中心、方向和权后，取 G = −5、H = 27、e = −1849、m = 31，恢复 411 个输入并逐项还原。该例利用公共倍数简化了 H 的构造，并把内积的小素因子放入固定编号。下载包内的 bridge.py 给出计算过程。</p>
         <p>网页可正向计算。下载包中的 Python 程序可以按层枚举反推，终止性依赖定理 80，耗时没有实用保证。两个演示使用已知输入提示。</p>
         <p>结合<a href="../../multicubes/multicubes-v1.27-en.pdf#page=125">六项的定理 72</a> 和 <a href="../../multicubes/multicubes-v1.27-en.pdf#page=35">n ≥ 8 的定理 20</a>，本稿为每个固定的 n ≥ 6 提出了完整构造。五项仍待解决。</p>
       </section>
