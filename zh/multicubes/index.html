@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <link rel="icon" href="data:,">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>六项及以上立方和为零的多项式参数化 · Mandolin Maths Base</title>
+  <title>五项及以上立方和为零的多项式参数化 · Mandolin Maths Base</title>
   <link rel="stylesheet" href="../../assets/site.css">
   <link rel="alternate" hreflang="en" href="../../multicubes/index.html">
 </head>
@@ -17,9 +17,23 @@
   </header>
   <main class="shell">
     <article class="reading">
-      <h1>六项及以上立方和为零的多项式参数化</h1>
-      <p class="meta">Wang Mite · 预印本 v1.27 · <time datetime="2026-12-16">2026 年 12 月 16 日</time></p>
-      <p class="equation">x₁³ + ⋯ + xₙ³ = 0 &nbsp; (n ≥ 6)</p>
+      <h1>五项及以上立方和为零的多项式参数化</h1>
+      <p class="meta">Wang Mite · Hexagon 第三版 <time datetime="2026-12-17">2026-12-17</time></p>
+      <p class="equation">x₁³ + ⋯ + xₙ³ = 0 &nbsp; (n ≥ 5)</p>
+      <section id="hexagon-v3">
+        <h2>第三版 · 精确参数公式与复算</h2>
+        <p>本文为每个固定的 n ≥ 5 给出有限套自由整系数多项式公式，覆盖原顺序、原尺度的全部整数解。五项共 75 套：60 套通用图式各有 490 个有效参数，另有 15 套二参数配对公式。六项与七项的精简公式每套分别至多用 619、311 个参数；八项以上使用共享同余系数的通用构造。</p>
+        <ul class="resources">
+          <li><a href="https://hexagonmath.org/2612.02838v3">Hexagon 第三版 · 引用信息</a></li>
+          <li><a href="https://hexagonmath.org/pdf/2612.02838v3">英文论文 PDF · 第 41 节为本轮增补</a></li>
+          <li><a href="https://hexagonmath.org/src/2612.02838v3">源码与五项构造证明附件</a></li>
+
+        <li><a href="../../multicubes/v3-calculator/?lang=zh">新版五项配对子族计算器</a>（15 套，通用 60 套暂未上线）</li><li><a href="https://hexagonmath.org/2612.02842v1">配套论文：立方和等于有序因子的乘积</a></li></ul>
+        <p>正向计算和证书核验均以整数原值、逐坐标相等为准。通用快速反推尚未完成；搜索超时不表示无解。预印本和复算并不等同于同行评审或形式化验证。</p>
+      </section>
+      <h2 id="version-history">旧版记录</h2>
+      <p>下列条目保留各版本当时的结论、参数规模、下载及计算器链接；旧记录中的开放问题不代表第三版现状。</p>
+      <p class="meta">独立网站预印本 v1.27 · <time datetime="2026-12-16">2026 年 12 月 16 日</time></p>
       <ul class="resources">
         <li><a href="../../multicubes/products/">立方和等于 MN · 统一计算器与配套预印本</a></li>
         <li><a href="../../multicubes/multicubes-v1.27-en.pdf">英文论文 · PDF</a></li>
@@ -36,9 +50,8 @@
         <p>在计算器里选择「105 / 105」，可以复算本原解 (−6823, −901097, 598227, −947427, −365542, 1143630, −428888)。<a href="../../multicubes/multicubes-v1.27-en.pdf#page=150">第 150 页</a> 列出 18 个素数，能排除第 37 节所需的全部 105 种配对。这个算例能检验新旧公式的差异。一般全覆盖仍依赖证明。</p>
         <p>「四因子反推例」从 (−8, −3, 4, 7, −1, 2, 5) 出发，在给定中心、方向和权后，取 G = −5、H = 27、e = −1849、m = 31，恢复 411 个输入并逐项还原。该例利用公共倍数简化了 H 的构造，并把内积的小素因子放入固定编号。下载包内的 bridge.py 给出计算过程。</p>
         <p>网页可正向计算。下载包中的 Python 程序可以按层枚举反推，终止性依赖定理 80，耗时没有实用保证。两个演示使用已知输入提示。</p>
-        <p>结合<a href="../../multicubes/multicubes-v1.27-en.pdf#page=125">六项的定理 72</a> 和 <a href="../../multicubes/multicubes-v1.27-en.pdf#page=35">n ≥ 8 的定理 20</a>，本稿为每个固定的 n ≥ 6 提出了完整构造。五项仍待解决。</p>
+        <p>结合<a href="../../multicubes/multicubes-v1.27-en.pdf#page=125">六项的定理 72</a> 和 <a href="../../multicubes/multicubes-v1.27-en.pdf#page=35">n ≥ 8 的定理 20</a>，v1.27 当时为每个固定的 n ≥ 6 提出了完整构造；该版本尚未处理五项。</p>
       </section>
-      <h2>旧版记录</h2><p>以下按版本保留当时的结论与未解决问题。当前范围见上方 v1.27。</p>
       <section>
         <h2>v1.26 · 七立方和的割线构造</h2>
         <p><strong>六项和每个固定的 n ≥ 8 已有有限套完整参数公式。当时七项仍缺显式全覆盖。</strong> 六项见<a href="../../multicubes/multicubes-v1.26-en.pdf#page=125">定理 72</a>。其中 937 是当前构造每套的参数上界。<a href="../../multicubes/six-full/">六项计算器</a>可以编辑全部自由参数。预印本尚待独立复核。</p>

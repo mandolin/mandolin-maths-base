@@ -23,7 +23,7 @@ input,textarea,.mono,pre{font:15px/1.53 ui-monospace,"Cascadia Code",Consolas,mo
 .between{justify-content:space-between}.rule{border-top:1px solid var(--line);margin:12px 0}#filter{max-width:180px;font:14px/1.5 system-ui}#aux{padding:9px 0}.tiny{font-size:13px}#tip{border-left:3px solid #d7a16f;padding-left:12px}footer{padding-bottom:36px}#params h2{margin-bottom:0}#params .row{margin:6px 0}#inspect{background:#f4f7f7;padding:10px;border-radius:6px}
 @media(max-width:780px){.cols{grid-template-columns:1fr;gap:0}section{padding:14px}main,nav,footer{padding-left:12px;padding-right:12px}nav{gap:10px}#grid{grid-template-columns:repeat(auto-fill,minmax(min(193px,100%),1fr))}#result{min-height:0}#filter{width:100%;max-width:none}}
 </style></head><body>
-<nav><a href="../../">Mandolin Maths Base</a><a id="paper" href="../multicubes-v1.12-en.pdf#page=61">PDF · §17</a><a id="calc" href="../calculator/"></a><a id="language"></a></nav>
+<nav><a href="../../">Mandolin Maths Base</a><a id="paper" href="../multicubes-v1.12-en.pdf#page=61">PDF · §17</a><a id="allProducts" href="../products/"></a><a id="calc" href="../calculator/"></a><a id="language"></a></nav>
 <main>
 <header><div class="cap">v1.12　 /　 THEOREM 33 + PROP. 35　 /　 n ≥ 6</div><h1 id="title"></h1><p id="intro" class="muted"></p></header>
 <div class="cols"><section>
@@ -329,7 +329,7 @@ const table={"2":[[0,-2,3,3,1,-1,0,3,-1],[-3,-2,0,3,-1,2,-1,-3,2],[-1,-1,-3,2,3,
 const $=id=>document.getElementById(id),args=new URLSearchParams(location.search),en=args.get('lang')==='en',L=(a,b)=>en?b:a,put=(id,a,b)=>$(id).textContent=L(a,b),core=CubesProduct(table);
 const big=(o,n=0)=>JSON.stringify(o,(_,v)=>typeof v==='bigint'?String(v):v,n);
 document.documentElement.lang=en?'en':'zh-CN';document.title=L('指定乘积 · 多立方计算器','Prescribed products · Sums of cubes');
-put('calc','零和计算器','Zero sums');if(en)$('calc').href+='?lang=en';
+put('allProducts','任意因子新版','Ordered factors');put('calc','零和计算器','Zero sums');if(en){$('calc').href+='?lang=en';$('allProducts').href+='?lang=en';}
 put('language','English','中文');args.set('lang',en?'zh':'en');$('language').href='?'+args;
 put('title','多立方和与指定乘积','Sums of cubes with prescribed factors');
 put('intro','x₁³ + ⋯ + xₙ³ = MN　·　输入有序整数解反推参数，也可直接改参数生成新解。','x₁³ + ⋯ + xₙ³ = MN　·　Recover parameters from an ordered solution or edit them to generate a new one.');
@@ -347,7 +347,7 @@ $('group').setAttribute('aria-label',L('按参数分组','Input group'));
 put('bulk','批量编辑全部参数','Bulk editor');put('chart','固定公式编号和余数','Fixed chart and residues');
 put('load','应用整列','Apply all');put('refresh','重新读入当前值','Read current inputs');put('apply','应用','Apply');put('close','关闭','Close');
 put('boundary','为什么可以重放两个零因子？','Why can both factors be zero?');
-put('reason','只要至少一个因子为零，默认用 2n + 1 个输入的补充公式，靠平方项的最大公因数找参数。点「对照通用反推」可改用定理 33 的 3n + 12 个输入。任意改动参数后，乘积等式始终成立，M 和 N 可能改变。六、七项的独立零和全覆盖仍待完成。','If either factor is zero the supplementary formula recovers 2n + 1 inputs by a gcd calculation on squares. Select the general method to compare the 3n + 12 inputs of Theorem 33. Every edit preserves the product identity. It may change both factors. Independent exact zero-sum covers for six and seven terms remain open here.');
+put('reason','只要至少一个因子为零，默认用 2n + 1 个输入的补充公式，靠平方项的最大公因数找参数。点「对照通用反推」可改用定理 33 的 3n + 12 个输入。任意改动参数后，乘积等式始终成立，M 和 N 可能改变。六、七项的最新独立零和构造见「零和计算器」和新版论文；本页保留旧版双因子公式和 1.11 证书。','If either factor is zero the supplementary formula recovers 2n + 1 inputs by a gcd calculation on squares. Select the general method to compare the 3n + 12 inputs of Theorem 33. Every edit preserves the product identity. It may change both factors. For the updated independent zero-sum constructions, use Zero sums and the newer paper. This page retains the legacy two-factor maps and 1.11 certificates.');
 put('proof','第 17 节证明','Proof in §17');put('pack','复算包','Reproduction files');put('slice','八项置零','Eight to seven');
 put('foot','整数运算在本机进行。网页接受 6 到 120 项，每个数字请使用十进制整数。','All arithmetic is local. This page accepts 6–120 entries in decimal notation.');
 const err=x=>$('error').textContent=String(x||''),status=x=>$('status').textContent=x;

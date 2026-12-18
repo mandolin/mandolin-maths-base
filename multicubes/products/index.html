@@ -2,6 +2,7 @@
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; worker-src blob:; img-src data:; base-uri 'none'; form-action 'none'">
 <title>多立方和等于乘积 · Mandolin Maths Base</title>
+<meta name="description" content="Exact integer generation, replay and bounded parameter recovery for sums of cubes equal to ordered products.">
 <style>
 :root{--ink:#153c40;--teal:#00695d;--light:#e5f2ed;--edge:#d4e1da;--mid:#536d69;--amber:#965019;--pale:#f8faf7;--paper:#fff}
 *{box-sizing:border-box}body{margin:0;background:#f3f6f2;color:var(--ink);font:16px/1.55 system-ui,"Microsoft YaHei",sans-serif}
@@ -30,7 +31,7 @@ article p,article .wrap{margin-top:10px}article p{font-size:15px}article .wrap{f
 <header><div class="row"><h1 data-en="Sums of cubes as products">多立方和等于乘积</h1><div id="formula"></div></div>
 <p data-en="Change either side independently. Use spaces or commas to separate signed integers. All calculations run locally.">左右两边可独立增减。用空格或逗号分隔整数，支持负数与零。所有运算均在本机完成。</p></header>
 <div class="row toolbar"><div class="wrap"><select id="cases" aria-label="Examples"></select><button id="load" data-en="Load example">载入示例</button></div>
-<div class="wrap"><button id="open" data-en="Import JSON">导入 JSON</button><input type="file" hidden id="file" accept=".json,application/json"><a href="#guide" data-en="How it works">使用说明</a></div></div>
+<div class="wrap"><button id="open" data-en="Import JSON">导入 JSON</button><input type="file" hidden id="file" accept=".json,application/json"><a href="https://hexagonmath.org/2612.02842v1" data-en="Hexagon V1">论文 · Hexagon V1</a><a href="#guide" data-en="How it works">使用说明</a></div></div>
 <section class="card">
 <div class="sides">
 <div class="side"><div class="row"><h2 data-en="Cube sum">立方和</h2><div class="steps"><button id="lessx" aria-label="n − 1">−</button><input id="size" aria-label="n" type="number" min="1" max="120" value="3"><button id="morex" aria-label="n + 1">+</button></div></div>
@@ -41,7 +42,7 @@ article p,article .wrap{margin-top:10px}article p{font-size:15px}article .wrap{f
 <label for="d" data-en="Factors in order · k = 2–120">按顺序输入因子 · k = 2–120</label><textarea id="d" rows="2" spellcheck="false"></textarea>
 <div class="wrap"><select id="slot" aria-label="Mᵢ"></select><input id="divisor" value="2" aria-label="Divisor" spellcheck="false"><button id="split" data-en="Split">拆分因子</button><button id="join" data-en="Merge next">合并下一项</button></div>
 <div class="math" id="right"></div></div></div>
-<div class="row line"><div class="wrap"><select id="method" aria-label="Three-cube formula"><option value="compact" data-en="43 inputs · 3 charts">43 参 · 三套</option><option value="single" data-en="61 inputs · 1 chart">61 参 · 单套</option><option value="residue" data-en="Quick · residue index">快速反推 · 旧版标号</option></select><button id="run" class="primary" data-en="Recover & verify">反推并核对</button><button id="blank" data-en="Start with free inputs">按当前项数新建公式</button><button id="stop" hidden data-en="Stop">停止</button></div><span class="tag" id="status" role="status"></span></div>
+<div class="row line"><div class="wrap"><select id="method" aria-label="Three-cube formula"><option value="compact" data-en="43 inputs · 3 charts">43 参 · 三套</option><option value="single" data-en="61 inputs · 1 chart">61 参 · 单套</option><option value="residue" data-en="Quick · residue index">快速反推 · 旧版标号</option></select><button id="run" class="primary" data-en="Recover & verify">反推并核对</button><button id="blank" data-en="Start with free inputs">按当前项数新建公式</button><button id="stop" hidden data-en="Stop">停止</button><label class="mute" for="budget" data-en="Recovery limit (seconds)">反推限时（秒）</label><input id="budget" type="number" min="1" max="86400" step="1" value="60" style="width:100px"><button id="fiveMin" type="button" data-en="5 min">5 分钟</button></div><span class="tag" id="status" role="status"></span></div>
 <div id="msg" role="alert"></div></section>
 <section class="card" id="result" hidden><div class="row"><h2 data-en="Verified output">回代结果</h2><div class="wrap"><button id="use" data-en="Use as target">用作新目标</button><button id="save" data-en="Export JSON">导出 JSON</button></div></div>
 <div class="result"><div><small data-en="Cube bases">立方底数</small><output id="out"></output></div><div><small data-en="Ordered factors">有序因子</small><output id="factors"></output></div></div><div class="row"><div id="sum"></div><span id="verified" class="tag"></span></div></section>
@@ -51,10 +52,10 @@ article p,article .wrap{margin-top:10px}article p{font-size:15px}article .wrap{f
 <details><summary data-en="Fixed chart and constants">固定分支与常量</summary><pre id="chart"></pre></details></section>
 <article class="card" id="guide"><h2 data-en="Using the calculator">使用说明</h2>
 <p data-en="Increase n to append zero, or add a cancelling pair. Increase k to append 1. To split a factor, choose its position and enter a nonzero divisor. Merge multiplies the selected factor and its right neighbor. Decreasing n truncates the list. Decreasing k combines the trailing factors.">增加 n 会补零，也可追加一对相反数。增加 k 会补 1。拆分时选中因子位置并填入非零约数，合并时将选中因子与右邻相乘。减小 n 会截去末尾的立方项，减小 k 会合并末尾的因子。</p>
-<p data-en="Recover finds inputs for the exact ordered integers on both sides. To generate solutions for a given n and k, start with free inputs. Edit any group, evaluate, then use the output as a new target. Changing an input may change all outputs.">反推会逐位还原两边的有序整数。也可以按 n 和 k 新建公式，修改任意组参数后正向计算，再用所得的解继续扩充。改变参数可能同时改变左右两边。</p>
-<p data-en="The three-cube quick inverse for two factors uses a variable residue index. The 43- and 61-input constructions use fixed charts. Large factors, prime searches and high powers of 3 can take considerable time or exceed browser limits. You can stop an active computation.">三立方双因子的快速反推会使用可变剩余类标号。43 参与 61 参方案采用固定公式。大整数分解、素数搜索或很高的 3 的幂次可能耗时较长或超过浏览器的计算能力，可随时停止。</p>
-<p><span data-en="For each fixed n and k, the existence of a finite polynomial cover follows from ">对每个固定的 n、k，有限套多项式覆盖的存在性来自 </span><a href="https://hexagonmath.org/pdf/2610.00569v3#page=3" data-en="Bogdan Grechuk, Theorem B and Corollary 1.2">Bogdan Grechuk 的定理 B 与推论 1.2</a><span data-en=". The calculator implements explicit formulas and checks both the identity and the recovered tuple. Recovering zero factors does not by itself give a free parametrization of zero sums.">。本站给出具体公式、反推及回代核验。能够反推零因子目标，不能据此直接推出零和方程的自由参数公式。</span></p>
-<div class="wrap line"><a href="products-v1.0.pdf" data-en="Two factors · v1.0">双因子通篇 · v1.0</a><a href="products-v1.1.pdf" data-en="Three-cube supplement · v1.1">三立方补篇 · v1.1</a><a href="products-v1.0.tex">TeX 1.0</a><a href="products-v1.1.tex">TeX 1.1</a><a href="products-v1.0.zip">ZIP 1.0</a><a href="products-v1.1.zip">ZIP 1.1</a><a href="verify5.py">verify5.py</a><a id="prior" data-en="Earlier calculator">旧版计算器</a></div></article>
+<p data-en="Generation evaluates a fixed map on the inputs you choose. JSON replay checks a saved parameter certificate. Automatic recovery searches for inputs for a supplied tuple; a success is verified against every cube base and factor in order. Editing the inputs may change both sides.">正向生成把选定参数代入固定整式；JSON 重放核查已有参数证书；自动反推从给定解找参数，成功时会逐位核对立方底数和因子。改动参数可能同时改变两边。</p>
+<p data-en="The three-cube quick inverse for two factors uses a variable residue index. The 43- and 61-input constructions use fixed charts. Recovery can require factoring and prime searches; high powers of 3 can also exceed browser limits. The default recovery limit is 60 seconds. Enter 300 (5 min) or a longer limit, or stop manually. A time limit or unsuccessful search does not mean that the tuple has no parameters.">三立方双因子的快速反推会使用可变剩余类标号。43 参与 61 参方案采用固定公式。反推可能需要分解大整数或搜索素数，过高的 3 的幂次也可能超过浏览器预算。默认限时 60 秒，可填 300 秒（5 分钟）或更久，也可手动停止；超时或本次未找到参数不代表目标无参数。</p>
+<p><span data-en="For each fixed n and k, the existence of a finite polynomial cover follows from ">对每个固定的 n、k，有限套多项式覆盖的存在性来自 </span><a href="https://hexagonmath.org/pdf/2610.00569v3#page=3" data-en="Bogdan Grechuk, Theorem B and Corollary 1.2">Bogdan Grechuk 的定理 B 与推论 1.2</a><span data-en=". This calculator implements explicit formulas and verifies both sides. The page supports 1–120 cubes and 2–120 ordered factors. A product formula used to recover a zero-factor target may still produce nonzero products when edited; it is not a dedicated zero-sum map.">。该页实现具体公式、反推及回代核验，网页输入范围为 1–120 个立方项、2–120 个有序因子。带零因子的乘积公式在任意参数下仍可能生成非零乘积，不等于零和的专用公式。</span></p>
+<div class="wrap line"><a href="https://hexagonmath.org/2612.02842v1" data-en="Ordered products · Hexagon V1">任意有序因子 · Hexagon V1</a><a href="products-v1.0.pdf" data-en="Two factors · v1.0">双因子通篇 · v1.0</a><a href="products-v1.1.pdf" data-en="Three-cube supplement · v1.1">三立方补篇 · v1.1</a><a href="products-v1.0.tex">TeX 1.0</a><a href="products-v1.1.tex">TeX 1.1</a><a href="products-v1.0.zip">ZIP 1.0</a><a href="products-v1.1.zip">ZIP 1.1</a><a href="verify5.py">verify5.py</a><a id="prior" data-en="Earlier calculator">旧版计算器</a></div></article>
 </main><footer class="mute">Wang Mite　·　Mandolin Maths Base　/　2.0</footer>
 <script type="text/plain" id="engine">'use strict';
 const assert=(t,m)=>{if(!t)throw Error(m||"Arithmetic check failed")};
@@ -1332,10 +1333,11 @@ const int=x=>{let s=String(x).trim().replaceAll('−','-');if(!/^[+-]?\d+$/.test
 const vals=id=>split($(id).value).map(int),prod=a=>a.reduce((s,v)=>s*v,1n),cube=a=>a.reduce((s,v)=>s+v**3n,0n);
 const check=(n,k)=>{if(!Number.isInteger(n)||!Number.isInteger(k)||n<1||k<2||n>120||k>120)throw Error('SIZE')};
 const labels={T:L('三元组尺度','Scale triples'),H:L('各位置倍数','Position scales'),E:L('二元范数','Norm pairs'),z:L('局部构造','Local seed'),w:L('坐标修正','Correction'),V:L('可逆位移','Reversible shifts'),R:L('模 3 幂修正','Power of 3'),B:L('双因子公式','Two-factor inputs')};
-let running=null,url=null,record=null,first=null,edits=new Map(),page=1;
+let running=null,url=null,deadlineTimer=null,record=null,first=null,edits=new Map(),page=1;
 let errors={INTEGER:L('请使用十进制整数，支持负号。','Use signed decimal integers.'),SIZE:'1 ≤ n ≤ 120,  2 ≤ k ≤ 120',COUNT:L('参数个数不匹配。','Input count mismatch.'),FILE:L('请选择计算器导出的 JSON 文件。','Choose a JSON file exported by the calculator.'),LARGE_LIFT:L('模 3 的幂过高，中间多项式超出本页计算预算。','Intermediate values of the 3-adic block exceed this browser budget.'),DIV:L('请填写所选因子的非零约数。','Enter a nonzero divisor of the selected factor.'),IDX:L('请先选择有效的因子位置。','Choose a valid factor position.')};
 const status=(t,w=false)=>{$('status').textContent=t;$('status').className='tag'+(w?' note':'')};
 function halt(){
+ clearTimeout(deadlineTimer);deadlineTimer=null;
  if(running)running.terminate();if(url)URL.revokeObjectURL(url);running=url=null;
  $('stop').hidden=true;for(let i of ['eval','undo','run','blank','open'])$(i).disabled=false
 }
@@ -1385,13 +1387,19 @@ $('del0').onclick=guard(()=>{let x=vals('x').filter(a=>a);put(x.length?x:[0n],va
 $('split').onclick=guard(()=>{let d=vals('d'),i=$('slot').selectedIndex,b=int($('divisor').value);if(i<0)throw Error('IDX');if(!b||d[i]%b)throw Error('DIV');d.splice(i,1,b,d[i]/b);put(vals('x'),d)});
 $('join').onclick=guard(()=>{let d=vals('d'),i=$('slot').selectedIndex;if(i<0||i+1>=d.length)throw Error(L('末项没有右邻，请选择前一个位置。','Select a position with a right neighbor.'));d.splice(i,2,d[i]*d[i+1]);put(vals('x'),d)});
 function start(data){
+ const isRecovery=data.action==='recover',budgetField=$('budget');
+ const seconds=Number(budgetField.value);
+ if(isRecovery&&(!budgetField.value.trim()||!Number.isInteger(seconds)||seconds<1||seconds>86400))throw Error(L('限时请输入 1–86400 秒之间的整数。','Enter a whole number of seconds from 1 through 86400.'));
  const keep=data.action==='forward';
  stale(!keep);status(L('正在计算…','Computing…'));$('stop').hidden=false;
  for(let i of ['eval','undo','run','blank','open'])$(i).disabled=true;
  url=URL.createObjectURL(new Blob([$('engine').textContent],{type:'text/javascript'}));
  const w=running=new Worker(url);
- w.onerror=e=>{if(w===running)fail(e)};
- w.onmessage=e=>{if(w!==running)return;halt();if(e.data.error)return fail(e.data.error);
+ const until=isRecovery?performance.now()+seconds*1000:Infinity;
+ const expire=()=>{if(w===running){halt();status(L('已到反推限时；本次未完成，不表示无解。','Recovery timed out; no conclusion about a preimage.'),true)}};
+ if(isRecovery)deadlineTimer=setTimeout(expire,seconds*1000);
+ w.onerror=e=>{if(w===running){if(performance.now()>=until)expire();else fail(e)}};
+ w.onmessage=e=>{if(w!==running)return;if(performance.now()>=until)return expire();halt();if(e.data.error)return fail(e.data.error);
   const r=e.data.r;
   if(['import','init'].includes(data.action)){put(r.X,r.M);if(r.chart.n===3&&r.chart.k===2)$('method').value=r.chart.mode==='fixed3'?'compact':r.chart.mode}
   record=r;
@@ -1405,7 +1413,8 @@ const recover=guard(()=>{
 });
 $('run').onclick=recover;$('method').onchange=guard(()=>{update();if(cube(vals('x'))===prod(vals('d')))recover()});
 $('blank').onclick=guard(()=>{const n=Number($('size').value),k=Number($('width').value);check(n,k);start({action:'init',n,k,mode:$('method').value})});
-$('stop').onclick=()=>{halt();status(L('已停止','Stopped'),true)};
+$('fiveMin').onclick=()=>{$('budget').value='300';$('budget').focus()};
+$('stop').onclick=()=>{halt();status(L('已停止；本次没有反推结论。','Stopped; no conclusion about recovery.'),true)};
 function loadCase(){let [,,x,...d]=examples[Number($('cases').value)];$('slot').selectedIndex=0;put(split(x),d);recover()}
 $('load').onclick=loadCase;
 function display(recovered,reset){

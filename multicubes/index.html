@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <link rel="icon" href="data:,">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Polynomial parametrizations of zero sums of cubes in six or more variables · Mandolin Maths Base</title>
+  <title>Polynomial parametrizations of zero sums of cubes in five or more variables · Mandolin Maths Base</title>
   <link rel="stylesheet" href="../assets/site.css">
   <link rel="alternate" hreflang="zh-CN" href="../zh/multicubes/index.html">
 </head>
@@ -17,9 +17,23 @@
   </header>
   <main class="shell">
     <article class="reading">
-      <h1>Polynomial parametrizations of zero sums of cubes in six or more variables</h1>
-      <p class="meta">Wang Mite · Preprint v1.27 · <time datetime="2026-12-16">16 December 2026</time></p>
-      <p class="equation">x₁³ + ⋯ + xₙ³ = 0 &nbsp; (n ≥ 6)</p>
+      <h1>Polynomial parametrizations of zero sums of cubes in five or more variables</h1>
+      <p class="meta">Wang Mite · Hexagon version 3 · <time datetime="2026-12-17">2026-12-17</time></p>
+      <p class="equation">x₁³ + ⋯ + xₙ³ = 0 &nbsp; (n ≥ 5)</p>
+      <section id="hexagon-v3">
+        <h2>Version 3 · Exact polynomial families and verification</h2>
+        <p>For each fixed n ≥ 5, the paper gives finitely many integer polynomial maps on unrestricted integer inputs covering every ordered integer solution at its original scale. The five-cube atlas has 75 maps: 60 generic maps in 490 effective parameters and 15 two-parameter paired-opposite maps. Six- and seven-cube maps use at most 619 and 311 parameters respectively; a shared interpolation construction reduces inputs for n ≥ 8.</p>
+        <ul class="resources">
+          <li><a href="https://hexagonmath.org/2612.02838v3">Hexagon version 3 · Citation details</a></li>
+          <li><a href="https://hexagonmath.org/pdf/2612.02838v3">Paper PDF · Version changes in Section 41</a></li>
+          <li><a href="https://hexagonmath.org/src/2612.02838v3">LaTeX source and five-cube proof supplement</a></li>
+
+        <li><a href="v3-calculator/?lang=en">New five-term paired calculator</a> (15 families; the 60 generic families are not yet available online)</li><li><a href="https://hexagonmath.org/2612.02842v1">Companion paper: sums of cubes equal to ordered products</a></li></ul>
+        <p>Forward evaluation and certificate checking use exact integers and coordinate-by-coordinate equality. A generally fast inverse remains future work; a search timeout does not show that no solution exists. Preprint publication and numerical replay are not peer review or formal verification.</p>
+      </section>
+      <h2 id="version-history">Version history</h2>
+      <p>The entries below retain the claims, input counts, download links and calculators of their own releases. Historical open questions do not describe version 3.</p>
+      <p class="meta">Website preprint v1.27 · <time datetime="2026-12-16">16 December 2026</time></p>
       <ul class="resources">
         <li><a href="products/?lang=en">Sums of cubes equal to MN · Calculator and companion preprint</a></li>
         <li><a href="multicubes-v1.27-en.pdf">Paper · PDF</a></li>
@@ -36,9 +50,8 @@
         <p>Select 105 / 105 to reproduce the primitive solution (−6823, −901097, 598227, −947427, −365542, 1143630, −428888). The 18 primes on <a href="multicubes-v1.27-en.pdf#page=150">p. 150</a> rule out all 105 pairings required by the maps of Section 37. This illustrates the difference in scope. General coverage relies on the proof.</p>
         <p>Four-factor replay starts at (−8, −3, 4, 7, −1, 2, 5) with a supplied center, direction and weight. It recovers 411 inputs with G = −5, H = 27, e = −1849 and m = 31. A common scale simplifies the H step here, and the small prime factors of the inner product enter the label. See bridge.py in the download.</p>
         <p>The page evaluates forward. The Python download includes an exhaustive inverse whose termination depends on Theorem 80, with no practical time bound. The two demonstrations use known starting tuples.</p>
-        <p>Together with <a href="multicubes-v1.27-en.pdf#page=125">Theorem 72 for six</a> and <a href="multicubes-v1.27-en.pdf#page=35">Theorem 20 for n ≥ 8</a>, the paper now proposes full constructions for each fixed n ≥ 6. The five-variable problem remains open here.</p>
+        <p>Together with <a href="multicubes-v1.27-en.pdf#page=125">Theorem 72 for six</a> and <a href="multicubes-v1.27-en.pdf#page=35">Theorem 20 for n ≥ 8</a>, v1.27 proposed full constructions for each fixed n ≥ 6 and did not cover five variables.</p>
       </section>
-      <h2>Version history</h2><p>The entries below describe the scope and open questions at each release. See v1.27 above for current claims.</p>
       <section>
         <h2>v1.26 · Seven cubes by a secant construction</h2>
         <p><strong>The preprint gives explicit finite covers for six and each fixed n ≥ 8. General explicit coverage for seven remained open in v1.26.</strong> For six, <a href="multicubes-v1.26-en.pdf#page=125">Theorem 72</a> uses at most 937 integers per map. The <a href="six-full/?lang=en">six-cube calculator</a> exposes all of them. The proofs await independent review.</p>

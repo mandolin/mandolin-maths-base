@@ -505,6 +505,8 @@ function deepSearch(){guard(()=>{
  const g=math.content(y)||1n;
  if(y.some(x=>math.abs(x/g)>1n<<440n))fail(l('深度搜索限本原坐标绝对值不超过 2⁴⁴⁰。','The primitive magnitude limit is 2⁴⁴⁰.'));
  if(typeof Worker!=='function'||typeof WebAssembly!=='object')fail(l('当前环境不支持后台 WebAssembly。仍可使用独立反推。','WebAssembly workers are unavailable. Independent recovery remains available.'));
+ const seconds=Number($('deepBudget').value);
+ if(!Number.isSafeInteger(seconds)||seconds<1||seconds>86400)fail(l('时限请填 1 到 86400 之间的整数秒。','Enter a whole number from 1 to 86400 seconds.'));
  const info=$('deepInfo'),start=Date.now();
  render(y,null,l('立方和已核对。搜索进度见输入区。','Sum verified. See the input panel for progress.'));
  const worker=new Worker('../solver/worker.js?v=20261215-w3');
@@ -514,11 +516,12 @@ function deepSearch(){guard(()=>{
  const done=t=>{if(running!==worker)return;haltDeep();info.textContent=t};
  const stopmsg=l('后台搜索已结束，未取得证书。','Background search ended without a certificate.');
  function abort(t){if(running!==worker)return;done(t);render(y,null,stopmsg)}
- killTimer=setTimeout(()=>abort(l('已达 60 秒限时，未命中不能排除其他参数。','60-second budget reached. Other preimages may exist.')),60000);
+ killTimer=setTimeout(()=>abort(l('已达本次时限，未找到证书不代表无解。','Time limit reached. Not finding a certificate does not prove that no solution exists.')),seconds*1000);
  const failed=()=>abort(l('后台模块未完成。请尝试独立反推或离线包。','The worker could not finish. Try the regular search or offline bundle.'));
  worker.onerror=failed;
  worker.onmessage=event=>{
   if(worker!==running)return;
+  if(Date.now()-start>=seconds*1000){abort(l('已达本次时限，未找到证书不代表无解。','Time limit reached. Not finding a certificate does not prove that no solution exists.'));return;}
   const {type,d,phase,stage,stats,bits}=event.data;
   if(type==='error'){failed();return}
   const elapsed=((Date.now()-start)/1000).toFixed(1);
@@ -675,7 +678,7 @@ function verify(){
  ${n>=6&&n<=120?'<div class="actions"><button id="route119">'+(n>=8?l('自动选式与合并 · 第 12 节','Auto-select and merge · §12'):l('大权重反推 · 第 28 节','Large weights · §28'))+'</button></div>':''}
  <div class="actions"><button class="primary" id="verify">${l('验算立方和','Check sum')}</button><button id="back">${l('反推参数','Recover')}</button>${n>=6&&n<=120?'<button id="blind">'+l('独立反推 · 不用预设','Recover without presets')+'</button>':''}</div>
  ${n>=6&&n<=9?'<div class="actions"><button id="audit">'+l('检查全部直接配对','Audit direct pairings')+'</button>'+(n===6?'<button id="case6">'+l('六项障碍实例','Six-term obstruction')+'</button>':'')+'</div><div id="pairReport" aria-live="polite"></div>':''}
- ${n>=6&&n<=120?'<div class="deepbox"><div class="actions"><button id="deep">'+l('深度反推 · Wasm','Deep recovery · Wasm')+'</button><button id="halt" disabled>'+l('停止深度反推','Stop deep search')+'</button>'+(n===6?'<button id="hard6">'+l('载入分解难例','Load factoring challenge')+'</button>':'')+'</div><p class="hint" id="deepInfo" role="status"></p><div id="matchFactors"></div><small>'+l('本机单线程后台运行，限时 60 秒。仅在需要时分解系数。可随时停止。','One local worker, 60 seconds. Factors coefficients as needed. Stop at any time.')+' <a href="../solver/NOTICE.txt" target="_blank" rel="noopener">rusqsieve 0.5.0</a></small></div>':''}
+ ${n>=6&&n<=120?'<div class="deepbox"><div class="actions"><label for="deepBudget">' + l('时限（秒）','Time limit (seconds)') + '</label><input id="deepBudget" type="number" min="1" max="86400" step="1" inputmode="numeric" value="60" style="width:8rem"><button type="button" id="deepOne">' + l('1 分钟','1 minute') + '</button><button type="button" id="deepFive">' + l('5 分钟','5 minutes') + '</button></div><div class="actions"><button id="deep">'+l('深度反推 · Wasm','Deep recovery · Wasm')+'</button><button id="halt" disabled>'+l('停止深度反推','Stop deep search')+'</button>'+(n===6?'<button id="hard6">'+l('载入分解难例','Load factoring challenge')+'</button>':'')+'</div><p class="hint" id="deepInfo" role="status"></p><div id="matchFactors"></div><small>'+l('本机单线程后台运行，默认 60 秒；每次搜索均可调整或随时停止。仅在需要时分解系数。','One local worker. The default is 60 seconds; change the limit for each search or stop at any time. Factors coefficients as needed.')+' <a href="../solver/NOTICE.txt" target="_blank" rel="noopener">rusqsieve 0.5.0</a></small></div>':''}
  ${n>=6&&n<=120?'<details><summary>'+l('直接配对的有界检验 · 推论 18','Bounded direct-pair test · Corollary 18')+'</summary><p class="hint">'+l('限无零项、绝对值互异、本原高度 ≤ 10⁸⁰ 的解。六至九项检查全部配对，十项起选五对。按证明给出的有限界搜索，可能耗时极长，建议先试独立反推。可中止。','Requires nonzero distinct magnitudes and primitive height ≤ 10⁸⁰. Tests every pairing for 6–9 terms or selects five pairs from 10 on. The finite bound can be enormous. Try independent recovery first. You can stop this check.')+'</p><div class="actions"><button id="sweep">'+l('开始有界检验','Start bounded test')+'</button><button id="stopSweep" disabled>'+l('停止','Stop')+'</button></div><p id="scanProgress" class="hint" aria-live="polite"></p></details>':''}
  <p class="hint">${l('反推后可逐坐标比较、保存证书，或把参数送回生成页。','After recovery, compare coordinates, save the certificate or send the inputs to the generator.')}</p>
  ${n===12?`<details><summary>${l('指定中心与分组','Specify centers and layout')}</summary>
@@ -688,6 +691,8 @@ function verify(){
  <p class="error" id="err" role="alert"></p>`;
  if($('deep')){
   $('deep').onclick=deepSearch;
+  $('deepOne').onclick=()=>{$('deepBudget').value='60'};
+  $('deepFive').onclick=()=>{$('deepBudget').value='300'};
   $('halt').onclick=()=>{haltDeep();$('deepInfo').textContent=l('已停止。','Stopped.');render(list($('target').value,n,520),null,l('已停止后台搜索，未作判定。','Search stopped without a conclusion.'))};
   if($('hard6'))$('hard6').onclick=()=>{$('target').value='684244818657773 55697919205297 5102866216201347 -3009140063594811 17908962068645201 -18018402676481327';test()};
  }

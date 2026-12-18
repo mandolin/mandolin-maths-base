@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exact five-cube calculator · V3 · Mandolin Maths Base</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../assets/site.css">
+<style>
+main{max-width:52rem;padding:1.3rem;margin:auto}fieldset{min-width:0;margin:1rem 0;padding:1rem;border:1px solid #767676}label{display:block;margin:.6rem 0}.row{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}input,select,textarea,button{font:inherit;color:inherit}input,textarea{display:block;box-sizing:border-box;width:100%;padding:.4rem}textarea,pre{font-family:monospace}textarea{min-height:4rem}button{padding:.4rem .7rem}pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:24rem;overflow:auto}.row label{display:inline-block}nav{margin-bottom:1rem}a{margin-right:.55rem}
+</style>
+<script src="paired.js?v=1" defer></script>
+<body><main>
+<nav><a id="topic" href="../index.html" data-i="topic">Multicubes topic</a><a id="legacy" href="../calculator/" data-i="legacy">Legacy calculator</a><a id="six" href="../six-full/" data-i="six">Legacy six-term</a><a id="seven" href="../seven-full/" data-i="seven">Legacy seven-term</a><a href="?lang=en">English</a><a href="?lang=zh">中文</a></nav>
+<h1 data-i="title">Five-cube zero sum: paired V3 charts</h1>
+<p data-i="scope">This browser edition evaluates the 15 paired charts (indices 60–74) of the 75-chart V3 five-term atlas. The 60 general five-term charts and the V3 619-input and 311-input evaluators for six and seven terms are not available here. The legacy calculators are separate.</p>
+<p><a href="https://hexagonmath.org/2612.02838v3" data-i="paper">Hexagon V3 preprint</a></p>
+<fieldset><legend data-i="forward">1. Generate from free parameters</legend>
+<label><span data-i="chart">Chart and ordered coordinate positions</span> <select id="chart"></select></label>
+<div class="row"><label>u <input id="u" value="7" inputmode="text" spellcheck="false"></label><label>v <input id="v" value="-11" inputmode="text" spellcheck="false"></label></div>
+<button type="button" id="generate" data-i="generate">Generate ordered solution</button></fieldset>
+<fieldset><legend data-i="inverse">2. Recover paired parameters</legend>
+<label><span data-i="target">Five signed integers in order</span><textarea id="target" spellcheck="false">3 -3 0 -7 7</textarea></label>
+<button type="button" id="recover" data-i="recover">Search the 15 paired charts</button></fieldset>
+<fieldset><legend data-i="replay">3. Replay a paired certificate</legend>
+<label><span data-i="paste">Paste a V3 certificate as JSON</span><textarea id="proof" spellcheck="false"></textarea></label>
+<button type="button" id="verify" data-i="verify">Check every coordinate</button></fieldset>
+<p id="status" role="status"></p><pre id="output" aria-label="Result"></pre>
+<button type="button" id="export" disabled data-i="export">Download certificate</button>
+<noscript>JavaScript and BigInt are required. 需要 JavaScript 与 BigInt。</noscript>
+</main></body></html>
