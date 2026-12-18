@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>六、七立方 V3 · Mandolin Maths Base</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="../../assets/site.css">
+<style>
+main{padding-bottom:2rem}.fields{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center}
+label{display:inline-flex;gap:.4rem;align-items:center}textarea{width:100%;box-sizing:border-box;min-height:14rem;font:14px/1.4 monospace}
+pre{overflow:auto;max-height:30rem;white-space:pre-wrap;word-break:break-all}button,select,input{padding:.36rem}
+</style>
+<script defer src="compact-ui.js"></script>
+</head>
+<body><main class="shell">
+<nav><a id="topic" href="../../zh/multicubes/index.html">多立方专题</a> · <a id="legacy" href="../calculator/?lang=zh">旧版反推与证书</a> · <a id="pairs" href="../v3-calculator/?lang=zh">五项配对计算器</a> · <a id="paper" href="https://hexagonmath.org/2612.02838v3">Hexagon V3</a> · <a href="?lang=zh">中文</a> · <a href="?lang=en">English</a></nav>
+<h1 id="title">六、七立方 · V3 紧凑公式</h1>
+<p id="intro">六项为 619 个输入，七项为 311 个输入。选定公式标签后，此页可正向计算和逐坐标复算证书；不提供仅凭目标解的通用反推。</p>
+<p id="instr">空白模板生成的是零解，便于查看字段格式，不是覆盖性的测试。整数参数、余数与大整数模数用十进制字符串表示；坐标顺序从 0 编号。公式标签不是额外的自由参数。</p>
+<div class="fields">
+<label><span id="terms">项数</span><select id="n"><option value="6">6 / 619</option><option value="7">7 / 311</option></select></label>
+<button id="blank" type="button">载入零解模板</button>
+<label><span id="budgetLabel">限时（秒）</span><input type="number" id="budget" value="60" min="1" max="86400" step="1" inputmode="numeric"></label>
+<button id="quick" type="button">5 分钟</button>
+</div>
+<p><label for="source" id="sourceLabel">参数或证书 JSON</label></p>
+<textarea id="source" spellcheck="false"></textarea>
+<div class="fields">
+<button type="button" id="run">正向生成</button><button type="button" id="replay">复算证书</button>
+<button type="button" id="cancel" disabled>停止计算</button><button type="button" id="download" disabled>下载证书</button>
+</div>
+<p id="status" role="status" aria-live="polite"></p><pre id="output"></pre>
+</main></body></html>
