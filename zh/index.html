@@ -11,7 +11,18 @@
 
 .ai .feature-cover{display:block;margin:.7rem 0;line-height:0;background:transparent;border:0;border-radius:0;box-shadow:none}.ai .feature-cover img{display:block;width:100%;height:auto;border:0;border-radius:0;box-shadow:none}
 </style>
-<link rel="alternate" hreflang="en" href="../index.html"><link rel="stylesheet" href="../assets/ramsey-topic-cards.css"></head>
+<link rel="alternate" hreflang="en" href="../index.html"><link rel="stylesheet" href="../assets/ramsey-topic-cards.css"><style>.updates-panel{min-width:0;padding:1.1rem 1.25rem;border:1px solid #c7d6ca;border-radius:12px;background:#f4f9f6;align-self:start}.updates-panel h2{margin:0 0 .45rem;color:#17614c;font-size:1.25rem}.updates-panel ul{margin:0;padding:0;list-style:none}.updates-panel li{display:grid;grid-template-columns:6.2rem minmax(0,1fr);align-items:start;gap:.6rem;padding:.56rem 0;border-bottom:1px solid #d8e5dc}.updates-panel time{color:#486b5c;font-variant-numeric:tabular-nums;white-space:nowrap;font-size:.8rem}.updates-panel a{overflow-wrap:anywhere}.updates-more{display:inline-block;margin-top:.85rem;font-weight:600}.updates-archive{display:block!important;max-width:48rem;margin:1.5rem auto}.updates-archive h1{margin:0 0 1rem}.masthead.with-updates{align-items:start}@media(max-width:740px){.masthead.with-updates{grid-template-columns:minmax(0,1fr)}.updates-panel{padding:.9rem 1rem}}</style>
+<style>.masthead.hero-v2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(190px,330px);grid-template-areas:"title title art" "intro updates art";gap:1rem clamp(.9rem,2vw,2rem);align-items:start}.hero-title{grid-area:title}.hero-intro{grid-area:intro}.hero-v2 .masthead-graphic{grid-area:art;align-self:center}.hero-v2 .updates-panel{grid-area:updates;min-width:0;padding:.85rem 1rem}.hero-v2 .updates-panel li{display:block;line-height:1.35;padding:.38rem 0}.hero-v2 .updates-panel time{display:block;font-size:.72rem}.hero-v2 .hero-intro .intro{margin-top:.55rem}@media(max-width:960px){.masthead.hero-v2{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"title title" "intro updates" "art art"}.hero-v2 .masthead-graphic{display:block;width:min(330px,100%);justify-self:center}}@media(max-width:620px){.masthead.hero-v2{grid-template-columns:minmax(0,1fr);grid-template-areas:"title" "intro" "updates" "art"}}</style>
+<style>
+.hero-v2 .hero-intro .intro{line-height:1.72;margin-top:.65rem}
+.hero-intro .intro-guide{list-style:none;margin:.95rem 0 0;padding:0;display:grid;gap:.55rem;color:var(--muted);font-size:.96rem;line-height:1.62}
+.hero-intro .intro-guide li{padding:.06rem 0 .06rem .75rem;border-left:2px solid #c5d9cb}
+.hero-intro .intro-guide a{font-weight:650}
+.hero-v2 .masthead-graphic{width:100%;height:auto;aspect-ratio:1;align-self:end;display:block;border-color:#cbdad0;background:#edf3eb}
+.hero-v2 .masthead-graphic svg{max-width:none;width:100%;height:auto}
+@media(max-width:960px){.hero-v2 .masthead-graphic{width:min(330px,100%);justify-self:center}}
+</style>
+</head>
 <body id="top">
 <header class="site-header"><div class="shell">
 <a class="wordmark" href="#top" aria-label="Mandolin Maths Base 首页"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M5 28V8l13 13L31 8v20" fill="none" stroke="#17614c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="5" cy="8" r="2.3" fill="#17614c"/><circle cx="18" cy="21" r="2.3" fill="#17614c"/><circle cx="31" cy="8" r="2.3" fill="#17614c"/></svg>Mandolin Maths Base</a>
@@ -20,9 +31,27 @@
 </div></header>
 
 <main class="shell">
-<section class="masthead" aria-labelledby="home-title">
-<div><p class="eyebrow">Mathematics · Research · AI</p><h1 id="home-title">Mandolin Maths Base</h1><span class="chinese-title">数学研究 · 知识探索 · AI 观察</span><p class="intro">一个面向数学研究与学习的个人站点。收录本人各项研究的预印本及相应的可逐步核查的证明解析、相关数学知识条目，以及对人工智能与数学研究未来的持续观察。</p></div>
-<div class="masthead-graphic"><svg viewBox="0 0 330 176" role="img" aria-label="数学结构示意：从离散点线图到统一曲线与公式"><g stroke="#c7d6ca" stroke-width=".7"><path d="M0 34H330M0 68H330M0 102H330M0 136H330M34 0V176M68 0V176M102 0V176M136 0V176M170 0V176M204 0V176M238 0V176M272 0V176M306 0V176"/></g><g stroke="#679183" stroke-width="1.5" fill="none"><path d="M20 110L58 41 98 78 75 134 20 110 98 78 58 41 75 134M58 41L20 110"/><path d="M111 87h32m-6-6 6 6-6 6" stroke="#96a99c"/><path d="M158 124Q194 16 239 77T316 45" stroke="#17614c" stroke-width="2.3"/><path d="M157 136H315M174 146V28" stroke="#9db0a3" stroke-width="1"/></g><g fill="#17614c"><circle cx="20" cy="110" r="4"/><circle cx="58" cy="41" r="4"/><circle cx="98" cy="78" r="4"/><circle cx="75" cy="134" r="4"/></g><g font-family="Georgia,serif" fill="#476d5c" font-size="12"><text x="18" y="20">structure</text><text x="193" y="22">theory</text><text x="186" y="157" font-size="12">∃ · ∀ · f(x)</text></g></svg></div>
+<section class="masthead hero-v2" aria-labelledby="home-title">
+<div class="hero-title"><p class="eyebrow">Mathematics · Research · AI</p><h1 id="home-title">Mandolin Maths Base</h1></div><div class="hero-intro"><span class="chinese-title">数学研究 · 知识探索 · AI 观察</span><p class="intro">这是我的数学研究和学习笔记。我把论文、图文证明和可以动手试的计算器放在一起。你可以直接看结论，也可以沿着图一步步看它是怎么推出来的。</p><ul class="intro-guide"><li><a href="research/index.html">个人研究成果</a>：从 Ramsey 数和立方和方程入手，找论文、图文解析和验证材料。</li><li><a href="knowledge/index.html">数学知识库</a>：读到陌生的概念或符号，可以回头查它是什么意思、在证明里怎么用。</li><li><a href="ai-observations/index.html">AI 观察</a>：聊聊 AI 怎样参与数学研究，哪些地方能帮忙，哪些还得自己核查。</li></ul></div><aside class="updates-panel" aria-labelledby="updates-title"><h2 id="updates-title">最近更新</h2><ul><li><time datetime="2026-12-21">2026-12-21</time><a href="ramsey/r36/two-short-proofs.html">18 点简洁证明 V2：中英文预印本已同步</a></li><li><time datetime="2026-12-18">2026-12-18</time><a href="multicubes/index.html">多立方和为零 V3：新增五项参数公式</a></li><li><time datetime="2026-12-15">2026-12-15</time><a href="ramsey/r36/proof-strategies-survey.html">18 点证明方法综述 V1.0</a></li><li><time datetime="2026-12-13">2026-12-13</time><a href="ai-observations/mathematical-difficulty.html">数学问题为什么难？中英文图文版</a></li><li><time datetime="2026-12-12">2026-12-12</time><a href="ai-observations/mathematical-practitioners.html">AI 时代的数学从业者：图文版</a></li></ul><a class="updates-more" href="updates.html">更多更新 →</a></aside><div class="masthead-graphic"><svg viewBox="0 0 330 330" role="img" aria-label="数学插图：点线结构、曲线与公式">
+<defs>
+  <pattern id="hero-grid" width="22" height="22" patternUnits="userSpaceOnUse"><path fill="none" stroke="#c8dbcd" stroke-width=".75" d="M22 0H0V22"/></pattern>
+  <linearGradient id="hero-paper" x2="1" y2="1"><stop stop-color="#f2f6ee"/><stop offset="1" stop-color="#dfece3"/></linearGradient>
+</defs>
+<path fill="url(#hero-paper)" d="M0 0h330v330H0z"/>
+<path fill="url(#hero-grid)" opacity=".8" d="M0 0h330v330H0z"/>
+<circle cx="115" cy="116" r="71" fill="#f4f8f0" fill-opacity=".72" stroke="#aac5b4" stroke-dasharray="3 5"/>
+<g fill="#275c49" font-family="system-ui, Microsoft YaHei, sans-serif" font-weight="650" font-size="12" letter-spacing="1.1">
+<text x="24" y="31">点与线</text><text x="307" y="184" text-anchor="end">曲线与公式</text></g>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M55 123L98 59 167 75 167 134 106 166 55 123M55 123L167 75M98 59L106 166M55 123L167 134M98 59L167 134" stroke="#437e67" stroke-width="1.75"/>
+<path d="M177 112C198 118 187 152 216 152h27m-8-8 8 8-8 8" stroke="#588771" stroke-width="1.5"/>
+<path d="M42 281H305M62 300V191" stroke="#779989" stroke-width="1" opacity=".7"/>
+<path d="M62 275C96 193 135 198 172 239S248 286 296 205" stroke="#1c654e" stroke-width="3.15"/>
+<path d="M116 232v49m114-27v27" stroke="#789e89" stroke-dasharray="3 4" stroke-width="1"/>
+</g>
+<g fill="#1c654e" stroke="#f2f6ed" stroke-width="1.6"><circle cx="55" cy="123" r="5"/><circle cx="98" cy="59" r="5"/><circle cx="167" cy="75" r="5"/><circle cx="167" cy="134" r="5"/><circle cx="106" cy="166" r="5"/></g>
+<text x="305" y="306" text-anchor="end" font-family="Georgia,serif" font-size="16" fill="#275c49">y = f(x)</text>
+</svg></div>
 </section>
 <div class="columns-label"><h2>探索本站</h2><span>三个栏目 · 持续更新</span></div>
 <div class="columns">
